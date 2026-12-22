@@ -1,0 +1,6 @@
+{
+  "name": "runtime-icons",
+  "projectType": "library",
+  "tags": ["kind:source", "scope:runtime", "layer:adapter"],
+  "sourceRoot": "libs/runtime/icons/src"
+}

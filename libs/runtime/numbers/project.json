@@ -1,0 +1,6 @@
+{
+  "name": "runtime-numbers",
+  "projectType": "library",
+  "tags": ["kind:source", "scope:runtime", "layer:adapter"],
+  "sourceRoot": "libs/runtime/numbers/src"
+}

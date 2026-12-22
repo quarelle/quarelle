@@ -1,0 +1,78 @@
+{
+  "name": "@quarelle/plugins-runtime",
+  "version": "0.0.1",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./internal/runtime": "./dist/runtime.js",
+    "./internal/baseFields": "./dist/baseFields.js",
+    "./internal/TimeFieldStyles": "./dist/TimeFieldStyles.js",
+    "./internal/FieldLayoutStyles": "./dist/FieldLayoutStyles.js",
+    "./internal/ListBoxStyles": "./dist/ListBoxStyles.js",
+    "./internal/SegmentsStyles": "./dist/SegmentsStyles.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "node ../../tools/build/build-workspace.mjs"
+  },
+  "nx": {
+    "tags": [
+      "delivery:plugins-runtime",
+      "visibility:internal"
+    ],
+    "targets": {
+      "build": {
+        "inputs": [
+          "packageBuild",
+          "^packageSources",
+          {
+            "dependentTasksOutputFiles": "**/.field-build/fields.json"
+          },
+          {
+            "dependentTasksOutputFiles": "**/*.d.ts"
+          }
+        ],
+        "outputs": [
+          "{projectRoot}/dist"
+        ]
+      }
+    }
+  },
+  "peerDependencies": {
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19"
+  },
+  "dependencies": {
+    "@quarelle/core-runtime": "workspace:*"
+  },
+  "imports": {
+    "#qrl-css/*": {
+      "browser": "./dist/*",
+      "default": "./dist/no-style.js"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/quarelle/quarelle.git",
+    "directory": "packages/plugins-runtime"
+  },
+  "homepage": "https://github.com/quarelle/quarelle#readme",
+  "bugs": {
+    "url": "https://github.com/quarelle/quarelle/issues"
+  }
+}

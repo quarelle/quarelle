@@ -1,0 +1,104 @@
+{
+  "name": "@quarelle/core-runtime",
+  "version": "0.0.1",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./internal": {
+      "types": "./dist/internal.d.ts",
+      "default": "./dist/internal.js"
+    },
+    "./internal/virtualizer": {
+      "types": "./dist/virtualizer.d.ts",
+      "default": "./dist/virtualizer.js"
+    },
+    "./internal/support": {
+      "types": "./dist/support.d.ts",
+      "default": "./dist/support.js"
+    },
+    "./internal/panels": {
+      "types": "./dist/panels.d.ts",
+      "default": "./dist/panels.js"
+    },
+    "./internal/field-deps/*": "./dist/field-deps/*.js",
+    "./internal/lucide": "./dist/lucide.js",
+    "./internal/base": "./dist/base.js",
+    "./internal/baseMenu": "./dist/baseMenu.js",
+    "./internal/scrollFadeStyles": "./dist/scrollFadeStyles.js",
+    "./internal/ActionMenuStyles": "./dist/ActionMenuStyles.js",
+    "./internal/visuallyHiddenStyles": "./dist/visuallyHiddenStyles.js",
+    "./internal/theme.css": "./dist/ui/theme/src/theme.css",
+    "./internal/CheckboxStyles": "./dist/CheckboxStyles.js",
+    "./internal/FieldStyles": "./dist/FieldStyles.js",
+    "./internal/RingStyles": "./dist/RingStyles.js",
+    "./internal/PopupStyles": "./dist/PopupStyles.js",
+    "./internal/PopupGroupStyles": "./dist/PopupGroupStyles.js",
+    "./internal/PopupLevelsStyles": "./dist/PopupLevelsStyles.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "node ../../tools/build/build-workspace.mjs"
+  },
+  "nx": {
+    "tags": [
+      "delivery:core-runtime",
+      "visibility:internal"
+    ],
+    "targets": {
+      "build": {
+        "inputs": [
+          "packageBuild",
+          "{workspaceRoot}/packages/plugins-runtime/src/baseFields.ts",
+          "^runtimeSources",
+          "{workspaceRoot}/libs/ui/theme/src/theme.css",
+          "{workspaceRoot}/libs/ui/**/tokens.css"
+        ],
+        "outputs": [
+          "{projectRoot}/dist",
+          "{projectRoot}/.field-build"
+        ]
+      }
+    },
+    "implicitDependencies": [
+      "ui-selection",
+      "ui-switch"
+    ]
+  },
+  "devDependencies": {
+    "@base-ui/react": "^1.7.0"
+  },
+  "peerDependencies": {
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19"
+  },
+  "imports": {
+    "#qrl-css/*": {
+      "browser": "./dist/*",
+      "default": "./dist/no-style.js"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/quarelle/quarelle.git",
+    "directory": "packages/core-runtime"
+  },
+  "homepage": "https://github.com/quarelle/quarelle#readme",
+  "bugs": {
+    "url": "https://github.com/quarelle/quarelle/issues"
+  }
+}

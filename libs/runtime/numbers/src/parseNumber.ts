@@ -6,7 +6,7 @@
  */
 const separators = new Map<string, { group: string; decimal: string }>()
 
-const separatorsOf = (locale: string) => {
+export const separatorsOf = (locale: string) => {
   let found = separators.get(locale)
   if (!found) {
     const parts = new Intl.NumberFormat(locale).formatToParts(12345.6)

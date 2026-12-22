@@ -1,0 +1,6 @@
+{
+  "name": "runtime-async",
+  "projectType": "library",
+  "tags": ["kind:source", "scope:runtime", "layer:adapter"],
+  "sourceRoot": "libs/runtime/async/src"
+}

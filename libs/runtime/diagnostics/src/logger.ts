@@ -65,7 +65,7 @@ const write = (
     emitted.add(dedupKey)
   }
 
-  CONSOLE[level](`[tessera] ${message}`)
+  CONSOLE[level](`[quarelle] ${message}`)
 }
 
 /** Сообщение уровня `level` будет напечатано: дорогую проверку без печати можно пропустить. */

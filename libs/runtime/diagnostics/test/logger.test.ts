@@ -7,7 +7,7 @@ import {
   logInfo,
   logWarn,
   type LogLevel,
-} from './logger'
+} from '../src/logger'
 
 const host = (logLevel?: LogLevel) => ({ options: { logLevel } })
 
@@ -35,8 +35,8 @@ describe('logger', () => {
     logWarn(host(), 'second', 'b')
 
     expect(warn).toHaveBeenCalledTimes(2)
-    expect(warn).toHaveBeenNthCalledWith(1, '[tessera] first')
-    expect(warn).toHaveBeenNthCalledWith(2, '[tessera] second')
+    expect(warn).toHaveBeenNthCalledWith(1, '[quarelle] first')
+    expect(warn).toHaveBeenNthCalledWith(2, '[quarelle] second')
   })
 
   it('PC7: в проде по умолчанию молчит', () => {

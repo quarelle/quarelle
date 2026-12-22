@@ -1,0 +1,6 @@
+{
+  "name": "virtualization",
+  "projectType": "library",
+  "sourceRoot": "libs/runtime/virtualization/src",
+  "tags": ["kind:source", "scope:runtime", "layer:adapter"]
+}

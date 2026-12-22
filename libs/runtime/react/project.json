@@ -1,0 +1,6 @@
+{
+  "name": "runtime-react",
+  "projectType": "library",
+  "tags": ["kind:source", "scope:runtime", "layer:adapter"],
+  "sourceRoot": "libs/runtime/react/src"
+}

@@ -12,7 +12,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   type Range,
   useVirtualizer,
-} from '../../vendor/tanstack-virtual/react-virtual'
+} from '../src/tanstack-virtual/react-virtual'
 
 const settle = () => new Promise(resolve => setTimeout(resolve, 20))
 
