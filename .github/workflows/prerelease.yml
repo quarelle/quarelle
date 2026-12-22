@@ -8,9 +8,17 @@ on:
     - cron: '0 3 * * 1'
   workflow_dispatch:
   workflow_call:
+    inputs:
+      packages-in-barrier:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
+  actions: read
+
+env:
+  QUALITY_GROUP: pre
 
 jobs:
   parity:
@@ -18,14 +26,10 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npm install --no-save @tanstack/react-table@^9 @tanstack/table-core@^9
-      - run: npm ls @tanstack/react-table @tanstack/table-core
-      - run: npm run test:parity
+      - uses: ./.github/actions/setup
+      - run: pnpm add -Dw @tanstack/react-table@^9 @tanstack/table-core@^9
+      - run: pnpm list @tanstack/react-table @tanstack/table-core
+      - run: pnpm run test:parity
 
   changes:
     name: New commits this week
@@ -45,32 +49,103 @@ jobs:
           fi
 
   checks:
-    name: Engines, React 18, package
+    name: Full browser matrix
     needs: changes
-    # По расписанию — только если за неделю были коммиты; гейт и кнопка — всегда.
     if: github.event_name != 'schedule' || needs.changes.outputs.recent == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          browsers: all
+      - run: pnpm exec nx run @quarelle/workspace:pre-engines
+        env:
+          QUARELLE_TIMING_DIR: node_modules/.cache/ci-timings
+      - if: always()
+        uses: ./.github/actions/diagnostics
+        with:
+          suite: engines
+
+  react18:
+    name: React 18
+    needs: changes
+    if: github.event_name != 'schedule' || needs.changes.outputs.recent == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          browsers: chromium
+      - run: pnpm exec nx run @quarelle/workspace:pre-react18
+        env:
+          QUARELLE_TIMING_DIR: node_modules/.cache/ci-timings
+      - if: always()
+        uses: ./.github/actions/diagnostics
+        with:
+          suite: react18
+
+  packages:
+    name: Consumer installation
+    needs: changes
+    if: >-
+      (!inputs.packages-in-barrier) &&
+      (github.event_name != 'schedule' || needs.changes.outputs.recent == 'true')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          minimum-node: 'true'
+          browsers: chromium
+      - run: pnpm exec nx run @quarelle/workspace:pre-packages --parallel=1
+      - if: always()
+        uses: ./.github/actions/diagnostics
+        with:
+          suite: consumers
+
+  quality:
+    name: Quality report
+    needs: [parity, checks, react18, packages]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - uses: actions/cache@v4
+      - uses: actions/download-artifact@v4
         with:
-          path: ~/.cache/ms-playwright
-          key: playwright-ubuntu-24.04-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
-      - run: npx playwright install --with-deps chromium firefox webkit
-      - run: npm run build
-      - run: npm run test:engines
-      - run: npm run test:react18
-      - run: npm run check:package
-      - if: failure()
+          pattern: results-pre-*
+          path: tmp/raw
+      - name: Previous master history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! previous=$(gh run list --workflow prerelease.yml --branch master --event schedule --limit 10 --json databaseId,status --jq '[.[] | select(.status=="completed")][0].databaseId // empty'); then
+            echo '::warning::No previous baseline available'
+            exit 0
+          fi
+          if [[ -n "$previous" && "$previous" != "$GITHUB_RUN_ID" ]]; then
+            gh run download "$previous" -n quality-pre-history -D tmp/board || echo '::notice::Previous history unavailable'
+          fi
+      - if: always()
+        env:
+          QUALITY_JOBS: ${{ toJSON(needs) }}
+        run: node tools/testing/quality-report.mjs tmp/board tmp/raw
+      - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: prerelease-failures
+          name: quality-pre-${{ github.run_attempt }}
           path: |
-            src/**/__screenshots__/
-            .vitest-attachments/
-          if-no-files-found: ignore
+            tmp/board/report.json
+            tmp/board/index.html
+          if-no-files-found: error
+      - if: always() && github.event_name == 'schedule' && github.ref == 'refs/heads/master'
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-pre-history
+          path: tmp/board/history.json
+          overwrite: true

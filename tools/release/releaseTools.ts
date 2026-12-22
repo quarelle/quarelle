@@ -2,6 +2,8 @@
 // Conventional Commits, раздел CHANGELOG и шаги выпуска. Ввод-вывод — через `ReleaseDeps`,
 // обёртка — `release.mjs`.
 
+import { packageNames } from '../workspace/workspacePackages.ts'
+
 export type Level = 'patch' | 'minor' | 'major'
 
 export interface Commit {
@@ -276,7 +278,7 @@ const lastTag = (deps: ReleaseDeps) => {
   }
 }
 
-/** `npm run release` и `release:draft`: код выхода. */
+/** `pnpm run release` и `release:draft`: код выхода. */
 export const runRelease = async (
   args: ReleaseArgs,
   deps: ReleaseDeps,
@@ -322,7 +324,7 @@ export const runRelease = async (
     if (suggestion.because.length > 10) {
       deps.log(`  … и ещё ${suggestion.because.length - 10}`)
     }
-    deps.log('Другой уровень: npm run release -- <patch|minor|major>')
+    deps.log('Другой уровень: pnpm run release <patch|minor|major>')
   }
   const version = bumpVersion(pkg.version, level)
 
@@ -341,7 +343,7 @@ export const runRelease = async (
     deps.log(
       prepared
         ? `Раздел ${version} в ${CHANGELOG_FILE} уже есть — правьте его там.`
-        : `Черновик раздела ${version} вписан в ${CHANGELOG_FILE} — правьте и запускайте npm run release.`,
+        : `Черновик раздела ${version} вписан в ${CHANGELOG_FILE} — правьте и запускайте pnpm run release.`,
     )
     return 0
   }
@@ -356,8 +358,24 @@ export const runRelease = async (
   }
 
   const tagName = `v${version}`
-  deps.run('npm', ['version', version, '--no-git-tag-version'])
-  deps.run('git', ['add', 'package.json', 'package-lock.json', CHANGELOG_FILE])
+  const manifests = packageNames.map(name => {
+    const path = 'packages/' + name + '/package.json'
+    const content = JSON.parse(deps.read(path) ?? '{}')
+    if (content.name !== '@quarelle/' + name || content.version !== pkg.version)
+      throw Error('Invalid release manifest: ' + path)
+    return {
+      path,
+      text: JSON.stringify({ ...content, version }, null, 2) + '\n',
+    }
+  })
+  deps.run('pnpm', ['pkg', 'set', 'version=' + version])
+  for (const { path, text } of manifests) deps.write(path, text)
+  deps.run('git', [
+    'add',
+    'package.json',
+    CHANGELOG_FILE,
+    ...manifests.map(x => x.path),
+  ])
   deps.run('git', ['commit', '-m', `chore(release): ${tagName}`])
   deps.run('git', ['tag', '-a', tagName, '-m', tagName])
   deps.run('git', ['push', '--atomic', 'origin', 'master', tagName])

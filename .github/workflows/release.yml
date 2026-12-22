@@ -1,4 +1,4 @@
-# Выпуск по тегу `v*` (ADR 0103, CI11): тег ставит `npm run release`. Гейт — барьер и шаги
+# Выпуск по тегу `v*` (ADR 0103, CI11): тег ставит `pnpm run release`. Гейт — барьер и шаги
 # перед публикацией, затем черновик GitHub Release с разделом CHANGELOG и сайт документации
 # в GitHub Pages (ADR 0113, DC12). Публикации в npm на этом этапе нет.
 name: Release
@@ -9,14 +9,19 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   barrier:
     uses: ./.github/workflows/ci.yml
+    with:
+      release: true
     secrets: inherit
 
   prerelease:
     uses: ./.github/workflows/prerelease.yml
+    with:
+      packages-in-barrier: true
 
   github-release:
     name: Draft GitHub Release
@@ -32,7 +37,7 @@ jobs:
       - name: Release notes
         env:
           TAG: ${{ github.ref_name }}
-        run: node scripts/release.mjs --notes "$TAG" > release-notes.md
+        run: node tools/release/release.mjs --notes "$TAG" > release-notes.md
       - name: Create draft release
         env:
           GH_TOKEN: ${{ github.token }}

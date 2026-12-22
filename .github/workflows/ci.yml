@@ -1,5 +1,3 @@
-# Барьер на каждый пуш в master и на PR (ADR 0103, CI1–CI4) и снимки Chromatic
-# (ADR 0093, VR15). Тот же workflow — гейт выпуска (release.yml, CI11).
 name: CI
 
 on:
@@ -7,6 +5,10 @@ on:
     branches: [master]
   pull_request:
   workflow_call:
+    inputs:
+      release:
+        type: boolean
+        default: false
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -14,40 +16,75 @@ concurrency:
 
 permissions:
   contents: read
+  actions: read
+
+env:
+  QUALITY_GROUP: ci
 
 jobs:
   checks:
-    name: Format, lint, types, requirements, build
+    name: Static checks
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      # Кэши prettier, eslint и tsc: проверяются только изменённые файлы. Ключ по sha —
-      # кэш сохраняется на каждом прогоне, восстанавливается последний с теми же конфигами.
+      - uses: ./.github/actions/setup
       - uses: actions/cache@v4
         with:
           path: |
             node_modules/.cache/prettier
             node_modules/.cache/eslint
             node_modules/.cache/tsc
-          key: static-${{ runner.os }}-${{ hashFiles('package-lock.json', 'eslint.config.js', 'tsconfig.json', '.prettierrc.json', '.prettierignore') }}-${{ github.sha }}
-          restore-keys: static-${{ runner.os }}-${{ hashFiles('package-lock.json', 'eslint.config.js', 'tsconfig.json', '.prettierrc.json', '.prettierignore') }}-
-      - run: npm run format:check
-      - run: npm run lint
-      - run: npm run typecheck
+          key: static-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', '.nvmrc', 'eslint.config.js', 'tsconfig.json', '.prettierrc.json', '.prettierignore') }}-${{ github.sha }}
+          restore-keys: static-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', '.nvmrc', 'eslint.config.js', 'tsconfig.json', '.prettierrc.json', '.prettierignore') }}-
+      - run: pnpm exec nx run @quarelle/workspace:ci-static --parallel=1
         env:
           NODE_OPTIONS: --max-old-space-size=4096
-      - run: npm run check:requirements
-      - run: npm run build
-      - run: npm run check:tree-shaking
-      - run: npm run check:theme
-      - run: npm run check:browsers
+
+  packages:
+    name: Packages and styles
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          browsers: chromium
+          minimum-node: ${{ inputs.release && 'true' || 'false' }}
+      - if: ${{ !inputs.release }}
+        run: pnpm exec nx run @quarelle/workspace:ci-packages --parallel=1
+      - if: inputs.release
+        run: pnpm exec nx run-many -p @quarelle/workspace -t ci-packages pre-packages --parallel=1
+      - if: always()
+        uses: ./.github/actions/diagnostics
+        with:
+          suite: packages
+
+  # Freeze a single profile for all shards, including partial reruns.
+  shard-plan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/cache/restore@v4
+        with:
+          path: shard-input/profile.json
+          key: vitest-costs-v1-${{ github.run_id }}
+          restore-keys: vitest-costs-v1-
+      - run: |
+          mkdir -p shard-input
+          if [[ ! -s shard-input/profile.json ]]; then
+            echo '{"files":{},"guides":{}}' > shard-input/profile.json
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-input
+          path: shard-input/profile.json
+          overwrite: true
+          if-no-files-found: error
+          retention-days: 7
 
   test:
+    needs: shard-plan
+    env:
+      QUARELLE_TIMING_PROFILE: node_modules/.cache/shard-input/profile.json
+      QUARELLE_RUN_ID: ${{ github.run_id }}-${{ github.sha }}
     name: Tests (shard ${{ matrix.shard }}/4)
     runs-on: ubuntu-24.04
     strategy:
@@ -56,99 +93,117 @@ jobs:
         shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: ./.github/actions/setup
         with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - uses: actions/cache@v4
+          browsers: chromium
+      - uses: actions/download-artifact@v4
         with:
-          path: ~/.cache/ms-playwright
-          key: playwright-ubuntu-24.04-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
-      - run: npx playwright install --with-deps chromium
-      # У каждого браузерного проекта свой пул: даже при fileParallelism: false
-      # одновременные каталоги отнимают кадры у тестов движения и замеров DOM.
-      - run: npm test -- --project unit --project 'touch*' --shard=${{ matrix.shard }}/4
-      - if: ${{ !cancelled() }}
-        run: npm test -- --project 'browser (chromium)' --shard=${{ matrix.shard }}/4
-        env:
-          TESSERA_SEPARATE_GUIDES: '1'
-      - if: ${{ !cancelled() }}
-        run: bash tools/ci-linux/run.sh guides ${{ matrix.shard }}
+          name: shard-input
+          path: node_modules/.cache/shard-input
+      - run: pnpm exec nx run @quarelle/workspace:ci-shard-${{ matrix.shard }}
       - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
         with:
-          name: contrast-guides-${{ matrix.shard }}
+          name: guide-fresh-${{ github.run_id }}-${{ matrix.shard }}
+          overwrite: true
           path: |
-            node_modules/.cache/contrast-reports/part-${{ matrix.shard }}.json
-            node_modules/.cache/contrast-reports/fresh-${{ matrix.shard }}.json
+            node_modules/.cache/contrast-reports/${{ env.QUARELLE_RUN_ID }}/fresh-${{ matrix.shard }}.json
+            node_modules/.cache/contrast-reports/${{ env.QUARELLE_RUN_ID }}/timings-${{ matrix.shard }}-*.json
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 7
           include-hidden-files: true
-      - if: ${{ !cancelled() }}
-        run: npm test -- --project 'storybook (chromium)' --shard=${{ matrix.shard }}/4
-      - if: ${{ !cancelled() }}
-        run: npm test -- --project 'storybook-dark (chromium)' --shard=${{ matrix.shard }}/4
-      - if: failure()
-        uses: actions/upload-artifact@v4
+      - if: always()
+        uses: ./.github/actions/diagnostics
         with:
-          name: test-failures-${{ matrix.shard }}
-          path: |
-            src/**/__screenshots__/
-            .vitest-attachments/
-          if-no-files-found: ignore
+          suite: shard-${{ matrix.shard }}
 
-  contrast-guides:
-    name: Contrast guide coverage
+  guide-fresh:
+    name: Guide freshness
     needs: test
-    if: ${{ !cancelled() }}
+    if: needs.test.result == 'success'
+    env:
+      QUARELLE_TIMING_PROFILE: node_modules/.cache/shard-input/profile.json
+      QUARELLE_RUN_ID: ${{ github.run_id }}-${{ github.sha }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: ./.github/actions/setup
         with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
+          browsers: chromium
       - uses: actions/download-artifact@v4
         with:
-          pattern: contrast-guides-*
-          path: node_modules/.cache/contrast-reports
-          merge-multiple: true
-      - uses: actions/cache@v4
+          name: shard-input
+          path: node_modules/.cache/shard-input
+      - uses: actions/download-artifact@v4
         with:
-          path: ~/.cache/ms-playwright
-          key: playwright-ubuntu-24.04-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
-      - run: npx playwright install --with-deps chromium
-      - run: bash tools/ci-linux/run.sh guides merge
+          pattern: guide-fresh-${{ github.run_id }}-*
+          path: node_modules/.cache/contrast-reports/${{ env.QUARELLE_RUN_ID }}
+          merge-multiple: true
+      - run: pnpm exec nx run @quarelle/workspace:ci-tests --excludeTaskDependencies
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-profile
+          overwrite: true
+          path: node_modules/.cache/contrast-reports/${{ env.QUARELLE_RUN_ID }}/profile.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: |
+          mkdir -p shard-input
+          cp "node_modules/.cache/contrast-reports/$QUARELLE_RUN_ID/profile.json" shard-input/profile.json
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        uses: actions/cache/save@v4
+        with:
+          path: shard-input/profile.json
+          key: vitest-costs-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - if: always()
+        uses: ./.github/actions/diagnostics
+        with:
+          suite: guides
 
   browsers:
     name: Firefox and WebKit
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: ./.github/actions/setup
         with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - uses: actions/cache@v4
+          browsers: all
+      - run: pnpm exec nx run @quarelle/workspace:ci-browsers
+        env:
+          QUARELLE_TIMING_DIR: node_modules/.cache/ci-timings
+      - if: always()
+        uses: ./.github/actions/diagnostics
         with:
-          path: ~/.cache/ms-playwright
-          key: playwright-ubuntu-24.04-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
-      - run: npx playwright install --with-deps chromium firefox webkit
-      - run: npm run test:browsers
-      - if: failure()
+          suite: browsers
+
+  docs:
+    name: Docs and Storybooks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          browsers: chromium
+      - run: pnpm exec nx run @quarelle/workspace:ci-apps --parallel=1
+      - if: inputs.release && vars.DOCS_PAGES_ENABLED == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: browsers-failures
-          path: |
-            src/**/__screenshots__/
-            .vitest-attachments/
-          if-no-files-found: ignore
+          name: documentation
+          path: apps/docs/dist
+          if-no-files-found: error
+          overwrite: true
 
   chromatic:
-    name: Chromatic
+    name: Chromatic (${{ matrix.app }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: grid
+            token: CHROMATIC_PROJECT_TOKEN
+          - app: ui
+            token: CHROMATIC_UI_PROJECT_TOKEN
     # Снимки — на пуш в master и на PR, не в гейте выпуска.
     if: >-
       vars.CHROMATIC_AUTO_PUBLISH != 'false' &&
@@ -160,39 +215,67 @@ jobs:
         with:
           # TurboSnap ищет затронутые истории по истории git.
           fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
+      - uses: ./.github/actions/setup
       - name: Check Chromatic token
         env:
-          CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          CHROMATIC_PROJECT_TOKEN: ${{ secrets[matrix.token] }}
         run: |
           if [ -z "$CHROMATIC_PROJECT_TOKEN" ]; then
-            echo "::error::Нет секрета CHROMATIC_PROJECT_TOKEN: создайте проект на chromatic.com и добавьте его токен в Settings → Secrets and variables → Actions (ADR 0093, VR15)."
+            echo "::error::Нет секрета ${{ matrix.token }} для Storybook ${{ matrix.app }}"
             exit 1
           fi
+      - name: Build Storybook with TurboSnap stats
+        run: pnpm exec nx run @quarelle/storybook-${{ matrix.app }}:build-chromatic
+      - name: Check published Storybook navigation
+        run: node tools/docs/check-storybooks.mjs --chromatic ${{ matrix.app }}
       - name: Publish Storybook to Chromatic
         env:
-          CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
-        # Изменения вида принимает человек в Chromatic; сборка CI от них не краснеет.
-        run: npx chromatic --only-changed --exit-zero-on-changes --build-script-name build-storybook
+          CHROMATIC_PROJECT_TOKEN: ${{ secrets[matrix.token] }}
+        run: pnpm exec chromatic --only-changed --exit-zero-on-changes --storybook-build-dir apps/storybook-${{ matrix.app }}/storybook-static --storybook-config-dir apps/storybook-${{ matrix.app }}/.storybook --externals ".storybook/**" --externals "brand/**"
 
-  docs:
-    name: Docs site
-    # Сайт документации на каждый пуш (ADR 0113, DC7): справочник без предупреждений, описания
-    # на английском, сборка Astro. Storybook рядом собирает только публикация (docs.yml).
+  quality:
+    name: Quality report
+    needs: [checks, packages, test, guide-fresh, browsers, docs, chromatic]
+    if: always()
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            website/package-lock.json
-      - run: npm ci
-      - run: npm ci --prefix website
-      - run: npm run docs:build -- --no-storybook
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: results-ci-*
+          path: tmp/raw
+      - name: Previous master history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! previous=$(gh run list --workflow ci.yml --branch master --event push --limit 10 --json databaseId,status --jq '[.[] | select(.status=="completed")][0].databaseId // empty'); then
+            echo '::warning::No previous baseline available'
+            exit 0
+          fi
+          if [[ -n "$previous" && "$previous" != "$GITHUB_RUN_ID" ]]; then
+            gh run download "$previous" -n quality-ci-history -D tmp/board || echo '::notice::Previous history unavailable'
+          fi
+      - if: always()
+        env:
+          QUALITY_JOBS: ${{ toJSON(needs) }}
+        run: node tools/testing/quality-report.mjs tmp/board tmp/raw
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-ci-${{ github.run_attempt }}
+          path: |
+            tmp/board/report.json
+            tmp/board/index.html
+          if-no-files-found: error
+      - if: always() && github.event_name == 'push' && github.ref == 'refs/heads/master'
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-ci-history
+          path: tmp/board/history.json
+          overwrite: true

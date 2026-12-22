@@ -1,52 +1,96 @@
 #!/usr/bin/env bash
-set -u
+set -eu
 
+parallel=1
 case "${1:-}" in
-  checks)
-    set -e
-    # check:requirements перечисляет файлы рабочего дерева через git ls-files.
-    git rev-parse --git-dir >/dev/null 2>&1 || git init --quiet
-    # Кэши привязаны к версиям инструментов и конфигам. У каждой версии один писатель.
-    if [[ -d /var/cache/tessera-checks ]]; then
-      key=$(sha256sum package-lock.json .nvmrc .prettierrc.json .prettierignore eslint.config.js tsconfig.json | sha256sum | cut -d' ' -f1)
-      cache="/var/cache/tessera-checks/$key"
-      mkdir -p "$cache" node_modules/.cache
-      exec 9>"$cache/lock"
-      flock 9
-      for tool in prettier eslint tsc; do
-        mkdir -p "$cache/$tool"
-        ln -sfnT "$cache/$tool" "node_modules/.cache/$tool"
-      done
-    fi
-    npm run format:check
-    npm run lint
-    NODE_OPTIONS=--max-old-space-size=4096 npm run typecheck
-    npm run check:requirements
-    npm run build
-    npm run check:tree-shaking
-    npm run check:theme
-    exec npm run check:browsers ;;
+  prerelease|engines) export QUARELLE_RUN_ID="$(cat /proc/sys/kernel/random/uuid)" ;;
+  ci|verify-release)
+    parallel=${QUARELLE_PARALLEL:-2}
+    [[ "$parallel" =~ ^[1-4]$ ]] || { echo "Expected QUARELLE_PARALLEL=1..4" >&2; exit 2; }
+    export QUARELLE_RUN_ID="$(cat /proc/sys/kernel/random/uuid)"
+    if (( parallel > 1 )); then export VITEST_MAX_WORKERS=2; fi
+    ;;
+esac
+export QUARELLE_RUN_ID="${QUARELLE_RUN_ID:-manual}"
+[[ "$QUARELLE_RUN_ID" =~ ^[a-zA-Z0-9_-]+$ ]] || exit 2
+base=node_modules/.cache/contrast-reports
+export QUARELLE_TIMING_DIR="$base/$QUARELLE_RUN_ID"
+mkdir -p "$QUARELLE_TIMING_DIR"
+echo "Test reports: $QUARELLE_TIMING_DIR"
+if [[ ${1:-} == ci || ${1:-} == verify-release ]]; then
+  # Freeze the previous successful profile for the whole graph, including merge.
+  export QUARELLE_TIMING_PROFILE="$QUARELLE_TIMING_DIR/input.json"
+  if [[ -f $base/latest.json ]]; then
+    cp "$base/latest.json" "$QUARELLE_TIMING_PROFILE"
+  else
+    cp tools/testing/shard-profile.json "$QUARELLE_TIMING_PROFILE"
+  fi
+fi
+
+# Keep existing entry points for targeted runs. The graph owns all checks.
+case "${1:-}" in
+  ci|prerelease|verify-release) target=$1 ;;
+  checks) target=ci-static,ci-packages ;;
+  apps) target=ci-apps ;;
+  engines) target=ci-browsers ;;
+  [1-4]) target=ci-shard-$1 ;;
   guides)
     case "${2:-}" in
-      [1-4]|merge) export VITE_CONTRAST_PART="$2" ;;
+      [1-4]|merge) exec node tools/testing/ci-shard.mjs "$2" ;;
       *) exit 2 ;;
-    esac
-    exec npm test -- --project 'browser (chromium)' contrast-guides.test.tsx guide-fresh.test.tsx ;;
-  engines) exec npm run test:browsers ;;
-  [1-4]) shard="$1/4" ;;
-  *) echo 'Usage: run.sh {1|2|3|4|engines|checks|guides {1|2|3|4|merge}}' >&2; exit 2 ;;
+    esac ;;
+  *) echo 'Usage: run.sh {ci|prerelease|verify-release|apps|1|2|3|4|engines|checks|guides {1|2|3|4|merge}}' >&2; exit 2 ;;
 esac
 
-result=0
-for project in unit-touch 'browser (chromium)' 'storybook (chromium)' 'storybook-dark (chromium)'; do
-  echo "Starting $project, shard $shard"
-  if [[ "$project" == unit-touch ]]; then
-    npm test -- --project unit --project 'touch*' --shard="$shard" || result=1
-  elif [[ "$project" == 'browser (chromium)' ]]; then
-    TESSERA_SEPARATE_GUIDES=1 npm test -- --project "$project" --shard="$shard" || result=1
-    bash "$0" guides "$1" || result=1
-  else
-    npm test -- --project "$project" --shard="$shard" || result=1
+if [[ $target == prerelease || $target == verify-release ]]; then
+  node tools/testing/check-min-node.mjs
+fi
+
+if [[ $target == ci || $target == verify-release || $target == ci-static,* ]]; then
+  git rev-parse --git-dir >/dev/null 2>&1 || git init --quiet
+  export NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=4096}"
+  if [[ -d /var/cache/quarelle-checks ]]; then
+    key=$(sha256sum pnpm-lock.yaml .nvmrc .prettierrc.json .prettierignore eslint.config.js tsconfig.json | sha256sum | cut -d' ' -f1)
+    cache="/var/cache/quarelle-checks/$key"
+    mkdir -p "$cache" node_modules/.cache
+    exec 9>"$cache/lock"
+    flock 9
+    for tool in prettier eslint tsc; do
+      mkdir -p "$cache/$tool"
+      ln -sfnT "$cache/$tool" "node_modules/.cache/$tool"
+    done
   fi
-done
-exit "$result"
+fi
+
+save_diagnostics() {
+  local result=$?
+  set +e
+  if [[ -d /diagnostics ]]; then
+    local dest="/diagnostics/$target-$QUARELLE_RUN_ID-$HOSTNAME"
+    mkdir -p "$dest"
+    if [[ -d tmp/grid-e2e ]]; then cp -r tmp/grid-e2e "$dest/"; fi
+    if [[ -f /diagnostics/"$target-history.json" ]]; then cp /diagnostics/"$target-history.json" "$dest/history.json"; fi
+    local outcome=success
+    if [[ $result != 0 ]]; then outcome=failure; fi
+    if QUALITY_JOBS="{\"$target\":{\"result\":\"$outcome\"}}" node tools/testing/quality-report.mjs "$dest" "$QUARELLE_TIMING_DIR" tmp/grid-e2e &&
+      cp "$dest/history.json" "/diagnostics/$target-history.json"; then
+      echo "Report: $dest/index.html"
+    else
+      echo "Quality report failed: $dest" >&2
+      if [[ $result == 0 ]]; then result=1; fi
+    fi
+  fi
+  if [[ $result != 0 && -d /diagnostics ]]; then
+    mkdir -p "$dest"
+    find apps libs tests tools/storybook -type d -name __screenshots__ -prune -exec cp -r --parents {} "$dest" \;
+    if [[ -d .vitest-attachments ]]; then cp -r .vitest-attachments "$dest"; fi
+    echo "Diagnostics: $dest" >&2
+  fi
+  exit "$result"
+}
+trap save_diagnostics EXIT
+pnpm exec nx run-many -p @quarelle/workspace -t "$target" --parallel="$parallel" --output-style=static
+if [[ $target == ci || $target == verify-release ]]; then
+  cp "$QUARELLE_TIMING_DIR/profile.json" "$base/$QUARELLE_RUN_ID.tmp"
+  mv "$base/$QUARELLE_RUN_ID.tmp" "$base/latest.json"
+fi

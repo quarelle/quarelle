@@ -1,4 +1,4 @@
-# Публикация сайта документации и публичного Storybook в GitHub Pages (ADR 0113, DC12):
+# Публикация сайта документации в GitHub Pages (ADR 0113, DC12):
 # после гейта выпуска из release.yml и ручным запуском. Версия на сайте — из package.json.
 name: Docs
 
@@ -18,38 +18,34 @@ permissions:
 
 jobs:
   build:
-    name: Build site and Storybook
+    if: github.event_name == 'workflow_dispatch'
+    name: Build documentation
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            website/package-lock.json
-      - run: npm ci
-      - run: npm ci --prefix website
-      - run: npm run docs:build
+      - uses: ./.github/actions/setup
+      - run: pnpm run docs:build
       - uses: actions/upload-artifact@v4
         with:
           name: documentation
-          path: website/dist
+          path: apps/docs/dist
           if-no-files-found: error
 
   deploy:
     name: Deploy to GitHub Pages
     needs: build
+    if: >-
+      (!cancelled()) && vars.DOCS_PAGES_ENABLED == 'true' &&
+      (needs.build.result == 'success' || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')))
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: documentation
-          path: website/dist
+          path: apps/docs/dist
       - uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
         with:
           deploy_key: ${{ secrets.DOCS_PAGES_DEPLOY_KEY }}
-          external_repository: tessera-grid/tessera-grid.github.io
+          external_repository: quarelle/quarelle.github.io
           publish_branch: gh-pages
-          publish_dir: website/dist
+          publish_dir: apps/docs/dist

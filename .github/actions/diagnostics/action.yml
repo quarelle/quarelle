@@ -1,0 +1,26 @@
+name: Collect browser diagnostics
+description: Keep screenshots and Vitest attachments for this job and attempt
+inputs:
+  suite:
+    required: true
+    description: Unique suite or shard name
+runs:
+  using: composite
+  steps:
+    - uses: actions/upload-artifact@v4
+      with:
+        name: results-${{ env.QUALITY_GROUP }}-${{ inputs.suite }}-${{ github.run_attempt }}
+        path: |
+          libs/**/__screenshots__/
+          tests/**/__screenshots__/
+          apps/**/__screenshots__/
+          tools/storybook/**/__screenshots__/
+          .vitest-attachments/
+          tmp/grid-e2e/
+          node_modules/.cache/ci-timings/
+          node_modules/.cache/contrast-reports/*/timings-*.json*
+          node_modules/.cache/contrast-reports/*/fresh-*.json
+          !node_modules/.cache/contrast-reports/*/timings-*.plan.json
+        retention-days: 7
+        include-hidden-files: true
+        if-no-files-found: ignore

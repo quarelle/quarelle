@@ -2,14 +2,32 @@ services:
   tests:
     build:
       context: ../..
+      target: ci
       dockerfile: tools/ci-linux/Dockerfile
     init: true
-    shm_size: 1gb
+    shm_size: 2gb
+    environment:
+      NX_CACHE_DIRECTORY: /var/cache/nx
+      NX_DAEMON: 'false'
+      QUARELLE_DOCKER: '1'
+      QUARELLE_PARALLEL: ${QUARELLE_PARALLEL:-2}
+      QUARELLE_RUN_ID: ${QUARELLE_RUN_ID:-}
     volumes:
+      - nx-cache:/var/cache/nx
+      - diagnostics:/diagnostics
       - contrast-reports:/workspace/node_modules/.cache/contrast-reports
-      - checks-cache:/var/cache/tessera-checks
+      - checks-cache:/var/cache/quarelle-checks
+
+  release:
+    extends: tests
+    build:
+      context: ../..
+      dockerfile: tools/ci-linux/Dockerfile
+      target: prerelease
 
 volumes:
+  diagnostics:
+  nx-cache:
   contrast-reports:
   checks-cache:
-    name: tessera-ci-linux-checks-cache
+    name: quarelle-ci-linux-checks-cache

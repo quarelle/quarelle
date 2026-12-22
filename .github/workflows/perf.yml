@@ -36,16 +36,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: ./.github/actions/setup
         with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-ubuntu-24.04-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
-      - run: npx playwright install --with-deps chromium
+          browsers: chromium
       - name: Resolve base
         id: base
         env:
@@ -67,13 +60,15 @@ jobs:
           CASES: ${{ inputs.cases }}
         run: |
           if [ -n "$CASES" ]; then
-            npm run perf:compare -- "$REF" --cases "$CASES"
+            pnpm run perf:compare "$REF" --install --cases "$CASES"
           else
-            npm run perf:compare -- "$REF"
+            pnpm run perf:compare "$REF" --install
           fi
+      - if: always()
+        run: node tools/testing/quality-report.mjs performance-results/board performance-results
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: perf-compare
+          name: perf-compare-${{ github.run_attempt }}
           path: performance-results/
           if-no-files-found: ignore

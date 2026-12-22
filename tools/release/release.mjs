@@ -1,6 +1,6 @@
-// `npm run release -- [patch|minor|major] [--yes]` — выпуск версии;
-// `npm run release:draft -- [patch|minor|major]` — только черновик раздела CHANGELOG;
-// `node scripts/release.mjs --notes vX.Y.Z` — текст раздела для GitHub Release (CI).
+// `pnpm run release [patch|minor|major] [--yes]` — выпуск версии;
+// `pnpm run release:draft [patch|minor|major]` — только черновик раздела CHANGELOG;
+// `node tools/release/release.mjs --notes vX.Y.Z` — текст раздела для GitHub Release (CI).
 // ADR 0103, CI7–CI11. Инструкция — docs/releasing.md.
 
 import { execFileSync, spawnSync } from 'node:child_process'
@@ -30,8 +30,8 @@ const unknown = args.filter(
 if (unknown.length > 0) {
   console.error(
     `Неизвестные аргументы: ${unknown.join(' ')}\n` +
-      'Использование: npm run release -- [patch|minor|major] [--yes]\n' +
-      '               npm run release:draft -- [patch|minor|major]',
+      'Использование: pnpm run release [patch|minor|major] [--yes]\n' +
+      '               pnpm run release:draft [patch|minor|major]',
   )
   process.exit(2)
 }
