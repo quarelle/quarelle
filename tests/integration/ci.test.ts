@@ -1,0 +1,670 @@
+import { spawnSync } from 'node:child_process'
+import {
+  mkdirSync,
+  readdirSync,
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+
+import { describe, expect, it } from 'vitest'
+
+import { missingMetadata } from '../../tools/testing/packageChecks'
+import { releaseNotes } from '../../tools/release/releaseTools'
+
+// Workflow CI (ADR 0103): триггеры, шаги и условия читаются из YAML как текст — работу
+// проверяет первый прогон на GitHub.
+
+const ROOT = resolve(__dirname, '../..')
+const workflow = (file: string) =>
+  readFileSync(join(ROOT, '.github/workflows', file), 'utf8')
+
+/** Блок задачи: от `  id:` до следующей задачи. */
+const jobOf = (text: string, id: string) => {
+  const lines = text.split('\n')
+  const start = lines.indexOf(`  ${id}:`)
+  expect(start, `задача ${id}`).toBeGreaterThan(-1)
+  const end = lines.findIndex((line, i) => i > start && /^ {2}\S/.test(line))
+  return lines.slice(start, end === -1 ? undefined : end).join('\n')
+}
+
+/** Блок верхнего уровня (`on:`, `jobs:`…). */
+const topOf = (text: string, key: string) => {
+  const lines = text.split('\n')
+  const start = lines.indexOf(`${key}:`)
+  expect(start, key).toBeGreaterThan(-1)
+  const end = lines.findIndex((line, i) => i > start && /^\S/.test(line))
+  return lines.slice(start, end === -1 ? undefined : end).join('\n')
+}
+
+const runsOf = (block: string) =>
+  [...block.matchAll(/^\s+(?:- )?run: (.+)$/gm)].map(match => match[1].trim())
+
+/** Задачи workflow — ключи блока `jobs:`. */
+const jobIds = (text: string) =>
+  [...topOf(text, 'jobs').matchAll(/^ {2}([\w-]+):$/gm)].map(match => match[1])
+
+const usesOf = (block: string) =>
+  [...block.matchAll(/^\s+(?:- )?uses: (.+)$/gm)].map(match => match[1].trim())
+
+const ALL = ['ci.yml', 'docs.yml', 'perf.yml', 'prerelease.yml', 'release.yml']
+
+const source = (file: string) => readFileSync(join(ROOT, file), 'utf8')
+const setup = source('.github/actions/setup/action.yml')
+const shard = source('tools/testing/ci-shard.mjs')
+const targets = JSON.parse(source('package.json')).nx.targets
+
+describe('CI', () => {
+  it('CI и локальные команды передают переменные, которые читают проверки', () => {
+    const docker = source('tools/ci-linux/run.sh')
+    expect(shard).toContain("QUARELLE_SEPARATE_GUIDES: '1'")
+    expect(docker).toContain('pnpm exec nx run-many')
+    expect(source('vitest.shared.ts')).toContain(
+      'process.env.QUARELLE_SEPARATE_GUIDES',
+    )
+    expect(source('tests/consumers/check-workspace-packages.mjs')).toContain(
+      'process.env.QUARELLE_MIN_NODE',
+    )
+    expect(shard).not.toContain('contrast-guides.test.tsx')
+    expect(source('vitest.engines.config.ts')).toContain(
+      '...pausedContrastSuites',
+    )
+    const compose = source('tools/ci-linux/compose.yaml')
+    expect(compose).toContain('checks-cache:/var/cache/quarelle-checks')
+    expect(docker).toContain('/var/cache/quarelle-checks/')
+  })
+
+  it('retains failed shards, interrupted modules and guide checkpoints without double counting reruns', () => {
+    for (const file of ['ci.yml', 'prerelease.yml']) {
+      const text = workflow(file)
+      expect(jobOf(text, 'quality')).toContain('if: always()')
+      expect(text).not.toMatch(
+        /if: failure\(\)\s+uses: .\/.github\/actions\/diagnostics/,
+      )
+    }
+    const root = mkdtempSync(join(tmpdir(), 'quality-'))
+    try {
+      const out = join(root, 'board')
+      const raw = join(root, 'raw')
+      const save = (file: string, data: unknown) =>
+        writeFileSync(join(raw, file), JSON.stringify(data))
+      for (const attempt of [1, 2]) {
+        const dir = 'results-ci-shard-1-' + attempt
+        mkdirSync(join(raw, dir), { recursive: true })
+        save(dir + '/fresh-1.json', {
+          stories: ['story'],
+          names: { story: 'Example' },
+          failed: { Example: '</script>' },
+          durations: { story: attempt },
+        })
+      }
+      save('react18.json.partial.jsonl', {
+        key: 'unit:case',
+        cases: [{ name: 'TQ10: test', state: 'passed', attempts: 2 }],
+      })
+      const generate = (...extra: string[]) => {
+        const result = spawnSync(
+          process.execPath,
+          ['tools/testing/quality-report.mjs', out, raw, ...extra],
+          {
+            cwd: ROOT,
+            encoding: 'utf8',
+            env: {
+              ...process.env,
+              GITHUB_STEP_SUMMARY: '',
+              QUALITY_JOBS: '{"browser":{"result":"cancelled"}}',
+            },
+          },
+        )
+        expect(result.status, result.stderr).toBe(0)
+        return JSON.parse(readFileSync(join(out, 'report.json'), 'utf8'))
+      }
+      const report = generate()
+      expect(report.summary).toMatchObject({
+        count: 2,
+        failed: 1,
+        recovered: 1,
+        issues: 2,
+      })
+      expect(report.cases).toContainEqual(
+        expect.objectContaining({ ms: 2, state: 'failed' }),
+      )
+      expect(readFileSync(join(out, 'index.html'), 'utf8')).not.toContain(
+        '"detail":"</script>',
+      )
+      save('react18.json', { reason: 'passed', files: [] })
+      expect(generate().summary.count).toBe(1)
+      const retry = join(root, 'retry')
+      mkdirSync(retry)
+      const suite = (state: string) => ({
+        reason: state,
+        files: [{ key: 'browser:file', cases: [{ name: 'case', state }] }],
+      })
+      save('react18.json', suite('failed'))
+      save('engines-firefox.json', suite('failed'))
+      writeFileSync(
+        join(retry, 'react18.json'),
+        JSON.stringify(suite('passed')),
+      )
+      const retried = generate('--rerun=' + retry)
+      expect(retried.summary).toMatchObject({
+        count: 3,
+        failed: 2,
+        recovered: 1,
+        issues: 1,
+      })
+      expect(retried.cases).toContainEqual(
+        expect.objectContaining({
+          suite: 'react18',
+          attempts: 2,
+          previous: expect.objectContaining({ state: 'failed' }),
+        }),
+      )
+      writeFileSync(
+        join(retry, 'react18.json'),
+        JSON.stringify(suite('skipped')),
+      )
+      expect(generate('--rerun=' + retry).summary.failed).toBe(3)
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
+
+  it('isolates full WebKit shards and still runs mobile after a disconnected browser', () => {
+    const cwd = mkdtempSync(join(tmpdir(), 'engines-'))
+    try {
+      const bin = join(cwd, 'node_modules/vitest')
+      mkdirSync(bin, { recursive: true })
+      writeFileSync(
+        join(bin, 'vitest.mjs'),
+        `
+        const name = process.env.QUARELLE_ENGINE_NAME
+        console.log(name, process.argv.at(-1))
+        if (name === 'engines-webkit-2') process.exit(1)
+      `,
+      )
+      const run = (...args: string[]) =>
+        spawnSync(
+          process.execPath,
+          [join(ROOT, 'tools/testing/test-engines.mjs'), ...args],
+          { cwd, encoding: 'utf8' },
+        )
+      const full = run()
+      expect(full.status).toBe(1)
+      expect(full.stdout.trim().split(/\r?\n/)).toEqual([
+        'engines-firefox engines (firefox)',
+        ...[1, 2, 3, 4, 5].map(
+          n => 'engines-webkit-' + n + ' --shard=' + n + '/5',
+        ),
+        'mobile mobile*',
+      ])
+      const targeted = run('sample.test.tsx')
+      expect(targeted.status).toBe(0)
+      expect(targeted.stdout.trim().split(/\r?\n/)).toEqual([
+        'engines-firefox sample.test.tsx',
+        'engines-webkit sample.test.tsx',
+        'mobile sample.test.tsx',
+      ])
+    } finally {
+      rmSync(cwd, { recursive: true, force: true })
+    }
+  })
+
+  it('CI1: на пуш в master и на pull_request гоняется весь барьер; падение любого шага — красный статус', () => {
+    const ci = workflow('ci.yml')
+    const on = topOf(ci, 'on')
+    expect(on).toMatch(/push:\n\s+branches: \[master\]/)
+    expect(on).toMatch(/^ {2}pull_request:/m)
+    for (const [job, target] of Object.entries({
+      checks: 'ci-static',
+      packages: 'ci-packages',
+      docs: 'ci-apps',
+      browsers: 'ci-browsers',
+      'guide-fresh': 'ci-tests --excludeTaskDependencies',
+    }))
+      expect(jobOf(ci, job)).toContain('nx run @quarelle/workspace:' + target)
+    expect(ci.match(/--excludeTaskDependencies/g)).toHaveLength(1)
+    expect(jobOf(ci, 'guide-fresh')).toContain('needs: test')
+    expect(jobOf(ci, 'packages')).toContain(
+      'ci-packages pre-packages --parallel=1',
+    )
+    expect(jobOf(ci, 'packages')).toContain('browsers: chromium')
+    for (const [key, script] of Object.entries({
+      format: 'format:check',
+      requirements: 'check:requirements',
+      workspace: 'check:workspace',
+      unused: 'check:unused',
+      inputs: 'check:package-inputs',
+      archives: 'check:archives --smoke',
+      styles: 'check:styles',
+      tree: 'check:tree-shaking',
+      theme: 'check:theme',
+      css: 'check:browsers',
+      browsers: 'test:browsers',
+    }))
+      expect(targets['ci-' + key].command).toBe('pnpm run ' + script)
+    expect(targets['ci-apps'].command).toBe(
+      'pnpm --dir apps/docs run test:search',
+    )
+    expect(jobOf(ci, 'docs')).toContain('browsers: chromium')
+    expect(targets['ci-static'].dependsOn).not.toContain('ci-inputs')
+    expect(targets['ci-packages'].dependsOn).toContain('ci-inputs')
+    expect(targets['ci-inputs'].dependsOn).toContain('ci-build')
+    expect(targets['ci-tests'].command).toBe(
+      'node tools/testing/ci-shard.mjs merge',
+    )
+    expect(ci).not.toMatch(/continue-on-error|pnpm run build:packages/)
+  })
+
+  it('CI2: pnpm test идёт шардами, вместе покрывающими весь набор; скриншоты и логи упавшего шарда — архивом', () => {
+    const test = jobOf(workflow('ci.yml'), 'test')
+    const shards = /shard: \[([^\]]+)\]/.exec(test)![1].split(',').map(Number)
+    const count = shards.length
+    expect(shards).toEqual(Array.from({ length: count }, (_, i) => i + 1))
+    expect(count).toBe(4)
+    for (const n of shards) {
+      const t = targets['ci-shard-' + n]
+      expect(t.command).toBe('node tools/testing/ci-shard.mjs ' + n)
+      expect(t.parallelism).toBe(true)
+    }
+    expect(test).toContain('ci-shard-${{ matrix.shard }}')
+    expect(test).toContain('fail-fast: false')
+    const merge = jobOf(workflow('ci.yml'), 'guide-fresh')
+    expect(test).toContain(
+      'guide-fresh-${{ github.run_id }}-${{ matrix.shard }}',
+    )
+    expect(test).toContain('overwrite: true')
+    expect(merge).toContain('pattern: guide-fresh-${{ github.run_id }}-*')
+    expect(merge).toContain("if: needs.test.result == 'success'")
+    expect(merge).not.toMatch(/pattern: .*run_attempt/)
+    expect(test).toContain('needs: shard-plan')
+    for (const job of [test, merge]) expect(job).toContain('name: shard-input')
+    expect(source('tools/ci-linux/run.sh')).toContain('--parallel="$parallel"')
+    expect(test).toContain('uses: ./.github/actions/diagnostics')
+    const diagnostics = source('.github/actions/diagnostics/action.yml')
+    for (const dir of ['apps', 'tests', 'libs', 'tools/storybook'])
+      expect(diagnostics).toContain(dir + '/**/__screenshots__/')
+  })
+
+  it('Шард сохраняет ошибку первого набора и запускает остальные проверки по одному разу', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'quarelle-shard-'))
+    try {
+      const fixture = join(dir, 'node_modules/vitest')
+      mkdirSync(fixture, { recursive: true })
+      writeFileSync(
+        join(fixture, 'vitest.mjs'),
+        `
+        const args=process.argv.slice(2)
+        console.log(JSON.stringify([args,process.env.QUARELLE_SEPARATE_GUIDES,process.env.VITE_CONTRAST_PART]))
+        if(args.includes('unit')) process.exitCode=1
+      `,
+      )
+      const result = spawnSync(
+        process.execPath,
+        [join(ROOT, 'tools/testing/ci-shard.mjs'), '2'],
+        { cwd: dir, encoding: 'utf8' },
+      )
+      expect(result.status).toBe(1)
+      expect(result.stderr).not.toContain('Error:')
+      const flag = '--shard=2/4'
+      const run = ['run', '--project']
+      expect(
+        result.stdout
+          .trim()
+          .split(/\r?\n/)
+          .map(line => JSON.parse(line)),
+      ).toEqual([
+        [[...run, 'unit', '--project', 'touch*', flag], '', ''],
+        [[...run, 'browser (chromium)', flag], '1', ''],
+        [[...run, 'browser (chromium)', 'guide-fresh.test.tsx'], '', '2'],
+        [[...run, 'storybook-*-light (chromium)', flag], '', ''],
+        [[...run, 'storybook-*-dark (chromium)', flag], '', ''],
+      ])
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('При повторе шарда сверка использует текущие отчёты и не принимает неполное покрытие', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'quarelle-merge-'))
+    try {
+      const fixture = join(dir, 'node_modules/vitest')
+      const reports = join(dir, 'node_modules/.cache/contrast-reports/run-42')
+      mkdirSync(fixture, { recursive: true })
+      mkdirSync(reports, { recursive: true })
+      writeFileSync(
+        join(fixture, 'vitest.mjs'),
+        '// Browser coverage is tested separately.',
+      )
+      const save = (file: string, value: unknown) =>
+        writeFileSync(join(reports, file), JSON.stringify(value))
+      const merge = () =>
+        spawnSync(
+          process.execPath,
+          [join(ROOT, 'tools/testing/ci-shard.mjs'), 'merge'],
+          {
+            cwd: dir,
+            env: { ...process.env, QUARELLE_RUN_ID: 'run-42' },
+            encoding: 'utf8',
+          },
+        )
+      for (const part of [1, 2, 3, 4]) {
+        save('fresh-' + part + '.json', {
+          stories: ['story-' + part],
+          durations: { ['story-' + part]: part },
+        })
+        for (const phase of ['unit', 'browser', 'guides', 'light', 'dark']) {
+          const file = 'timings-' + part + '-' + phase + '.json'
+          const key = phase + '-' + part
+          save(file, {
+            elapsedMs: 100,
+            files: [{ key, setupMs: 1, importMs: 2, testMs: 3 }],
+          })
+          if (phase !== 'guides')
+            save(file + '.plan.json', {
+              part,
+              digest: phase,
+              size: 4,
+              selected: [key],
+            })
+        }
+      }
+      save('fresh-2.json', {
+        stories: ['story-2'],
+        durations: { 'story-2': 55 },
+      })
+      const result = merge()
+      expect(result.status, result.stderr).toBe(0)
+      const profile = JSON.parse(
+        readFileSync(join(reports, 'profile.json'), 'utf8'),
+      )
+      expect(profile.guides['story-2']).toBe(55)
+      expect(Object.keys(profile.files)).toHaveLength(16)
+      expect(profile.files['browser-2']).toBe(6)
+      save('timings-2-browser.json', { elapsedMs: 0, files: [] })
+      expect(merge().stderr).toContain('Shard coverage mismatch')
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('Без отчётов и минимального Node проверка завершается до запуска браузера', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'quarelle-gate-'))
+    try {
+      const check = (file: string, ...args: string[]) =>
+        spawnSync(
+          process.execPath,
+          [join(ROOT, 'tools/testing', file), ...args],
+          {
+            cwd: dir,
+            env: { ...process.env, QUARELLE_MIN_NODE: '' },
+            encoding: 'utf8',
+          },
+        )
+      const merge = check('ci-shard.mjs', 'merge')
+      expect(merge.status).not.toBe(0)
+      for (const n of [1, 2, 3, 4])
+        expect(merge.stderr).toContain('fresh-' + n + '.json')
+      const runtime = check('check-min-node.mjs')
+      expect(runtime.status).not.toBe(0)
+      expect(runtime.stderr).toContain('Set QUARELLE_MIN_NODE')
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('CI3: новый пуш в ту же ветку отменяет идущий прогон', () => {
+    for (const file of ['ci.yml', 'perf.yml']) {
+      const concurrency = topOf(workflow(file), 'concurrency')
+      expect(concurrency, file).toMatch(/group: .*\$\{\{ github\.ref \}\}/)
+      expect(concurrency, file).toMatch(/cancel-in-progress: true/)
+    }
+  })
+
+  it('CI4: окружение — Node из .nvmrc, pnpm install --frozen-lockfile по lockfile, браузеры Playwright из кэша', () => {
+    const node = readFileSync(join(ROOT, '.nvmrc'), 'utf8').trim()
+    expect(node).toMatch(/^\d+\.\d+\.\d+$/)
+    const docker = readFileSync(join(ROOT, 'tools/ci-linux/Dockerfile'), 'utf8')
+    expect(docker).toContain(`FROM node:${node}-`)
+    const lock = readFileSync(join(ROOT, 'pnpm-lock.yaml'), 'utf8').replaceAll(
+      '\r\n',
+      '\n',
+    )
+    const version = lock.match(
+      /^ {6}playwright:\n +specifier: [^\n]+\n +version: ([\d.]+)/m,
+    )?.[1]
+    expect(version).toBeTruthy()
+    expect(docker).toContain(
+      `FROM mcr.microsoft.com/playwright:v${version}-noble`,
+    )
+    expect(setup).toContain("node-version: '22.12.0'")
+    expect(setup.indexOf('QUARELLE_MIN_NODE=')).toBeGreaterThan(-1)
+    expect(setup.indexOf('node-version-file: .nvmrc')).toBeGreaterThan(
+      setup.indexOf('QUARELLE_MIN_NODE='),
+    )
+    expect(setup).toContain('uses: pnpm/action-setup@')
+    expect(setup).toContain('pnpm install --frozen-lockfile')
+    expect(setup).toContain("hashFiles('pnpm-lock.yaml')")
+    expect(setup.indexOf('ms-playwright')).toBeGreaterThan(-1)
+    expect(setup.indexOf('playwright install')).toBeGreaterThan(
+      setup.indexOf('ms-playwright'),
+    )
+    const beforeInstall = docker.split('RUN npm install')[0]
+    for (const dir of ['apps', 'packages'])
+      for (const name of readdirSync(join(ROOT, dir))) {
+        const path = dir + '/' + name + '/package.json'
+        if (existsSync(join(ROOT, path)))
+          expect(beforeInstall).toContain('COPY ' + path + ' ')
+      }
+    expect(docker).toContain('pnpm install --frozen-lockfile')
+    expect(docker).toContain('FROM node:22.12.0-')
+    const ignore = source('tools/ci-linux/Dockerfile.dockerignore')
+    expect(ignore).toContain('apps/storybook-*/generated')
+    expect(ignore).toContain('!.github/actions/**')
+    for (const file of ALL) {
+      const text = workflow(file)
+      for (const id of jobIds(text)) {
+        const job = jobOf(text, id)
+        if (job.includes('runs-on:'))
+          expect(job).toContain('runs-on: ubuntu-24.04')
+        if (job.includes('pnpm '))
+          expect(job, file + ' ' + id).toContain(
+            'uses: ./.github/actions/setup',
+          )
+        if (job.includes('pnpm add ')) {
+          expect([file, id]).toEqual(['prerelease.yml', 'parity'])
+          expect(job).toContain(
+            'pnpm add -Dw @tanstack/react-table@^9 @tanstack/table-core@^9',
+          )
+        }
+      }
+    }
+  })
+
+  it('CI5: perf:compare — ручной запуск с ревизией и кейсами, отчёт и дашборд архивом; на PR и по ночам — только в публичном репозитории', () => {
+    const perf = workflow('perf.yml')
+    const on = topOf(perf, 'on')
+    expect(on).toMatch(/workflow_dispatch:\n\s+inputs:\n\s+ref:[\s\S]*cases:/)
+    expect(on).toMatch(/^ {2}pull_request:/m)
+    expect(on).toMatch(/^ {2}schedule:/m)
+    const compare = jobOf(perf, 'compare')
+    expect(compare.replace(/\s+/g, ' ')).toContain(
+      "if: >- github.event_name == 'workflow_dispatch' || github.event.repository.private == false",
+    )
+    // Шаг сравнения — многострочный `run: |`.
+    expect(compare).toMatch(
+      /pnpm run perf:compare "\$REF" --install --cases "\$CASES"/,
+    )
+    expect(compare).toMatch(/pnpm run perf:compare "\$REF" --install\n/)
+    expect(compare).toMatch(
+      /- if: always\(\)\n\s+uses: actions\/upload-artifact@v\d+[\s\S]*path: performance-results\//,
+    )
+  })
+
+  it('CI6: шаги перед публикацией идут раз в неделю при новых коммитах, гейтом выпуска и по кнопке', () => {
+    const prerelease = workflow('prerelease.yml')
+    const on = topOf(prerelease, 'on')
+    expect(on).toMatch(/schedule:\n\s+- cron: '\d+ \d+ \* \* \d'/)
+    expect(on).toMatch(/^ {2}workflow_dispatch:/m)
+    expect(on).toMatch(/^ {2}workflow_call:/m)
+    expect(jobOf(prerelease, 'changes')).toContain("--since='7 days ago'")
+    const checks = jobOf(prerelease, 'checks')
+    expect(checks).toContain(
+      "if: github.event_name != 'schedule' || needs.changes.outputs.recent == 'true'",
+    )
+    for (const [job, task] of Object.entries({
+      checks: 'engines',
+      react18: 'react18',
+      packages: 'packages',
+    })) {
+      const block = jobOf(prerelease, job)
+      expect(block).toContain("needs.changes.outputs.recent == 'true'")
+      expect(block).toContain('nx run @quarelle/workspace:pre-' + task)
+    }
+    expect(targets['pre-engines'].command).toBe('pnpm run test:engines')
+    expect(targets['pre-react18'].command).toBe('pnpm run test:react18')
+    expect(targets['pre-packages'].options.commands).toEqual([
+      'node tools/testing/check-min-node.mjs',
+      'pnpm run check:package',
+      'node tests/consumers/check-workspace-packages.mjs',
+    ])
+    expect(jobOf(prerelease, 'packages')).toContain(
+      '!inputs.packages-in-barrier',
+    )
+    expect(jobOf(prerelease, 'packages')).toContain("minimum-node: 'true'")
+    expect(jobOf(workflow('release.yml'), 'barrier')).toContain('release: true')
+    expect(jobOf(workflow('release.yml'), 'prerelease')).toContain(
+      'packages-in-barrier: true',
+    )
+    expect(usesOf(jobOf(workflow('release.yml'), 'prerelease'))).toContain(
+      './.github/workflows/prerelease.yml',
+    )
+  })
+
+  it('CI11: пуш тега v* запускает выпуск — барьер и шаги перед публикацией гейтом, затем черновик GitHub Release с текстом раздела; публикации в npm нет', () => {
+    const release = workflow('release.yml')
+    expect(topOf(release, 'on')).toMatch(/push:\n\s+tags: \['v\*'\]/)
+    expect(usesOf(jobOf(release, 'barrier'))).toContain(
+      './.github/workflows/ci.yml',
+    )
+    expect(topOf(workflow('ci.yml'), 'on')).toMatch(/^ {2}workflow_call:/m)
+    const draft = jobOf(release, 'github-release')
+    expect(draft).toContain('needs: [barrier, prerelease]')
+    const runs = runsOf(draft)
+    expect(runs).toContain(
+      'node tools/release/release.mjs --notes "$TAG" > release-notes.md',
+    )
+    expect(runs).toContain(
+      'gh release create "$TAG" --draft --title "$TAG" --notes-file release-notes.md',
+    )
+    for (const file of ALL)
+      expect(workflow(file), file).not.toMatch(/npm publish/)
+
+    const changelog =
+      '# Changelog\n\n## [0.2.0] - 2026-11-01\n\n### Features\n\n- New grid.\n\n## [0.1.0] - 2026-10-13\n\n- Initial release.\n'
+    expect(releaseNotes(changelog, 'v0.2.0')).toBe(
+      '### Features\n\n- New grid.',
+    )
+    expect(releaseNotes(changelog, 'v0.1.0')).toBe('- Initial release.')
+    expect(() => releaseNotes(changelog, 'v0.3.0')).toThrow(
+      /нет раздела v0\.3\.0/,
+    )
+  })
+
+  it('CI12: LICENSE — MIT; в package.json есть license, repository, homepage, bugs, engines; check:package их проверяет', () => {
+    expect(readFileSync(join(ROOT, 'LICENSE'), 'utf8')).toMatch(/^MIT License/)
+    const workspace = JSON.parse(
+      readFileSync(join(ROOT, 'package.json'), 'utf8'),
+    )
+    expect(workspace.private).toBe(true)
+    expect(workspace.exports).toBeUndefined()
+    for (const name of [
+      'core',
+      'plugins',
+      'ui',
+      'core-runtime',
+      'plugins-runtime',
+    ]) {
+      const metadata = missingMetadata(join(ROOT, 'packages', name))
+      // LICENSE is copied into dist at build time and verified by check:package.
+      expect(
+        metadata.filter(key => key !== 'файл LICENSE'),
+        name,
+      ).toEqual([])
+    }
+    const empty = mkdtempSync(join(tmpdir(), 'quarelle-metadata-'))
+    try {
+      writeFileSync(join(empty, 'package.json'), '{"license":"ISC"}')
+      expect(missingMetadata(empty)).toEqual([
+        'license: MIT',
+        'файл LICENSE',
+        'repository.url',
+        'homepage',
+        'bugs.url',
+        'engines.node',
+      ])
+    } finally {
+      rmSync(empty, { recursive: true, force: true })
+    }
+    expect(
+      readFileSync(join(ROOT, 'tools/testing/check-package.mjs'), 'utf8'),
+    ).toMatch(/missingMetadata\(root\)/)
+  })
+
+  it('PF20: CI на каждый пуш гоняет весь барьер, включая счётчики работы, без замеров времени', () => {
+    const ci = workflow('ci.yml')
+    expect(jobOf(ci, 'test')).toContain('nx run @quarelle/workspace:ci-shard-')
+    const config = readFileSync(join(ROOT, 'vitest.config.ts'), 'utf8')
+    const includes = config.match(/browserProject\(\[(.*?)\]\)/s)?.[1]
+    expect(includes).toContain("'{tests,libs}/**/*.{test,spec}.{ts,tsx}'")
+    expect(includes).toContain(
+      "'{apps/storybook-*,tools/storybook}/stories/**/*.{test,spec}.{ts,tsx}'",
+    )
+    expect(config).not.toMatch(/work-counters/)
+    expect(readFileSync(join(ROOT, 'vitest.shared.ts'), 'utf8')).not.toMatch(
+      /work-counters/,
+    )
+    // Замеры времени — только `perf:compare` в perf.yml.
+    expect(ci).not.toMatch(/pnpm run perf\b/)
+    expect(ci).not.toMatch(/perf:compare|vitest\.perf/)
+  })
+
+  it('VR15: CI на пуш в master и на PR отдаёт Storybook в Chromatic с TurboSnap; без токена шаг падает с понятной ошибкой', () => {
+    const chromatic = jobOf(workflow('ci.yml'), 'chromatic')
+    expect(chromatic.replace(/\s+/g, ' ')).toContain(
+      "(github.event_name == 'push' && github.ref == 'refs/heads/master') || github.event_name == 'pull_request'",
+    )
+    expect(chromatic).toMatch(/fetch-depth: 0/)
+    expect(chromatic).toContain('fail-fast: false')
+    expect(chromatic).toContain(
+      'CHROMATIC_PROJECT_TOKEN: ${{ secrets[matrix.token] }}',
+    )
+    expect(chromatic).toContain('Нет секрета ${{ matrix.token }}')
+    expect(chromatic).not.toContain('--build-script-name')
+    for (const app of ['ui', 'grid']) {
+      const token =
+        app === 'ui' ? 'CHROMATIC_UI_PROJECT_TOKEN' : 'CHROMATIC_PROJECT_TOKEN'
+      expect(chromatic).toContain(
+        '- app: ' + app + '\n            token: ' + token,
+      )
+      const job = chromatic.replaceAll('${{ matrix.app }}', app)
+      expect(job).toContain(
+        'node tools/docs/check-storybooks.mjs --chromatic ' + app,
+      )
+      expect(job).toContain(
+        'nx run @quarelle/storybook-' + app + ':build-chromatic',
+      )
+      expect(job).toContain(
+        '--only-changed --exit-zero-on-changes --storybook-build-dir apps/storybook-' +
+          app +
+          '/storybook-static --storybook-config-dir apps/storybook-' +
+          app +
+          '/.storybook',
+      )
+    }
+  })
+})

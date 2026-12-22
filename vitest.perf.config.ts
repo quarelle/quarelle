@@ -1,3 +1,5 @@
+import { pausedContrastSuites } from './tools/testing/pausedContrast.ts'
+import { publicEntries } from './tools/build/publicEntries.ts'
 import { fileURLToPath } from 'node:url'
 
 import react from '@vitejs/plugin-react'
@@ -8,16 +10,17 @@ import {
   perfRecord,
   perfTraceStart,
   perfTraceStop,
-} from './src/lib/stories/__tests__/perf.commands.ts'
-import { TOUCH_BLINK_SETTINGS } from './src/lib/stories/__tests__/engines.ts'
-import { forcedColors } from './src/lib/stories/__tests__/motion.commands.ts'
+} from './examples/storybook/shared/__tests__/perf.commands.ts'
+import { TOUCH_BLINK_SETTINGS } from './examples/storybook/shared/__tests__/engines.ts'
+import { forcedColors } from './examples/storybook/shared/__tests__/motion.commands.ts'
 import { testCommands } from './vitest.commands.ts'
 
 const commands = { perfTraceStart, perfTraceStop, perfRecord, forcedColors }
 /** Набор утечек (ADR 0092, LK14): dev-сборка React держит отладочные ссылки. */
-const MEMORY = 'src/lib/stories/__tests__/memory/**/*.test.tsx'
+const MEMORY = 'apps/storybook-grid/stories/__tests__/memory/**/*.test.tsx'
 /** Перф касаний (ADR 0086, TU13): тот же файл и в проекте без наведения. */
-const TOUCH_PERF = 'src/lib/stories/__tests__/performance/touch.test.tsx'
+const TOUCH_PERF =
+  'apps/storybook-grid/stories/__tests__/performance/touch.test.tsx'
 
 // Перф-прогон против PRODUCTION-сборки React. Пользователь получает прод, поэтому
 // бюджеты RAIL сверяются с ним (общая практика: perf профилируют на prod-сборке).
@@ -35,6 +38,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
+      ...publicEntries,
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
@@ -72,8 +76,9 @@ export default defineConfig({
           name: 'perf',
           // Временные бюджеты меряются на одном проекте за раз (ADR 0099).
           sequence: { groupOrder: 0 },
+          exclude: pausedContrastSuites,
           include: [
-            'src/lib/stories/__tests__/performance/**/*.{test,spec}.{ts,tsx}',
+            'apps/storybook-grid/stories/__tests__/performance/**/*.{test,spec}.{ts,tsx}',
           ],
           browser: {
             enabled: true,

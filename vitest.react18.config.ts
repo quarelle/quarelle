@@ -1,3 +1,5 @@
+import { suiteTimings } from './tools/testing/ciTimings.ts'
+import { pausedContrastSuites } from './tools/testing/pausedContrast.ts'
 import { fileURLToPath } from 'node:url'
 
 import { playwright } from '@vitest/browser-playwright'
@@ -8,13 +10,13 @@ import {
   MOBILE_SUITE,
   TOUCH_BLINK_SETTINGS,
   TOUCH_SUITE,
-} from './src/lib/stories/__tests__/engines.ts'
+} from './examples/storybook/shared/__tests__/engines.ts'
 import {
   REACT18_EXCLUSIONS,
   REACT18_ROOT,
   SSR_SUITE,
-} from './src/lib/stories/__tests__/react18.ts'
-import base from './vitest.config.ts'
+} from './examples/storybook/shared/__tests__/react18.ts'
+import { browserBase as base } from './vitest.shared.ts'
 import { testCommands } from './vitest.commands.ts'
 
 // Прогон на React 18 (ADR 0091, EV1): браузерные наборы `npm test` с React и React DOM
@@ -48,17 +50,23 @@ export default defineConfig({
   // Свой кэш пребандла: иначе зависимости, собранные с React 19, попали бы сюда.
   cacheDir: 'node_modules/.vite-react18',
   test: {
+    ...suiteTimings('react18'),
     projects: [
       {
         extends: true,
         test: {
           ...shared,
           name: 'react18',
-          include: ['src/**/*.{test,spec}.{ts,tsx}'],
+          include: [
+            '{tests,libs}/**/*.{test,spec}.{ts,tsx}',
+            '{apps/storybook-*,tools/storybook}/stories/**/*.{test,spec}.{ts,tsx}',
+          ],
           exclude: [
             ...configDefaults.exclude,
-            'src/lib/__tests__/**',
-            'src/lib/stories/__tests__/performance/**',
+            ...pausedContrastSuites,
+            'tests/**',
+            'libs/**/test/**',
+            'apps/storybook-grid/stories/__tests__/performance/**',
             MOBILE_SUITE,
             TOUCH_SUITE,
             ...excluded,

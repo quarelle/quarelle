@@ -1,22 +1,30 @@
-import { fileURLToPath } from 'node:url'
+import { publicEntries } from './tools/build/publicEntries.ts'
 
-import { defineConfig } from 'vitest/config'
+import { defineProject } from 'vitest/config'
 
-// Конфиг модульных тестов логики (src/lib/__tests__/**) — проект `unit` в
+// Конфиг модульных тестов логики (tests/**) — проект `unit` в
 // vitest.config.ts, идёт в `npm test`. Отдельно: `npm test -- --project unit`.
-export default defineConfig({
-  resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
+export function unitProject(include: string[]) {
+  return defineProject({
+    resolve: {
+      alias: {
+        ...publicEntries,
+      },
     },
-  },
-  test: {
-    name: 'unit',
-    include: ['src/lib/__tests__/**/*.test.{ts,tsx}'],
-    // Самопроверка perf:compare — настоящие прогоны, `npm run perf:selftest`.
-    exclude: ['**/node_modules/**', 'src/lib/__tests__/**/*.selftest.test.ts'],
-    // node по умолчанию; DOM-тесты реактивности задают happy-dom докблоком
-    // `// @vitest-environment happy-dom` пофайлово.
-    environment: 'node',
-  },
-})
+    test: {
+      name: 'unit',
+      include,
+      // Самопроверка perf:compare — настоящие прогоны, `npm run perf:selftest`.
+      exclude: ['**/node_modules/**', 'tests/**/*.selftest.test.ts'],
+      // node по умолчанию; DOM-тесты реактивности задают happy-dom докблоком
+      // `// @vitest-environment happy-dom` пофайлово.
+      environment: 'node',
+    },
+  })
+}
+
+export default unitProject([
+  'tests/**/*.test.{ts,tsx}',
+  'libs/*/**/test/**/*.test.{ts,tsx}',
+  '{apps/storybook-*,tools/storybook}/unit/**/*.test.{ts,tsx}',
+])

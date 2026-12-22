@@ -1,3 +1,5 @@
+import { suiteTimings } from './tools/testing/ciTimings.ts'
+import { pausedContrastSuites } from './tools/testing/pausedContrast.ts'
 import { playwright } from '@vitest/browser-playwright'
 import { devices } from 'playwright'
 import { configDefaults, defineConfig } from 'vitest/config'
@@ -6,8 +8,8 @@ import {
   ENGINE_EXCLUSIONS,
   MOBILE_SUITE,
   TOUCH_SUITE,
-} from './src/lib/stories/__tests__/engines.ts'
-import base from './vitest.config.ts'
+} from './examples/storybook/shared/__tests__/engines.ts'
+import { browserBase as base } from './vitest.shared.ts'
 import { testCommands } from './vitest.commands.ts'
 
 // Прогон в движках (ADR 0084): все визуальные наборы в Firefox и WebKit, кроме
@@ -16,9 +18,6 @@ import { testCommands } from './vitest.commands.ts'
 
 const { defaultBrowserType: _iphoneEngine, ...iphone } = devices['iPhone 15']
 const { defaultBrowserType: _pixelEngine, ...pixel } = devices['Pixel 7']
-const contrastGuide =
-  'src/lib/stories/__tests__/visual/contrast-guides.test.tsx'
-const contrastMode = process.env.TESSERA_ENGINE_CONTRAST
 
 const shared = {
   setupFiles: ['./vitest.setup.ts'],
@@ -31,20 +30,20 @@ export default defineConfig({
   // обновлять URL предсборки зависимостей под уже открытой страницей.
   cacheDir: 'node_modules/.vite-engines',
   test: {
+    ...suiteTimings(process.env.QUARELLE_ENGINE_NAME ?? 'engines'),
     projects: [
       {
         extends: true,
         test: {
           ...shared,
           name: 'engines',
-          include:
-            contrastMode === 'only'
-              ? [contrastGuide]
-              : ['src/lib/stories/__tests__/visual/**/*.test.tsx'],
+          include: [
+            '{apps/storybook-*,tools/storybook}/stories/__tests__/visual/**/*.{test,spec}.{ts,tsx}',
+          ],
           exclude: [
             ...configDefaults.exclude,
+            ...pausedContrastSuites,
             ...ENGINE_EXCLUSIONS.map(exclusion => exclusion.file),
-            ...(contrastMode === 'skip' ? [contrastGuide] : []),
           ],
           browser: {
             enabled: true,

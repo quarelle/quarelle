@@ -1,0 +1,22 @@
+{
+  "name": "@quarelle/grid-e2e",
+  "projectType": "application",
+  "tags": ["kind:app"],
+  "implicitDependencies": [
+    "@quarelle/core",
+    "@quarelle/ui",
+    "@quarelle/plugins",
+    "@quarelle/workspace"
+  ],
+  "targets": {
+    "e2e": {
+      "cache": false,
+      "dependsOn": [
+        {
+          "projects": ["@quarelle/core", "@quarelle/plugins", "@quarelle/ui"],
+          "target": "build"
+        }
+      ]
+    }
+  }
+}

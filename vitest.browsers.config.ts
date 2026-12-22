@@ -1,7 +1,8 @@
+import { suiteTimings } from './tools/testing/ciTimings.ts'
 import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vitest/config'
 
-import base from './vitest.config.ts'
+import { browserBase as base } from './vitest.shared.ts'
 import { testCommands } from './vitest.commands.ts'
 
 // Наборы, чьё поведение зависит от движка браузера, — в Firefox и WebKit (основной
@@ -18,16 +19,19 @@ import { testCommands } from './vitest.commands.ts'
 export default defineConfig({
   ...base,
   test: {
+    ...suiteTimings('browsers'),
     name: 'engines',
     include: [
-      'src/lib/stories/__tests__/visual/action-sessions.test.tsx',
-      'src/lib/stories/__tests__/visual/browser-limits.test.tsx',
-      'src/lib/stories/__tests__/visual/keyboard-entry.test.tsx',
-      'src/lib/stories/__tests__/visual/focus-modality.test.tsx',
-      'src/lib/stories/__tests__/visual/reveal-engines.test.tsx',
-      'src/lib/stories/__tests__/visual/scroll-stretch.test.tsx',
-      'src/lib/stories/__tests__/visual/ring-press.test.tsx',
-      'src/lib/stories/__tests__/visual/tree-lines-zoom.test.tsx',
+      'apps/storybook-grid/stories/__tests__/visual/action-sessions.test.tsx',
+      'apps/storybook-ui/stories/__tests__/visual/text-form-edit.test.tsx',
+      'apps/storybook-grid/stories/__tests__/visual/browser-limits.test.tsx',
+      'apps/storybook-grid/stories/__tests__/visual/keyboard-entry.test.tsx',
+      'apps/storybook-grid/stories/__tests__/visual/focus-modality.test.tsx',
+      'apps/storybook-ui/stories/__tests__/visual/button-composition.test.tsx',
+      'apps/storybook-grid/stories/__tests__/visual/reveal-engines.test.tsx',
+      'apps/storybook-grid/stories/__tests__/visual/scroll-stretch.test.tsx',
+      'apps/storybook-grid/stories/__tests__/visual/ring-press.test.tsx',
+      'apps/storybook-grid/stories/__tests__/visual/tree-lines-zoom.test.tsx',
     ],
     setupFiles: ['./vitest.setup.ts'],
     fileParallelism: false,

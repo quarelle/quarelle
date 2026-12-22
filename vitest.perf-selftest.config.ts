@@ -5,7 +5,7 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   test: {
     name: 'perf-selftest',
-    include: ['src/lib/__tests__/**/*.selftest.test.ts'],
+    include: ['tests/**/*.selftest.test.ts'],
     environment: 'node',
     fileParallelism: false,
   },

@@ -1,7 +1,7 @@
 import Module from 'node:module'
 import { fileURLToPath } from 'node:url'
 
-import { REACT18_ROOT } from './src/lib/stories/__tests__/react18'
+import { REACT18_ROOT } from './examples/storybook/shared/__tests__/react18'
 
 // Серверный рендер на React 18 в node (ADR 0091, EV4): CJS-зависимости (например,
 // `use-sync-external-store`) берут `react` нативным `require` из корня, где React 19.

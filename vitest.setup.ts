@@ -1,17 +1,17 @@
 // Хук коммитов React — до любого импорта `react-dom` (ADR 0099, PF2).
-import './src/lib/stories/__tests__/reactCommits'
+import './examples/storybook/shared/__tests__/reactCommits'
 
 import { setProjectAnnotations } from '@storybook/react-vite'
 import { commands, server } from 'vitest/browser'
-import { pinTestPlatform } from './src/lib/stories/__mocks__/platformKeys'
+import { pinTestPlatform } from './examples/storybook/shared/__mocks__/platformKeys'
 import {
   setRealTapDriver,
   setRealTouchDragDriver,
-} from './src/lib/stories/__mocks__/touchGuides'
+} from './examples/storybook/shared/__mocks__/touchDrivers'
 import { afterAll, afterEach, beforeAll, beforeEach } from 'vitest'
 import { cleanup, configure } from 'vitest-browser-react/pure'
 
-import { parkPointer } from './src/lib/stories/__tests__/pointer'
+import { parkPointer } from './examples/storybook/shared/__tests__/pointer'
 
 import { collectGarbage } from './.storybook/collectGarbage'
 import { watchUnknownActions } from './.storybook/consoleErrors'

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quarelle · Test results</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 3vw auto;
+      padding: 0 3vw;
+      max-width: 1450px;
+      background: #f6f7fa;
+      color: #17233c;
+      font: 15px/1.5 system-ui;
+    }
+    header,
+    nav,
+    section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 26px;
+      margin: 0 auto 0 0;
+    }
+    article {
+      flex: auto;
+      background: white;
+      border: 1px solid #dfe4eb;
+      padding: 16px;
+      border-radius: 8px;
+    }
+    strong {
+      display: block;
+      font-size: 26px;
+    }
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+      background: white;
+      border: 1px solid #cad1de;
+      border-radius: 6px;
+      padding: 7px 12px;
+    }
+    button {
+      cursor: pointer;
+    }
+    button[aria-pressed='true'] {
+      background: #244891;
+      color: white;
+    }
+    input {
+      flex: auto;
+    }
+    table {
+      width: 100%;
+      background: white;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    td,
+    th {
+      text-align: left;
+      vertical-align: top;
+      padding: 10px;
+      border-bottom: 1px solid #dfe4eb;
+      overflow-wrap: anywhere;
+      max-width: 52ch;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: #e6ebf4;
+    }
+    summary {
+      cursor: pointer;
+    }
+    pre {
+      white-space: pre-wrap;
+    }
+    aside {
+      overflow: auto;
+    }
+    footer {
+      margin-top: 16px;
+    }
+    .bad {
+      color: #a32126;
+    }
+  </style>
+  <header>
+    <h1>Quarelle · Test results</h1>
+    <span id="run"></span>
+  </header>
+  <section></section>
+  <nav></nav>
+  <header>
+    <input
+      type="search"
+      aria-label="Filter results"
+      placeholder="Filter by name, file, ID or error"
+    /><span id="count"></span>
+  </header>
+  <aside><table></table></aside>
+  <footer><button id="more">Show more</button></footer>
+  <script type="application/json" id="data">
+    /*REPORT*/
+  </script>
+  <script>
+    const report = JSON.parse(document.getElementById('data').textContent)
+    const {
+      summary,
+      cases,
+      suites,
+      issues,
+      requirements,
+      jobs,
+      history: trend,
+    } = report
+    const get = s => document.querySelector(s)
+    function add(parent, tag, value) {
+      const el = document.createElement(tag)
+      el.textContent = value ?? ''
+      parent.append(el)
+      return el
+    }
+    get('#run').textContent =
+      summary.sha.slice(0, 10) +
+      ' · ' +
+      summary.run +
+      ' / ' +
+      summary.attempt +
+      ' · ' +
+      summary.at
+    for (const [title, value] of Object.entries({
+      'Test and guide records': summary.count,
+      Failed: summary.failed,
+      'Passed after retry': summary.recovered,
+      'Job or report issues': summary.issues,
+    })) {
+      const card = add(get('section'), 'article', title)
+      add(card, 'strong', value)
+    }
+    const tests = [
+      'state',
+      'suite',
+      'name',
+      'file',
+      'ms',
+      'attempts',
+      'trend',
+      'detail',
+    ]
+    const views = {
+      Issues: [['issue'], issues.map(issue => ({ issue }))],
+      Failures: [
+        tests,
+        cases.filter(t =>
+          [
+            'failed',
+            'timedOut',
+            'interrupted',
+            'missing',
+            'regression',
+          ].includes(t.state),
+        ),
+      ],
+      Retries: [tests, cases.filter(t => t.attempts > 1)],
+      Jobs: [['name', 'result'], jobs],
+      Suites: [['suite', 'count', 'ms'], suites],
+      Slowest: [tests, [...cases].sort((a, b) => b.ms - a.ms)],
+      Guides: [tests, cases.filter(t => t.suite.startsWith('fresh-'))],
+      Requirements: [['id', 'status', 'adr', 'coveredBy'], requirements],
+      Performance: [tests, cases.filter(t => t.suite === 'performance')],
+      History: [
+        [
+          'at',
+          'run',
+          'attempt',
+          'sha',
+          'count',
+          'failed',
+          'recovered',
+          'issues',
+        ],
+        trend,
+      ],
+    }
+    let active = issues.length
+        ? 'Issues'
+        : summary.failed
+          ? 'Failures'
+          : 'Suites',
+      limit = 100
+    function show() {
+      const [columns, rows] = views[active]
+      const q = get('input').value.trim().toLowerCase()
+      const hits = q
+        ? rows.filter(row =>
+            columns.some(key =>
+              String(row[key] ?? '')
+                .toLowerCase()
+                .includes(q),
+            ),
+          )
+        : rows
+      for (const button of get('nav').children)
+        button.setAttribute(
+          'aria-pressed',
+          String(button.textContent === active),
+        )
+      get('#count').textContent = hits.length + ' records'
+      get('#more').hidden = hits.length <= limit
+      const table = get('table')
+      table.replaceChildren()
+      const head = add(table, 'tr')
+      for (const name of columns) add(head, 'th', name)
+      for (const row of hits.slice(0, limit)) {
+        const tr = add(table, 'tr')
+        for (const key of columns) {
+          const td = add(tr, 'td', row[key])
+          if (key === 'detail' && row[key]) {
+            td.replaceChildren()
+            const info = add(td, 'details')
+            add(info, 'summary', row.frame || 'Details')
+            add(info, 'pre', row[key])
+          }
+          if (
+            ['failed', 'regression', 'failure', 'cancelled'].includes(row[key])
+          )
+            td.className = 'bad'
+        }
+      }
+    }
+    for (const name of Object.keys(views))
+      add(get('nav'), 'button', name).onclick = () => {
+        active = name
+        limit = 100
+        get('input').value = ''
+        show()
+      }
+    get('input').oninput = () => {
+      limit = 100
+      show()
+    }
+    get('#more').onclick = () => {
+      limit += 100
+      show()
+    }
+    show()
+  </script>
+</html>

@@ -1,0 +1,197 @@
+grid/rendering/src/body/Body.tsx | body | LoadMoreError | grid/rendering/src/controls/LoadMoreError/LoadMoreError.tsx | 4 | штатное представление до миграции потребителя
+grid/rendering/src/body/CellFailureMark.tsx | CellFailureMark | CellInvalid | grid/rendering/src/controls/cellControls/CellInvalid.tsx | 4 | штатное представление до миграции потребителя
+grid/rendering/src/cells/cellContent.tsx | renderCellContent | CheckboxView | ui/checkbox/src/CheckboxView.tsx | 5 | вид булева значения в ячейке — тип данных колонки, этап 5
+grid/rendering/src/cells/cellContent.tsx | renderCellContent | SearchMatch | ui/field/src/search/SearchMatch.tsx | 4 | подсветка совпадений штатным токеном поиска
+grid/rendering/src/controls/CellIssue/CellIssuePopup.tsx | CellIssuePopup | PopupPanel | ui/popup/src/panel/PopupPanel.tsx | 4 | штатное представление до миграции потребителя
+grid/rendering/src/controls/CellIssue/CellIssuePopup.tsx | CellIssuePopup | PopupSurface | ui/popup/src/surface/PopupSurface.tsx | 4 | штатное представление до миграции потребителя
+grid/rendering/src/header/headerActions/ActionPanelPopup.tsx | ActionPanelPopup | PopupSurface | ui/popup/src/surface/PopupSurface.tsx | 4 | штатное представление до миграции потребителя
+grid/rendering/src/loading/stubs/EmptyStub.tsx | EmptyStub | EmptyState | ui/stub/src/States.tsx | 4 | общие заглушки и скелеты вариантов по ADR 0270
+grid/rendering/src/loading/stubs/EmptyStub.tsx | EmptyStub | LoadErrorState | ui/stub/src/States.tsx | 4 | общие заглушки и скелеты вариантов по ADR 0270
+grid/rendering/src/loading/stubs/EmptyStub.tsx | EmptyStub | Stub | ui/stub/src/Stub.tsx | 4 | штатное представление до миграции потребителя
+grid/rendering/src/settings/Shortcuts/Shortcuts.tsx | Shortcuts | PopupSurface | ui/popup/src/surface/PopupSurface.tsx | 4 | штатное представление до миграции потребителя
+grid/rendering/src/settings/Shortcuts/Shortcuts.tsx | ShortcutsPanel | PopupGroup | ui/popup/src/items/PopupGroup.tsx | 4 | штатная подпись группы в результатах поиска
+grid/rendering/src/settings/Shortcuts/Shortcuts.tsx | ShortcutsPanel | PopupItem | ui/popup/src/items/PopupItem.tsx | 4 | штатное представление до миграции потребителя
+grid/rendering/src/settings/Shortcuts/Shortcuts.tsx | ShortcutsPanel | PopupLevelBack | ui/popup/src/levels/PopupLevels.tsx | 4 | штатное представление до миграции потребителя
+grid/rendering/src/settings/Shortcuts/Shortcuts.tsx | ShortcutsPanel | PopupLevels | ui/popup/src/levels/PopupLevels.tsx | 4 | штатное представление до миграции потребителя
+grid/rendering/src/settings/Shortcuts/Shortcuts.tsx | ShortcutsPanel | PopupPanel | ui/popup/src/panel/PopupPanel.tsx | 4 | штатное представление до миграции потребителя
+grid/rendering/src/settings/Shortcuts/Shortcuts.tsx | ShortcutsPanel | PopupSearchResults | ui/popup/src/results/PopupSearchResults.tsx | 4 | область выдачи штатного поповера с сохранением размера и затемнением краёв
+grid/rendering/src/settings/Shortcuts/Shortcuts.tsx | ShortcutsPanel | SearchMatch | ui/field/src/search/SearchMatch.tsx | 4 | подсветка совпадений штатным токеном поиска
+grid/rendering/src/settings/ViewSettings/ViewSettingsButton.tsx | ViewSettingsButton | ToolbarSkeleton | grid/rendering/src/controls/ToolbarButton/ToolbarSkeleton.tsx | 4 | скелет кнопки тулбара до прихода данных — семейство Skeleton, этап 4
+grid/rendering/src/settings/ViewSettings/ViewSettingsPopover.tsx | SectionLevels | ItemButton | ui/popup/src/items/ItemButton.tsx | 4 | штатное представление до миграции потребителя
+grid/rendering/src/settings/ViewSettings/ViewSettingsPopover.tsx | SectionPanel | LoadErrorBlock | grid/rendering/src/controls/LoadMoreError/LoadMoreError.tsx | 4 | штатное представление до миграции потребителя
+grid/rendering/src/settings/ViewSettings/ViewSettingsPopover.tsx | SectionPanel | PopupSkeletonRows | ui/popup/src/results/PopupSkeletonRows.tsx | 4 | штатное представление до миграции потребителя
+grid/rendering/src/settings/ViewSettings/ViewSettingsPopover.tsx | ViewSettingsPopover | PopupLevels | ui/popup/src/levels/PopupLevels.tsx | 4 | штатное представление до миграции потребителя
+grid/rendering/src/settings/ViewSettings/ViewSettingsPopover.tsx | ViewSettingsPopover | PopupSurface | ui/popup/src/surface/PopupSurface.tsx | 4 | штатное представление до миграции потребителя
+grid/rendering/src/settings/ViewSettings/ViewSettingsPopover.tsx | level | PopupLevelBack | ui/popup/src/levels/PopupLevels.tsx | 4 | штатное представление до миграции потребителя
+grid/rendering/src/settings/ViewSettings/ViewSettingsPopover.tsx | level | PopupPanel | ui/popup/src/panel/PopupPanel.tsx | 4 | штатное представление до миграции потребителя
+grid/rendering/src/settings/ViewSettings/ViewSettingsPopover.tsx | level | PopupPanel | ui/popup/src/panel/PopupPanel.tsx | 4 | штатное представление до миграции потребителя
+plugins/action-menu/src/ActionMenuItems.tsx | ActionMenuItems | MenuItems | plugins/action-menu/src/controls/MenuItems.tsx | 4 | штатное представление до миграции потребителя
+plugins/action-menu/src/ActionMenuSections.tsx | ActionMenuSections | MenuSections | ui/popup/src/menu/MenuSections.tsx | 4 | штатное представление до миграции потребителя
+plugins/action-menu/src/controls/MenuItems.tsx | slots | PopupItemMark | ui/popup/src/items/PopupItem.tsx | 4 | штатное представление до миграции потребителя
+plugins/dnd/src/DragHandler.tsx | DragHandler | DragHandle | plugins/dnd/src/controls/DragHandle.tsx | 6 | штатное представление до миграции потребителя
+plugins/dnd/src/OverlayBodyRow.tsx | OverlayBodyRow | DragCloud | plugins/dnd/src/controls/DragCloud.tsx | 6 | штатное представление до миграции потребителя
+plugins/dnd/src/OverlayHeadCell.tsx | OverlayHeadCell | DragCloud | plugins/dnd/src/controls/DragCloud.tsx | 6 | штатное представление до миграции потребителя
+plugins/features/cell-editing/src/CellEditInput.tsx | CellEditInput | FieldError | ui/field/src/control/Field.tsx | 5 | штатное представление до миграции потребителя
+plugins/features/cell-editing/src/EditPopover.tsx | ClearValue | PopupFooter | ui/popup/src/panel/PopupPanel.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/cell-editing/src/EditPopover.tsx | EditPopover | PopupSurface | ui/popup/src/surface/PopupSurface.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/cell-editing/src/OptionEditors.tsx | MultiSelectEditor | ListBoxView | ui/list-box/src/ListBox.tsx | 5 | штатное представление до миграции потребителя
+plugins/features/cell-editing/src/OptionEditors.tsx | MultiSelectEditor | PopupSearchResults | ui/popup/src/results/PopupSearchResults.tsx | 4 | область выдачи штатного поповера с сохранением размера и затемнением краёв
+plugins/features/cell-editing/src/OptionEditors.tsx | SelectEditor | PopupSearchResults | ui/popup/src/results/PopupSearchResults.tsx | 4 | область выдачи штатного поповера с сохранением размера и затемнением краёв
+plugins/features/cell-editing/src/OptionEditors.tsx | SelectEditor | PopupSurface | ui/popup/src/surface/PopupSurface.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/cell-editing/src/OptionEditors.tsx | VirtualOptions | PopupItem | ui/popup/src/items/PopupItem.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/cell-editing/src/OptionEditors.tsx | VirtualOptions | PopupItemMark | ui/popup/src/items/PopupItem.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/cell-editing/src/OptionEditors.tsx | VirtualOptions | SearchMatch | ui/field/src/search/SearchMatch.tsx | 4 | подсветка совпадений штатным токеном поиска
+plugins/features/cell-editing/src/OptionEditors.tsx | optionPlaceholder | EmptyState | ui/stub/src/States.tsx | 4 | общие заглушки и скелеты вариантов по ADR 0270
+plugins/features/cell-editing/src/OptionEditors.tsx | optionPlaceholder | ListBoxSkeleton | ui/list-box/src/ListBoxSkeleton.tsx | 5 | общие заглушки и скелеты вариантов по ADR 0270
+plugins/features/cell-editing/src/OptionEditors.tsx | optionPlaceholder | LoadErrorState | ui/stub/src/States.tsx | 4 | общие заглушки и скелеты вариантов по ADR 0270
+plugins/features/cell-editing/src/editors.tsx | BooleanEdit | FieldError | ui/field/src/control/Field.tsx | 5 | штатное представление до миграции потребителя
+plugins/features/cell-errors/src/CellErrorMark.tsx | CellErrorMark | CellInvalid | grid/rendering/src/controls/cellControls/CellInvalid.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/cell-selection/src/rangeHandle.tsx | useRangeHandle | FillFrame | plugins/features/cell-selection/src/controls/FillFrame/FillFrame.tsx | 6 | штатное представление до миграции потребителя
+plugins/features/cell-selection/src/rangeHandle.tsx | useRangeHandle | SelectionHandle | plugins/features/cell-selection/src/controls/SelectionHandle/SelectionHandle.tsx | 6 | штатное представление до миграции потребителя
+plugins/features/cell-selection/src/rangeHandle.tsx | useRangeHandle | SelectionHandle | plugins/features/cell-selection/src/controls/SelectionHandle/SelectionHandle.tsx | 6 | штатное представление до миграции потребителя
+plugins/features/column-filtering/src/DateFilterPanel.tsx | DateFilterPanel | PopupItem | ui/popup/src/items/PopupItem.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/column-filtering/src/DateFilterPanel.tsx | DateFilterPanel | PopupPanel | ui/popup/src/panel/PopupPanel.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/column-filtering/src/DateFilterPanel.tsx | DateFilterPanel | Radio | ui/radio/src/Radio.tsx | 5 | штатное представление до миграции потребителя
+plugins/features/column-filtering/src/FilterFailure.tsx | FilterFailure | PopupFooter | ui/popup/src/panel/PopupPanel.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/column-filtering/src/FilterPanel.tsx | BooleanPanel | PopupItem | ui/popup/src/items/PopupItem.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/column-filtering/src/FilterPanel.tsx | BooleanPanel | PopupPanel | ui/popup/src/panel/PopupPanel.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/column-filtering/src/FilterPanel.tsx | BooleanPanel | Radio | ui/radio/src/Radio.tsx | 5 | штатное представление до миграции потребителя
+plugins/features/column-filtering/src/FilterPanel.tsx | ConditionPanel | FieldError | ui/field/src/control/Field.tsx | 5 | штатное представление до миграции потребителя
+plugins/features/column-filtering/src/FilterPanel.tsx | ConditionPanel | PopupPanel | ui/popup/src/panel/PopupPanel.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/column-filtering/src/OperatorSelect.tsx | OperatorSelect | PopupItem | ui/popup/src/items/PopupItem.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/column-filtering/src/OperatorSelect.tsx | OperatorSelect | PopupItemMark | ui/popup/src/items/PopupItem.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/column-filtering/src/OperatorSelect.tsx | OperatorSelect | PopupSurface | ui/popup/src/surface/PopupSurface.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/column-filtering/src/OperatorSelect.tsx | OperatorSelect | SelectTrigger | ui/select-trigger/src/SelectTrigger.tsx | 5 | штатное представление до миграции потребителя
+plugins/features/column-filtering/src/OptionFilterPanel.tsx | OptionFilterPanel | EmptyState | ui/stub/src/States.tsx | 4 | общие заглушки и скелеты вариантов по ADR 0270
+plugins/features/column-filtering/src/OptionFilterPanel.tsx | OptionFilterPanel | ListBoxSkeleton | ui/list-box/src/ListBoxSkeleton.tsx | 5 | общие заглушки и скелеты вариантов по ADR 0270
+plugins/features/column-filtering/src/OptionFilterPanel.tsx | OptionFilterPanel | ListBoxView | ui/list-box/src/ListBox.tsx | 5 | штатное представление до миграции потребителя
+plugins/features/column-filtering/src/OptionFilterPanel.tsx | OptionFilterPanel | LoadErrorState | ui/stub/src/States.tsx | 4 | общие заглушки и скелеты вариантов по ADR 0270
+plugins/features/column-filtering/src/OptionFilterPanel.tsx | OptionFilterPanel | PopupPanel | ui/popup/src/panel/PopupPanel.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/column-filtering/src/OptionFilterPanel.tsx | OptionFilterPanel | PopupSearchResults | ui/popup/src/results/PopupSearchResults.tsx | 4 | область выдачи штатного поповера с сохранением размера и затемнением краёв
+plugins/features/column-visibility/src/ColumnVisibilityMenu.tsx | CheckRow | PopupItem | ui/popup/src/items/PopupItem.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/column-visibility/src/ColumnVisibilityMenu.tsx | CheckRow | SearchMatch | ui/field/src/search/SearchMatch.tsx | 4 | подсветка совпадений штатным токеном поиска
+plugins/features/column-visibility/src/ColumnVisibilityMenu.tsx | ColumnRow | TreeLines | plugins/tree-lines/src/controls/TreeLinesLayer.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/column-visibility/src/ColumnVisibilityMenu.tsx | ColumnVisibilityMenu | PopupPanel | ui/popup/src/panel/PopupPanel.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/column-visibility/src/ColumnVisibilityMenu.tsx | ColumnVisibilityMenu | PopupSearchResults | ui/popup/src/results/PopupSearchResults.tsx | 4 | область выдачи штатного поповера с сохранением размера и затемнением краёв
+plugins/features/column-visibility/src/ColumnVisibilityMenu.tsx | ColumnVisibilityMenu | TreeLines | plugins/tree-lines/src/controls/TreeLinesLayer.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/column-visibility/src/ColumnVisibilityMenu.tsx | HiddenTransforms | ItemButton | ui/popup/src/items/ItemButton.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/context-menu/src/ContextMenuPopup.tsx | ContextMenuItems | MenuItems | plugins/action-menu/src/controls/MenuItems.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/context-menu/src/ContextMenuPopup.tsx | ContextMenuPopup | MenuSections | ui/popup/src/menu/MenuSections.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/context-menu/src/ContextMenuPopup.tsx | ContextMenuPopup | PopupSurface | ui/popup/src/surface/PopupSurface.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/data-export/src/ExportButton.tsx | ExportButton | ToolbarSkeleton | grid/rendering/src/controls/ToolbarButton/ToolbarSkeleton.tsx | 4 | скелет кнопки тулбара до прихода данных — семейство Skeleton, этап 4
+plugins/features/data-export/src/ExportPanel.tsx | AxisGroup | PopupGroup | ui/popup/src/items/PopupGroup.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/data-export/src/ExportPanel.tsx | AxisGroup | PopupItem | ui/popup/src/items/PopupItem.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/data-export/src/ExportPanel.tsx | AxisGroup | PopupItemMark | ui/popup/src/items/PopupItem.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/data-export/src/ExportPanel.tsx | ExportPanel | PopupFooter | ui/popup/src/panel/PopupPanel.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/data-export/src/ExportPanel.tsx | ExportPanel | PopupGroup | ui/popup/src/items/PopupGroup.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/data-export/src/ExportPanel.tsx | ExportPanel | PopupItem | ui/popup/src/items/PopupItem.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/data-export/src/ExportPanel.tsx | ExportPanel | PopupSurface | ui/popup/src/surface/PopupSurface.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/data-export/src/ExportPanel.tsx | FormatGroup | PopupGroup | ui/popup/src/items/PopupGroup.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/data-export/src/ExportPanel.tsx | FormatGroup | Segments | ui/segments/src/Segments.tsx | 5 | штатное представление до миграции потребителя
+plugins/features/edit-history/src/HistoryPopover.tsx | HistoryEntry | PopupItem | ui/popup/src/items/PopupItem.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/edit-history/src/HistoryPopover.tsx | HistoryList | PopupFooter | ui/popup/src/panel/PopupPanel.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/edit-history/src/HistoryPopover.tsx | HistoryList | Stub | ui/stub/src/Stub.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/edit-history/src/HistoryPopover.tsx | HistoryPopover | PopupPanel | ui/popup/src/panel/PopupPanel.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/edit-history/src/HistoryPopover.tsx | HistoryPopover | PopupSurface | ui/popup/src/surface/PopupSurface.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/failure-log/src/FailureLogPopover.tsx | EntryActions | ItemButton | ui/popup/src/items/ItemButton.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/failure-log/src/FailureLogPopover.tsx | EntryActions | ItemButton | ui/popup/src/items/ItemButton.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/failure-log/src/FailureLogPopover.tsx | EntryActions | ItemButton | ui/popup/src/items/ItemButton.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/failure-log/src/FailureLogPopover.tsx | FailureLogPopover | PopupLevels | ui/popup/src/levels/PopupLevels.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/failure-log/src/FailureLogPopover.tsx | FailureLogPopover | PopupSurface | ui/popup/src/surface/PopupSurface.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/failure-log/src/FailureLogPopover.tsx | level | PopupFooter | ui/popup/src/panel/PopupPanel.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/failure-log/src/FailureLogPopover.tsx | level | PopupLevelBack | ui/popup/src/levels/PopupLevels.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/failure-log/src/FailureLogPopover.tsx | level | PopupPanel | ui/popup/src/panel/PopupPanel.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/failure-log/src/FailureLogPopover.tsx | level | PopupPanel | ui/popup/src/panel/PopupPanel.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/failure-log/src/FailureLogPopover.tsx | level | Stub | ui/stub/src/Stub.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/infinite-scroll/src/InfiniteErrorRow.tsx | InfiniteErrorRow | LoadMoreError | grid/rendering/src/controls/LoadMoreError/LoadMoreError.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/pagination/src/PageSizeSelect.tsx | PageSizeSelect | PopupItem | ui/popup/src/items/PopupItem.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/pagination/src/PageSizeSelect.tsx | PageSizeSelect | PopupItemMark | ui/popup/src/items/PopupItem.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/pagination/src/PageSizeSelect.tsx | PageSizeSelect | PopupSurface | ui/popup/src/surface/PopupSurface.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/pagination/src/PageSizeSelect.tsx | PageSizeSelect | SelectTrigger | ui/select-trigger/src/SelectTrigger.tsx | 5 | штатное представление до миграции потребителя
+plugins/features/pagination/src/PaginationControl.tsx | sizePlaceholder | SelectTrigger | ui/select-trigger/src/SelectTrigger.tsx | 5 | штатное представление до миграции потребителя
+plugins/features/quick-search/src/SearchField.tsx | SearchField | ToolbarSkeleton | grid/rendering/src/controls/ToolbarButton/ToolbarSkeleton.tsx | 4 | скелет кнопки тулбара до прихода данных — семейство Skeleton, этап 4
+plugins/features/row-pinning-model/src/BodyEdges.tsx | pendingEdge | LoadMoreError | grid/rendering/src/controls/LoadMoreError/LoadMoreError.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/status-summary/src/StatusSummaryButton.tsx | StatusSummaryButton | PopupPanel | ui/popup/src/panel/PopupPanel.tsx | 4 | меню сводки и переход к источнику значения
+plugins/features/status-summary/src/StatusSummaryButton.tsx | StatusSummaryButton | PopupSurface | ui/popup/src/surface/PopupSurface.tsx | 4 | меню сводки и переход к источнику значения
+plugins/features/tree-lines/src/body.tsx | treeLinesBody | TreeLines | plugins/tree-lines/src/controls/TreeLinesLayer.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/unsaved-changes/src/UnsavedChangesPopover.tsx | DraftEntry | ItemButton | ui/popup/src/items/ItemButton.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/unsaved-changes/src/UnsavedChangesPopover.tsx | DraftEntry | ItemButton | ui/popup/src/items/ItemButton.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/unsaved-changes/src/UnsavedChangesPopover.tsx | DraftList | PopupFooter | ui/popup/src/panel/PopupPanel.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/unsaved-changes/src/UnsavedChangesPopover.tsx | DraftList | Stub | ui/stub/src/Stub.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/unsaved-changes/src/UnsavedChangesPopover.tsx | UnsavedChangesPopover | PopupPanel | ui/popup/src/panel/PopupPanel.tsx | 4 | штатное представление до миграции потребителя
+plugins/features/unsaved-changes/src/UnsavedChangesPopover.tsx | UnsavedChangesPopover | PopupSurface | ui/popup/src/surface/PopupSurface.tsx | 4 | штатное представление до миграции потребителя
+plugins/handle-menu/src/controls/HandleMenuPopup.tsx | HandleMenuPopup | MenuSections | ui/popup/src/menu/MenuSections.tsx | 4 | штатное представление до миграции потребителя
+ui/calendar/src/Calendar.tsx | CalendarDropdown | PopupItem | ui/popup/src/items/PopupItem.tsx | 4 | штатное представление до миграции потребителя
+ui/calendar/src/Calendar.tsx | CalendarDropdown | PopupItemMark | ui/popup/src/items/PopupItem.tsx | 4 | штатное представление до миграции потребителя
+ui/calendar/src/Calendar.tsx | CalendarDropdown | PopupSurface | ui/popup/src/surface/PopupSurface.tsx | 4 | штатное представление до миграции потребителя
+ui/calendar/src/Calendar.tsx | CalendarDropdown | SelectTrigger | ui/select-trigger/src/SelectTrigger.tsx | 5 | штатное представление до миграции потребителя
+ui/calendar/src/date-time/DateTimeField.tsx | DateClock | TimeField | ui/calendar/src/time/TimeField.tsx | 5 | время под календарём до миграции ролей по ADR 0322
+ui/calendar/src/date-time/DateTimeField.tsx | DateClock | TimeSegments | ui/calendar/src/time/TimeField.tsx | 5 | общие сегменты времени до миграции ролей по ADR 0320
+ui/calendar/src/date-time/DateTimeRangeField.tsx | RangeClock | TimeField | ui/calendar/src/time/TimeField.tsx | 5 | время границ до миграции ролей по ADR 0322
+ui/calendar/src/date-time/DateTimeRangeField.tsx | RangeClock | TimeSegments | ui/calendar/src/time/TimeField.tsx | 5 | сегменты времени до миграции ролей по ADR 0322
+ui/calendar/src/date/DateField.tsx | DateInput | DateSegments | ui/calendar/src/date/DateField.tsx | 5 | ввод даты до миграции ролей по ADR 0321
+ui/calendar/src/date/DateField.tsx | DateInput | DateShell | ui/calendar/src/date/DateField.tsx | 5 | общая рамка дат до миграции ролей по ADR 0321
+ui/calendar/src/date/DateField.tsx | DateInput | PublicCalendar | ui/calendar/src/Calendar.tsx | 5 | выбор даты до миграции ролей по ADR 0320
+ui/calendar/src/date/DateField.tsx | DateShell | FieldLayout | ui/field/src/layout/FieldLayout.tsx | 5 | общая раскладка даты до миграции ролей по ADR 0321
+ui/calendar/src/date/DateField.tsx | DateShell | PopupSurface | ui/popup/src/surface/PopupSurface.tsx | 4 | поверхность календаря до миграции ролей по ADR 0321
+ui/calendar/src/date/DateRangeField.tsx | calendar | PublicCalendar | ui/calendar/src/Calendar.tsx | 5 | выбор периода до миграции ролей по ADR 0321
+ui/calendar/src/date/DateRangeField.tsx | dates | DateSegments | ui/calendar/src/date/DateField.tsx | 5 | ввод границ до миграции ролей по ADR 0322
+ui/calendar/src/date/DateRangeField.tsx | shell | DateShell | ui/calendar/src/date/DateField.tsx | 5 | общая рамка дат до миграции ролей по ADR 0321
+ui/calendar/src/time/TimeField.tsx | TimeColumns | PopupItem | ui/popup/src/items/PopupItem.tsx | 4 | пункты общих списков времени до миграции ролей по ADR 0320
+ui/calendar/src/time/TimeField.tsx | TimeColumns | PopupItem | ui/popup/src/items/PopupItem.tsx | 4 | пункты общих списков времени до миграции ролей по ADR 0320
+ui/calendar/src/time/TimeField.tsx | TimeColumns | PopupItem | ui/popup/src/items/PopupItem.tsx | 4 | пункты общих списков времени до миграции ролей по ADR 0320
+ui/calendar/src/time/TimeField.tsx | TimeColumns | PopupItemMark | ui/popup/src/items/PopupItem.tsx | 4 | пункты общих списков времени до миграции ролей по ADR 0320
+ui/calendar/src/time/TimeField.tsx | TimeColumns | PopupItemMark | ui/popup/src/items/PopupItem.tsx | 4 | пункты общих списков времени до миграции ролей по ADR 0320
+ui/calendar/src/time/TimeField.tsx | TimeColumns | PopupItemMark | ui/popup/src/items/PopupItem.tsx | 4 | пункты общих списков времени до миграции ролей по ADR 0320
+ui/calendar/src/time/TimeField.tsx | TimeField | FieldLayout | ui/field/src/layout/FieldLayout.tsx | 5 | общая раскладка поля времени до миграции ролей по ADR 0316
+ui/calendar/src/time/TimeField.tsx | renderTime | PopupSurface | ui/popup/src/surface/PopupSurface.tsx | 4 | штатное представление до миграции потребителя
+ui/calendar/src/time/TimeField.tsx | renderTime | TimeColumns | ui/calendar/src/time/TimeField.tsx | 4 | общие списки времени до миграции ролей по ADR 0320
+ui/combobox/src/Combobox.tsx | Combobox | CollectionStatus | ui/list-box/src/CollectionStatus.tsx | 4 | общее состояние выдачи до миграции ролей по ADR 0311
+ui/combobox/src/Combobox.tsx | Combobox | Field | ui/field/src/control/Field.tsx | 4 | общая рамка и ввод запроса по ADR 0302
+ui/combobox/src/Combobox.tsx | Combobox | InlineTagGroup | ui/tag/src/Tag.tsx | 4 | доступные действия тегов в поле по ADR 0302
+ui/combobox/src/Combobox.tsx | Combobox | OptionRow | ui/list-box/src/OptionRow.tsx | 4 | общая строка выбора по ADR 0365
+ui/combobox/src/Combobox.tsx | Combobox | PopupSurface | ui/popup/src/surface/PopupSurface.tsx | 4 | поверхность списка вариантов по ADR 0302
+ui/field/src/TextField.tsx | TextField | Field | ui/field/src/control/Field.tsx | 5 | базовое поле ввода до миграции ролей по ADR 0311
+ui/field/src/TextField.tsx | TextField | FieldLayout | ui/field/src/layout/FieldLayout.tsx | 5 | общая раскладка подписи и подсказок до миграции ролей по ADR 0311
+ui/field/src/layout/FieldLayout.tsx | FieldLayout | FieldError | ui/field/src/control/Field.tsx | 5 | единая ошибка под полями до миграции ролей по ADR 0311
+ui/field/src/phone/PhoneCountry.tsx | PhoneCountry | IconButton | ui/icon-button/src/IconButton.tsx | 5 | встроенное действие поля до миграции ролей по ADR 0311
+ui/field/src/phone/PhoneCountry.tsx | PhoneCountry | PopupItem | ui/popup/src/items/PopupItem.tsx | 5 | вариант страны телефона до миграции ролей по ADR 0311
+ui/field/src/phone/PhoneCountry.tsx | PhoneCountry | PopupSurface | ui/popup/src/surface/PopupSurface.tsx | 5 | поверхность выбора страны до миграции ролей по ADR 0311
+ui/field/src/phone/PhoneField.tsx | PhoneField | Field | ui/field/src/control/Field.tsx | 5 | базовое поле ввода до миграции ролей по ADR 0311
+ui/field/src/phone/PhoneField.tsx | PhoneField | FieldLayout | ui/field/src/layout/FieldLayout.tsx | 5 | общая раскладка подписи и подсказок до миграции ролей по ADR 0311
+ui/field/src/phone/PhoneField.tsx | PhoneField | IconButton | ui/icon-button/src/IconButton.tsx | 5 | встроенное действие поля до миграции ролей по ADR 0311
+ui/field/src/phone/PhoneField.tsx | PhoneField | PhoneCountry | ui/field/src/phone/PhoneCountry.tsx | 5 | выбор страны телефона до миграции ролей по ADR 0311
+ui/field/src/text-area/TextArea.tsx | TextArea | FieldLayout | ui/field/src/layout/FieldLayout.tsx | 5 | общая раскладка подписи и подсказок до миграции ролей по ADR 0311
+ui/list-box/src/CollectionStatus.tsx | CollectionStatus | EmptyState | ui/stub/src/States.tsx | 4 | единая пустая выдача до миграции ролей по ADR 0311
+ui/list-box/src/CollectionStatus.tsx | CollectionStatus | ListBoxSkeleton | ui/list-box/src/ListBoxSkeleton.tsx | 4 | скелет первой страницы до миграции ролей по ADR 0311
+ui/list-box/src/CollectionStatus.tsx | CollectionStatus | LoadErrorState | ui/stub/src/States.tsx | 4 | ошибка загрузки вариантов до миграции ролей по ADR 0311
+ui/list-box/src/ListBox.tsx | ListBox | ListBoxView | ui/list-box/src/ListBox.tsx | 4 | общее представление списка по ADR 0295
+ui/list-box/src/ListBox.tsx | ListBoxView | OptionRow | ui/list-box/src/OptionRow.tsx | 4 | общая строка выбора по ADR 0365
+ui/list-box/src/ListBox.tsx | status | CollectionStatus | ui/list-box/src/CollectionStatus.tsx | 4 | общее состояние выдачи до миграции ролей по ADR 0311
+ui/list-box/src/ListBoxSkeleton.tsx | skeletonRows | PopupSkeletonRows | ui/popup/src/results/PopupSkeletonRows.tsx | 4 | общие заглушки и скелеты вариантов по ADR 0270
+ui/list-box/src/OptionRow.tsx | OptionRow | PopupItem | ui/popup/src/items/PopupItem.tsx | 4 | содержимое общей строки выбора по ADR 0365
+ui/list-box/src/OptionRow.tsx | OptionRow | PopupItemMark | ui/popup/src/items/PopupItem.tsx | 4 | содержимое общей строки выбора по ADR 0365
+ui/list-box/src/OptionRow.tsx | label | SearchMatch | ui/field/src/search/SearchMatch.tsx | 4 | содержимое общей строки выбора по ADR 0365
+ui/numeric-field/src/NumberField.tsx | NumericInput | Field | ui/field/src/control/Field.tsx | 5 | общая рамка и поле числового ввода ADR 0279
+ui/numeric-field/src/NumberField.tsx | NumericInput | FieldError | ui/field/src/control/Field.tsx | 5 | сообщение о проверке числового ввода ADR 0279
+ui/popup/src/levels/PopupLevels.tsx | PopupLevelTitle | PopupItem | ui/popup/src/items/PopupItem.tsx | 4 | штатное представление до миграции потребителя
+ui/popup/src/levels/PopupNavItem.tsx | NavigationRow | PopupItem | ui/popup/src/items/PopupItem.tsx | 4 | штатное представление до миграции потребителя
+ui/popup/src/levels/PopupNavItem.tsx | NavigationRow | PopupItemMark | ui/popup/src/items/PopupItem.tsx | 4 | штатное представление до миграции потребителя
+ui/popup/src/menu/Menu.tsx | SectionSurface | MenuSections | ui/popup/src/menu/MenuSections.tsx | 4 | общий переход меню до миграции представления уровней по ADR 0330
+ui/popup/src/menu/MenuSections.tsx | MenuSections | PopupSkeletonRows | ui/popup/src/results/PopupSkeletonRows.tsx | 4 | штатное представление до миграции потребителя
+ui/popup/src/panel-stack/PanelStack.tsx | Page | PopupLevelBack | ui/popup/src/levels/PopupLevels.tsx | 4 | возврат со штатной навигацией до миграции шапки панели
+ui/popup/src/panel-stack/PanelStack.tsx | Page | PopupLevelTitle | ui/popup/src/levels/PopupLevels.tsx | 4 | заголовок корня до миграции шапки панели
+ui/popup/src/panel-stack/PanelStack.tsx | Root | PopupLevels | ui/popup/src/levels/PopupLevels.tsx | 4 | измерение и снимок до миграции уровней грида
+ui/popup/src/panel/PopupPanel.tsx | PopupPanel | PopupFooter | ui/popup/src/panel/PopupPanel.tsx | 4 | штатное представление до миграции потребителя
+ui/popup/src/panel/PopupPanel.tsx | PopupPanel | PopupLevelTitle | ui/popup/src/levels/PopupLevels.tsx | 4 | штатное представление до миграции потребителя
+ui/popup/src/popover/Popover.tsx | Content | PopupPanel | ui/popup/src/panel/PopupPanel.tsx | 4 | общая раскладка до миграции роли по ADR 0325
+ui/popup/src/popover/Popover.tsx | Content | PopupSurface | ui/popup/src/surface/PopupSurface.tsx | 4 | общая поверхность до миграции роли по ADR 0324
+ui/select/src/Select.tsx | Select | CollectionStatus | ui/list-box/src/CollectionStatus.tsx | 4 | общее состояние выдачи до миграции ролей по ADR 0311
+ui/select/src/Select.tsx | Select | ListBoxView | ui/list-box/src/ListBox.tsx | 4 | композиция выпадающего списка по ADR 0297
+ui/select/src/Select.tsx | Select | ListBoxView | ui/list-box/src/ListBox.tsx | 4 | композиция выпадающего списка по ADR 0297
+ui/select/src/Select.tsx | Select | PopupSearchResults | ui/popup/src/results/PopupSearchResults.tsx | 4 | композиция выпадающего списка по ADR 0297
+ui/select/src/Select.tsx | Select | PopupSurface | ui/popup/src/surface/PopupSurface.tsx | 4 | композиция выпадающего списка по ADR 0297
+ui/select/src/Select.tsx | Select | SelectTrigger | ui/select-trigger/src/SelectTrigger.tsx | 4 | композиция выпадающего списка по ADR 0297
+ui/stub/src/States.tsx | EmptyState | Stub | ui/stub/src/Stub.tsx | 4 | общие заглушки и скелеты вариантов по ADR 0270
+ui/stub/src/States.tsx | useLoadErrorStub | Stub | ui/stub/src/Stub.tsx | 4 | общая заглушка ошибок первой загрузки и дозагрузки по ADR 0269
+ui/tag/src/Tag.tsx | TagGroupView | TagGroupMotion | ui/tag/src/TagGroupMotion.tsx | 4 | внутренний слой перестроения тегов до миграции ролей по ADR 0311
