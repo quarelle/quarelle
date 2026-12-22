@@ -1,0 +1,92 @@
+---
+title: Таблица для React
+revision: 54
+---
+
+import HomeInventory from '../../../components/HomeInventory.astro'
+import AppearanceScreenshot from '../../../components/AppearanceScreenshot.astro'
+import PerformancePoint from '../../../components/PerformancePoint.astro'
+import ReleaseTimeline from '../../../components/ReleaseTimeline.astro'
+import AllVersionsLink from '../../../components/AllVersionsLink.astro'
+import HomeShowcase from '../../../components/HomeShowcase.astro'
+import HomeGridDemo from '../../../components/HomeGridDemo.astro'
+import textLinks from '../../../../../../libs/ui/text-link/src/TextLink.module.css'
+
+<HomeShowcase>
+<section class="hero">
+<div>
+
+## Готовая React-таблица под ваш продукт
+
+Ищите, фильтруйте и сортируйте большие наборы данных с Quarelle на базе TanStack Table. Подключайте нужные инструменты через плагины: от настройки колонок и пагинации до группировки строк и редактирования ячеек.
+
+[Документация](./guides/)
+
+</div>
+<div class="example">
+
+<HomeInventory locale="ru" />
+
+</div>
+</section>
+<section class="plugins">
+
+## Библиотека плагинов для любой задачи
+
+Выберите свой набор и легко подключите его к таблице.
+
+<HomeGridDemo locale="ru" mode="gallery" />
+
+<p class={`docs-text-links data-grid-theme ${textLinks.muted}`}>
+  <a class={textLinks.link} href="./guides/">
+    Исследуйте больше возможностей
+  </a>
+</p>
+
+</section>
+<section class="performance">
+
+## Создано для быстрой работы с большими таблицами
+
+<div class="performance-points">
+  <PerformancePoint
+    icon="virtualization"
+    title="Не беспокойтесь о количестве колонок и строк"
+  >
+    Quarelle виртуализирует и оптимизирует отрисовку нескольких тысяч ячеек без
+    падения производительности.
+  </PerformancePoint>
+  <PerformancePoint icon="updates" title="Мгновенно реагируйте на изменения">
+    Таблица гранулировано обновляет компоненты и визуально меняет интерфейс в
+    реальном времени так часто, как вам это нужно.
+  </PerformancePoint>
+  <PerformancePoint icon="server" title="Нужна масштабируемость?">
+    Перенесите обработку данных на сервер, а интерфейс таблицы подстроится под
+    вас.
+  </PerformancePoint>
+</div>
+
+</section>
+<section class="appearance">
+<div>
+
+## Управляйте внешним видом
+
+Возьмите готовую дизайн-систему Quarelle или используйте собственную цветовую схему и коллекцию компонентов
+
+[Настроить оформление](./customization/overview/)
+
+</div>
+
+<AppearanceScreenshot locale="ru" />
+
+</section>
+<section class="updates">
+
+## Недавние обновления
+
+<ReleaseTimeline locale="ru" />
+
+<AllVersionsLink>Все релизы</AllVersionsLink>
+</section>
+</HomeShowcase>

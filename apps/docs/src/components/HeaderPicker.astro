@@ -1,0 +1,43 @@
+---
+import config from 'virtual:starlight/user-config'
+interface Props { label: string; kind: 'theme' | 'language' | 'version' }
+const languageCodes = Astro.props.kind === 'language' && config.locales
+  ? Object.fromEntries(Object.values(config.locales).map(locale => [locale.label, locale.lang]))
+  : undefined
+---
+<docs-header-picker data-label={Astro.props.label} data-kind={Astro.props.kind} data-language-codes={languageCodes && JSON.stringify(languageCodes)}>
+  <div class="picker-fallback"><slot /></div>
+  <div class="picker-control"></div>
+</docs-header-picker>
+<script>
+  import { createElement } from 'react'
+  import { flushSync } from 'react-dom'
+  import { createRoot, type Root } from 'react-dom/client'
+  import { HeaderPicker } from './HeaderPicker'
+  class DocsHeaderPicker extends HTMLElement {
+    private root?: Root
+    connectedCallback() {
+      const select = this.querySelector('select')
+      if (!select) return
+      const kind = this.dataset.kind
+      if (kind !== 'theme' && kind !== 'version' && kind !== 'language') return
+      const root = this.root = createRoot(this.querySelector('.picker-control')!)
+      const onChange = (value: string) => {
+        select.value = value
+        select.dispatchEvent(new Event('change', { bubbles: true }))
+      }
+      const languageCodes = this.dataset.languageCodes && JSON.parse(this.dataset.languageCodes)
+      flushSync(() => root.render(createElement(HeaderPicker, { select, onChange, label: this.dataset.label!, kind, languageCodes })))
+    }
+    disconnectedCallback() { this.root?.unmount() }
+  }
+  customElements.define('docs-header-picker', DocsHeaderPicker)
+</script>
+<style>
+  docs-header-picker { display: contents; }
+  .picker-control > :global(button) {
+    font-size: var(--qrl-comp-button-font-size);
+    font-weight: normal;
+  }
+  docs-header-picker:has(.picker-control :global(button)) .picker-fallback { display: none; }
+</style>

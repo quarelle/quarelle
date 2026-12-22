@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.json",
+  "include": [
+    "snippets",
+    "src/components/InventoryTable.tsx",
+    "src/components/HomeGridDemo.tsx",
+    "tests",
+    "../../examples",
+    "../../libs/**/src/**/*.d.ts",
+    "../../packages/core/src/index.ts",
+    "../../packages/plugins/src/index.ts",
+    "../../packages/ui/src/index.ts"
+  ]
+}

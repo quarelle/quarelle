@@ -1,0 +1,42 @@
+---
+// Плашка «перевод устарел» (ADR 0113 §2, DC3) поверх баннера Starlight.
+import Default from '@astrojs/starlight/components/Banner.astro'
+import ContentPanel from '@astrojs/starlight/components/ContentPanel.astro'
+import { getEntry } from 'astro:content'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { TranslationNotice } from './TranslationNotice'
+import '../../../../libs/ui/theme/src/theme.css'
+
+import { englishIdOf, translationStatus } from '../lib/translation'
+
+const { entry, id, isFallback, lang } = Astro.locals.starlightRoute
+let englishHref: string | undefined
+if (!isFallback && lang === 'ru') {
+  const english = await getEntry('docs', englishIdOf(id))
+  if (english && translationStatus(english.data.revision, entry.data.revision) === 'outdated') {
+    englishHref = Astro.url.pathname.replace(/^\/ru(?:\/|$)/, '/')
+  }
+}
+---
+
+{
+  englishHref && (
+    <ContentPanel>
+      <div class="qrl-docs-outdated data-grid-theme" set:html={renderToStaticMarkup(createElement(TranslationNotice, { englishHref }))} />
+    </ContentPanel>
+  )
+}
+<Default />
+
+<style>
+  .qrl-docs-outdated {
+    --qrl-sys-fg: var(--docs-ink);
+    --font-sans: var(--sl-font);
+  }
+
+  :global([data-theme='dark']) .qrl-docs-outdated {
+    --qrl-sys-elevated: var(--sl-color-bg-nav);
+    --qrl-sys-warning: var(--qrl-ref-amber-400);
+  }
+</style>

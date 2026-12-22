@@ -1,0 +1,17 @@
+/* Заголовок куска грида: фон шапки и фон наведения, как у ячейки шапки грида. */
+.head {
+  background: var(--qrl-comp-head-bg);
+  transition: var(--qrl-comp-head-cell-transition);
+}
+
+.head:hover {
+  background: var(--qrl-comp-head-cell-hovered-bg);
+}
+
+.canvas {
+  padding: 16px;
+}
+
+[data-variant-grid] .canvas {
+  padding: 0;
+}

@@ -1,0 +1,14 @@
+---
+import Default from '@astrojs/starlight/components/SiteTitle.astro'
+---
+<div class="qrl-docs-title"><Default /></div>
+
+<style>
+  .qrl-docs-title {
+    width: 8rem;
+    max-width: 100%;
+  }
+  @media (max-width: 49.99rem) {
+    .qrl-docs-title { width: 7rem; }
+  }
+</style>

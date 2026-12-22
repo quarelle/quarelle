@@ -1,0 +1,38 @@
+---
+title: Table and row sizing
+revision: 2
+---
+
+import StoryLink from '../../../components/StoryLink.astro'
+
+Choose a viewport height for the grid and a row height for the density you need. Column widths can be set independently.
+
+| Goal                               | Where to configure it                                                                                                        |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Reserve a fixed-height scroll area | Pass `height` to `DataGrid`. Use `maxHeight` for an upper bound.                                                             |
+| Change row density                 | Set `rowHeight` in `useCreateTable`. Set an individual column's width with `size`, or the default with `defaultColumn.size`. |
+
+## Using the plugins
+
+### `textWrap`
+
+Use wrapping for long values and account for multiline content when choosing row height.
+
+[Options textWrap](../../api/plugins/variables/textwrap/)
+
+### `columnSizing`
+
+Add `columnSizing()` from `@quarelle/plugins`. The plugin places a resize handle at the header edge, including when you supply custom JSX in `header`. You can leave the handle out of your markup.
+
+Set the initial width with `size` and the limits with `minSize` and `maxSize`. Set `enableResizing: false` on a column to remove its handle.
+
+Drag the edge to resize or click it to open the width menu. With the handle focused, press Left or Right to adjust the width by 10 px, or hold Shift for 50 px. Home resets the width. Escape cancels a drag.
+
+[Options columnSizing](../../api/plugins/variables/columnsizing/)
+
+## Live examples in Storybook
+
+- <StoryLink
+    id="tessera-datagrid-core-sizing--sizing-playground"
+    label="Grid and row sizing"
+  />

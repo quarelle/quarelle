@@ -1,0 +1,332 @@
+---
+title: Customization
+revision: 3
+description: Five levels of customization, from theme tokens to your own widgets.
+sidebar:
+  label: Overview
+---
+
+import checkboxSkeletonCode from '../../../../snippets/checkboxSkeleton.ts?raw'
+import fieldCode from '../../../../snippets/product-field.tsx?raw'
+import timeCode from '../../../../snippets/product-time.tsx?raw'
+import comboboxCode from '../../../../../../examples/storybook/shared/demos/material-combobox.tsx?raw'
+import selectCode from '../../../../snippets/material-select.tsx?raw'
+import issueRolesCode from '../../../../snippets/issueRoles.ts?raw'
+import confirmationRolesCode from '../../../../snippets/confirmationRoles.ts?raw'
+import tokensCode from '../../../../snippets/theme-tokens.tsx?raw'
+import toolbarCode from '../../../../snippets/directory-toolbar.tsx?raw'
+import statusCode from '../../../../snippets/directory-status.tsx?raw'
+import buttonCode from '../../../../snippets/ui-button.tsx?raw'
+import iconCode from '../../../../snippets/ui-icon.tsx?raw'
+import linkCode from '../../../../snippets/ui-link.tsx?raw'
+import bubbleCode from '../../../../snippets/ui-bubble.tsx?raw'
+import { Code } from '@astrojs/starlight/components'
+import components from '../../../../snippets/product-components.tsx?raw'
+import actionMenuCode from '../../../../snippets/action-menus.ts?raw'
+import StoryLink from '../../../components/StoryLink.astro'
+
+Pick the level by what you want to control. You can combine levels in one table: for
+example, your app palette, your own checkbox and your own pager.
+
+## 1. Theme and styles
+
+The built-in controls fit your product; you need your palette, font and density. Set the
+public CSS variables: color roles, typography, sizes, spacing, radii and shadows. Quarelle
+applies them to every element and state.
+
+Use `satisfies GridThemeTokens` for reusable grid styles and `UiThemeTokens` for standalone controls. The editor suggests public tokens and checks their names.
+
+<Code code={tokensCode} lang="tsx" title="theme-tokens.tsx" />
+
+The grid, its menus and its tooltips share the `orders-theme` class from `themeClassName`. Theme tokens from `style` also reach floating controls. Width and the `orders-layout` class stay on the grid wrapper. Open panels update when the theme changes.
+
+```css
+.orders-theme {
+  --qrl-comp-popup-bg: #eff6ff;
+  --qrl-comp-popup-color: #172554;
+}
+```
+
+A token referencing `var(--brand)` needs that variable at the portal destination. For variables scoped to an ancestor or for Shadow DOM, pass a `portalContainer` inside that region, outside any scrolling or clipping container.
+
+- <StoryLink id="tessera-customization-theming--playground" label="Theming" />
+- [CSS variables](../css-variables/)
+
+## 2. Content of a specific place
+
+An avatar in a cell, a unit in a header, an "Archive" item in a row menu. Use the column
+`cell`, `header`, `footer` and `editor`, the `stubs` prop for empty states, and plugin slots
+and action descriptors. The table keeps geometry, virtualization and its built-in actions.
+
+## 3. Shared components of the table
+
+One product checkbox for rows, the header and the columns menu. Pass your design system's
+components in the `components` prop:
+
+<Code code={components} lang="tsx" title="ProductGrid.tsx" />
+
+Examples of roles include `Checkbox`, `IconButton`, `ToolbarButton`, `Button`, `Bubble`, `Switch` and `MenuItemContent`. A missing role
+keeps the built-in control. Quarelle passes each adapter its state, accessible name, command,
+`ref` and `data-*`/`aria-*` attributes; forward them to the element that takes focus.
+Define adapters outside render so the table keeps focus and state.
+
+While rows load, the grid reads `Checkbox.skeleton` for row selection and `IconButton.skeleton` for row expansion. Only these two roles declare placeholder dimensions. They also apply while pinned rows load from the server. You can reuse the same button for `ToolbarButton`, which ignores these dimensions. Use `components.Skeleton` to replace the placeholder renderer.
+
+<Code code={checkboxSkeletonCode} lang="ts" title="checkboxSkeleton.ts" />
+
+Use `forwardRef<HTMLInputElement, Props>` for an adapter that forwards its ref to an input.
+
+Import `UiComponents`, `UiRoleProps` and `useUiComponent` from `@quarelle/core`. You can use your design system without installing `@quarelle/ui`. Use `UiRoleProps['Checkbox']` for one adapter and `satisfies UiComponents` for the whole set. In a plugin, `useUiComponent(role, fallback)` selects the nearest grid’s adapter, including in React portals, or returns your fallback.
+
+- <StoryLink
+    id="tessera-customization-components--components-playground"
+    label="Components"
+  />
+
+### Single-line fields
+
+Pass `components={components}` to DataGrid to customize grid searches, text and number filter conditions, and the page number input. Omit `Field` to keep the default appearance.
+
+Forward the attributes and ref to one native input. Place `start` and `end` on either side. Keep the same input mounted when the clear button appears to preserve focus. The grid handles editing, clearing and keyboard commands. Disable any extra clear action in your design system. Check that the last page number fits in the pagination field.
+
+<Code code={fieldCode} lang="tsx" title="product-field.tsx" />
+
+### Page size and filter operator
+
+Pass `components={components}` to DataGrid to replace both the trigger and its list. Page sizes are numbers and filter operators are string keys. Return the original key from `options`. Use the label only for display. This role does not affect lookup editors.
+
+Use `label` as the accessible name. Fill the panel width when `fullWidth` is true. Expose `focus()` on the ref. Mount the list in `portalContainer` and report both opening and closing through `onOpenChange`. The first Escape closes the list and returns focus to the trigger. The next closes the filter or returns to the column menu.
+
+This example uses MUI. For Ant Design return the container from `getPopupContainer`. For Mantine pass it to `comboboxProps.portalProps.target`. Disable deselection. The grid loads its built-in page size list only when no adapter is supplied.
+
+<Code code={selectCode} lang="tsx" title="material-select.tsx" />
+
+### Dates and times
+
+Set either role or both for the built-in editors and filters. The grid skips loading each replaced control. This example keeps the default calendar.
+
+<Code code={timeCode} lang="tsx" title="product-time.tsx" />
+
+For a custom calendar, add `Calendar: ProductCalendar` and type its props with `UiRoleProps['Calendar']`. Render it inline and attach `initialFocusRef` to a focusable day. Show `day` in single mode or `from` and `to` in range mode. Pass one local date (YYYY-MM-DD) to `onDay` per selection. Only an optional single date accepts null. The filter orders the endpoints and the grid handles time zone conversion.
+
+Each time field reports HH:mm or an empty string. Keep incomplete input local. If the field opens a list, mount it in `portalContainer` and report visibility via `onOpenChange`. While open, Enter selects a time and Escape dismisses the list. Return focus to the input. Call `onEnter` only when confirming the field.
+
+### Lookup editors
+
+Set `components.Combobox` to replace the search field and dropdown for single and multiple lookup editors, including object columns. A custom `editor` on a column, type or plugin still takes precedence. The grid skips the built-in options module when the adapter is used.
+
+The grid loads and filters options, checks availability and manages retry, clear and save. Render `options` as supplied. Keep the labels in `value` even when those choices are missing from the results. Pass the opaque string keys back unchanged, including the full selection in multiple mode. The grid resolves keys to the original values or records.
+
+Bind the search input to `query` and report user edits only. Mount the list in `portalContainer`, respect `open`, report visibility changes and expose `focus()` on the ref. The adapter handles list navigation and virtualization. This MUI example is for short lists.
+
+After arrow navigation, Enter selects the highlighted item. In multiple mode the next Enter saves the draft. Escape closes the dropdown first, then cancels editing. Clearing the search keeps the selection. Use the separate clear action to remove the value.
+
+<Code code={comboboxCode} lang="tsx" title="material-combobox.tsx" />
+
+### Labeled button
+
+Use `Button` when an action needs a text label. If the table fails to load, let users retry the request. The default border helps the “Retry” button stand out next to the error message. While `pending` is set, repeated presses are ignored. Clear `pending` for every outcome. Show errors next to the affected data or in a notification.
+
+<Code code={buttonCode} lang="tsx" title="ui-button.tsx" />
+
+<StoryLink
+  id="tessera-ui-button--button-variants"
+  label="Button variants and pending state"
+/>
+
+### Icon button
+
+Use a pin icon when space next to a column heading is limited. Set `label` to give the button an accessible name and a tooltip. For a toggle, keep `active` and `aria-pressed` in sync with the column state.
+
+For built-in header actions, add the plugins you need from `@quarelle/plugins` such as `columnSorting()`, `columnPinning()` or `rowGrouping()`. The standalone `SortButton`, `PinButton`, `GroupButton` and their props types have been removed from `@quarelle/ui`. Use `HeaderAction` from `@quarelle/core` for a custom header command. Outside the grid, supply your own button and handler as shown below.
+
+<Code code={iconCode} lang="tsx" title="ui-icon.tsx" />
+
+<StoryLink
+  id="tessera-ui-iconbutton--icon-button-variants"
+  label="Icon button variants"
+/>
+
+### Text link
+
+Use `TextLink` to link to another resource within a paragraph. For example, an article about Quarelle can link to the license terms.
+
+<Code code={linkCode} lang="tsx" title="ui-link.tsx" />
+
+<StoryLink
+  id="tessera-ui-textlink--text-link-variants"
+  label="Text link variants"
+/>
+
+### Dot and count
+
+Use `Bubble` to indicate a state with a dot or show a count. For example, when dragging several rows, a count shows how many rows will move.
+
+<Code code={bubbleCode} lang="tsx" title="ui-bubble.tsx" />
+
+<StoryLink id="tessera-ui-bubble--bubble-tones" label="Bubble variants" />
+
+### Cell errors and drafts
+
+Use `components.CellIssue` to replace the indicator and its popup. A data error may provide only `label` and `reason`. A failed save supplies commands in `actions`. A draft also supplies the previous and edited values in `details`. Both arrays are optional.
+
+Replace the separate `CellIssueProps`, `CellIssueAction` and `CellIssueDetail` imports from `/ui` with types derived from the role. TypeScript infers the item types when you use `map`.
+
+<Code code={issueRolesCode} lang="ts" title="issueRoles.ts" />
+
+Use `label` as the accessible name of the trigger and `reason` as its accessible description. Support keyboard activation and restore focus on close. Call the selected command’s `onSelect`.
+
+### Confirmation and status icon
+
+Replace `QuestionProps` and `StatusIconProps` from the legacy `/ui` entry with role props from `@quarelle/core`.
+
+<Code code={confirmationRolesCode} lang="ts" title="confirmationRoles.ts" />
+
+In `components.Question`, show `title` and both answers. Use `confirmLabel` and `declineLabel` for their labels and `onConfirm` and `onDecline` for their actions. The `danger` prop identifies the answer that discards data. Confirming discards edits in the failure log, while declining discards a pending paste. When provided, use `focusOnShow` to focus the requested answer on open.
+
+In `components.StatusIcon`, render the supplied `icon`. Use `reason` as its accessible name and tooltip text on hover and keyboard focus. Hidden columns use `tone="neutral"`. The default tone is `error`.
+
+## 4. View of a specific feature
+
+One feature needs its own control on top of the shared role. For example, the select-all
+checkbox has its own mixed state:
+
+`rowSelection({ components: { HeaderCheckbox: ProductSelectAll } })`
+
+The plugin computes the state and runs the command; your component only draws it.
+
+## 5. A whole widget
+
+### Toolbar layout
+
+By default the grid builds the toolbar from the enabled plugins. Supply a
+component in `toolbar` to replace the entire layout. It receives
+`table`. This example uses `columnVisibility()`, `dataExport()` and `quickSearch()`
+and places settings and export before the search field.
+
+<Code code={toolbarCode} lang="tsx" title="directory-toolbar.tsx" />
+
+Controls read the current grid's plugin configuration. Even with
+`quickSearch({ toolbar: false })`, you can render `<QuickSearch />` yourself.
+An absent or disabled plugin or a model alone provides no control.
+`enableToolbar: false` hides the entire toolbar. Use `Toolbar` for arrow key
+navigation or ordinary markup for the native Tab order.
+
+Set `viewSettingsToolbar: false` to omit the automatic settings button.
+You can still render `<ViewSettingsButton />` when plugins register sections.
+Disabling the toolbar leaves Hide column in the header menu. Provide a way
+to restore hidden columns, such as a Show all columns button.
+
+Use `Toolbar.Button`, `Toolbar.Input` and `Toolbar.Link` for custom controls.
+A component passed to `render` must forward the supplied props and `ref` to
+the focusable element. Plugin buttons already include the keyboard bindings.
+
+<StoryLink
+  id="tessera-datagrid-panels-toolbar--toolbar-composition"
+  label="Custom toolbar layout"
+/>
+
+### Custom status bar
+
+Pass a component to `statusBar`. It receives `table` and can return
+any JSX. The grid reserves the panel's actual height, including wrapped lines.
+Your application controls spacing, visibility and responsive layout. Omit the
+override for the built-in responsive panel. `enableStatusBar: false` hides either
+version.
+
+Add `rowSelection()` and `pagination()` to the plugins in the example above.
+Selecting rows updates the first count. The second appears while a search is active.
+The `selectedCount`, `filteredCount` and `loadedCount` options only affect automatic
+placement.
+
+<Code code={statusCode} lang="tsx" title="directory-status.tsx" />
+
+<StoryLink
+  id="tessera-datagrid-panels-status-slots--status-bar-composition"
+  label="Custom status bar"
+/>
+
+### Custom widgets
+
+A pager with a single "Next" button, or settings in a side panel. You own the layout
+and the interaction inside the widget; Quarelle provides the feature's state and commands.
+Use `useQuickSearchController(table)` or `usePaginationController(table)` from `@quarelle/plugins`. Each hook exposes `state`, `availability`, `commands` and `status`. For a pager with one button, bind its click to `commands.next` and disable it when `availability.next` is false.
+
+- <StoryLink
+    id="tessera-customization-widgets--components-inline-pagination"
+    label="Inline pagination"
+  />
+- <StoryLink
+    id="tessera-customization-components--components-search-field"
+    label="MUI search field"
+  />
+- <StoryLink
+    id="tessera-customization-widgets--widgets-custom-toolbar"
+    label="Custom toolbar"
+  />
+
+### Custom actions with a menu
+
+If a custom plugin uses `submenu`, `inlineAsMenu` or its own `actionMenu` configuration, include `actionMenus()` in the initial plugin list for that grid. For example, an action named “Move” can open a list of folders while keeping its own button.
+
+<Code code={actionMenuCode} lang="ts" title="action-menus.ts" />
+
+This works for both a plain plugin object and a plugin created with `definePlugin`. Built-in actions include their own menu support. Use `rowActionMenu()` or `headerActionMenu()` to group multiple commands under a single button.
+
+### A product row action menu
+
+Pass your menu component to `rowActionMenu({ mode: 'always', components: { Menu: ProductMenu } })`. The component receives `RowActionMenuProps` from `@quarelle/plugins`. Render the trigger and list, honour each item's `disabled` state, call its `onClick(event)`, and close when `closeOnClick` is true. Quarelle supplies the registered commands for this row, including availability, pending status and failure reasons.
+
+<StoryLink
+  id="tessera-customization-widgets--widgets-product-row-menu"
+  label="Product row action menu"
+/>
+
+### A select with its own popup
+
+In a custom settings section, call `useNestedPopupRef()` from `@quarelle/ui`. Attach the ref to the portaled list surface. For MUI Select, pass it as `MenuProps={{ slotProps: { paper: { ref } } }}`. The select handles its options and the first Escape, returning focus to its trigger. The next Escape closes settings and returns focus to the toolbar button.
+
+<StoryLink
+  id="tessera-customization-widgets--widgets-nested-select"
+  label="Select in a popover"
+/>
+
+## Components in the table
+
+- Set `components.ToolbarButton` to replace toolbar command buttons. It defaults to `components.IconButton`. Search and cell controls continue to use `IconButton`.
+- Use `Toolbar.Button` from `@quarelle/core` for custom commands. To opt in to the grid override, resolve the button with `useUiComponent('ToolbarButton', MyIconButton)` and pass its element to `render`. Use `UiRoleProps['ToolbarButton']` for the adapter props.
+- Pass `Button` and `IconButton` to `DataGrid.components` to replace the pagination controls.
+- Pass an editor to `cellEditing({ editor })`. The field receives the initial text, reports a draft with `setText`, saves with `commitText`, and cancels with `cancel`.
+- Replace `StatusBarCount` to style loaded and selected row counts. The table supplies the labels for both full and compact layouts.
+
+<StoryLink
+  id="tessera-customization-components--components-page-buttons"
+  label="Pagination buttons"
+/>
+<StoryLink
+  id="tessera-customization-components--components-cell-editor"
+  label="Editable cell text field"
+/>
+<StoryLink
+  id="tessera-customization-components--widgets-product-status-counts"
+  label="Status bar counters"
+/>
+
+## Icons and labels
+
+To replace one icon, pass it in `icons`, for example `<DataGrid table={table} icons={{ pin: Pin }} />`. The grid supplies the remaining icons. Use `satisfies Partial<GridIcons>` with `GridIcons` from `@quarelle/core` to check a set of overrides. For custom buttons, import icons directly from your icon library as in the `Pin` example above.
+
+In a custom settings section, status indicator or stub, replace `icon: 'download'` with `icon: { key: 'download', fallback: Download }`. Import `Download` from `lucide-react` or supply your own component. An explicit `DataGrid.icons.download` takes precedence. The same rule applies to stub `media`. String keys still work for core icons and explicit overrides.
+
+Remove `checkboxOutline`, `saveFailed`, `cancelAction` and `failureShow` from `icons`. Built-in controls never used these overrides. If a custom action referenced one of these icons by name, supply its own icon, for example `icon: { key: 'failureShow', fallback: LocateFixed }` with `LocateFixed` imported from `lucide-react`. Translations and callbacks are unchanged.
+
+Set `locale` in `useCreateTable` to format data for a region. Date filters, filter summaries and date editors use the same region unless you set `dateLocale` to a BCP 47 tag such as `fr-FR`. Both default to `en-US` when omitted. Set the time zone with `timeZone`. Translate calendar commands and states with the `calendar.*` keys in `localization`.
+
+- <StoryLink
+    id="tessera-customization-components--components-mui-icons"
+    label="Icons"
+  />
+- <StoryLink
+    id="tessera-customization-localization--localization-playground"
+    label="Localization"
+  />

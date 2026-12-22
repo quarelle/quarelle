@@ -1,0 +1,38 @@
+---
+title: Plugin authoring
+description: Write your own plugins with definePlugin.
+sidebar:
+  label: Overview
+---
+
+import { Code } from '@astrojs/starlight/components'
+import pluginLabels from '../../../../snippets/plugin-labels.ts?raw'
+import pluginConfig from '../../../../snippets/plugin-config.ts?raw'
+import pluginOption from '../../../../snippets/plugin-option.tsx?raw'
+import StoryLink from '../../../components/StoryLink.astro'
+
+## Check a separate configuration
+
+Use `satisfies DefinePluginConfig<Options>` to check a configuration while preserving its feature keys and callback results. Omit the type argument if the plugin has no custom options.
+
+<Code code={pluginConfig} lang="ts" title="favorites.ts" />
+
+If a slot reads local state or hooks, pass the object directly to `definePlugin<Options>()` to infer those types together. To replace a previous `PluginFactoryBuilder<Options>` annotation, use `ReturnType<typeof definePlugin<Options>>`.
+
+## Translate plugin labels
+
+Give every label a default string. List the names of each function’s arguments in call order. Only a function with a parameter named `count` can have plural forms such as `summary_one`. If you declare the parameter map separately, use `as const` to preserve the names and tuple length.
+
+<Code code={pluginLabels} lang="ts" title="notes.ts" />
+
+Register `notes()` in the table’s plugins and pass `translations` to the grid’s `localization` prop. Inside a slot, call `notesLabels(useLocalization()).summary('Ada', 2)`. With the separate core package, use `@quarelle/core` for both the import and the module augmentation.
+
+## Use the table’s checkbox in a plugin
+
+A plugin can run in an app that replaces the table’s checkbox. Resolve the role inside the component registered in your slot. The nearest DataGrid supplies its adapter, including inside React portals. When the role is missing, the plugin supplies its own fallback. This example only requires React and `@quarelle/core`.
+
+<Code code={pluginOption} lang="tsx" title="PluginOption.tsx" />
+
+Render this control from your plugin’s slot and connect the value and callback to the plugin’s state. Passing `components={{ Checkbox: AppCheckbox }}` to DataGrid then changes the control along with the table’s other checkboxes.
+
+See [the `definePlugin` reference](../../api/core/functions/defineplugin/) and the <StoryLink id="tessera-datagrid-plugin-api--plugin-api-playground" label="Plugin API playground" /> for slot registration.

@@ -1,0 +1,166 @@
+---
+import { storybookRoot } from '../lib/storybook.ts'
+import Search from '@astrojs/starlight/components/Search.astro'
+import LanguageSelect from '@astrojs/starlight/components/LanguageSelect.astro'
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro'
+import config from 'virtual:starlight/user-config'
+import HeaderPicker from './HeaderPicker.astro'
+import { Button, SegmentedLinks } from '@quarelle/ui'
+import { Icon } from '@astrojs/starlight/components'
+import HeaderAction from './HeaderAction.astro'
+import { ArrowUpRight } from 'lucide-react'
+import SiteTitle from './SiteTitle.astro'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import '../../../../libs/ui/theme/src/theme.css'
+import { sections, sectionOf } from '../lib/sections'
+
+const github = config.social?.find(link => link.icon === 'github')
+const root = Astro.locals.starlightRoute.siteTitleHref.replace(/\/?$/, '/')
+const active = sectionOf(Astro.url.pathname.slice(root.length))
+const options = sections.map(({ label, ru, path }) => ({
+  label: Astro.locals.starlightRoute.lang === 'ru' ? ru : label,
+  href: root + path,
+}))
+const currentHref = root + sections.find(({ label }) => label === active)!.path
+const storybook = storybookRoot('grid', import.meta.env.DEV && Astro.url)
+---
+<div class="docs-header">
+  <SiteTitle />
+  <div class="navigation">
+    <div transition:persist={`docs-sections-${Astro.locals.starlightRoute.lang}`} class="sections data-grid-theme" set:html={renderToStaticMarkup(createElement(SegmentedLinks, {
+      options, currentHref, 'aria-current': 'location',
+      'aria-label': Astro.locals.starlightRoute.lang === 'ru' ? 'Разделы сайта' : 'Site sections',
+    }))} />
+    <span class="storybook-link data-grid-theme" set:html={renderToStaticMarkup(createElement(Button, {
+      variant: 'ghost', href: storybook, target: '_blank', rel: 'noopener',
+      children: ['Storybook', createElement(ArrowUpRight, { key: 'arrow', 'aria-hidden': true })],
+    }))} />
+  </div>
+  <div class="tools">
+    <docs-header-search class="header-search" transition:persist={`docs-search-${Astro.locals.starlightRoute.lang}`}>
+      <template>
+        <Search />
+        <HeaderAction label={Astro.locals.t('search.label')}><Icon name="magnifier" /></HeaderAction>
+      </template>
+    </docs-header-search>
+    <div class="extra data-grid-theme">
+      {github && <HeaderAction href={github.href} label={github.label} newTab><Icon name="github" /></HeaderAction>}
+      <HeaderPicker kind="theme" label={Astro.locals.t('themeSelect.accessibleLabel')}><ThemeSelect /></HeaderPicker>
+      <HeaderPicker kind="language" label={Astro.locals.t('languageSelect.accessibleLabel')}><LanguageSelect /></HeaderPicker>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Astro prepares the incoming header before retaining the current one.
+  // Only instantiate Starlight search in the header that survives the swap.
+  class DocsHeaderSearch extends HTMLElement {
+    connectedCallback() {
+      queueMicrotask(() => {
+        if (!this.isConnected || this.querySelector('site-search')) return
+        const template = this.querySelector('template')
+        if (!template) return
+        // Install the kit trigger before Starlight attaches its dialog listeners.
+        const content = template.content.cloneNode(true) as DocumentFragment
+        const trigger = content.querySelector('docs-header-action')
+        if (!trigger) return
+        content.querySelector('site-search [data-open-modal]')?.replaceWith(trigger)
+        this.append(content)
+      })
+    }
+  }
+  customElements.define('docs-header-search', DocsHeaderSearch)
+  const applyTheme = (doc: Document) => doc.querySelectorAll('.docs-header, .project-footer .contacts, .docs-text-links, .docs-version.data-grid-theme, .qrl-docs-sidebar.data-grid-theme, inventory-preview').forEach(el => el.classList.toggle('dark', doc.documentElement.dataset.theme === 'dark'))
+  const syncTheme = () => {
+    applyTheme(document)
+    const theme = document.documentElement.dataset.theme
+    if (theme !== 'dark' && theme !== 'light') return
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('.storybook-link a, a[data-story-link]')) {
+      const url = new URL(link.href)
+      url.searchParams.set('globals', `theme:${theme};locale:${document.documentElement.lang}`)
+      link.href = url.href
+    }
+  }
+  new MutationObserver(syncTheme).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']})
+  document.addEventListener('astro:page-load', syncTheme)
+  syncTheme()
+  const syncScroll = () => document.documentElement.toggleAttribute('data-docs-scrolled', window.scrollY > 0)
+  window.addEventListener('scroll', syncScroll, { passive: true })
+  document.addEventListener('astro:page-load', syncScroll)
+  syncScroll()
+  document.addEventListener('astro:before-swap', event => {
+    // Starlight applies the theme on first load; preserve it during a client swap.
+    event.newDocument.documentElement.dataset.theme = document.documentElement.dataset.theme
+    applyTheme(event.newDocument)
+    const activeHref = event.newDocument.querySelector('.sections a[aria-current]')?.getAttribute('href')
+    const swap = event.swap
+    event.swap = () => {
+      swap()
+      const nav = document.querySelector<HTMLElement>('.docs-header .sections nav')
+      if (!nav || !activeHref) return
+      const links = Array.from(nav.querySelectorAll('a'))
+      const index = links.findIndex(link => link.getAttribute('href') === activeHref)
+      if (index < 0 || links[index]?.hasAttribute('aria-current')) return
+
+      // Establish the retained indicator's position before updating the selection.
+      nav.getBoundingClientRect()
+      nav.style.setProperty('--_index', String(index))
+      links.forEach((link, i) => {
+        link.toggleAttribute('data-checked', i === index)
+        if (i === index) link.setAttribute('aria-current', 'location')
+        else link.removeAttribute('aria-current')
+      })
+    }
+  })
+</script>
+
+<style>
+  .navigation, .tools, .extra { display: flex; align-items: center; gap: var(--header-gap); }
+  .docs-header { --header-gap: .75rem; display: grid; gap: var(--header-gap); grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr); align-items: center; height: 100%; }
+  .navigation { min-width: 0; }
+  .docs-header .data-grid-theme {
+    font-size: var(--qrl-comp-button-font-size);
+    --qrl-comp-button-size: var(--docs-header-control-size);
+    --qrl-comp-button-radius-square: var(--docs-header-control-radius);
+  }
+  .sections { width: clamp(17rem, calc(100vw - 32rem), 22.5rem); min-width: 0; --qrl-sys-elevated: var(--sl-color-bg); }
+  .tools { min-width: 0; justify-self: end; }
+  .extra :global(docs-header-picker) { display: block; }
+  .extra :global([data-select-trigger-icon]) { border: 0; }
+  @media (max-width: 72rem) {
+    .docs-header { --header-gap: .25rem; grid-template-columns: minmax(0, 1fr) auto auto; }
+    .extra :global([data-select-trigger-icon]) { display: none; }
+  }
+  .sections {
+    --qrl-comp-segments-height: var(--qrl-comp-button-size);
+    --qrl-comp-segments-radius: var(--qrl-comp-button-radius-square);
+    --qrl-comp-segments-item-radius: calc(var(--qrl-comp-segments-radius) - var(--qrl-comp-segments-padding));
+  }
+  @media (min-width: 50rem) and (max-width: 55rem) {
+    .sections { --qrl-comp-segments-item-padding-x: 1px; }
+  }
+  @media (max-width: 49.99rem) {
+    .docs-header {
+      margin-inline-end: calc(0px - var(--sl-nav-gap) - var(--sl-menu-button-size));
+      grid-template-columns: minmax(0, 1fr) auto var(--sl-menu-button-size);
+      grid-template-rows: 1fr auto;
+    }
+    .tools { grid-area: 1 / 2; }
+    .navigation { grid-area: 2 / 1 / 3 / -1; width: max-content; max-width: 100%; justify-self: center; }
+    .sections { width: 22.5rem; --qrl-comp-segments-item-padding-x: 2px; }
+    .storybook-link { flex: none; }
+  }
+  @media (max-width: 28rem) {
+    .sections { --qrl-comp-segments-item-padding-x: 0; }
+    .sections :global(a > span) { white-space: normal; line-height: 1.1; text-align: center; }
+  }
+  @media (max-width: 24rem) {
+    .docs-header {
+      grid-template-columns: minmax(0, 1fr) var(--sl-menu-button-size);
+      grid-template-rows: repeat(3, auto);
+    }
+    .tools { grid-area: 2 / 1 / 3 / -1; }
+    .navigation { grid-row: 3; }
+  }
+</style>

@@ -1,0 +1,14 @@
+---
+// Ссылка «Open in Storybook» по id истории публичной сборки (ADR 0113 §6, DC11).
+import { storyUrl } from '../lib/storybook.ts'
+import styles from '../../../../libs/ui/text-link/src/TextLink.module.css'
+
+interface Props {
+  id: string
+  label?: string
+}
+
+const { id, label = 'Open in Storybook' } = Astro.props
+---
+
+<a data-story-link class={styles.link} href={storyUrl(id, import.meta.env.DEV && Astro.url)} target={import.meta.env.DEV ? '_blank' : undefined} rel={import.meta.env.DEV ? 'noopener' : undefined}>{label} ↗</a>

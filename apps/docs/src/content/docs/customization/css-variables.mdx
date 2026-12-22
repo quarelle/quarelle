@@ -1,0 +1,14 @@
+---
+title: CSS variables
+description: Theme variables you can override with your own CSS.
+---
+
+import ReferenceTable from '../../../components/ReferenceTable.astro'
+
+Use `--qrl-sys-*` for shared roles and `--qrl-comp-*` for component overrides. For a single grid and all its built-in floating controls, pass a CSS class via `themeClassName` or set tokens in `style`. Use `className` for wrapper layout.
+
+For a reusable object, use `satisfies GridThemeTokens` with the type from `@quarelle/core`. The grid includes the UI Kit tokens. For standalone controls use `UiThemeTokens` from `@quarelle/ui`. Use strings with units for lengths, such as `'40px'`. Unitless settings such as opacity also accept numbers.
+
+The table shows CSS expressions before variable substitution. Entries marked “varies” have additional declarations for specific themes, states or system preferences.
+
+<ReferenceTable kind="css" />

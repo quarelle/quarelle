@@ -1,0 +1,76 @@
+{
+  "name": "@quarelle/docs",
+  "packageManager": "pnpm@10.30.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --force --host 127.0.0.1 --port 4321",
+    "build": "astro build && node scripts/check-links.mjs",
+    "prepreview": "astro preview stop",
+    "preview": "astro preview --host 127.0.0.1 --port 4322",
+    "test:search": "node --test scripts/header-search.test.mjs"
+  },
+  "devDependencies": {
+    "@astrojs/markdown-satteri": "0.4.10",
+    "@astrojs/sitemap": "3.7.6",
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.4.13",
+    "starlight-typedoc": "^0.23.3",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.14.1"
+  },
+  "nx": {
+    "projectType": "application",
+    "tags": [
+      "kind:app"
+    ],
+    "includedScripts": [
+      "build",
+      "dev",
+      "preview"
+    ],
+    "implicitDependencies": [
+      "@quarelle/workspace",
+      "ui-text-link",
+      "ui-theme"
+    ],
+    "targets": {
+      "api": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "node apps/docs/scripts/check-api.mjs"
+        },
+        "cache": false
+      },
+      "typecheck": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "pnpm exec tsc --noEmit -p apps/docs/tsconfig.check.json"
+        },
+        "cache": false
+      },
+      "test": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "pnpm exec vitest run --config apps/docs/vitest.config.ts"
+        },
+        "cache": false
+      },
+      "build": {
+        "executor": "nx:run-script",
+        "options": {
+          "script": "build"
+        },
+        "dependsOn": [
+          "api",
+          "typecheck",
+          "test"
+        ],
+        "cache": false,
+        "outputs": [
+          "{projectRoot}/dist"
+        ]
+      }
+    }
+  }
+}

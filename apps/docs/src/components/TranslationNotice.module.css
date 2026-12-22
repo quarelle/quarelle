@@ -1,0 +1,7 @@
+.notice {
+  --qrl-comp-alert-icon-color: color-mix(
+    in srgb,
+    var(--qrl-sys-warning) 65%,
+    var(--qrl-comp-fg)
+  );
+}

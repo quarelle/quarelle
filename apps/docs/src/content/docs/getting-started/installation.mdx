@@ -1,0 +1,37 @@
+---
+title: Installation
+revision: 6
+---
+
+import { Code } from '@astrojs/starlight/components'
+import portalCode from '../../../../snippets/ui-portal.tsx?raw'
+
+For your first table with sorting and row selection, install the core and plugins in a React 18 or 19 application.
+
+```bash
+npm install @quarelle/core @quarelle/plugins
+```
+
+A basic table only needs `@quarelle/core`. Install `@quarelle/ui` separately to use UI Kit components in your application.
+
+```bash
+npm install @quarelle/ui
+```
+
+## Styles
+
+Components load their styles automatically.
+
+When upgrading, remove imports of the package’s `style.css`. Your client bundler must resolve the `browser` condition and process CSS imports from JavaScript. This also applies to `@quarelle/core`, `@quarelle/plugins` and `@quarelle/ui`.
+
+For SSR, Node loads only JavaScript. Include links to the client build’s CSS in the HTML for a styled first paint before hydration. Use the client manifest in Vite or the `cssBundle` field in esbuild’s metadata.
+
+## Independent regions
+
+Keep CSS loading enabled in every independently deployed microfrontend. Align Quarelle versions on a shared page. Independent builds can duplicate styles. Load CSS in each iframe document. Add a `<link rel="stylesheet">` pointing to the built CSS inside each ShadowRoot.
+
+Use `themeClassName` or theme tokens in `style` to style a grid and its floating controls together. If styles depend on a local ancestor, mount the portal inside it, outside scroll containers. Pass the host via `DataGrid.portalContainer` or use `UiPortalProvider` for standalone controls. For a custom portal, read the container with `useUiPortalContainer()`. In Shadow DOM, keep the host in the same root.
+
+<Code code={portalCode} lang="tsx" title="ui-portal.tsx" />
+
+[Build your first orders table](../quick-start/)
