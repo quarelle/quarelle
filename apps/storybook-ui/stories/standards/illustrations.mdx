@@ -1,0 +1,13 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as Illustrations from './illustrations.stories'
+import { Standard } from './Standard'
+import source from '../../../../docs/ui-kit/illustrations.md?raw'
+
+<Meta
+  title="Quarelle/UI Kit/Standards/Illustrations"
+  id="tessera-ui-kit-standards-illustrations"
+/>
+
+<Standard source={source} />
+
+<Canvas of={Illustrations.VisualWeight} sourceState="none" />

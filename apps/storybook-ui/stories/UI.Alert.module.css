@@ -1,0 +1,41 @@
+.matrix {
+  container-type: inline-size;
+  min-width: 0;
+  width: 660px;
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  --story-variant-columns: 132px minmax(0, 1fr);
+}
+
+@container (width < 560px) {
+  .matrix > [data-variant-grid] {
+    --story-variant-columns: minmax(0, 1fr);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* The example owns the reset button and its gap, independently of Alert. */
+.repeat {
+  display: flex;
+  align-items: flex-start;
+  block-size: 0;
+  transition:
+    block-size var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing),
+    margin-block-start var(--qrl-comp-motion-duration)
+      var(--qrl-comp-motion-easing);
+}
+
+.repeat:not(:empty) {
+  block-size: var(--qrl-comp-button-size);
+}
+
+.repeat[data-separated] {
+  margin-block-start: 12px;
+}

@@ -1,0 +1,77 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsText, DocsState, docsSections } from './DocsText'
+import { api, groupDocs, states } from './UI.CheckboxGroup.docs'
+import * as Stories from './UI.CheckboxGroup.stories'
+
+<Meta of={Stories} />
+
+# CheckboxGroup
+
+<h2 id="usage">
+  <DocsText text={groupDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={groupDocs.usageText} />
+</p>
+
+<Canvas of={Stories.CheckboxGroupPlayground} sourceState="none" />
+
+<DocsText text={groupDocs.example} />
+
+<h2 id="composition">
+  <DocsText text={docsSections.composition} />
+</h2>
+
+<DocsState state={states.composition} id="group-composition">
+  <Canvas of={Stories.CheckboxGroupComposition} sourceState="none" />
+</DocsState>
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.controlled} id="group-controlled">
+  <Canvas of={Stories.CheckboxGroupControlled} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.limits} id="group-limits">
+  <Canvas of={Stories.CheckboxGroupLimits} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.exactCount} id="group-exactCount">
+  <Canvas of={Stories.CheckboxGroupExactCount} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.dynamicLimits} id="group-dynamicLimits">
+  <Canvas of={Stories.CheckboxGroupDynamicLimits} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.form} id="group-form">
+  <Canvas of={Stories.CheckboxGroupForm} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.typed} id="typed-values">
+  <Canvas of={Stories.CheckboxGroupTypedValues} sourceState="none" />
+</DocsState>
+
+<h2 id="states">
+  <DocsText text={docsSections.states} />
+</h2>
+
+<DocsState state={states.required} id="group-required">
+  <Canvas of={Stories.CheckboxGroupRequired} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.disabled} id="group-disabled">
+  <Canvas of={Stories.CheckboxGroupDisabled} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.readOnly} id="group-readOnly">
+  <Canvas of={Stories.CheckboxGroupReadOnly} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

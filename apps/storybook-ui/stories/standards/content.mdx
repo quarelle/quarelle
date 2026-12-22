@@ -1,0 +1,19 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as Content from './content.stories'
+import { Standard } from './Standard'
+import source from '../../../../docs/ui-kit/content.md?raw'
+
+<Meta
+  title="Quarelle/UI Kit/Standards/Content"
+  id="tessera-ui-kit-standards-content"
+/>
+
+<Standard source={source} />
+
+## Язык и регион
+
+Переключите en-US и en-GB. Сравните порядок дня и месяца, формат времени и подписи кнопок. Затем выберите ru-RU и введите по очереди 0, 1, 2, 11 и 21. Проверьте, как меняется форма слова «участник».
+
+<Canvas of={Content.LanguageAndRegion} sourceState="none" />
+
+Включите формат США и выберите ru-RU. Дата начнётся с месяца, время перейдёт на 12-часовой формат. Наведите указатель на плюс рядом с числом участников. Подсказка «Добавить участника» останется на русском.

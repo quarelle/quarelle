@@ -1,0 +1,17 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as Color from './color.stories'
+import { Standard } from './Standard'
+import source from '../../../../docs/ui-kit/color.md?raw'
+
+<Meta
+  title="Quarelle/UI Kit/Standards/Color"
+  id="tessera-ui-kit-standards-color"
+/>
+
+<Standard source={source} />
+
+## Различимость состояний
+
+Сравните строки в обеих темах. Перейдите по Tab от первой строки ко второй. Проверьте, где находится фокус, какой вариант выбран и можно ли прочитать значение в поле. Третья строка недоступна с клавиатуры.
+
+<Canvas of={Color.StateContrast} sourceState="none" />

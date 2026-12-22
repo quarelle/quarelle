@@ -1,0 +1,85 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, copy, states } from './UI.DateTimeRangeField.docs'
+import * as Stories from './UI.DateTimeRangeField.stories'
+
+<Meta of={Stories} />
+
+# DateTimeRangeField
+
+<h2 id="usage">
+  <DocsText text={copy.usage} />
+</h2>
+
+<p>
+  <DocsText text={copy.usageText} />
+</p>
+
+<Canvas of={Stories.DateTimeRangeFieldPlayground} sourceState="none" />
+
+<DocsText text={copy.example} />
+
+<h2 id="variants">
+  <DocsText text={copy.variants} />
+</h2>
+
+<p>
+  <DocsText text={copy.compare} />
+</p>
+
+<Canvas of={Stories.DateTimeRangeFieldVariants} sourceState="none" />
+
+<DocsText text={copy.variantCode} />
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.events} id="events">
+  <Canvas of={Stories.DateTimeRangeFieldEvents} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.openRange} id="openRange">
+  <Canvas of={Stories.DateTimeRangeFieldOpenRange} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.overflow} id="overflow">
+  <Canvas of={Stories.DateTimeRangeFieldOverflow} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.dateTooltips} id="dateTooltips">
+  <Canvas of={Stories.DateTimeRangeFieldDateTooltips} sourceState="none" />
+</DocsState>
+
+<h2 id="states">
+  <DocsText text={docsSections.states} />
+</h2>
+
+<DocsState state={states.empty} id="empty">
+  <Canvas of={Stories.DateTimeRangeFieldEmpty} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.invalid} id="invalid">
+  <Canvas of={Stories.DateTimeRangeFieldInvalid} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.loading} id="loading">
+  <Canvas of={Stories.DateTimeRangeFieldLoading} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.pending} id="pending">
+  <Canvas of={Stories.DateTimeRangeFieldPending} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.readOnly} id="readOnly">
+  <Canvas of={Stories.DateTimeRangeFieldReadOnly} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.disabled} id="disabled">
+  <Canvas of={Stories.DateTimeRangeFieldDisabled} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

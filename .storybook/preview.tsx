@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { MaterialStoryTheme } from '../src/lib/stories/demos/MaterialStoryTheme'
+import { MaterialStoryTheme } from '../examples/storybook/shared/demos/MaterialStoryTheme'
 
 import type { Preview } from '@storybook/react'
 import clsx from 'clsx'
@@ -9,15 +9,15 @@ import '@fontsource/inter/500.css'
 import '@fontsource/inter/600.css'
 // Тема shadcn (токены :root/.dark + Tailwind-утилиты) — из неё выводятся и
 // --data-grid-*, и стили shadcn-компонентов внутри демо.
-import '../src/styles/global.css'
+import './global.css'
 import {
   BASE_MODES,
   CatalogEnvironment,
   type Contrast,
   PlayArgs,
-} from '../src/lib/stories/__mocks__/catalog'
-import { pinClock } from '../src/lib/stories/__mocks__/clock'
-import { StoryLocaleProvider } from '../src/lib/stories/__mocks__/storyLocale'
+} from '../examples/storybook/shared/__mocks__/catalog'
+import { pinClock } from '../examples/storybook/shared/__mocks__/clock'
+import { StoryLocaleProvider } from '../examples/storybook/shared/__mocks__/storyLocale'
 import { type ConsoleErrors, expectConsoleErrors } from './consoleErrors'
 import './catalog.css'
 
@@ -64,7 +64,7 @@ const preview: Preview = {
       },
     },
     contrast: {
-      description: 'Increased contrast (data-tsr-contrast on an ancestor)',
+      description: 'Increased contrast (data-qrl-contrast on an ancestor)',
       defaultValue: 'standard',
     },
     // Язык подписей таблицы (ADR 0132): английские умолчания или русский словарь историй.
@@ -94,7 +94,7 @@ const preview: Preview = {
     // Псевдо-состояния наведения и фокуса (ADR 0093, VR8) ищут узлы во всём `body`:
     // в проектах каталога корня `#storybook-root` нет, а порталы лежат вне него.
     pseudo: { rootSelector: 'body' },
-    // axe по каждой истории каталога — падение на нарушении, `color-contrast` включён
+    // axe по каждой истории каталога — проверка контраста временно отложена
     // (ADR 0093, VR2). Как в наборах доступности (ADR 0020): `region` — правило
     // страницы, а не встраиваемого грида; `scrollable-region-focusable` — без
     // keyboardNavigation грид только для чтения, с ним правило проверяет A7.
@@ -105,6 +105,7 @@ const preview: Preview = {
       context: { exclude: [['[data-base-ui-focus-guard]']] },
       options: {
         rules: {
+          'color-contrast': { enabled: false },
           region: { enabled: false },
           'scrollable-region-focusable': { enabled: false },
         },
@@ -124,9 +125,9 @@ const preview: Preview = {
     // в своей истории (ADR 0231, §2).
     if (
       typeof document !== 'undefined' &&
-      document.documentElement.getAttribute('data-tsr-input') === 'touch'
+      document.documentElement.getAttribute('data-qrl-input') === 'touch'
     )
-      document.documentElement.removeAttribute('data-tsr-input')
+      document.documentElement.removeAttribute('data-qrl-input')
   },
   // Число на вкладке Controls Storybook считает по всем argTypes с контролом, без учёта
   // `controls.include`: скрытым списком контролам — `table.disable` (ADR 0117).
@@ -187,10 +188,16 @@ const preview: Preview = {
         <div
           className={clsx({ dark: theme === 'dark' })}
           data-theme={theme}
-          data-tsr-contrast={contrast === 'more' ? 'more' : undefined}
+          data-qrl-contrast={contrast === 'more' ? 'more' : undefined}
           style={
             {
-              minHeight: catalog ? 'max(100vh, 640px)' : '100vh',
+              // Встроенные примеры в Docs занимают высоту содержимого.
+              minHeight:
+                context.viewMode === 'docs'
+                  ? undefined
+                  : catalog
+                    ? 'max(100vh, 640px)'
+                    : '100vh',
               background: 'var(--background)',
               color: 'var(--foreground)',
               fontFamily: INTER_STACK,

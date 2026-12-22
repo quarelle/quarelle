@@ -1,0 +1,81 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, menuDocs, states } from './UI.Menu.docs'
+import * as Stories from './UI.Menu.stories'
+
+<Meta of={Stories} />
+
+# Menu
+
+<h2 id="usage">
+  <DocsText text={menuDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={menuDocs.usageText} />
+</p>
+
+<Canvas of={Stories.MenuPlayground} sourceState="none" />
+
+<DocsText text={menuDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={menuDocs.variants} />
+</h2>
+
+<p>
+  <DocsText text={menuDocs.compare} />
+</p>
+
+<Canvas of={Stories.MenuVariants} sourceState="none" />
+
+<DocsText text={menuDocs.variantCode} />
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.longLabel} id="long-label">
+  <Canvas of={Stories.MenuLongLabel} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.keyboard} id="menu-keyboard">
+  <Canvas of={Stories.MenuKeyboard} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.checkboxes} id="menu-checkboxes">
+  <Canvas of={Stories.MenuCheckboxes} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.radio} id="menu-radio">
+  <Canvas of={Stories.MenuRadio} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.sections} id="menu-sections">
+  <Canvas of={Stories.MenuSections} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.changes} id="menu-changes">
+  <Canvas of={Stories.MenuSectionChanges} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.focusReturn} id="menu-focusreturn">
+  <Canvas of={Stories.MenuFocusReturn} sourceState="none" />
+</DocsState>
+
+<h2 id="states">
+  <DocsText text={docsSections.states} />
+</h2>
+
+<DocsState state={states.loading} id="menu-section-loading">
+  <Canvas of={Stories.MenuSectionLoading} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.actions} id="menu-actions">
+  <Canvas of={Stories.MenuActions} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

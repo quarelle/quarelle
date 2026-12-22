@@ -1,0 +1,41 @@
+.sample {
+  width: 240px;
+  max-width: 100%;
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+.profile {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  font: inherit;
+  font-size: var(--qrl-comp-cell-font-size);
+  font-family: var(--qrl-comp-font-family);
+}
+.initials {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--qrl-comp-skeleton-bg);
+}
+.lines > div {
+  display: flex;
+  align-items: center;
+  height: 20px;
+  font-weight: 500;
+}
+.lines > div + div {
+  font-weight: 400;
+  color: var(--qrl-comp-control-color);
+}
+.lines span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

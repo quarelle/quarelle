@@ -1,0 +1,12 @@
+.scroll {
+  overflow-x: auto;
+  padding-inline: 2px;
+}
+
+.scroll table {
+  min-width: 36rem;
+}
+
+.scroll td {
+  overflow-wrap: anywhere;
+}

@@ -1,10 +1,10 @@
 import { composeStory } from '@storybook/react'
 import { commands } from 'vitest/browser'
-import { pinTestPlatform } from '../src/lib/stories/__mocks__/platformKeys'
+import { pinTestPlatform } from '../examples/storybook/shared/__mocks__/platformKeys'
 import {
   setRealTapDriver,
   setRealTouchDragDriver,
-} from '../src/lib/stories/__mocks__/touchGuides'
+} from '../examples/storybook/shared/__mocks__/touchDrivers'
 import { afterAll, afterEach, beforeAll, beforeEach } from 'vitest'
 
 import {
@@ -13,7 +13,7 @@ import {
   watchUnknownActions,
 } from './consoleErrors'
 import { collectGarbage } from './collectGarbage'
-import { parkPointer } from '../src/lib/stories/__tests__/pointer'
+import { parkPointer } from '../examples/storybook/shared/__tests__/pointer'
 
 setRealTapDriver(at =>
   (

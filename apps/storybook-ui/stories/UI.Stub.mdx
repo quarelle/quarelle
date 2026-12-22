@@ -1,0 +1,61 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, stubDocs, states } from './UI.Stub.docs'
+import * as Stories from './UI.Stub.stories'
+
+<Meta of={Stories} />
+
+# Stub
+
+<h2 id="usage">
+  <DocsText text={stubDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={stubDocs.usageText} />
+</p>
+
+<Canvas of={Stories.StubPlayground} sourceState="none" />
+
+<DocsText text={stubDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={stubDocs.variants} />
+</h2>
+
+<p>
+  <DocsText text={stubDocs.compare} />
+</p>
+
+<Canvas of={Stories.StubVariants} sourceState="none" />
+
+<DocsText text={stubDocs.variantCode} />
+
+<h2 id="composition">
+  <DocsText text={docsSections.composition} />
+</h2>
+
+<p>
+  <DocsText text={stubDocs.presets} />
+</p>
+
+<DocsState state={states.retry} id="retry">
+  <Canvas of={Stories.StubWithAction} sourceState="none" />
+</DocsState>
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.description} id="description">
+  <Canvas of={Stories.StubLongDescription} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.responsive} id="responsive">
+  <Canvas of={Stories.StubResponsive} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

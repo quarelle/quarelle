@@ -1,0 +1,17 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as Typography from './typography.stories'
+import { Standard } from './Standard'
+import source from '../../../../docs/ui-kit/typography.md?raw'
+
+<Meta
+  title="Quarelle/UI Kit/Standards/Typography"
+  id="tessera-ui-kit-standards-typography"
+/>
+
+<Standard source={source} />
+
+## Наследование в форме
+
+Измените шрифт родительского блока. Сравните заголовок формы с подписями, значением поля и сообщением. Откройте «Проверить состав» и сравните текст панели с текстом формы.
+
+<Canvas of={Typography.TextRoles} sourceState="none" />

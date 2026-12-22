@@ -1,0 +1,69 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, popoverDocs, states } from './UI.Popover.docs'
+import * as Stories from './UI.Popover.stories'
+
+<Meta of={Stories} />
+
+# Popover
+
+<h2 id="usage">
+  <DocsText text={popoverDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={popoverDocs.usageText} />
+</p>
+
+<Canvas of={Stories.PopoverPlayground} sourceState="none" />
+
+<DocsText text={popoverDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={popoverDocs.variants} />
+</h2>
+
+<p>
+  <DocsText text={popoverDocs.compare} />
+</p>
+
+<Canvas of={Stories.PopoverVariants} sourceState="none" />
+
+<DocsText text={popoverDocs.variantCode} />
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.placement} id="popover-placement">
+  <Canvas of={Stories.PopoverPlacement} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.controlled} id="popover-controlled">
+  <Canvas of={Stories.PopoverControlled} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.sizing} id="popover-sizing">
+  <Canvas of={Stories.PopoverSizing} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.longLabel} id="popover-long-label">
+  <Canvas of={Stories.PopoverLongLabel} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.form} id="popover-form">
+  <Canvas of={Stories.PopoverForm} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.nested} id="popover-nested">
+  <Canvas of={Stories.PopoverNested} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.focusReturn} id="popover-focus-return">
+  <Canvas of={Stories.PopoverFocusReturn} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

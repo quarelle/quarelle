@@ -1,0 +1,45 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, skeletonDocs, states } from './UI.Skeleton.docs'
+import * as Stories from './UI.Skeleton.stories'
+
+<Meta of={Stories} />
+
+# Skeleton
+
+<h2 id="usage">
+  <DocsText text={skeletonDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={skeletonDocs.usageText} />
+</p>
+
+<Canvas of={Stories.SkeletonPlayground} sourceState="none" />
+
+<DocsText text={skeletonDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={skeletonDocs.variants} />
+</h2>
+
+<p>
+  <DocsText text={skeletonDocs.compare} />
+</p>
+
+<Canvas of={Stories.SkeletonVariants} sourceState="none" />
+
+<DocsText text={skeletonDocs.variantCode} />
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.content} id="skeleton-content">
+  <Canvas of={Stories.SkeletonRoles} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

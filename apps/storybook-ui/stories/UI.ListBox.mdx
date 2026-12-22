@@ -1,0 +1,105 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, listDocs, states } from './UI.ListBox.docs'
+import * as Stories from './UI.ListBox.stories'
+
+<Meta of={Stories} />
+
+# ListBox
+
+<h2 id="usage">
+  <DocsText text={listDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={listDocs.usageText} />
+</p>
+
+<Canvas of={Stories.ListBoxPlayground} sourceState="none" />
+
+<DocsText text={listDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={listDocs.variants} />
+</h2>
+
+<p>
+  <DocsText text={listDocs.compare} />
+</p>
+
+<Canvas of={Stories.ListBoxVariants} sourceState="none" />
+
+<DocsText text={listDocs.variantCode} />
+
+<h2 id="composition">
+  <DocsText text={docsSections.composition} />
+</h2>
+
+<DocsState state={states.longLabel} id="long-label">
+  <Canvas of={Stories.ListBoxLongLabel} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.details} id="listbox-details">
+  <Canvas of={Stories.ListBoxDetails} sourceState="none" />
+</DocsState>
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.search} id="listbox-search">
+  <Canvas of={Stories.ListBoxSearch} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.virtualized} id="listbox-virtualized">
+  <Canvas of={Stories.ListBoxVirtualized} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.limits} id="listbox-limits">
+  <Canvas of={Stories.ListBoxLimits} sourceState="none" />
+</DocsState>
+
+<h2 id="states">
+  <DocsText text={docsSections.states} />
+</h2>
+
+<DocsState state={states.refresh} id="listbox-refresh">
+  <Canvas of={Stories.ListBoxRefresh} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.loading} id="listbox-loading">
+  <Canvas of={Stories.ListBoxLoading} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.empty} id="listbox-empty">
+  <Canvas of={Stories.ListBoxEmpty} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.error} id="listbox-error">
+  <Canvas of={Stories.ListBoxError} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.retry} id="listbox-request">
+  <Canvas of={Stories.ListBoxRequest} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.serverSearch} id="listbox-serversearch">
+  <Canvas of={Stories.ListBoxServerSearch} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.loadMore} id="listbox-loadmore">
+  <Canvas of={Stories.ListBoxLoadMore} sourceState="none" />
+</DocsState>
+
+<h2 id="accessibility">
+  <DocsText text={docsSections.accessibility} />
+</h2>
+
+<DocsState state={states.keyboard} id="listbox-keyboard">
+  <Canvas of={Stories.ListBoxKeyboard} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

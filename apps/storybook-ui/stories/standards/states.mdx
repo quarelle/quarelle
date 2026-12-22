@@ -1,0 +1,25 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as States from './states.stories'
+import { Standard } from './Standard'
+import source from '../../../../docs/ui-kit/states.md?raw'
+
+<Meta
+  title="Quarelle/UI Kit/Standards/States"
+  id="tessera-ui-kit-standards-states"
+/>
+
+<Standard source={source} />
+
+## Ожидание и доступность команды
+
+Обе команды заняты в фоне (`aria-busy`). Сравните их при наведении и переходе по Tab. Отключите обе команды и снимите блокировку повтора. Счётчик должен остаться прежним.
+
+<Canvas of={States.ActionPriority} sourceState="none" />
+
+## Ошибка и доступ к значению
+
+<Canvas of={States.InvalidFields} sourceState="none" />
+
+## Выбор и фокус
+
+<Canvas of={States.SelectionAndFocus} sourceState="none" />

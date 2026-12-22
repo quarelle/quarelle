@@ -1,0 +1,20 @@
+.stack {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  width: min(340px, calc(100vw - 48px));
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.matrix {
+  --story-variant-columns: max-content minmax(0, 340px);
+  width: min(460px, calc(100vw - 48px));
+  min-width: 0;
+}
+.matrix .stack {
+  width: 100%;
+}

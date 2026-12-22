@@ -1,0 +1,93 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, tooltipDocs, states } from './UI.Tooltip.docs'
+import * as Stories from './UI.Tooltip.stories'
+
+<Meta of={Stories} />
+
+# Tooltip
+
+<h2 id="usage">
+  <DocsText text={tooltipDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={tooltipDocs.usageText} />
+</p>
+
+<Canvas of={Stories.TooltipPlayground} sourceState="none" />
+
+<DocsText text={tooltipDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={tooltipDocs.variants} />
+</h2>
+
+<p>
+  <DocsText text={tooltipDocs.placement} />
+</p>
+
+<Canvas of={Stories.TooltipVariants} sourceState="none" />
+
+<DocsText text={tooltipDocs.variantCode} />
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.overflow} id="overflow">
+  <Canvas of={Stories.TooltipOverflow} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.disabled} id="disabled">
+  <Canvas of={Stories.TooltipDisabled} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.placement} id="placement">
+  <Canvas of={Stories.TooltipPlacement} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.anchor} id="anchor">
+  <Canvas of={Stories.TooltipAnchor} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.cursor} id="cursor">
+  <Canvas of={Stories.TooltipFollowCursor} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.interactive} id="interactive">
+  <Canvas of={Stories.TooltipInteractive} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.controlled} id="controlled">
+  <Canvas of={Stories.TooltipOpen} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.initial} id="initial">
+  <Canvas of={Stories.TooltipDefaultOpen} sourceState="none" />
+</DocsState>
+
+<h2 id="accessibility">
+  <DocsText text={docsSections.accessibility} />
+</h2>
+
+<p>
+  <DocsText text={tooltipDocs.accessibilityText} />
+</p>
+
+<DocsState state={states.touch} id="touch">
+  <Canvas of={Stories.TooltipLongPress} sourceState="none" />
+</DocsState>
+
+<h2 id="styling">
+  <DocsText text={docsSections.styling} />
+</h2>
+
+<DocsState state={states.appearance} id="appearance">
+  <Canvas of={Stories.TooltipAppearance} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

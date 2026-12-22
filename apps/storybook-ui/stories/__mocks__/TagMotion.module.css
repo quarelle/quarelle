@@ -1,0 +1,35 @@
+.demo {
+  width: min(600px, 100%);
+  min-width: 0;
+  display: grid;
+  gap: 20px;
+  font-family: var(--qrl-comp-font-family);
+  font-size: var(--qrl-comp-popup-font-size);
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  align-items: start;
+  gap: 20px;
+}
+.sample {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--qrl-comp-frame-radius);
+  border: var(--qrl-comp-frame-border-width) solid
+    var(--qrl-comp-frame-border-color);
+}
+.count {
+  color: var(--qrl-comp-control-color);
+  composes: caption from '../../../../libs/ui/styles/src/typography.module.css';
+}
+.baseline > [role='group'] {
+  transition-duration: 0ms;
+}

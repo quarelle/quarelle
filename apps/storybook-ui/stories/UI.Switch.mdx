@@ -1,0 +1,79 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { ChoiceModes, DocsState, DocsText, docsSections } from './DocsText'
+import { api, switchDocs, states } from './UI.Switch.docs'
+import * as Stories from './UI.Switch.stories'
+
+<Meta of={Stories} />
+
+# Switch
+
+<h2 id="usage">
+  <DocsText text={switchDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={switchDocs.usageText} />
+</p>
+
+<Canvas of={Stories.SwitchPlayground} sourceState="none" />
+
+<DocsText text={switchDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={switchDocs.variants} />
+</h2>
+
+<p>
+  <DocsText text={switchDocs.compare} />
+</p>
+
+<Canvas of={Stories.SwitchVariants} sourceState="none" />
+
+<DocsText text={switchDocs.variantCode} />
+
+<h2 id="composition">
+  <DocsText text={docsSections.composition} />
+</h2>
+
+<DocsState state={states.label} id="label">
+  <Canvas of={Stories.SwitchLabel} sourceState="none" />
+</DocsState>
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.checked} id="checked">
+  <Canvas of={Stories.SwitchChecked} sourceState="none" />
+</DocsState>
+
+<h2 id="states">
+  <DocsText text={docsSections.states} />
+</h2>
+
+<ChoiceModes control="Switch" />
+
+<DocsState state={states.disabled} id="disabled">
+  <Canvas of={Stories.SwitchDisabled} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.form} id="form">
+  <Canvas of={Stories.SwitchForm} sourceState="none" />
+</DocsState>
+
+<h2 id="accessibility">
+  <DocsText text={docsSections.accessibility} />
+</h2>
+
+<p>
+  <DocsText text={switchDocs.accessibilityText} />
+</p>
+
+<DocsState state={states.readOnly} id="read-only">
+  <Canvas of={Stories.SwitchReadOnly} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

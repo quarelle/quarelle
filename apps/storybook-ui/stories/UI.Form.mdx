@@ -1,0 +1,38 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, formDocs, states } from './UI.Form.docs'
+import * as Stories from './UI.Form.stories'
+
+<Meta of={Stories} />
+
+# Form
+
+<h2 id="usage">
+  <DocsText text={formDocs.usage} />
+</h2>
+<p>
+  <DocsText text={formDocs.usageText} />
+</p>
+<Canvas of={Stories.FormPlayground} sourceState="none" />
+<DocsText text={formDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={formDocs.variants} />
+</h2>
+<p>
+  <DocsText text={formDocs.draft} />
+</p>
+<Canvas of={Stories.FormVariants} sourceState="none" />
+<DocsText text={formDocs.variantCode} />
+
+<h2 id="accessibility">
+  <DocsText text={docsSections.accessibility} />
+</h2>
+<DocsState state={states.validation} id="form-validation">
+  <Canvas of={Stories.FormValidation} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

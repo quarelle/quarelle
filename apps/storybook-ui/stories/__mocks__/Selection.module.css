@@ -1,0 +1,80 @@
+.optionPortal {
+  display: contents;
+}
+.optionPortal [role='dialog'] {
+  --qrl-comp-popup-surface-max-width: var(--anchor-width);
+}
+.panel {
+  display: grid;
+  gap: 8px;
+  width: var(--panel-width, min(280px, 80vw));
+  grid-template-columns: minmax(0, 1fr);
+  font-family: var(--qrl-comp-font-family);
+  font-size: var(--qrl-comp-popup-font-size);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.comboboxVariants {
+  --story-variant-columns: max-content minmax(0, 280px);
+  width: 100%;
+  min-width: 0;
+  composes: caption from '../../../../libs/ui/styles/src/typography.module.css';
+}
+.growingCombobox {
+  composes: panel;
+  /* Подпись, зазор и три строки тегов с полями. */
+  --caption-height: calc(
+    var(--qrl-comp-caption-font-size) * var(--qrl-comp-text-line-height)
+  );
+  --expanded-height: calc(
+    var(--caption-height) + 3 * var(--qrl-comp-button-size-compact) + 5 *
+      var(--qrl-ref-space-1)
+  );
+  grid-template-rows:
+    minmax(var(--panel-height, var(--expanded-height)), auto)
+    var(--refresh-row,);
+  align-items: start;
+}
+form.growingCombobox {
+  /* Оставляем место для ошибки над кнопкой отправки. */
+  grid-template-rows: minmax(
+    calc(
+      var(--expanded-height) + var(--caption-height) + var(--qrl-ref-space-1)
+    ),
+    auto
+  );
+}
+.comboboxRequest {
+  composes: growingCombobox;
+  --refresh-row: var(--qrl-comp-button-size);
+}
+.comboboxVariants [data-variant-grid] > * {
+  align-self: start;
+}
+.comboboxVariants .panel {
+  width: 100%;
+  min-width: 0;
+}
+
+.wide {
+  width: min(510px, calc(100vw - 48px));
+}
+.resize {
+  display: grid;
+  gap: 6px;
+  composes: caption from '../../../../libs/ui/styles/src/typography.module.css';
+}
+.resize input {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--qrl-comp-accent);
+}
+.overflow {
+  composes: growingCombobox;
+  --panel-width: 100%;
+  --panel-height: calc(var(--expanded-height) + var(--caption-height));
+}

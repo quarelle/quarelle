@@ -1,0 +1,176 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsApi } from './DocsApi'
+import { DocsState, DocsText } from './DocsText'
+import { api, buttonDocs, states } from './UI.Button.docs'
+import * as Stories from './UI.Button.stories'
+
+<Meta of={Stories} />
+
+# Button
+
+<h2 id="usage">
+  <DocsText text={buttonDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={buttonDocs.usageText} />
+</p>
+
+<Canvas of={Stories.ButtonPlayground} sourceState="none" />
+
+<DocsText text={buttonDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={buttonDocs.variants} />
+</h2>
+
+<p>
+  <DocsText text={buttonDocs.outline} />
+</p>
+<p>
+  <DocsText text={buttonDocs.ghost} />
+</p>
+
+<p>
+  <DocsText text={buttonDocs.overlay} />
+</p>
+
+<Canvas of={Stories.ButtonVariants} sourceState="none" />
+
+<DocsText text={buttonDocs.variantCode} />
+
+<h2 id="composition">
+  <DocsText text={buttonDocs.composition} />
+</h2>
+
+<p>
+  <DocsText text={buttonDocs.contentText} />
+</p>
+
+<Canvas of={Stories.ButtonComposition} sourceState="none" />
+
+<DocsText text={buttonDocs.compositionCode} />
+
+<h3 id="hierarchy">
+  <DocsText text={buttonDocs.hierarchy} />
+</h3>
+
+<p>
+  <DocsText text={buttonDocs.priority} />
+</p>
+
+<Canvas of={Stories.ButtonHierarchy} sourceState="none" />
+
+<DocsText text={buttonDocs.hierarchyCode} />
+
+<h2 id="behavior">
+  <DocsText text={buttonDocs.behavior} />
+</h2>
+
+<h3 id="long-label">
+  <DocsText text={buttonDocs.longLabel} />
+</h3>
+
+<p>
+  <DocsText text={buttonDocs.wrapping} />
+</p>
+
+<Canvas of={Stories.ButtonLongLabel} sourceState="none" />
+
+<DocsText text={buttonDocs.wrappingCode} />
+
+<h3 id="links">
+  <DocsText text={buttonDocs.links} />
+</h3>
+
+<p>
+  <DocsText text={buttonDocs.navigation} />
+</p>
+
+<Canvas of={Stories.ButtonLinks} sourceState="none" />
+
+<DocsText text={buttonDocs.linkExamples} />
+
+<DocsState state={states.danger} id="danger">
+  <Canvas of={Stories.ButtonDanger} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.disabled} id="disabled">
+  <Canvas of={Stories.ButtonDisabled} sourceState="none" />
+</DocsState>
+
+<h3 id="async-actions">
+  <DocsText text={buttonDocs.asyncActions} />
+</h3>
+
+<p>
+  <DocsText text={buttonDocs.asyncText} />
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">
+        <DocsText text={buttonDocs.mode} />
+      </th>
+      <th scope="col">
+        <DocsText text={buttonDocs.indicator} />
+      </th>
+      <th scope="col">
+        <DocsText text={buttonDocs.activation} />
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">
+        <code>pending</code>
+      </th>
+      <td>
+        <DocsText text={buttonDocs.spinner} />
+      </td>
+      <td>
+        <DocsText text={buttonDocs.blocked} />
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>aria-busy</code>
+      </th>
+      <td>
+        <DocsText text={buttonDocs.busyIndicator} />
+      </td>
+      <td>
+        <DocsText text={buttonDocs.allowed} />
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<DocsState state={states.pending} level={4} id="pending">
+  <Canvas of={Stories.ButtonPending} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.busy} level={4} id="busy">
+  <Canvas of={Stories.ButtonBusy} sourceState="none" />
+</DocsState>
+
+<h2 id="accessibility">
+  <DocsText text={buttonDocs.accessibility} />
+</h2>
+
+<p>
+  <DocsText text={buttonDocs.keyboard} />
+</p>
+
+<Canvas of={Stories.ButtonKeyboard} sourceState="none" />
+
+<DocsText text={buttonDocs.keyboardCode} />
+
+<p>
+  <DocsText text={buttonDocs.accessibleName} />
+</p>
+
+## API
+
+<DocsApi sections={api} />

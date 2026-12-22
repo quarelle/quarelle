@@ -1,0 +1,17 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as Elevation from './elevation.stories'
+import { Standard } from './Standard'
+import source from '../../../../docs/ui-kit/elevation.md?raw'
+
+<Meta
+  title="Quarelle/UI Kit/Standards/Elevation"
+  id="tessera-ui-kit-standards-elevation"
+/>
+
+<Standard source={source} />
+
+## Поверхности над чертежом
+
+Откройте «Масштаб» и наведите указатель на плюс. Проверьте, где заканчивается панель и начинается подсказка. Измените масштаб и проследите, как линии чертежа проходят под панелью и кнопками.
+
+<Canvas of={Elevation.Layers} sourceState="none" />

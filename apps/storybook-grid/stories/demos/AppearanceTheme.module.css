@@ -1,0 +1,77 @@
+/* Local application palette based on HeroUI's default light and dark themes.
+   Keep the preview's root variables and unrelated portal hosts untouched. */
+.hero {
+  --hero-radius: 0.5rem;
+  --hero-field-radius: calc(var(--hero-radius) * 1.5);
+  --hero-accent: #7138b5;
+  --hero-accent-foreground: white;
+  --hero-success: oklch(0.7329 0.1935 150.81);
+  --hero-background: oklch(0.9702 0 0);
+  --hero-foreground: oklch(0.2103 0.0059 285.89);
+  --hero-surface: white;
+  --hero-warning: oklch(0.7819 0.1585 72.33);
+  --hero-danger: oklch(0.6532 0.2328 25.74);
+  --hero-separator: oklch(92% 0.004 286.32);
+}
+.hero[data-theme='dark'] {
+  --hero-accent: #d4abff;
+  --hero-accent-foreground: #251133;
+  --hero-background: oklch(12% 0.005 285.823);
+  --hero-foreground: oklch(0.9911 0 0);
+  --hero-surface: oklch(0.2103 0.0059 285.89);
+  --hero-warning: oklch(0.8203 0.1388 76.34);
+  --hero-danger: oklch(0.594 0.1967 24.63);
+  --hero-separator: oklch(25% 0.006 286.033);
+}
+.hero :global(.data-grid-theme) {
+  --qrl-sys-bg: var(--hero-background);
+  --qrl-sys-surface: color-mix(
+    in srgb,
+    var(--hero-accent) 3%,
+    var(--hero-surface)
+  );
+  --qrl-sys-elevated: color-mix(
+    in srgb,
+    var(--hero-accent) 16%,
+    var(--hero-surface)
+  );
+  --qrl-sys-fg: var(--hero-foreground);
+  --qrl-sys-muted: color-mix(
+    in srgb,
+    var(--hero-accent) 18%,
+    var(--hero-surface)
+  );
+  --qrl-sys-stripe: color-mix(
+    in srgb,
+    var(--hero-accent) 7%,
+    var(--hero-surface)
+  );
+  --qrl-sys-border: color-mix(
+    in srgb,
+    var(--hero-accent) 25%,
+    var(--hero-separator)
+  );
+  --qrl-comp-toolbar-bg: color-mix(
+    in srgb,
+    var(--hero-accent) 12%,
+    var(--hero-surface)
+  );
+  --qrl-comp-status-bar-bg: var(--qrl-sys-stripe);
+  --qrl-comp-button-color: var(--hero-accent);
+  --qrl-sys-accent: var(--hero-accent);
+  --qrl-sys-accent-fg: var(--hero-accent-foreground);
+  --qrl-sys-ring: var(--hero-accent);
+  --qrl-sys-radius: var(--hero-field-radius);
+  --qrl-sys-radius-inner: var(--hero-field-radius);
+  --qrl-sys-radius-outer: var(--hero-field-radius);
+  --qrl-sys-font-family: system-ui, sans-serif;
+  --qrl-sys-danger: var(--hero-danger);
+  --qrl-sys-info: var(--hero-accent);
+  --qrl-sys-success: var(--hero-success);
+  --qrl-sys-success-strong: var(--hero-success);
+  --qrl-sys-warning: var(--hero-warning);
+  --qrl-sys-unsaved: var(--hero-warning);
+  --qrl-sys-changed: var(--hero-accent);
+  --qrl-comp-checkbox-radius: var(--hero-radius);
+  --qrl-comp-skeleton-radius: calc(var(--hero-radius) * 0.75);
+}

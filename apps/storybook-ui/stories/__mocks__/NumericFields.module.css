@@ -1,0 +1,23 @@
+.matrix {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+}
+
+.matrix > [data-variant-grid] {
+  width: fit-content;
+}
+
+@container (width < 760px) {
+  .matrix > [data-variant-grid] {
+    --story-variant-columns: minmax(0, 1fr);
+  }
+}
+
+.formats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  max-width: 100%;
+  gap: 12px;
+}

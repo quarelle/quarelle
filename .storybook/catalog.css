@@ -1,12 +1,12 @@
 /* Холст каталога визуальных состояний (ADR 0093, VR16): полосы прокрутки разные в
    разных ОС — в снимках и проверках каталога их нет. */
-html.tsr-catalog,
-html.tsr-catalog * {
+html.qrl-catalog,
+html.qrl-catalog * {
   scrollbar-width: none;
 }
 
 /* Счётчик консоли истории (ADR 0124, CL12): снимок не зависит от числа событий. */
-html.tsr-catalog [data-console-count] {
+html.qrl-catalog [data-console-count] {
   visibility: hidden;
 }
 
@@ -34,52 +34,54 @@ html[data-app-palette='mint'] {
   --app-font-family: monospace;
 }
 
-:is([data-app-palette='plum'], [data-app-palette='mint']) .data-grid-theme {
-  --tsr-sys-accent: var(--app-accent);
-  --tsr-comp-popup-surface-min-width: var(--app-panel-min-width);
-  --tsr-comp-popup-surface-max-width: var(--app-panel-max-width);
-  --tsr-comp-popup-surface-min-height: var(--app-panel-min-height);
-  --tsr-comp-popup-surface-max-height: min(var(--app-panel-max-height), 85dvh);
-  --tsr-comp-popup-surface-padding: var(--app-panel-padding);
-  --tsr-comp-popup-bg: var(--app-panel-bg);
-  --tsr-comp-popup-color: var(--app-panel-color);
-  --tsr-comp-font-family: var(--app-font-family);
+:is([data-app-palette='plum'], [data-app-palette='mint'])
+  :is(.qrl-theme, .data-grid-theme) {
+  --qrl-sys-accent: var(--app-accent);
+  --qrl-comp-popup-surface-min-width: var(--app-panel-min-width);
+  --qrl-comp-popup-surface-max-width: var(--app-panel-max-width);
+  --qrl-comp-popup-surface-min-height: var(--app-panel-min-height);
+  --qrl-comp-popup-surface-max-height: min(var(--app-panel-max-height), 85dvh);
+  --qrl-comp-popup-surface-padding: var(--app-panel-padding);
+  --qrl-comp-popup-bg: var(--app-panel-bg);
+  --qrl-comp-popup-color: var(--app-panel-color);
+  --qrl-comp-font-family: var(--app-font-family);
 }
 
-html[data-app-palette='mint'] .data-grid-theme {
-  --tsr-comp-popup-padding: var(--app-panel-padding);
+html[data-app-palette='mint'] :is(.qrl-theme, .data-grid-theme) {
+  --qrl-comp-popup-padding: var(--app-panel-padding);
 }
 
 @media (forced-colors: none) {
-  :is([data-app-palette='plum'], [data-app-palette='mint']) .data-grid-theme {
-    --tsr-comp-cell-selected-bg: color-mix(
+  :is([data-app-palette='plum'], [data-app-palette='mint'])
+    :is(.qrl-theme, .data-grid-theme) {
+    --qrl-comp-cell-selected-bg: color-mix(
       in srgb,
-      var(--tsr-comp-accent) 18%,
+      var(--qrl-comp-accent) 18%,
       transparent
     );
-    --tsr-comp-cell-selected-border-color: var(--tsr-comp-accent);
-    --tsr-comp-range-handle-color: var(--tsr-comp-accent);
+    --qrl-comp-cell-selected-border-color: var(--qrl-comp-accent);
+    --qrl-comp-range-handle-color: var(--qrl-comp-accent);
   }
 }
 
-html[data-app-palette='plum'] .data-grid-theme.dark,
+html[data-app-palette='plum'] :is(.qrl-theme, .data-grid-theme).dark,
 html[data-app-palette='plum']
   .dark
-  .data-grid-theme:not(
-    [data-tsr-color-mode='light'],
-    [data-tsr-color-mode='light'] *
+  :is(.qrl-theme, .data-grid-theme):not(
+    [data-qrl-color-mode='light'],
+    [data-qrl-color-mode='light'] *
   ) {
   --app-accent: #e5afe8;
   --app-panel-bg: #342438;
   --app-panel-color: #f3e5f5;
 }
 
-html[data-app-palette='mint'] .data-grid-theme.dark,
+html[data-app-palette='mint'] :is(.qrl-theme, .data-grid-theme).dark,
 html[data-app-palette='mint']
   .dark
-  .data-grid-theme:not(
-    [data-tsr-color-mode='light'],
-    [data-tsr-color-mode='light'] *
+  :is(.qrl-theme, .data-grid-theme):not(
+    [data-qrl-color-mode='light'],
+    [data-qrl-color-mode='light'] *
   ) {
   --app-accent: #8adbc6;
   --app-panel-bg: #193532;

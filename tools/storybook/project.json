@@ -1,0 +1,27 @@
+{
+  "name": "@quarelle/storybook-tests",
+  "projectType": "library",
+  "tags": ["kind:test"],
+  "implicitDependencies": [
+    "@quarelle/workspace",
+    "@quarelle/storybook-grid",
+    "@quarelle/storybook-ui"
+  ],
+  "targets": {
+    "check-tests": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "command": "node tools/testing/check-vitest-projects.mjs"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "parallelism": false,
+      "options": {
+        "command": "vitest run --config tools/storybook/vitest.config.ts --project \"browser*\" --project unit"
+      }
+    }
+  }
+}

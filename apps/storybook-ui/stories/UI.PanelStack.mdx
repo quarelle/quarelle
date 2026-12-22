@@ -1,0 +1,53 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, panelStackDocs, states } from './UI.PanelStack.docs'
+import * as Stories from './UI.PanelStack.stories'
+
+<Meta of={Stories} />
+
+# PanelStack
+
+<h2 id="usage">
+  <DocsText text={panelStackDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={panelStackDocs.usageText} />
+</p>
+
+<Canvas of={Stories.PanelStackPlayground} sourceState="none" />
+
+<p>
+  <DocsText text={panelStackDocs.keyboard} />
+</p>
+
+<DocsText text={panelStackDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={panelStackDocs.variants} />
+</h2>
+
+<p>
+  <DocsText text={panelStackDocs.compare} />
+</p>
+
+<Canvas of={Stories.PanelStackVariants} sourceState="none" />
+
+<DocsText text={panelStackDocs.variantCode} />
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.longLabel} id="panel-stack-long-label">
+  <Canvas of={Stories.PanelStackLongLabel} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.controlled} id="panel-stack-controlled">
+  <Canvas of={Stories.PanelStackControlled} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

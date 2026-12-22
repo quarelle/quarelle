@@ -1,0 +1,24 @@
+.guide[data-guide-live] {
+  --guide-scrollbar-gutter: stable;
+}
+
+.guide:not([data-guide-real-input]):is(
+    [data-guide-preparing],
+    [data-guide-showing],
+    [data-guide-replaying],
+    [data-step-action='running'],
+    :has([data-guide-playing], [data-guide-moving])
+  )
+  :global(.data-grid__container) {
+  /* Нативная полоса обходит обработчики событий. Скрипт шага всё ещё может прокручивать грид. */
+  overflow: hidden;
+  scrollbar-gutter: var(--guide-scrollbar-gutter, auto);
+}
+
+/* SN67. Заголовок и номер шага делят одну строку внутри подписи Button. */
+.toggle > span:has(> strong) {
+  display: flex;
+  min-width: 0;
+  gap: var(--qrl-comp-button-gap);
+  white-space: nowrap;
+}

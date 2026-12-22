@@ -1,0 +1,53 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, alertDocs, states } from './UI.Alert.docs'
+import * as Stories from './UI.Alert.stories'
+
+<Meta of={Stories} />
+
+# Alert
+
+<h2 id="usage">
+  <DocsText text={alertDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={alertDocs.usageText} />
+</p>
+
+<Canvas of={Stories.AlertPlayground} sourceState="none" />
+
+<DocsText text={alertDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={alertDocs.variants} />
+</h2>
+
+<p>
+  <DocsText text={alertDocs.compare} />
+</p>
+
+<Canvas of={Stories.AlertVariants} sourceState="none" />
+
+<DocsText text={alertDocs.variantCode} />
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.layout} id="alert-layout">
+  <Canvas of={Stories.AlertLayout} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.confirmation} id="alert-confirmation">
+  <Canvas of={Stories.AlertConfirmation} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.timer} id="alert-timer">
+  <Canvas of={Stories.AlertHidesByItself} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

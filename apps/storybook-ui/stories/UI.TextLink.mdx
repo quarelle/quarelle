@@ -1,0 +1,65 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, textLinkDocs, states } from './UI.TextLink.docs'
+import * as Stories from './UI.TextLink.stories'
+
+<Meta of={Stories} />
+
+# TextLink
+
+<h2 id="usage">
+  <DocsText text={textLinkDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={textLinkDocs.usageText} />
+</p>
+
+<Canvas of={Stories.TextLinkPlayground} sourceState="none" />
+
+<DocsText text={textLinkDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={textLinkDocs.variants} />
+</h2>
+
+<p>
+  <DocsText text={textLinkDocs.compare} />
+</p>
+
+<Canvas of={Stories.TextLinkVariants} sourceState="none" />
+
+<DocsText text={textLinkDocs.variantCode} />
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.overflow} id="text-link-overflow">
+  <Canvas of={Stories.TextLinkOverflow} sourceState="none" />
+</DocsState>
+
+<h3 id="footer">
+  <DocsText text={textLinkDocs.muted} />
+</h3>
+
+<p>
+  <DocsText text={textLinkDocs.footer} />
+</p>
+
+<Canvas of={Stories.TextLinkMuted} sourceState="none" />
+
+<DocsText text={textLinkDocs.footerExample} />
+
+<h2 id="accessibility">
+  <DocsText text={docsSections.accessibility} />
+</h2>
+
+<DocsState state={states.focus} id="focus">
+  <Canvas of={Stories.TextLinkKeyboardFocus} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

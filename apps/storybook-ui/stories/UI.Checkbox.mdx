@@ -1,0 +1,83 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { ChoiceModes, DocsState, DocsText, docsSections } from './DocsText'
+import { api, checkboxDocs, states } from './UI.Checkbox.docs'
+import * as Stories from './UI.Checkbox.stories'
+
+<Meta of={Stories} />
+
+# Checkbox
+
+<h2 id="usage">
+  <DocsText text={checkboxDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={checkboxDocs.usageText} />
+</p>
+
+<Canvas of={Stories.CheckboxPlayground} sourceState="none" />
+
+<DocsText text={checkboxDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={checkboxDocs.variants} />
+</h2>
+
+<p>
+  <DocsText text={checkboxDocs.compare} />
+</p>
+
+<Canvas of={Stories.CheckboxVariants} sourceState="none" />
+
+<DocsText text={checkboxDocs.variantCode} />
+
+<h2 id="composition">
+  <DocsText text={docsSections.composition} />
+</h2>
+
+<DocsState state={states.label} id="label">
+  <Canvas of={Stories.CheckboxLabel} sourceState="none" />
+</DocsState>
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.indeterminate} id="indeterminate">
+  <Canvas of={Stories.CheckboxStates} sourceState="none" />
+</DocsState>
+
+<h2 id="states">
+  <DocsText text={docsSections.states} />
+</h2>
+
+<ChoiceModes control="Checkbox" />
+
+<DocsState state={states.readOnly} id="read-only">
+  <Canvas of={Stories.CheckboxReadOnly} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.disabled} id="disabled">
+  <Canvas of={Stories.CheckboxDisabled} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.invalid} id="invalid">
+  <Canvas of={Stories.CheckboxInvalid} sourceState="none" />
+</DocsState>
+
+<h2 id="accessibility">
+  <DocsText text={docsSections.accessibility} />
+</h2>
+
+<p>
+  <DocsText text={checkboxDocs.accessibilityText} />
+</p>
+
+<DocsState state={states.tooltip} id="tooltip">
+  <Canvas of={Stories.CheckboxTooltip} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

@@ -1,0 +1,21 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as Interaction from './interaction.stories'
+import { Standard } from './Standard'
+import source from '../../../../docs/ui-kit/interaction.md?raw'
+
+<Meta
+  title="Quarelle/UI Kit/Standards/Interaction"
+  id="tessera-ui-kit-standards-interaction"
+/>
+
+<Standard source={source} />
+
+## Фокус во вложенной области
+
+Откройте разделы отчёта клавишей Enter. Сравните три пути из пустой строки поиска.
+
+- Нажмите Tab, чтобы перейти к кнопке «Готово», и Shift+Tab, чтобы вернуться в поиск.
+- Нажмите Escape дважды. Сначала закроется список, затем панель. Фокус вернётся на кнопку разделов.
+- Нажмите Backspace, чтобы перейти к последнему тегу. Удалите теги по одному и проследите, куда переходит фокус.
+
+<Canvas of={Interaction.FocusOrder} sourceState="none" />

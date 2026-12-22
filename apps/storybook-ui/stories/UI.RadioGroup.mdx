@@ -1,0 +1,87 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { ChoiceModes, DocsState, DocsText, docsSections } from './DocsText'
+import { api, radioDocs, states } from './UI.RadioGroup.docs'
+import * as Stories from './UI.RadioGroup.stories'
+
+<Meta of={Stories} />
+
+# RadioGroup
+
+<h2 id="usage">
+  <DocsText text={radioDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={radioDocs.usageText} />
+</p>
+
+<Canvas of={Stories.RadioPlayground} sourceState="none" />
+
+<DocsText text={radioDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={radioDocs.variants} />
+</h2>
+
+<p>
+  <DocsText text={radioDocs.compare} />
+</p>
+
+<Canvas of={Stories.RadioVariants} sourceState="none" />
+
+<DocsText text={radioDocs.variantCode} />
+
+<h2 id="composition">
+  <DocsText text={docsSections.composition} />
+</h2>
+
+<DocsState state={states.label} id="label">
+  <Canvas of={Stories.RadioLabel} sourceState="none" />
+</DocsState>
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.controlled} id="controlled">
+  <Canvas of={Stories.RadioControlled} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.form} id="form">
+  <Canvas of={Stories.RadioForm} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.typed} id="typed-values">
+  <Canvas of={Stories.RadioTypedValues} sourceState="none" />
+</DocsState>
+
+<h2 id="states">
+  <DocsText text={docsSections.states} />
+</h2>
+
+<ChoiceModes control="Radio" />
+
+<DocsState state={states.disabledGroup} id="disabled-group">
+  <Canvas of={Stories.RadioDisabledGroup} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.readOnly} id="read-only">
+  <Canvas of={Stories.RadioReadOnly} sourceState="none" />
+</DocsState>
+
+<h2 id="accessibility">
+  <DocsText text={docsSections.accessibility} />
+</h2>
+
+<p>
+  <DocsText text={radioDocs.accessibilityText} />
+</p>
+
+<DocsState state={states.disabled} id="disabled">
+  <Canvas of={Stories.RadioDisabled} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

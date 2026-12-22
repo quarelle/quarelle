@@ -1,0 +1,45 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsText, DocsState, docsSections } from './DocsText'
+import { api, navigationItemDocs, states } from './UI.NavigationItem.docs'
+import * as Stories from './UI.NavigationItem.stories'
+
+<Meta of={Stories} />
+
+# NavigationItem
+
+<h2 id="usage">
+  <DocsText text={navigationItemDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={navigationItemDocs.usageText} />
+</p>
+
+<Canvas of={Stories.NavigationItemPlayground} sourceState="none" />
+
+<DocsText text={navigationItemDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={navigationItemDocs.variants} />
+</h2>
+
+<p>
+  <DocsText text={navigationItemDocs.compare} />
+</p>
+
+<Canvas of={Stories.NavigationItemVariants} sourceState="none" />
+
+<DocsText text={navigationItemDocs.variantCode} />
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.longLabel} id="long-label">
+  <Canvas of={Stories.NavigationItemLongLabel} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

@@ -1,0 +1,109 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, copy, states } from './UI.DecimalField.docs'
+import * as Stories from './UI.DecimalField.stories'
+
+<Meta of={Stories} />
+
+# DecimalField
+
+<h2 id="usage">
+  <DocsText text={copy.usage} />
+</h2>
+
+<p>
+  <DocsText text={copy.usageText} />
+</p>
+
+<Canvas of={Stories.DecimalFieldPlayground} sourceState="none" />
+
+<DocsText text={copy.example} />
+
+<h2 id="composition">
+  <DocsText text={docsSections.composition} />
+</h2>
+
+<DocsState state={states.composition} id="units">
+  <Canvas of={Stories.DecimalFieldComposition} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.customUnit} id="customUnit">
+  <Canvas of={Stories.DecimalFieldCustomUnit} sourceState="none" />
+</DocsState>
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.events} id="events">
+  <Canvas of={Stories.DecimalFieldEvents} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.form} id="form">
+  <Canvas of={Stories.DecimalFieldForm} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.formatting} id="formatting">
+  <Canvas of={Stories.DecimalFieldFormatting} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.currency} id="currency">
+  <Canvas of={Stories.DecimalFieldCurrency} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.currencyPrecision} id="currencyPrecision">
+  <Canvas of={Stories.DecimalFieldCurrencyPrecision} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.currencyPaste} id="currencyPaste">
+  <Canvas of={Stories.DecimalFieldCurrencyPaste} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.percent} id="percent">
+  <Canvas of={Stories.DecimalFieldPercent} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.percentPrecision} id="percentPrecision">
+  <Canvas of={Stories.DecimalFieldPercentPrecision} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.limits} id="limits">
+  <Canvas of={Stories.DecimalFieldLimits} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.precision} id="precision">
+  <Canvas of={Stories.DecimalFieldPrecision} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.exactStep} id="exactStep">
+  <Canvas of={Stories.DecimalFieldExactStep} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.overflow} id="overflow">
+  <Canvas of={Stories.DecimalFieldOverflow} sourceState="none" />
+</DocsState>
+
+<h2 id="states">
+  <DocsText text={docsSections.states} />
+</h2>
+
+<DocsState state={states.required} id="required">
+  <Canvas of={Stories.DecimalFieldRequired} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.invalid} id="invalid">
+  <Canvas of={Stories.DecimalFieldInvalid} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.readOnly} id="readOnly">
+  <Canvas of={Stories.DecimalFieldReadOnly} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.disabled} id="disabled">
+  <Canvas of={Stories.DecimalFieldDisabled} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

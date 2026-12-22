@@ -1,0 +1,69 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsText } from './DocsText'
+import { api, copy } from './UI.SearchField.docs'
+import * as Stories from './UI.SearchField.stories'
+
+<Meta of={Stories} />
+
+# SearchField
+
+<h2 id="usage">
+  <DocsText text={copy.usage} />
+</h2>
+
+<p>
+  <DocsText text={copy.usageText} />
+</p>
+
+<Canvas of={Stories.SearchFieldPlayground} sourceState="none" />
+
+<DocsText text={copy.example} />
+
+<h2 id="behavior">
+  <DocsText text={copy.behavior} />
+</h2>
+
+<p>
+  <DocsText text={copy.live} />
+</p>
+
+<Canvas of={Stories.SearchFieldLive} sourceState="none" />
+
+<p>
+  <DocsText text={copy.submit} />
+</p>
+
+<Canvas of={Stories.SearchFieldSubmit} sourceState="none" />
+
+<p>
+  <DocsText text={copy.form} />
+</p>
+
+<Canvas of={Stories.SearchFieldForm} sourceState="none" />
+
+<h2 id="states">
+  <DocsText text={copy.states} />
+</h2>
+
+<p>
+  <DocsText text={copy.empty} />
+</p>
+
+<Canvas of={Stories.SearchFieldEmpty} sourceState="none" />
+
+<p>
+  <DocsText text={copy.plain} />
+</p>
+
+<Canvas of={Stories.SearchFieldPlain} sourceState="none" />
+
+<p>
+  <DocsText text={copy.overflow} />
+</p>
+
+<Canvas of={Stories.SearchFieldOverflow} sourceState="none" />
+
+## API
+
+<DocsApi sections={api} />

@@ -1,0 +1,66 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, bubbleDocs, states } from './UI.Bubble.docs'
+import * as Stories from './UI.Bubble.stories'
+
+<Meta of={Stories} />
+
+# Bubble
+
+<h2 id="usage">
+  <DocsText text={bubbleDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={bubbleDocs.usageText} />
+</p>
+
+<Canvas of={Stories.BubblePlayground} sourceState="none" />
+
+<DocsText text={bubbleDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={bubbleDocs.variants} />
+</h2>
+
+- **accent**. <DocsText text={bubbleDocs.accent} />
+- **active**. <DocsText text={bubbleDocs.active} />
+- **draft**. <DocsText text={bubbleDocs.draft} />
+- **error**. <DocsText text={bubbleDocs.error} />
+
+<Canvas of={Stories.BubbleTones} sourceState="none" />
+
+<DocsText text={bubbleDocs.variantCode} />
+
+<h2 id="composition">
+  <DocsText text={docsSections.composition} />
+</h2>
+
+<DocsState state={states.dot} id="dot">
+  <Canvas of={Stories.BubbleDot} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.count} id="count">
+  <Canvas of={Stories.BubbleCount} sourceState="none" />
+</DocsState>
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.limit} id="limit">
+  <Canvas of={Stories.BubbleLimit} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.compact} id="compact">
+  <Canvas of={Stories.BubbleCompact} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.overflow} id="bubble-overflow">
+  <Canvas of={Stories.BubbleOverflow} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

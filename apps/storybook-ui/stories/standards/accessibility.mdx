@@ -1,0 +1,20 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as Accessibility from './accessibility.stories'
+import { Standard } from './Standard'
+import source from '../../../../docs/ui-kit/accessibility.md?raw'
+
+<Meta
+  title="Quarelle/UI Kit/Standards/Accessibility"
+  id="tessera-ui-kit-standards-accessibility"
+/>
+
+<Standard source={source} />
+
+## Проверка со скринридером
+
+1. Перейдите в поле названия. Проверьте, прозвучали ли подпись, обязательность и пояснение.
+2. Оставьте поле пустым и нажмите Tab. Проверьте сообщение об ошибке. Вернитесь с Shift+Tab и введите название.
+3. Перейдите к флажку, нажмите пробел и проверьте, изменилось ли объявленное состояние.
+4. Нажмите Enter на кнопке. Дождитесь результата. Проверьте, что фокус остался на кнопке, а сообщение о готовности прозвучало один раз.
+
+<Canvas of={Accessibility.ScreenReader} sourceState="none" />

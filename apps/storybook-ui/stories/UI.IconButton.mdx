@@ -1,0 +1,101 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, iconButtonDocs, states } from './UI.IconButton.docs'
+import * as Stories from './UI.IconButton.stories'
+
+<Meta of={Stories} />
+
+# IconButton
+
+<h2 id="usage">
+  <DocsText text={iconButtonDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={iconButtonDocs.usageText} />
+</p>
+
+<Canvas of={Stories.IconButtonPlayground} sourceState="none" />
+
+<DocsText text={iconButtonDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={iconButtonDocs.variants} />
+</h2>
+
+- **Ghost**. <DocsText text={iconButtonDocs.ghost} />
+- **Outline**. <DocsText text={iconButtonDocs.outline} />
+- **Overlay**. <DocsText text={iconButtonDocs.overlay} />
+
+<p>
+  <DocsText text={iconButtonDocs.shape} />
+</p>
+
+<Canvas of={Stories.IconButtonVariants} sourceState="none" />
+
+<DocsText text={iconButtonDocs.variantCode} />
+
+<h2 id="composition">
+  <DocsText text={docsSections.composition} />
+</h2>
+
+<DocsState state={states.active} id="active">
+  <Canvas of={Stories.IconButtonActive} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.draft} id="draft">
+  <Canvas of={Stories.IconButtonDraft} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.activeIcon} id="active-icon">
+  <Canvas of={Stories.IconButtonActiveIcon} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.count} id="count">
+  <Canvas of={Stories.IconButtonActiveCount} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.errorCount} id="error-count">
+  <Canvas of={Stories.IconButtonErrorCount} sourceState="none" />
+</DocsState>
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.danger} id="danger">
+  <Canvas of={Stories.IconButtonDanger} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.disabled} id="disabled">
+  <Canvas of={Stories.IconButtonDisabled} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.pending} id="pending">
+  <Canvas of={Stories.IconButtonPending} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.busy} id="busy">
+  <Canvas of={Stories.IconButtonBusy} sourceState="none" />
+</DocsState>
+
+<h2 id="accessibility">
+  <DocsText text={docsSections.accessibility} />
+</h2>
+
+<p>
+  <DocsText text={iconButtonDocs.accessibilityText} />
+</p>
+
+<DocsState state={states.keyboard} id="keyboard">
+  <Canvas of={Stories.IconButtonKeyboard} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.longLabel} id="icon-button-long-label">
+  <Canvas of={Stories.IconButtonLongLabel} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

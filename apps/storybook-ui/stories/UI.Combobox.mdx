@@ -1,0 +1,101 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, comboboxDocs, states } from './UI.Combobox.docs'
+import * as Stories from './UI.Combobox.stories'
+
+<Meta of={Stories} />
+
+# Combobox
+
+<h2 id="usage">
+  <DocsText text={comboboxDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={comboboxDocs.usageText} />
+</p>
+
+<Canvas of={Stories.ComboboxPlayground} sourceState="none" />
+
+<DocsText text={comboboxDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={comboboxDocs.variants} />
+</h2>
+
+<p>
+  <DocsText text={comboboxDocs.compare} />
+</p>
+
+<Canvas of={Stories.ComboboxVariants} sourceState="none" />
+
+<DocsText text={comboboxDocs.variantCode} />
+
+<h2 id="composition">
+  <DocsText text={docsSections.composition} />
+</h2>
+
+<DocsState state={states.longLabel} id="long-label">
+  <Canvas of={Stories.ComboboxLongLabel} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.details} id="combobox-details">
+  <Canvas of={Stories.ComboboxDetails} sourceState="none" />
+</DocsState>
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.single} id="combobox-single">
+  <Canvas of={Stories.ComboboxSingle} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.multiple} id="combobox-multiple">
+  <Canvas of={Stories.ComboboxMultiple} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.fixed} id="combobox-fixed">
+  <Canvas of={Stories.ComboboxFixed} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.limits} id="combobox-limits">
+  <Canvas of={Stories.ComboboxLimits} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.longValues} id="combobox-long-values">
+  <Canvas of={Stories.ComboboxLongValues} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.overflow} id="combobox-overflow">
+  <Canvas of={Stories.ComboboxOverflow} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.largeList} id="combobox-largelist">
+  <Canvas of={Stories.ComboboxLargeList} sourceState="none" />
+</DocsState>
+
+<h2 id="states">
+  <DocsText text={docsSections.states} />
+</h2>
+
+<DocsState state={states.request} id="combobox-request">
+  <Canvas of={Stories.ComboboxRequest} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.serverSearch} id="combobox-serversearch">
+  <Canvas of={Stories.ComboboxServerSearch} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.loadMore} id="combobox-loadmore">
+  <Canvas of={Stories.ComboboxLoadMore} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.pending} id="combobox-pending">
+  <Canvas of={Stories.ComboboxPending} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

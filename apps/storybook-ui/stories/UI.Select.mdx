@@ -1,0 +1,101 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, selectDocs, states } from './UI.Select.docs'
+import * as Stories from './UI.Select.stories'
+
+<Meta of={Stories} />
+
+# Select
+
+<h2 id="usage">
+  <DocsText text={selectDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={selectDocs.usageText} />
+</p>
+
+<Canvas of={Stories.SelectPlayground} sourceState="none" />
+
+<DocsText text={selectDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={selectDocs.variants} />
+</h2>
+
+<p>
+  <DocsText text={selectDocs.compare} />
+</p>
+
+<Canvas of={Stories.SelectVariants} sourceState="none" />
+
+<DocsText text={selectDocs.variantCode} />
+
+<h2 id="composition">
+  <DocsText text={docsSections.composition} />
+</h2>
+
+<DocsState state={states.longLabel} id="long-label">
+  <Canvas of={Stories.SelectLongLabel} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.details} id="select-details">
+  <Canvas of={Stories.SelectDetails} sourceState="none" />
+</DocsState>
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.search} id="select-search">
+  <Canvas of={Stories.SelectSearch} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.limits} id="select-limits">
+  <Canvas of={Stories.SelectLimits} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.longValues} id="select-long-values">
+  <Canvas of={Stories.SelectLongValues} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.overflow} id="select-overflow">
+  <Canvas of={Stories.SelectOverflow} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.largeList} id="select-largeList">
+  <Canvas of={Stories.SelectLargeList} sourceState="none" />
+</DocsState>
+
+<h2 id="states">
+  <DocsText text={docsSections.states} />
+</h2>
+
+<DocsState state={states.request} id="select-request">
+  <Canvas of={Stories.SelectRequest} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.serverSearch} id="select-serversearch">
+  <Canvas of={Stories.SelectServerSearch} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.loadMore} id="select-loadmore">
+  <Canvas of={Stories.SelectLoadMore} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.pending} id="select-pending">
+  <Canvas of={Stories.SelectPending} sourceState="none" />
+</DocsState>
+
+<h2 id="accessibility">
+  <DocsText text={docsSections.accessibility} />
+</h2>
+
+<DocsState state={states.keyboard} id="select-keyboard">
+  <Canvas of={Stories.SelectKeyboard} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

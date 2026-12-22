@@ -1,0 +1,81 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, copy, states } from './UI.DateField.docs'
+import * as Stories from './UI.DateField.stories'
+
+<Meta of={Stories} />
+
+# DateField
+
+<h2 id="usage">
+  <DocsText text={copy.usage} />
+</h2>
+
+<p>
+  <DocsText text={copy.usageText} />
+</p>
+
+<Canvas of={Stories.DateFieldPlayground} sourceState="none" />
+
+<DocsText text={copy.example} />
+
+<h2 id="variants">
+  <DocsText text={copy.variants} />
+</h2>
+
+<p>
+  <DocsText text={copy.compare} />
+</p>
+
+<Canvas of={Stories.DateFieldVariants} sourceState="none" />
+
+<DocsText text={copy.variantCode} />
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.events} id="events">
+  <Canvas of={Stories.DateFieldEvents} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.overflow} id="overflow">
+  <Canvas of={Stories.DateFieldOverflow} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.dateTooltips} id="dateTooltips">
+  <Canvas of={Stories.DateFieldDateTooltips} sourceState="none" />
+</DocsState>
+
+<h2 id="states">
+  <DocsText text={docsSections.states} />
+</h2>
+
+<DocsState state={states.empty} id="empty">
+  <Canvas of={Stories.DateFieldEmpty} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.invalid} id="invalid">
+  <Canvas of={Stories.DateFieldInvalid} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.loading} id="loading">
+  <Canvas of={Stories.DateFieldLoading} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.pending} id="pending">
+  <Canvas of={Stories.DateFieldPending} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.readOnly} id="readOnly">
+  <Canvas of={Stories.DateFieldReadOnly} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.disabled} id="disabled">
+  <Canvas of={Stories.DateFieldDisabled} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

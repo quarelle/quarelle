@@ -1,0 +1,77 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, copy, states } from './UI.TimeField.docs'
+import * as Stories from './UI.TimeField.stories'
+
+<Meta of={Stories} />
+
+# TimeField
+
+<h2 id="usage">
+  <DocsText text={copy.usage} />
+</h2>
+
+<p>
+  <DocsText text={copy.usageText} />
+</p>
+
+<Canvas of={Stories.TimeFieldPlayground} sourceState="none" />
+
+<DocsText text={copy.example} />
+
+<h2 id="variants">
+  <DocsText text={copy.variants} />
+</h2>
+
+<p>
+  <DocsText text={copy.compare} />
+</p>
+
+<Canvas of={Stories.TimeFieldVariants} sourceState="none" />
+
+<DocsText text={copy.variantCode} />
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.clock} id="clock">
+  <Canvas of={Stories.TimeField24} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.step} id="step">
+  <Canvas of={Stories.TimeFieldStep} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.events} id="events">
+  <Canvas of={Stories.TimeFieldEvents} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.overflow} id="overflow">
+  <Canvas of={Stories.TimeFieldOverflow} sourceState="none" />
+</DocsState>
+
+<h2 id="states">
+  <DocsText text={docsSections.states} />
+</h2>
+
+<DocsState state={states.empty} id="empty">
+  <Canvas of={Stories.TimeFieldEmpty} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.invalid} id="invalid">
+  <Canvas of={Stories.TimeFieldInvalid} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.readOnly} id="readOnly">
+  <Canvas of={Stories.TimeFieldReadOnly} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.disabled} id="disabled">
+  <Canvas of={Stories.TimeFieldDisabled} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

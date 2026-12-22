@@ -1,0 +1,46 @@
+.page {
+  composes: caption from '../../../../libs/ui/styles/src/typography.module.css';
+  width: 100%;
+  min-width: 0;
+  color: var(--qrl-comp-fg);
+}
+.controls,
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  align-items: flex-start;
+}
+.controls {
+  position: sticky;
+  top: 0;
+  background: var(--qrl-sys-surface);
+  padding-block: 12px;
+  z-index: 2;
+  border-bottom: 1px solid var(--qrl-sys-border);
+}
+.controls label:has(input[type='range']) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  width: min(240px, 100%);
+}
+.controls output {
+  font-variant-numeric: tabular-nums;
+}
+.controls input[type='range'] {
+  grid-column: 1/-1;
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.section {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.row > * {
+  width: min(100%, var(--sample-width));
+  min-width: 0;
+}

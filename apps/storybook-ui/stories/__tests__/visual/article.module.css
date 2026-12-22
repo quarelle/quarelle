@@ -1,0 +1,6 @@
+.prose {
+  composes: prose from '../../../../../libs/ui/text-link/src/TextLink.module.css';
+}
+.muted {
+  composes: muted from '../../../../../libs/ui/text-link/src/TextLink.module.css';
+}

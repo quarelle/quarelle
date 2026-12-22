@@ -1,0 +1,63 @@
+{
+  "name": "@quarelle/storybook-grid",
+  "projectType": "application",
+  "tags": ["kind:app"],
+  "implicitDependencies": ["@quarelle/workspace"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "storybook build -c apps/storybook-grid/.storybook -o apps/storybook-grid/dist"
+      },
+      "dependsOn": [],
+      "cache": true,
+      "inputs": [
+        "storybook",
+        "{workspaceRoot}/libs/plugins/**/src/**/*",
+        "{workspaceRoot}/packages/plugins/src/**/*"
+      ],
+      "outputs": ["{projectRoot}/dist"]
+    },
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "storybook dev -c apps/storybook-grid/.storybook -p 6006 --ci --exact-port"
+      },
+      "continuous": true,
+      "cache": false
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "parallelism": false,
+      "options": {
+        "command": "vitest run --config apps/storybook-grid/vitest.config.ts --project \"browser*\" --project unit"
+      }
+    },
+    "build-chromatic": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "storybook build -c apps/storybook-grid/.storybook -o apps/storybook-grid/storybook-static --stats-json",
+        "env": {
+          "STORYBOOK_TARGET": "chromatic"
+        }
+      },
+      "dependsOn": [],
+      "cache": true,
+      "inputs": [
+        "storybook",
+        "{workspaceRoot}/libs/plugins/**/src/**/*",
+        "{workspaceRoot}/packages/plugins/src/**/*"
+      ],
+      "outputs": ["{projectRoot}/storybook-static"]
+    },
+    "test-stories": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "parallelism": false,
+      "options": {
+        "command": "vitest run --config apps/storybook-grid/vitest.config.ts --project \"storybook*\""
+      }
+    }
+  }
+}

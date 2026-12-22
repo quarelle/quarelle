@@ -1,0 +1,77 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, triggerDocs, states } from './UI.SelectTrigger.docs'
+import * as Stories from './UI.SelectTrigger.stories'
+
+<Meta of={Stories} />
+
+# SelectTrigger
+
+<h2 id="usage">
+  <DocsText text={triggerDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={triggerDocs.usageText} />
+</p>
+
+<Canvas of={Stories.SelectTriggerPlayground} sourceState="none" />
+
+<DocsText text={triggerDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={triggerDocs.variants} />
+</h2>
+
+<p>
+  <DocsText text={triggerDocs.compare} />
+</p>
+
+<Canvas of={Stories.SelectTriggerVariants} sourceState="none" />
+
+<DocsText text={triggerDocs.variantCode} />
+
+<h2 id="composition">
+  <DocsText text={docsSections.composition} />
+</h2>
+
+<DocsState state={states.start} id="select-trigger-start">
+  <Canvas of={Stories.SelectTriggerGhost} sourceState="none" />
+</DocsState>
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.overflow} id="select-trigger-overflow">
+  <Canvas of={Stories.SelectTriggerNarrow} sourceState="none" />
+</DocsState>
+
+<h2 id="states">
+  <DocsText text={docsSections.states} />
+</h2>
+
+<DocsState state={states.pending} id="select-trigger-pending">
+  <Canvas of={Stories.SelectTriggerWaiting} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.busy} id="select-trigger-busy">
+  <Canvas of={Stories.SelectTriggerBusy} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.disabled} id="select-trigger-disabled">
+  <Canvas of={Stories.SelectTriggerDisabled} sourceState="none" />
+</DocsState>
+
+<h2 id="accessibility">
+  <DocsText text={docsSections.accessibility} />
+</h2>
+
+<DocsState state={states.keyboard} id="select-trigger-keyboard">
+  <Canvas of={Stories.SelectTriggerKeyboard} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

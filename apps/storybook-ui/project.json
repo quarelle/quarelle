@@ -1,0 +1,63 @@
+{
+  "name": "@quarelle/storybook-ui",
+  "projectType": "application",
+  "tags": ["kind:app"],
+  "implicitDependencies": ["@quarelle/workspace", "ui-styles", "ui-text-link"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "storybook build -c apps/storybook-ui/.storybook -o apps/storybook-ui/dist"
+      },
+      "dependsOn": [],
+      "cache": true,
+      "inputs": [
+        "storybook",
+        "{workspaceRoot}/libs/plugins/features/column-filtering/src/labels.ts",
+        "{workspaceRoot}/docs/ui-kit/**/*"
+      ],
+      "outputs": ["{projectRoot}/dist"]
+    },
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "storybook dev -c apps/storybook-ui/.storybook -p 6007 --ci --exact-port"
+      },
+      "continuous": true,
+      "cache": false
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "parallelism": false,
+      "options": {
+        "command": "vitest run --config apps/storybook-ui/vitest.config.ts --project \"browser*\""
+      }
+    },
+    "build-chromatic": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "storybook build -c apps/storybook-ui/.storybook -o apps/storybook-ui/storybook-static --stats-json",
+        "env": {
+          "STORYBOOK_TARGET": "chromatic"
+        }
+      },
+      "dependsOn": [],
+      "cache": true,
+      "inputs": [
+        "storybook",
+        "{workspaceRoot}/libs/plugins/features/column-filtering/src/labels.ts",
+        "{workspaceRoot}/docs/ui-kit/**/*"
+      ],
+      "outputs": ["{projectRoot}/storybook-static"]
+    },
+    "test-stories": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "parallelism": false,
+      "options": {
+        "command": "vitest run --config apps/storybook-ui/vitest.config.ts --project \"storybook*\""
+      }
+    }
+  }
+}

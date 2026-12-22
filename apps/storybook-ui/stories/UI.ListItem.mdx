@@ -1,0 +1,49 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, listItemDocs, states } from './UI.ListItem.docs'
+import * as Stories from './UI.ListItem.stories'
+
+<Meta of={Stories} />
+
+# ListItem
+
+<h2 id="usage">
+  <DocsText text={listItemDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={listItemDocs.usageText} />
+</p>
+
+<Canvas of={Stories.ListItemPlayground} sourceState="none" />
+
+<DocsText text={listItemDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={listItemDocs.variants} />
+</h2>
+
+<p>
+  <DocsText text={listItemDocs.compare} />
+</p>
+
+<Canvas of={Stories.ListItemVariants} sourceState="none" />
+
+<DocsText text={listItemDocs.variantCode} />
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.longLabel} id="long-label">
+  <Canvas of={Stories.ListItemLongLabel} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.actions} id="list-item-actions">
+  <Canvas of={Stories.ListItemActions} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

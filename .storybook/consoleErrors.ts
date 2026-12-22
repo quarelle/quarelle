@@ -11,15 +11,15 @@ export interface ConsoleErrors {
 }
 
 // Список — на `globalThis`: `preview` и настройка Vitest могут получить разные копии модуля.
-const holder = globalThis as { __tesseraConsoleErrors?: readonly RegExp[] }
+const holder = globalThis as { __quarelleConsoleErrors?: readonly RegExp[] }
 
 /** Ожидаемые сообщения истории, которая идёт сейчас; без параметра — никаких. */
 export const expectConsoleErrors = (errors: ConsoleErrors | undefined) => {
-  holder.__tesseraConsoleErrors = errors?.expected ?? []
+  holder.__quarelleConsoleErrors = errors?.expected ?? []
 }
 
 export const isExpectedConsoleError = (message: string) =>
-  (holder.__tesseraConsoleErrors ?? []).some(pattern => pattern.test(message))
+  (holder.__quarelleConsoleErrors ?? []).some(pattern => pattern.test(message))
 
 /** Действие без записи справочника роняет тест, а не теряется в выводе (ADR 0182, AN24). */
 export const watchUnknownActions = () => {

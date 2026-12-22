@@ -1,0 +1,61 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, linksDocs, states } from './UI.SegmentedLinks.docs'
+import * as Stories from './UI.SegmentedLinks.stories'
+
+<Meta of={Stories} />
+
+# SegmentedLinks
+
+<h2 id="usage">
+  <DocsText text={linksDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={linksDocs.usageText} />
+</p>
+
+<Canvas of={Stories.SegmentedLinksPlayground} sourceState="none" />
+
+<DocsText text={linksDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={linksDocs.variants} />
+</h2>
+
+<p>
+  <DocsText text={linksDocs.compare} />
+</p>
+
+<Canvas of={Stories.SegmentedLinksVariants} sourceState="none" />
+
+<DocsText text={linksDocs.variantCode} />
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.longLabel} id="long-label">
+  <Canvas of={Stories.SegmentedLinksLongLabel} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.section} id="section">
+  <Canvas of={Stories.SegmentedLinksSection} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.unmatched} id="unmatched">
+  <Canvas of={Stories.SegmentedLinksUnmatched} sourceState="none" />
+</DocsState>
+
+<h2 id="accessibility">
+  <DocsText text={docsSections.accessibility} />
+</h2>
+
+<DocsState state={states.keyboard} id="keyboard">
+  <Canvas of={Stories.SegmentedLinksNavigation} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

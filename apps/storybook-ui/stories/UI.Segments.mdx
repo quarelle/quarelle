@@ -1,0 +1,61 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, segmentsDocs, states } from './UI.Segments.docs'
+import * as Stories from './UI.Segments.stories'
+
+<Meta of={Stories} />
+
+# Segments
+
+<h2 id="usage">
+  <DocsText text={segmentsDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={segmentsDocs.usageText} />
+</p>
+
+<Canvas of={Stories.SegmentsPlayground} sourceState="none" />
+
+<DocsText text={segmentsDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={segmentsDocs.variants} />
+</h2>
+
+<p>
+  <DocsText text={segmentsDocs.compare} />
+</p>
+
+<Canvas of={Stories.SegmentsVariants} sourceState="none" />
+
+<DocsText text={segmentsDocs.variantCode} />
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.disabled} id="disabled">
+  <Canvas of={Stories.SegmentsDisabled} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.longLabel} id="long-label">
+  <Canvas of={Stories.SegmentsLongLabel} sourceState="none" />
+</DocsState>
+
+<h2 id="accessibility">
+  <DocsText text={docsSections.accessibility} />
+</h2>
+
+<p>
+  <DocsText text={segmentsDocs.accessibilityText} />
+</p>
+
+<DocsState state={states.disabledOption} id="disabled-option">
+  <Canvas of={Stories.SegmentsThree} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

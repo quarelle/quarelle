@@ -1,0 +1,61 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, tagDocs, states } from './UI.Tag.docs'
+import * as Stories from './UI.Tag.stories'
+
+<Meta of={Stories} />
+
+# Tag
+
+<h2 id="usage">
+  <DocsText text={tagDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={tagDocs.usageText} />
+</p>
+
+<Canvas of={Stories.TagPlayground} sourceState="none" />
+
+<DocsText text={tagDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={tagDocs.variants} />
+</h2>
+
+<p>
+  <DocsText text={tagDocs.compare} />
+</p>
+
+<Canvas of={Stories.TagVariants} sourceState="none" />
+
+<DocsText text={tagDocs.variantCode} />
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.removal} id="tag-removal">
+  <Canvas of={Stories.TagRemoval} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.fixed} id="tag-fixed">
+  <Canvas of={Stories.TagFixed} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.overflow} id="tag-overflow">
+  <Canvas of={Stories.TagOverflow} sourceState="none" />
+</DocsState>
+
+<h2 id="accessibility">
+  <DocsText text={docsSections.accessibility} />
+</h2>
+
+<DocsState state={states.keyboard} id="tag-keyboard">
+  <Canvas of={Stories.TagKeyboard} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

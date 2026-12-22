@@ -1,0 +1,97 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, copy, states } from './UI.NumberField.docs'
+import * as Stories from './UI.NumberField.stories'
+
+<Meta of={Stories} />
+
+# NumberField
+
+<h2 id="usage">
+  <DocsText text={copy.usage} />
+</h2>
+
+<p>
+  <DocsText text={copy.usageText} />
+</p>
+
+<Canvas of={Stories.NumberFieldPlayground} sourceState="none" />
+
+<DocsText text={copy.example} />
+
+<h2 id="composition">
+  <DocsText text={docsSections.composition} />
+</h2>
+
+<DocsState state={states.composition} id="units">
+  <Canvas of={Stories.NumberFieldComposition} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.customUnit} id="customUnit">
+  <Canvas of={Stories.NumberFieldCustomUnit} sourceState="none" />
+</DocsState>
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.events} id="events">
+  <Canvas of={Stories.NumberFieldEvents} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.form} id="form">
+  <Canvas of={Stories.NumberFieldForm} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.formatting} id="formatting">
+  <Canvas of={Stories.NumberFieldFormatting} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.percent} id="percent">
+  <Canvas of={Stories.NumberFieldPercent} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.percentPrecision} id="percentPrecision">
+  <Canvas of={Stories.NumberFieldPercentPrecision} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.limits} id="limits">
+  <Canvas of={Stories.NumberFieldLimits} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.precision} id="precision">
+  <Canvas of={Stories.NumberFieldPrecision} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.integer} id="integer">
+  <Canvas of={Stories.NumberFieldInteger} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.overflow} id="overflow">
+  <Canvas of={Stories.NumberFieldOverflow} sourceState="none" />
+</DocsState>
+
+<h2 id="states">
+  <DocsText text={docsSections.states} />
+</h2>
+
+<DocsState state={states.required} id="required">
+  <Canvas of={Stories.NumberFieldRequired} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.invalid} id="invalid">
+  <Canvas of={Stories.NumberFieldInvalid} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.readOnly} id="readOnly">
+  <Canvas of={Stories.NumberFieldReadOnly} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.disabled} id="disabled">
+  <Canvas of={Stories.NumberFieldDisabled} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

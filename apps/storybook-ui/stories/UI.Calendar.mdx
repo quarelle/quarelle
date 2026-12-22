@@ -1,0 +1,77 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, copy, states } from './UI.Calendar.docs'
+import * as Stories from './UI.Calendar.stories'
+
+<Meta of={Stories} />
+
+# Calendar
+
+<h2 id="usage">
+  <DocsText text={copy.usage} />
+</h2>
+
+<p>
+  <DocsText text={copy.usageText} />
+</p>
+
+<Canvas of={Stories.CalendarPlayground} sourceState="none" />
+
+<DocsText text={copy.example} />
+
+<h2 id="variants">
+  <DocsText text={copy.variants} />
+</h2>
+
+<p>
+  <DocsText text={copy.compare} />
+</p>
+
+<Canvas of={Stories.CalendarVariants} sourceState="none" />
+
+<DocsText text={copy.variantCode} />
+
+<h2 id="behavior">
+  <DocsText text={docsSections.behavior} />
+</h2>
+
+<DocsState state={states.range} id="range">
+  <Canvas of={Stories.CalendarRange} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.month} id="month">
+  <Canvas of={Stories.CalendarMonth} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.locale} id="calendar-locale">
+  <Canvas of={Stories.CalendarLocale} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.required} id="required">
+  <Canvas of={Stories.CalendarRequired} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.dateTooltips} id="dateTooltips">
+  <Canvas of={Stories.CalendarDateTooltips} sourceState="none" />
+</DocsState>
+
+<h2 id="states">
+  <DocsText text={docsSections.states} />
+</h2>
+
+<DocsState state={states.today} id="today">
+  <Canvas of={Stories.CalendarToday} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.unavailable} id="unavailable">
+  <Canvas of={Stories.CalendarUnavailable} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.loading} id="loading">
+  <Canvas of={Stories.CalendarLoading} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />

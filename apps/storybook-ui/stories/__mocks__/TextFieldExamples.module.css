@@ -1,0 +1,40 @@
+.stack {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  width: 320px;
+  max-width: 100%;
+  gap: 12px;
+}
+.caption,
+.result {
+  font-family: var(--qrl-comp-font-family);
+  font-size: var(--qrl-comp-caption-font-size);
+  color: var(--qrl-comp-control-color);
+}
+.result {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+}
+.caption {
+  font-weight: 600;
+}
+.result code {
+  min-width: 0;
+  text-align: end;
+  color: var(--qrl-comp-fg);
+}
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 100%;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

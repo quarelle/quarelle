@@ -12,7 +12,7 @@ const dark = theme
 addons.setConfig({
   theme: create({
     base: dark ? 'dark' : 'light',
-    brandTitle: 'Tessera',
+    brandTitle: 'Quarelle',
     brandImage: dark
       ? 'brand/storybook/storybook-brand-dark.svg'
       : 'brand/storybook/storybook-brand-light.svg',

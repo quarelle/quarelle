@@ -1,0 +1,17 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as Rounding from './rounding.stories'
+import { Standard } from './Standard'
+import source from '../../../../docs/ui-kit/rounding.md?raw'
+
+<Meta
+  title="Quarelle/UI Kit/Standards/Rounding"
+  id="tessera-ui-kit-standards-rounding"
+/>
+
+<Standard source={source} />
+
+## Вложенные контуры
+
+Сравните углы выбранного пункта и дорожки, затем наведите указатель на кнопку увеличения числа копий. При малом радиусе внутренние углы могут стать прямыми раньше внешних. Измените формат и количество копий, затем сбросьте настройки. Форма обрамления должна сохраняться.
+
+<Canvas of={Rounding.NestedCorners} sourceState="none" />

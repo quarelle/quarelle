@@ -1,0 +1,49 @@
+import { DocsApi } from './DocsApi'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { DocsState, DocsText, docsSections } from './DocsText'
+import { api, spinnerDocs, states } from './UI.Spinner.docs'
+import * as Stories from './UI.Spinner.stories'
+
+<Meta of={Stories} />
+
+# Spinner
+
+<h2 id="usage">
+  <DocsText text={spinnerDocs.usage} />
+</h2>
+
+<p>
+  <DocsText text={spinnerDocs.usageText} />
+</p>
+
+<Canvas of={Stories.SpinnerPlayground} sourceState="none" />
+
+<DocsText text={spinnerDocs.example} />
+
+<h2 id="variants">
+  <DocsText text={spinnerDocs.variants} />
+</h2>
+
+<p>
+  <DocsText text={spinnerDocs.compare} />
+</p>
+
+<Canvas of={Stories.SpinnerVariants} sourceState="none" />
+
+<DocsText text={spinnerDocs.variantCode} />
+
+<h2 id="accessibility">
+  <DocsText text={docsSections.accessibility} />
+</h2>
+
+<DocsState state={states.label} id="spinner-label">
+  <Canvas of={Stories.SpinnerLabel} sourceState="none" />
+</DocsState>
+
+<DocsState state={states.longLabel} id="spinner-long-label">
+  <Canvas of={Stories.SpinnerLongLabel} sourceState="none" />
+</DocsState>
+
+## API
+
+<DocsApi sections={api} />
