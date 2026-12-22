@@ -1,0 +1,6 @@
+{
+  "name": "grid-types",
+  "projectType": "library",
+  "sourceRoot": "libs/grid/types/src",
+  "tags": ["kind:source", "scope:grid", "layer:contract"]
+}

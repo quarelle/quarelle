@@ -1,0 +1,91 @@
+/*
+ * Закреплённый футер (ADR 0118) — у низа области прокрутки: `bottom` поднимает его над
+ * строками, уходящими вниз, `top` (проценты sticky — от области прокрутки) опускает до
+ * низа в короткой таблице. Таблица при этом не ниже области.
+ */
+.footer {
+  position: sticky;
+  bottom: 0;
+  top: calc(100% - var(--qrl-comp-row-height));
+
+  display: flex;
+  contain: strict;
+  height: var(--qrl-comp-row-height);
+
+  background-color: var(--qrl-comp-head-bg);
+
+  box-shadow: var(--qrl-comp-shadow-footer);
+}
+
+/*
+ * Незакреплённый футер — сразу за последней строкой: под ним ничего не проезжает, тени
+ * нет. Линию над ним в раскладке `grid` даёт нижняя граница тела, в `flex` — своя.
+ */
+.footer[data-position='inline'] {
+  position: relative;
+  top: auto;
+  bottom: auto;
+  box-shadow: none;
+}
+
+.footer[data-position='inline'] {
+  box-sizing: border-box;
+  border-top: 1px solid var(--qrl-comp-cell-divider-color);
+}
+
+/* Футер скелета у низа области в обоих режимах: строки скелета — на весь экран. */
+.footer[data-position='inline'][data-skeleton] {
+  position: sticky;
+  top: calc(100% - var(--qrl-comp-row-height));
+  bottom: 0;
+}
+
+/* Строка футера на всю ширину содержимого: закреплённые ячейки липнут в её пределах,
+ * центральные виртуальные ячейки отсчитываются от футера. */
+.footer__row {
+  display: flex;
+  flex: 1 0 auto;
+  height: 100%;
+}
+
+/* Обновление данных (ADR 0094): приглушена строка, а не футер — его фон закрывает
+ * строки тела, прокрученные под него. */
+.footer__row {
+  transition: opacity var(--qrl-comp-motion-duration)
+    var(--qrl-comp-motion-easing);
+}
+
+:global(.data-grid-theme[data-refreshing]) .footer__row {
+  opacity: var(--qrl-comp-loader-dim-opacity);
+}
+
+/*
+ * Заглушка над закреплённым футером (ADR 0118, §3): ячейка шириной видимой области и
+ * прилипает к её левому краю — по центру экрана и при горизонтальной прокрутке.
+ */
+.table-end__row {
+  display: flex;
+}
+
+.table-end__cell {
+  position: sticky;
+  left: 0;
+  width: var(--qrl-table-end-viewport, 100%);
+  max-width: 100%;
+}
+
+/*
+ * Высокая контрастность (ADR 0087, HC18): тень над закреплённым футером режим снимает —
+ * линия разделителя поверх его ячеек. У незакреплённого линия своя (рамка или граница тела).
+ */
+@media (forced-colors: active) {
+  .footer:not([data-position='inline'])::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: var(--qrl-comp-z-index-head);
+    height: 1px;
+    background-color: var(--qrl-comp-cell-divider-color);
+    pointer-events: none;
+  }
+}

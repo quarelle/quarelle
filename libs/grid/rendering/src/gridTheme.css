@@ -1,0 +1,567 @@
+/* ADR 0398. Токены и состояния таблицы поверх общей темы UI Kit. */
+:where([data-qrl-ui]:not(.data-grid-theme *, [data-qrl-ui] *)),
+:where(.data-grid-theme) {
+  --qrl-comp-column-menu-width: var(--qrl-comp-popup-max-width);
+  --qrl-comp-column-menu-max-height: 320px;
+  --qrl-comp-cell-error-color: var(--qrl-sys-danger);
+  --qrl-comp-loader-bar: var(--qrl-sys-info);
+  --qrl-comp-loader-duration: 2s;
+
+  /* Слои (z-index) — не цвет, не тема; component-константы. */
+  --qrl-comp-z-index-pinned: 2;
+  --qrl-comp-z-index-head: 3;
+  /* Липкие строки групп — над строками тела, внутри тела (ADR 0160). */
+  --qrl-comp-z-index-sticky-rows: 6;
+  /* Линия границы колонки при протяжке — над шапкой, телом и липкими строками (ADR 0197). */
+  --qrl-comp-z-index-resize-line: 7;
+  /* Маркер угла выделения — над телом и закреплёнными ячейками, под линией протяжки (ADR 0198). */
+  --qrl-comp-z-index-range-handle: 5;
+  --qrl-comp-z-index-loader: 4;
+
+  --qrl-comp-opacity: 0.99;
+  --qrl-comp-draggable-opacity: 0.95;
+  /* Скругление облачка перетаскивания строки и колонки — как у поповера (ADR 0183, PK21). */
+  --qrl-comp-drag-cloud-radius: var(--qrl-comp-control-radius);
+  --qrl-comp-resize-handler-width: 24px;
+  /* Наименьшая подпись заголовка: кнопки, которым не хватает места, — в кебаб (ADR 0111). */
+  --qrl-comp-head-title-min-width: 72px;
+  --qrl-comp-head-cell-transition: background-color
+    var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing);
+  /* Сдвиг заголовков во время перетаскивания колонки; после броска — без перехода. */
+  --qrl-comp-head-cell-shift-transition: transform
+    var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing);
+  /*
+   * Фон строк и ячеек меняется без перехода (ADR 0214): наведение и выбор — переходом слоя
+   * `--qrl-row-state`, а смена прилипания и чётности не запускает анимаций.
+   */
+  --qrl-comp-row-transition: outline-color var(--qrl-comp-motion-duration)
+    var(--qrl-comp-motion-easing-out);
+  /* Общая волна скелетов рамки (ADR 0121): проход рамки, ширина полосы и её наклон —
+   * сдвиг влево на пиксель высоты. */
+  --qrl-comp-skeleton-frame-wave-duration: calc(
+    var(--qrl-comp-motion-duration) * 16
+  );
+  --qrl-comp-skeleton-wave-width: 560px;
+  --qrl-comp-skeleton-wave-tilt: 0.3;
+  /* Больше стольких ячеек в окне — у волны ожидания неподвижный свет (ADR 0152, §3). */
+  --qrl-comp-pending-wave-limit: 40;
+  /* Проход блика волны ожидания — чаще волны скелета. */
+  --qrl-comp-pending-wave-duration: calc(var(--qrl-comp-motion-duration) * 10);
+  /* Задержка плашки ожидания (ADR 0153). */
+  --qrl-comp-cancel-hint-delay: 1s;
+  /* Движение строк (ADR 0107): переезд, проявление и уход при смене модели. */
+  --qrl-comp-row-motion-duration: calc(var(--qrl-comp-motion-duration) * 5 / 3);
+  --qrl-comp-button-cell-transition:
+    color var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing),
+    background-color var(--qrl-comp-motion-duration)
+      var(--qrl-comp-motion-easing),
+    border-color var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing),
+    opacity var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing),
+    transform var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing),
+    height var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing);
+  /* Раскрытие ширины скрытой кнопки ячейки и отступа под грип: соседи сдвигаются
+   * плавно; `overflow` переключается посередине, чтобы кнопка не вылезала из своей ширины. */
+  --qrl-comp-reveal-size-transition:
+    grid-template-columns var(--qrl-comp-motion-duration)
+      var(--qrl-comp-motion-easing-out),
+    flex-basis var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing-out),
+    padding-right var(--qrl-comp-motion-duration)
+      var(--qrl-comp-motion-easing-out),
+    overflow var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing-out)
+      allow-discrete;
+  /* Проявление «чипа» кнопки строки: значок и граница, тем же темпом; фон — сразу. */
+  --qrl-comp-reveal-chip-transition:
+    color var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing-out),
+    box-shadow var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing-out);
+  --qrl-comp-resize-handler-transition: height var(--qrl-comp-motion-duration)
+    var(--qrl-comp-motion-easing);
+
+  --qrl-comp-loader-height: 2px;
+  /* Свечение загрузки (ADR 0094): насколько вниз от шапки и насколько ярко. */
+  --qrl-comp-loader-glow-size: 24px;
+  --qrl-comp-loader-glow-opacity: calc(var(--qrl-sys-glow-strength) * 0.8);
+  --qrl-comp-loader-pulse-duration: 2.4s;
+  /* Рост свечения загрузки «языками» — неспешно: свет крупный; убывание быстрее. */
+  --qrl-comp-loader-grow-duration: 1500ms;
+  --qrl-comp-loader-shrink-duration: 900ms;
+  /* Приглушение тела и футера, пока данные обновляются (ADR 0094). */
+  --qrl-comp-loader-dim-opacity: 0.6;
+  --qrl-comp-row-height: 50px;
+  /* Высота строки шапки (ADR 0077): по умолчанию — как у строк тела. */
+  --qrl-comp-head-row-height: var(--qrl-comp-row-height);
+
+  /* Шапка */
+  --qrl-comp-head-bg: var(--qrl-sys-muted);
+  /* Непрозрачный hover — этим же фоном красится ресайз-хэндл, обязанный
+   * маскировать контент ячейки; muted, слегка затемнённый чернилами. */
+  --qrl-comp-head-cell-hovered-bg: color-mix(
+    in oklch,
+    var(--qrl-sys-muted),
+    var(--qrl-sys-fg) calc(var(--qrl-sys-tint-hover) * 2)
+  );
+  /* Облачко перетаскивания — приподнятая поверхность, как поповер (ADR 0183, PK21): видно и
+   * на строках, и на странице; в тёмной теме светлее фона. */
+  --qrl-comp-draggable-cell-bg: var(--qrl-sys-elevated);
+
+  /* Строки */
+  --qrl-comp-row-bg: var(--qrl-sys-surface);
+  --qrl-comp-row-odd-bg: var(--qrl-sys-stripe);
+  --qrl-comp-row-hovered-bg: var(--qrl-sys-overlay-hover);
+  --qrl-comp-row-selected-bg: color-mix(
+    in srgb,
+    var(--qrl-comp-accent) var(--qrl-sys-tint-selected),
+    var(--qrl-comp-row-bg)
+  );
+  --qrl-comp-row-selected-hovered-bg: color-mix(
+    in srgb,
+    var(--qrl-comp-accent)
+      calc(var(--qrl-sys-tint-selected) + var(--qrl-sys-tint-hover)),
+    var(--qrl-comp-row-bg)
+  );
+  /* Контур строки (ADR 0088): в режиме контраста добирает различимость, которую
+   * заливка за текстом дать не может. Значение — `outline` целиком. */
+  --qrl-comp-row-hovered-outline: none;
+  --qrl-comp-row-selected-outline: none;
+  --qrl-comp-row-divider-color: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) 6%,
+    transparent
+  );
+  --qrl-comp-row-selected-divider-color: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) 12%,
+    transparent
+  );
+  /* Разделители ячеек, строк шапки и футера. */
+  --qrl-comp-cell-divider-color: var(--qrl-sys-overlay-hover);
+  --qrl-comp-pinned-row-divider: transparent;
+  /* Линии между колонками в шапке, теле и футере (ADR 0207, §4): 0 — без линий. */
+  --qrl-comp-column-divider-width: 0px;
+
+  /* Ячейки / закрепление */
+  --qrl-comp-cell-outline-color: var(--qrl-sys-accent);
+  /* Выделение диапазона ячеек (плагин cellSelection). Тинт полупрозрачен —
+     накладывается поверх фона, не затирая подложку закреплённых ячеек. */
+  --qrl-comp-cell-selected-bg: color-mix(
+    in srgb,
+    var(--qrl-sys-info) 14%,
+    transparent
+  );
+  /* Сплошной: край выделения — индикатор состояния, контраст ≥ 3:1 (WCAG 1.4.11). */
+  --qrl-comp-cell-selected-border-color: var(--qrl-sys-info);
+  --qrl-comp-cell-selected-border-width: 2px;
+  /* Линия границы колонки при протяжке — синий выделения, тоньше черты грипа (ADR 0197). */
+  --qrl-comp-resize-line-color: var(--qrl-sys-info);
+  --qrl-comp-resize-line-width: 2px;
+  /* Маркер угла выделения (ADR 0198): метка цвета кромки выделения с обводкой цветом фона. */
+  --qrl-comp-range-handle-color: var(--qrl-sys-info);
+  --qrl-comp-range-handle-outline: var(--qrl-sys-bg);
+  --qrl-comp-range-handle-outline-width: 1px;
+  --qrl-comp-range-handle-size: 8px;
+  --qrl-comp-range-handle-touch-size: 12px;
+  /* Зона нажатия не меньше 24×24 (TS1, ADR 0034). */
+  --qrl-comp-range-handle-zone: 24px;
+  /* Рамка цели протяжки значения (ADR 0219, WR40): пунктир цвета кромки выделения. */
+  --qrl-comp-fill-frame-color: var(--qrl-sys-info);
+  --qrl-comp-fill-frame-width: 2px;
+  --qrl-comp-body-cell-outline-color: var(--qrl-sys-accent);
+  --qrl-comp-cell-content-padding-x: var(--qrl-ref-space-3);
+  --qrl-comp-cell-content-padding: 0px var(--qrl-comp-cell-content-padding-x);
+  /* Отступ по высоте у перенесённого текста ячейки (ADR 0218, §1). */
+  --qrl-comp-cell-wrap-padding-y: 8px;
+  /* Отступ слева от раскрытой ручки колонки — она заходит в отступ содержимого (ADR 0114). */
+  --qrl-comp-drag-handle-inset: var(--qrl-ref-space-1);
+  --qrl-comp-cell-content-gap: var(--qrl-ref-space-1);
+  /* Между кнопками заголовка: кольцо фокуса 2px не заходит на соседнюю (ADR 0135). */
+  --qrl-comp-head-button-gap: 2px;
+  /* От последней кнопки заголовка до зоны грипа: нажатие кнопки не попадает в грип. */
+  --qrl-comp-head-grip-gap: 4px;
+  /* Часть зоны грипа в своей колонке: зона целиком в свободных отступах двух колонок. */
+  --qrl-comp-head-grip-start: calc(var(--qrl-comp-resize-handler-width) / 2);
+  /* Подпись под зоной грипа уходит в прозрачность на этой длине, как лента шагов гайда. */
+  --qrl-comp-head-grip-fade: 16px;
+  --qrl-comp-cell-font-size: var(--qrl-ref-font-size-13);
+  /* Треугольник проблемы в углу ячейки — отказ сохранения, ошибка данных (ADR 0177). */
+  --qrl-comp-cell-issue-size: 8px;
+  /* Блок ошибки догрузки ленты в конце списка (ADR 0081). */
+  --qrl-comp-load-more-height: calc(var(--qrl-comp-row-height) * 2.4);
+  --qrl-comp-load-more-icon-color: var(--qrl-sys-danger);
+  --qrl-comp-error-flash-color: var(--qrl-sys-danger);
+  /* Красный свет под шапкой при отказе (ADR 0096): рост, удержание и угасание — ритм вспышки итога. */
+  --qrl-comp-error-flash-fill-duration: 200ms;
+  --qrl-comp-error-flash-fade-duration: var(--qrl-comp-flash-fade-duration);
+  --qrl-comp-highlight-warning-bg: color-mix(
+    in srgb,
+    var(--qrl-sys-warning) 22%,
+    transparent
+  );
+  --qrl-comp-highlight-success-bg: color-mix(
+    in srgb,
+    var(--qrl-sys-success) 16%,
+    transparent
+  );
+  --qrl-comp-highlight-fade-duration: 500ms;
+  /*
+   * Вспышка итога на цели (ADR 0134): синий — появилось, зелёный — сервер принял,
+   * красный — грид вернул прежнее; смена значения извне (ADR 0221) — фиолетовый, рост и
+   * падение — зелёный и красный. Тон непрозрачен — оттенок поверх поверхности строк: вспышка
+   * закрывает подсветку, тинт и выбор под собой, не смешиваясь с ними. Время у всех одно.
+   */
+  --qrl-comp-flash-arrived-bg: color-mix(
+    in srgb,
+    var(--qrl-comp-loader-bar) 16%,
+    var(--qrl-sys-surface)
+  );
+  --qrl-comp-flash-accepted-bg: color-mix(
+    in srgb,
+    var(--qrl-sys-success) 16%,
+    var(--qrl-sys-surface)
+  );
+  --qrl-comp-flash-reverted-bg: color-mix(
+    in srgb,
+    var(--qrl-sys-danger) 15%,
+    var(--qrl-sys-surface)
+  );
+  --qrl-comp-flash-changed-bg: color-mix(
+    in srgb,
+    var(--qrl-sys-changed) 16%,
+    var(--qrl-sys-surface)
+  );
+  --qrl-comp-flash-up-bg: color-mix(
+    in srgb,
+    var(--qrl-sys-success) 16%,
+    var(--qrl-sys-surface)
+  );
+  --qrl-comp-flash-down-bg: color-mix(
+    in srgb,
+    var(--qrl-sys-danger) 15%,
+    var(--qrl-sys-surface)
+  );
+  /*
+   * Стрелка роста и падения (ADR 0221, §6): треугольник в отступе у начала ячейки; роль, сдвинутая
+   * к цвету текста, — не ниже 3:1 на своей вспышке. Смесь в sRGB: в oklch оттенок уходит к 0°.
+   */
+  --qrl-comp-flash-up-color: color-mix(
+    in srgb,
+    var(--qrl-sys-success-strong) 75%,
+    var(--qrl-sys-fg)
+  );
+  --qrl-comp-flash-down-color: color-mix(
+    in srgb,
+    var(--qrl-sys-danger) 75%,
+    var(--qrl-sys-fg)
+  );
+  --qrl-comp-flash-direction-size: 6px;
+  --qrl-comp-flash-fade-duration: 500ms;
+  /* Шаг отступа уровня вложенности строк (ADR 0059). */
+  --qrl-comp-row-nesting-indent: 16px;
+  /* Линии дерева (ADR 0102): ветки со скруглёнными поворотами в отступе первой колонки. */
+  --qrl-comp-tree-line-color: color-mix(
+    in srgb,
+    var(--qrl-sys-fg) var(--qrl-sys-tint-guide),
+    transparent
+  );
+  --qrl-comp-tree-line-width: 1.5px;
+  /* Шаг отступа дерева с линиями: поворот ветки 10px и зазор до текста (ADR 0133). */
+  --qrl-comp-tree-line-indent: calc(10px + var(--qrl-comp-tree-line-gap));
+  --qrl-comp-tree-line-radius: 9px;
+  /* Вертикаль уровня — под началом текста: горизонтальный отступ содержимого ячейки. */
+  --qrl-comp-tree-line-inset: var(--qrl-comp-cell-content-padding-x);
+  /* Зазор между концом поворота и текстом строки. */
+  --qrl-comp-tree-line-gap: calc(var(--qrl-ref-space-1) * 3);
+  --qrl-comp-numeric-font-feature: tabular-nums;
+  /* Закреплённые ячейки (ADR 0011, CP28): фон строки плюс ступень тона текста —
+   * непрозрачно, маскирует прокручиваемый контент; наведение и выбор ложатся слоем
+   * строки поверх (ADR 0126). */
+  --qrl-comp-cell-odd-pinned-left-bg: color-mix(
+    in oklch,
+    var(--qrl-sys-stripe),
+    var(--qrl-sys-fg) var(--qrl-sys-tint-pinned)
+  );
+  --qrl-comp-cell-pinned-left-bg: color-mix(
+    in oklch,
+    var(--qrl-sys-surface),
+    var(--qrl-sys-fg) var(--qrl-sys-tint-pinned)
+  );
+  /* Закреплённый заголовок — тот же фон, что у шапки. */
+  --qrl-comp-head-cell-pinned-bg: var(--qrl-comp-head-bg);
+  --qrl-comp-cell-odd-pinned-right-bg: var(--qrl-comp-cell-odd-pinned-left-bg);
+  --qrl-comp-cell-pinned-right-bg: var(--qrl-comp-cell-pinned-left-bg);
+  --qrl-comp-cell-pinned-border-color: var(--qrl-sys-border);
+  /* Липкие строки групп и веток (ADR 0160, §3) — как закреплённые колонки. */
+  --qrl-comp-sticky-row-bg: var(--qrl-comp-cell-pinned-left-bg);
+  --qrl-comp-sticky-row-border-color: var(--qrl-comp-cell-pinned-border-color);
+  /* Скругление края у конца липкого блока: строк под шапкой и закреплённых колонок. */
+  --qrl-comp-sticky-radius: var(--qrl-sys-radius-outer);
+
+  /* DnD строк: облако на месте, куда бросить нельзя (ADR 0137). */
+  --qrl-comp-row-drop-invalid-overlay-bg: color-mix(
+    in oklch,
+    var(--qrl-sys-danger) 15%,
+    var(--qrl-comp-draggable-cell-bg)
+  );
+  /* Будущий родитель слота (ADR 0109). */
+  --qrl-comp-row-drop-parent-bg: color-mix(
+    in oklch,
+    var(--qrl-sys-accent) 10%,
+    transparent
+  );
+  /* Кнопки в ячейках шапки, тела и строк (ADR 0135); тулбар и панели — `button-size`. */
+  --qrl-comp-grid-button-size: 28px;
+  --qrl-comp-resize-handler-radius: 2px;
+  /* Ширина черты грипа — как линии границы при протяжке (ADR 0197). */
+  --qrl-comp-resize-handler-stroke-width: 2px;
+
+  /* Рамка грида (ADR 0035): ширина 0 убирает её. */
+  --qrl-comp-frame-border-color: var(--qrl-sys-border);
+  --qrl-comp-frame-border-width: 1px;
+  --qrl-comp-frame-radius: var(--qrl-sys-radius);
+
+  /* Тулбар (ADR 0035). Высота включает нижний разделитель. */
+  --qrl-comp-toolbar-height: 48px;
+  --qrl-comp-toolbar-padding-x: 8px;
+  --qrl-comp-toolbar-gap: 4px;
+  --qrl-comp-toolbar-bg: var(--qrl-sys-surface);
+  --qrl-comp-toolbar-divider-color: var(--qrl-sys-border);
+  /* Сдвиг области таблицы под тулбаром; ставит грид при `enableToolbar`. */
+  --qrl-comp-toolbar-offset: 0px;
+  /* Высота контролов панелей (поле поиска, список размера) — размер кнопок кита. */
+  --qrl-comp-toolbar-button-size: var(--qrl-comp-button-size);
+  --qrl-comp-toolbar-separator-height: 20px;
+
+  /* Нижняя панель (ADR 0038). Высота включает верхний разделитель. */
+  --qrl-comp-status-bar-height: 48px;
+  --qrl-comp-status-bar-padding-x: 12px;
+  --qrl-comp-status-bar-gap: 16px;
+  /* Кегль текста панели — счётчиков и пагинации (SB15). */
+  --qrl-comp-status-bar-font-size: var(--qrl-comp-cell-font-size);
+  --qrl-comp-status-bar-bg: var(--qrl-sys-surface);
+  --qrl-comp-status-bar-divider-color: var(--qrl-sys-border);
+  /* Сдвиг области таблицы над панелью; ставит грид, когда есть `statusBarSlot`. */
+  --qrl-comp-status-bar-offset: 0px;
+  /* Кнопка и поле номера страницы (ADR 0192): номер важнее полей. */
+  --qrl-comp-pagination-number-padding-x: var(--qrl-ref-space-1);
+
+  /* Поле быстрого поиска в тулбаре (ADR 0045). */
+  --qrl-comp-quick-search-width: 240px;
+  /* Зазор кнопок внутри поля до его рамки. */
+  --qrl-comp-quick-search-button-inset: var(--qrl-ref-space-1);
+  /* Пик общей волны рамки (ADR 0121): ярче, чем у волны одной полоски, — широкий
+   * колокол гасит его к краям. */
+  --qrl-comp-skeleton-frame-wave: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) var(--qrl-sys-tint-fill),
+    transparent
+  );
+  /* Ожидание на цели действия меню (ADR 0152, §3): ячейка чуть темнеет, по ней идёт
+   * светлый блик, как по полоске скелета. */
+  --qrl-comp-pending-bg: color-mix(in oklch, var(--qrl-sys-fg) 8%, transparent);
+  --qrl-comp-pending-wave: var(--qrl-sys-shine);
+  /* Размеры скелетов по роли (ADR 0060, SL20): полоска ячейки, текст панели,
+   * строка меню, квадрат контрола служебной колонки. */
+  --qrl-comp-skeleton-cell-height: 16px;
+  --qrl-comp-skeleton-control-size: var(--qrl-comp-checkbox-size);
+  /* Свечение загрузки (ADR 0094) — цвет полосы с силой свечения. */
+  --qrl-comp-loader-glow-color: color-mix(
+    in oklch,
+    var(--qrl-comp-loader-bar) var(--qrl-comp-loader-glow-opacity),
+    transparent
+  );
+  /* Оттенки переливания по кругу: синий, голубой, индиго, фиолетовый. */
+  --qrl-comp-loader-glow-1: var(--qrl-comp-loader-glow-color);
+  --qrl-comp-loader-glow-2: color-mix(
+    in oklch,
+    var(--qrl-sys-info-sky) var(--qrl-comp-loader-glow-opacity),
+    transparent
+  );
+  --qrl-comp-loader-glow-3: color-mix(
+    in oklch,
+    var(--qrl-sys-info-indigo) var(--qrl-comp-loader-glow-opacity),
+    transparent
+  );
+  --qrl-comp-loader-glow-4: color-mix(
+    in oklch,
+    var(--qrl-sys-info-violet) var(--qrl-comp-loader-glow-opacity),
+    transparent
+  );
+  /*
+   * Ошибка загрузки данных (ADR 0096): свет под шапкой — цвет ошибки с силой свечения
+   * загрузки; плашка — поверхность поповера.
+   */
+  --qrl-comp-load-error-glow: color-mix(
+    in oklch,
+    var(--qrl-comp-error-flash-color) var(--qrl-comp-loader-glow-opacity),
+    transparent
+  );
+  /* Имя функции перед итогом колонки (ADR 0230, §4): приглушённый текст, как подпись группы. */
+  --qrl-comp-total-label-color: var(--qrl-comp-popup-group-label-color);
+  /* Строки до сохранения (ADR 0178, §7): новая залита фоном строки в тоне несохранённого,
+   * закреплённые ячейки — со ступенью тона, как обычные; содержимое удалённой приглушено, как
+   * тело при обновлении данных (ADR 0094): текст держит 3:1. */
+  --qrl-comp-row-new-bg: color-mix(
+    in oklch,
+    var(--qrl-sys-surface),
+    var(--qrl-sys-unsaved) 10%
+  );
+  --qrl-comp-row-new-pinned-bg: color-mix(
+    in oklch,
+    var(--qrl-comp-row-new-bg),
+    var(--qrl-sys-fg) var(--qrl-sys-tint-pinned)
+  );
+  --qrl-comp-row-deleted-opacity: var(--qrl-comp-loader-dim-opacity);
+  --qrl-comp-shadow-head: 0 4px 8px var(--qrl-comp-shadow-color);
+  --qrl-comp-shadow-footer: 0 -4px 8px var(--qrl-comp-shadow-color);
+  /* Тень у края прилипших закреплённых колонок — как под шапкой; разлёт по вертикали
+     прячет затухание на стыках строк. */
+  --qrl-comp-shadow-pinned-left: -4px 0 8px 8px var(--qrl-comp-shadow-color);
+  --qrl-comp-shadow-pinned-right: 4px 0 8px 8px var(--qrl-comp-shadow-color);
+  /* Тень облачка — плотностью приподнятой поверхности: тень строк (10 %) облачко не отделяет. */
+  --qrl-comp-shadow-drag: 0 2px 6px 2px var(--qrl-sys-shadow-elevated);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Исключение (ADR 0094, GL4): загрузка не замирает — свечение во всю ширину
+   * медленно меняет яркость без смещения. */
+  .data-grid-theme .data-grid__loader-glow {
+    animation-name: data-grid-loader-pulse !important;
+    animation-duration: var(--qrl-comp-loader-pulse-duration) !important;
+    animation-timing-function: ease-in-out !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+@keyframes data-grid-loader-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :where(
+    :is(
+      .data-grid-theme,
+      [data-qrl-ui]:not(.data-grid-theme *, [data-qrl-ui] *)
+    ):not([data-qrl-contrast='standard'], [data-qrl-contrast='standard'] *)
+  ) {
+    --qrl-comp-cell-divider-color: var(--qrl-sys-line);
+    --qrl-comp-row-hovered-outline: 1px solid var(--qrl-sys-line);
+    --qrl-comp-row-selected-outline: 1px solid var(--qrl-sys-accent);
+  }
+}
+
+:where(
+  [data-qrl-contrast='more']
+    [data-qrl-ui]:not(.data-grid-theme *, [data-qrl-ui] *),
+  .data-grid-theme[data-qrl-contrast='more'],
+  [data-qrl-contrast='more'] .data-grid-theme:not([data-qrl-contrast])
+) {
+  --qrl-comp-cell-divider-color: var(--qrl-sys-line);
+  --qrl-comp-row-hovered-outline: 1px solid var(--qrl-sys-line);
+  --qrl-comp-row-selected-outline: 1px solid var(--qrl-sys-accent);
+}
+
+@media (forced-colors: active) {
+  :where([data-qrl-ui]:not(.data-grid-theme *, [data-qrl-ui] *)),
+  :where(.data-grid-theme) {
+    --qrl-comp-row-bg: Canvas;
+    --qrl-comp-row-odd-bg: Canvas;
+    --qrl-comp-row-hovered-bg: Canvas;
+    --qrl-comp-row-selected-bg: Highlight;
+    --qrl-comp-row-selected-hovered-bg: Highlight;
+    --qrl-comp-resize-line-color: Highlight;
+    --qrl-comp-range-handle-color: Highlight;
+    --qrl-comp-range-handle-outline: Canvas;
+    --qrl-comp-fill-frame-color: Highlight;
+    /* Разделители тише текста, как линии дерева: кольцо и наведение заметнее (HC18). */
+    --qrl-comp-cell-divider-color: GrayText;
+    --qrl-comp-pinned-row-divider: var(--qrl-comp-cell-divider-color);
+    --qrl-comp-error-flash-color: Mark;
+    --qrl-comp-load-error-glow: Mark;
+    --qrl-comp-tree-line-color: GrayText;
+    --qrl-comp-row-drop-invalid-overlay-bg: Mark;
+    --qrl-comp-row-drop-parent-bg: transparent;
+    /* Контуры повышенного контраста (ADR 0088) здесь не рисуются. */
+    --qrl-comp-row-hovered-outline: none;
+    --qrl-comp-row-selected-outline: none;
+  }
+}
+
+/* С линиями дерева шаг отступа — свой (ADR 0102); шаг, заданный приложением на теме, главнее. */
+:where(.data-grid-theme[data-tree-lines]) {
+  --qrl-comp-row-nesting-indent: var(--qrl-comp-tree-line-indent);
+}
+
+/* Слой состояния строки (ADR 0126): наведение и выбор ложатся поверх фона строки и её
+ * закреплённых ячеек, которые наследуют его; цвет — чтобы наведение шло переходом. */
+@property --qrl-row-state {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+/* Слои подсветки (ADR 0080, 0101): цвет с начальным «прозрачным», чтобы постановка
+ * проявлялась, а снятие гасло переходом; слой строки наследуется её ячейками. */
+@property --qrl-highlight-row {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --qrl-highlight-column {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --qrl-highlight-cell {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+/* Слои вспышки итога (ADR 0134) — как у подсветки: слой строки наследуется ячейками. */
+@property --qrl-flash-row {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --qrl-flash-column {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --qrl-flash-cell {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+/*
+ * Время перехода слоя вспышки своей цели и колонки: появление — сразу, уход — угасанием.
+ */
+@property --qrl-flash-time {
+  syntax: '<time>';
+  inherits: false;
+  initial-value: 0s;
+}
+
+@property --qrl-column-flash-time {
+  syntax: '<time>';
+  inherits: false;
+  initial-value: 0s;
+}
+
+.data-grid-theme [data-flash-out] {
+  --qrl-flash-time: var(--qrl-comp-flash-fade-duration);
+}
+
+.data-grid-theme [data-column-flash-out] {
+  --qrl-column-flash-time: var(--qrl-comp-flash-fade-duration);
+}

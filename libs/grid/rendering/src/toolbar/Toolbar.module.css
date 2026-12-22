@@ -1,0 +1,41 @@
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--qrl-comp-toolbar-gap);
+  box-sizing: border-box;
+  min-height: var(--qrl-comp-toolbar-height);
+  flex-shrink: 0;
+  /* Разделитель снизу уравновешен полем 1px сверху: контролы — на целых пикселях,
+   * на равном расстоянии от краёв. */
+  padding: 1px var(--qrl-comp-toolbar-padding-x) 0;
+  background-color: var(--qrl-comp-toolbar-bg);
+  border-bottom: 1px solid var(--qrl-comp-toolbar-divider-color);
+}
+
+.toolbar__start {
+  display: flex;
+  align-items: center;
+  gap: var(--qrl-comp-toolbar-gap);
+  min-width: 0;
+}
+
+.toolbar__end {
+  display: flex;
+  align-items: center;
+  gap: var(--qrl-comp-toolbar-gap);
+  margin-left: auto;
+}
+
+.toolbar__group {
+  display: flex;
+  align-items: center;
+  gap: var(--qrl-comp-toolbar-gap);
+  /* В узком тулбаре группа сжимается, а не наезжает на соседнюю сторону. */
+  min-width: 0;
+}
+
+.toolbar__separator {
+  width: 1px;
+  height: var(--qrl-comp-toolbar-separator-height);
+  background-color: var(--qrl-comp-toolbar-divider-color);
+}

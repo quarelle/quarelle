@@ -1,0 +1,15 @@
+/* Значок состояния (ADR 0183, PK16): фокусируемый, причина — в тултипе и имени. */
+.icon {
+  display: inline-flex;
+  color: var(--qrl-comp-control-color);
+  border-radius: var(--qrl-comp-control-radius);
+  outline: none;
+}
+
+.icon[data-tone='error'] {
+  color: var(--qrl-comp-action-error-color);
+}
+
+.icon:focus-visible {
+  outline: var(--qrl-comp-focus-ring-width) solid var(--qrl-comp-focus-ring);
+}

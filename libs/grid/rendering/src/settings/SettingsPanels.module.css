@@ -1,0 +1,14 @@
+.settingsWidth {
+  width: var(--qrl-comp-column-menu-width);
+}
+
+/* Верхний предел, а не заданная высота: короткий список занимает ровно своё место.
+ * Девять строк оставляют длинному списку место рядом с поиском и массовыми действиями.
+ * На совсем низком экране оставляем место для этих контролов и краёв поверхности. */
+.checklistPanel {
+  --_popup-results-height: min(
+    var(--qrl-comp-column-menu-max-height),
+    max(35vh, calc(9 * var(--qrl-comp-popup-item-min-height))),
+    max(0px, calc(100dvh - 6 * var(--qrl-comp-popup-item-min-height)))
+  );
+}

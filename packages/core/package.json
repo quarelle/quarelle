@@ -1,0 +1,87 @@
+{
+  "name": "@quarelle/core",
+  "version": "0.0.1",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./internal/extensions": {
+      "types": "./dist/extensions.d.ts",
+      "default": "./dist/extensions.js"
+    },
+    "./internal/dataTypes": {
+      "types": "./dist/dataTypes.d.ts",
+      "default": "./dist/dataTypes.js"
+    },
+    "./internal/pluginLabels": {
+      "types": "./dist/types/libs/grid/labels/src/pluginLabels.d.ts",
+      "default": "./dist/pluginLabels.js"
+    },
+    "./internal/buttonVisibility.css": {
+      "browser": "./dist/grid/rendering/src/controls/cellControls/buttonVisibility.css",
+      "default": "./dist/no-style.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "node ../../tools/build/build-workspace.mjs"
+  },
+  "nx": {
+    "tags": [
+      "delivery:core",
+      "visibility:public"
+    ],
+    "targets": {
+      "build": {
+        "inputs": [
+          "packageBuild",
+          "^packageSources",
+          {
+            "dependentTasksOutputFiles": "**/*.d.ts"
+          }
+        ],
+        "outputs": [
+          "{projectRoot}/dist"
+        ]
+      }
+    }
+  },
+  "peerDependencies": {
+    "@tanstack/react-table": "^9",
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19"
+  },
+  "dependencies": {
+    "@tanstack/react-store": "^0.11.2",
+    "@quarelle/core-runtime": "workspace:*"
+  },
+  "imports": {
+    "#qrl-css/*": {
+      "browser": "./dist/*",
+      "default": "./dist/no-style.js"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/quarelle/quarelle.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/quarelle/quarelle#readme",
+  "bugs": {
+    "url": "https://github.com/quarelle/quarelle/issues"
+  }
+}

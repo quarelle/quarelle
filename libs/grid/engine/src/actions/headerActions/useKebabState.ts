@@ -1,0 +1,94 @@
+// Состояние кебаба для асинхронных действий (ADR 0078): сессия проверки доступности
+// (намерение → открытие → закрытие), ждущие и упавшие действия из среза
+// `actionStatus`, увиденные отказы, имя и тултип кебаба.
+import { useEffect, useState } from 'react'
+
+import { useLocalization } from '../../localization'
+import { useLatest } from '../../../../../runtime/react/src/useLatest'
+import {
+  type ActionStatus,
+  type MenuAction,
+  clearSeenActionErrors,
+  kebabLabel,
+  kebabStatus,
+  markActionErrorsSeen,
+} from './index'
+import { useActionStatus, useAvailabilityChecks } from './index'
+
+export interface KebabState {
+  /** Доступное имя кебаба. */
+  ariaLabel: string
+  /** Тултип кебаба. */
+  title: string
+  /** Ждёт хотя бы одно действие. */
+  running: boolean
+  /** Есть неувиденный отказ — отметка ошибки. */
+  failed: boolean
+  /** Сессия проверки доступности: итоги и повторная проверка пункта. */
+  session: Pick<
+    ReturnType<typeof useAvailabilityChecks>,
+    'checks' | 'recheck' | 'extend'
+  >
+  /** Наведение или фокус: начать проверку доступности. */
+  intent: () => void
+  /** Указатель или фокус ушли: без открытого меню проверка прерывается. */
+  leave: () => void
+  /** Обёртка `onOpenChange` меню: сессия и увиденные отказы. */
+  openChange: (next: boolean) => void
+  /** Меню закрылось до конца: увиденные отказы убираются. */
+  closed: () => void
+}
+
+export const useKebabState = (
+  actions: MenuAction[],
+  context: { table: unknown },
+  base: { label: string; ariaLabel: string },
+  open: boolean,
+  onOpenChange: (next: boolean) => void,
+): KebabState => {
+  const labels = useLocalization()
+  const session = useAvailabilityChecks()
+  const status = useActionStatus(context.table, (value: ActionStatus) => value)
+  const kebab = kebabStatus(status, context)
+  const openRef = useLatest(open)
+  // Фокус, вернувшийся на кебаб после закрытия, — не намерение открыть снова.
+  const [returning, setReturning] = useState(false)
+
+  const openChange = (next: boolean) => {
+    if (next) {
+      session.start(actions, context)
+      markActionErrorsSeen(context)
+    } else {
+      session.stop()
+      setReturning(true)
+    }
+    onOpenChange(next)
+  }
+
+  // Отказ, пришедший при открытом меню, виден в пункте — отметка на кебабе не нужна.
+  const unseen = kebab.failed.length
+  useEffect(() => {
+    if (open && unseen > 0) markActionErrorsSeen(context)
+  }, [open, unseen, actions, context])
+
+  return {
+    ariaLabel: kebabLabel(base.ariaLabel, kebab, context, labels),
+    title: kebabLabel(base.label, kebab, context, labels),
+    running: kebab.running.length > 0,
+    failed: kebab.failed.length > 0,
+    session: {
+      checks: session.checks,
+      recheck: session.recheck,
+      extend: session.extend,
+    },
+    intent: () => {
+      if (!returning) session.start(actions, context)
+    },
+    leave: () => {
+      setReturning(false)
+      if (!openRef.current) session.stop()
+    },
+    openChange,
+    closed: () => clearSeenActionErrors(context),
+  }
+}

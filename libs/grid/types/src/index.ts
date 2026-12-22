@@ -1,0 +1,22 @@
+/** Базовые типы TanStack без зависимостей от расширений Quarelle (ADR 0431). */
+export type {
+  Cell,
+  CellContext,
+  Column,
+  ColumnDef,
+  ColumnDefTemplate,
+  ColumnFiltersState,
+  ColumnSizingState,
+  Header,
+  HeaderContext,
+  HeaderGroup,
+  Row,
+  RowData,
+  SortingState,
+  Table,
+  TableFeature,
+  TableFeatures,
+  TableOptions,
+  TableState,
+  Updater,
+} from '@tanstack/react-table'

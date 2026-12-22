@@ -1,0 +1,54 @@
+.popup {
+  composes: settingsWidth from '../SettingsPanels.module.css';
+}
+
+@media (pointer: fine) {
+  .popup {
+    --_section-height: max(
+      var(--qrl-comp-button-size-compact),
+      calc(var(--qrl-comp-popup-item-min-height) - var(--qrl-ref-space-1))
+    );
+  }
+
+  .popup .group {
+    min-height: var(--_section-height);
+    --_item-padding-block: var(--qrl-ref-space-1);
+  }
+}
+
+.items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.items > li[aria-keyshortcuts] {
+  --_item-cursor: default;
+}
+
+.keys {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--qrl-ref-space-1);
+  margin-inline-start: auto;
+  padding: 3px 8px;
+  border: 1px solid var(--qrl-comp-control-border);
+  border-radius: var(--qrl-comp-popup-item-radius);
+  background: color-mix(
+    in srgb,
+    var(--qrl-sys-muted) 60%,
+    var(--qrl-comp-popup-bg)
+  );
+  color: var(--qrl-comp-popup-group-label-color);
+  font-size: var(--qrl-comp-caption-font-size-compact);
+  white-space: nowrap;
+}
+
+.keys kbd {
+  font: inherit;
+}
+
+[data-shortcuts-list]:has(> [data-popup-empty]) {
+  block-size: 100%;
+}

@@ -1,0 +1,130 @@
+.footer__cell {
+  contain: paint;
+  display: flex;
+  padding: 0;
+  /* Линия между колонками — токеном темы, внутри ширины колонки (ADR 0207, §4). */
+  box-sizing: border-box;
+  border-right: var(--qrl-comp-column-divider-width) solid
+    var(--qrl-comp-cell-divider-color);
+
+  /* Центральная виртуализированная ячейка футера вне потока: статика в CSS. */
+  &[data-virtual-cell] {
+    position: absolute;
+    top: 0;
+    height: 100%;
+  }
+  transition: var(--qrl-pinned-cell-transition, var(--qrl-comp-row-transition));
+
+  /* Активная ячейка клавиатурной навигации: контур фокуса при :focus-visible. */
+  &[data-kn-cell][data-kn-active='true']:focus-visible,
+  :root[data-qrl-input='keyboard']
+    &[data-kn-cell][data-kn-active='true']:focus {
+    outline: var(--qrl-comp-focus-ring-width) solid var(--qrl-comp-focus-ring);
+    outline-offset: calc(-1 * var(--qrl-comp-focus-ring-width));
+  }
+
+  /*
+   * Закреплённые ячейки — sticky, как в теле, на непрозрачном фоне футера. Колонку
+   * действий, единственную справа, — нет, как её заголовок: содержимого у неё нет, и
+   * подложка закрыла бы данные под собой. В правом блоке с пользовательским пином она
+   * закреплена с подложкой.
+   */
+
+  &:is([data-cell-pinned='left'], [data-cell-pinned='right']):not(
+      [data-actions-column-cell='true'][data-cell-first-right-pinned='true']
+    ) {
+    position: sticky;
+    z-index: var(--qrl-comp-z-index-pinned);
+    background-color: var(--qrl-comp-head-bg);
+  }
+
+  &[data-cell-last-left-pinned='true'] {
+    border-right: 1px solid var(--qrl-comp-cell-pinned-border-color);
+  }
+
+  &[data-cell-first-right-pinned='true']:not(
+      [data-actions-column-cell='true']
+    ) {
+    border-left: 1px solid var(--qrl-comp-cell-pinned-border-color);
+  }
+
+  /* Свободное место справа забирает первая закреплённая справа — как в теле. */
+  &[data-cell-pinned='right'][data-cell-first-right-pinned='true'] {
+    flex-grow: 1;
+  }
+}
+
+/*
+ * Подсветка колонки (ADR 0080), вспышка итога колонки над ней (ADR 0134) и вспышка смены итога
+ * сверху (ADR 0221, §9): слои фона футера.
+ */
+.footer__cell:is([data-column-highlight], [data-column-flash], [data-flash]) {
+  background-image:
+    linear-gradient(var(--qrl-flash-cell), var(--qrl-flash-cell)),
+    linear-gradient(var(--qrl-flash-column), var(--qrl-flash-column)),
+    linear-gradient(var(--qrl-highlight-column), var(--qrl-highlight-column));
+}
+
+/* Подсветка проявляется и гаснет одним переходом (ADR 0101), вспышки — временем итога. */
+.footer__cell:is([data-column-highlight], [data-column-flash], [data-flash]) {
+  transition:
+    var(--qrl-pinned-cell-transition, var(--qrl-comp-row-transition)),
+    --qrl-highlight-column var(--qrl-comp-highlight-fade-duration)
+      var(--qrl-comp-motion-easing-out),
+    --qrl-flash-cell var(--qrl-flash-time) var(--qrl-comp-motion-easing-out),
+    --qrl-flash-column var(--qrl-column-flash-time)
+      var(--qrl-comp-motion-easing-out);
+}
+
+/* Высокая контрастность (ADR 0087): подсветка колонки и вспышка `reverted` — `Mark`. */
+@media (forced-colors: active) {
+  /* Закреплённую ячейку заливает токен её подложки (ADR 0126). */
+  .footer__cell:is([data-column-highlight], [data-column-flash='reverted']) {
+    --qrl-comp-head-bg: Mark;
+
+    background-color: Mark;
+  }
+
+  /* Текст на заливке — системного цвета; без этого Chromium кладёт под него подложку Canvas. */
+  .footer__cell:is([data-column-highlight], [data-column-flash='reverted']) * {
+    forced-color-adjust: none;
+  }
+
+  .footer__cell:is([data-column-highlight], [data-column-flash='reverted']),
+  .footer__cell:is([data-column-highlight], [data-column-flash='reverted']) * {
+    color: MarkText;
+  }
+}
+
+/* Под виртуализацией колонок спейсер в DOM первый: правые закреплённые — после него. */
+.footer__cell[data-cell-pinned='right'] {
+  order: var(--qrl-virtual-end-order, 0);
+}
+
+/*
+ * Итог с именем функции (ADR 0230, §4): подпись и число в одну строку, выравнивание — по типу
+ * колонки; при нехватке места `…` сокращает подпись, число видно целиком (SU7).
+ */
+.footer__total {
+  display: inline-flex;
+  max-width: 100%;
+  gap: var(--qrl-comp-cell-content-gap);
+  vertical-align: top;
+}
+
+.footer__total-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--qrl-comp-total-label-color);
+}
+
+@media (forced-colors: active) {
+  .footer__total-label {
+    color: CanvasText;
+  }
+}
+
+.footer__total-value {
+  flex-shrink: 0;
+}

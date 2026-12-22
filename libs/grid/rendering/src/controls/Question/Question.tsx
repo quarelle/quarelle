@@ -1,0 +1,66 @@
+/**
+ * Вопрос перед действием (ADR 0219, WR3; ADR 0223, LM2; ADR 0227, §6): плашка кита с текстом
+ * вопроса и двумя квадратными кнопками — галочка соглашается, крестик отказывается. Кнопка, чьё
+ * действие теряет данные, — в тоне опасного действия (ADR 0206).
+ */
+import { useRoleComponent } from '../../../../../ui/roles/src/useRoleComponent'
+import { IconButtonContext } from '../../../../../ui/icon-button/src/IconButtonContext'
+import { useEffect, useRef } from 'react'
+
+import { Alert } from '../../../../../ui/alert/src'
+import { IconButton as BuiltinIconButton } from '../../../../../ui/icon-button/src'
+import { useIcons } from '../../icons'
+
+import type { QuestionProps } from './Question.types'
+import styles from './Question.module.css'
+
+export const Question = ({
+  confirmLabel,
+  declineLabel,
+  onConfirm,
+  onDecline,
+  danger,
+  focusOnShow,
+  ...rest
+}: QuestionProps) => {
+  const IconButton = useRoleComponent(IconButtonContext, BuiltinIconButton)
+  const { pasteConfirm: ConfirmIcon, clear: DeclineIcon } = useIcons()
+  const confirmRef = useRef<HTMLButtonElement>(null)
+  const declineRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (focusOnShow === 'confirm') confirmRef.current?.focus()
+    if (focusOnShow === 'decline') declineRef.current?.focus()
+  }, [focusOnShow])
+  return (
+    <Alert
+      {...rest}
+      shown
+      action={
+        <span className={styles.buttons}>
+          {/* eslint-disable-next-line react-hooks/static-components -- ADR 0243: тип контрола берётся из карты экземпляра. */}
+          <IconButton
+            ref={confirmRef}
+            label={confirmLabel}
+            shape="square"
+            tone={danger === 'confirm' ? 'danger' : undefined}
+            onClick={onConfirm}
+            data-question-confirm=""
+          >
+            <ConfirmIcon width={16} height={16} />
+          </IconButton>
+          {/* eslint-disable-next-line react-hooks/static-components -- ADR 0243: тип контрола берётся из карты экземпляра. */}
+          <IconButton
+            ref={declineRef}
+            label={declineLabel}
+            shape="square"
+            tone={danger === 'decline' ? 'danger' : undefined}
+            onClick={onDecline}
+            data-question-decline=""
+          >
+            <DeclineIcon width={16} height={16} />
+          </IconButton>
+        </span>
+      }
+    />
+  )
+}

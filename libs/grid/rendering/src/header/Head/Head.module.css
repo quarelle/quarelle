@@ -1,0 +1,31 @@
+.head {
+  /* Строки и ячейки шапки берут высоту шапки, а не строк тела (ADR 0077). */
+  --qrl-comp-row-height: var(--qrl-comp-head-row-height);
+  display: grid;
+  width: max-content;
+  min-width: 100%;
+
+  position: sticky;
+  top: 0;
+  z-index: var(--qrl-comp-z-index-head);
+
+  opacity: var(--qrl-comp-opacity);
+  background-color: var(--qrl-comp-head-bg);
+  box-shadow: var(--qrl-comp-shadow-head);
+}
+
+/*
+ * Высокая контрастность (ADR 0087, HC18): тень под шапкой режим снимает — линия
+ * разделителя поверх её ячеек, включая закреплённые. Рамка изменила бы высоту шапки.
+ */
+@media (forced-colors: active) {
+  .head::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    z-index: var(--qrl-comp-z-index-head);
+    height: 1px;
+    background-color: var(--qrl-comp-cell-divider-color);
+    pointer-events: none;
+  }
+}

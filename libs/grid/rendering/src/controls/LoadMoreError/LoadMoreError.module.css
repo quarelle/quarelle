@@ -1,0 +1,29 @@
+.error-row {
+  box-sizing: border-box;
+  display: flex;
+  height: var(--qrl-comp-load-more-height);
+  background-color: var(--qrl-comp-row-bg);
+  border-top: 1px solid var(--qrl-comp-cell-divider-color);
+}
+
+/* Ширина видимой области и прилипание к её левому краю: блок по центру экрана и при горизонтальной прокрутке. */
+.error-cell {
+  box-sizing: border-box;
+  position: sticky;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--qrl-ref-space-1) * 2);
+  width: var(--qrl-load-more-viewport, 100%);
+  max-width: 100%;
+  padding: var(--qrl-comp-cell-content-padding);
+  font-size: var(--qrl-comp-cell-font-size);
+  text-align: center;
+}
+
+/* The host reserves the padding in a fixed-height grid row. */
+.error-cell > .block[data-stub] {
+  padding: 0;
+}

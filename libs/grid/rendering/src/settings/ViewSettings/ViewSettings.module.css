@@ -1,0 +1,62 @@
+/* Поповер «Настроек вида» (ADR 0215, §3): ширина — как у меню колонок, его прежнего содержимого. */
+.popup {
+  composes: settingsWidth from '../SettingsPanels.module.css';
+}
+
+.panel {
+  min-width: 0;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Уровни в окне прокрутки: место уровня — в списке по замеру; зазор — верхнее поле, у первого нет. */
+.levelList {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.level {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  padding-block-start: var(--qrl-comp-popup-padding);
+}
+
+.level[data-index='0'] {
+  padding-block-start: 0;
+}
+
+.description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+/* Имя колонки уровня и значок скрытой колонки сразу за ним (ADR 0215, §3). */
+.levelLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--qrl-ref-space-1);
+  min-width: 0;
+}
+
+.levelName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

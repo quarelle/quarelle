@@ -1,0 +1,6 @@
+{
+  "name": "grid-rendering",
+  "projectType": "library",
+  "sourceRoot": "libs/grid/rendering/src",
+  "tags": ["kind:source", "scope:grid", "layer:view"]
+}

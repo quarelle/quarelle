@@ -1,0 +1,61 @@
+.status-bar {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--qrl-comp-status-bar-height);
+  /* Разделитель сверху уравновешен полем 1px снизу: контролы — на целых пикселях,
+   * на равном расстоянии от краёв. */
+  padding: 0 var(--qrl-comp-status-bar-padding-x) 1px;
+  gap: var(--qrl-comp-status-bar-gap);
+  font-size: var(--qrl-comp-status-bar-font-size);
+  background-color: var(--qrl-comp-status-bar-bg);
+  border-top: 1px solid var(--qrl-comp-status-bar-divider-color);
+}
+
+.status-bar__side {
+  display: flex;
+  align-items: center;
+  gap: var(--qrl-comp-status-bar-gap);
+  min-width: 0;
+
+  &[data-align='end'] {
+    margin-left: auto;
+  }
+}
+
+/* Две строки на узкой ширине (ADR 0038, SB8): `start` сверху, `end` снизу. */
+.status-bar[data-status-bar-layout='stacked'] {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  height: auto;
+  /* Строки по высоте панели — каждая на целых пикселях без поля снизу. */
+  padding-bottom: 0;
+
+  & > .status-bar__side {
+    min-height: var(--qrl-comp-status-bar-height);
+    margin-left: 0;
+  }
+
+  /* Сторона без слотов строку не занимает; сторона со слотом держит строку, даже
+     когда её текст пуст (RS21, SB14). */
+  & > .status-bar__side:empty {
+    display: none;
+  }
+
+  & > .status-bar__side[data-align='end'] {
+    justify-content: flex-end;
+  }
+
+  /* Текст стороны `start` не шире строки (SB11); счётчики не обрезаются (TX7). */
+  & > .status-bar__side[data-align='start'] {
+    overflow: hidden;
+
+    & > :not([data-status-count]) {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+}

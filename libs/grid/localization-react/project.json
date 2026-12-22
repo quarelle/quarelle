@@ -1,0 +1,6 @@
+{
+  "name": "grid-localization-react",
+  "projectType": "library",
+  "sourceRoot": "libs/grid/localization-react/src",
+  "tags": ["kind:source", "scope:grid", "layer:adapter"]
+}

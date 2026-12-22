@@ -1,5 +1,0 @@
-/* Поповер панели действия (ADR 0183, PK1): поверхность — `PopupSurface`, здесь только ширина. */
-.popup {
-  --_popup-min-width: var(--tsr-comp-popup-min-width);
-  --_popup-max-width: var(--tsr-comp-popup-max-width);
-}

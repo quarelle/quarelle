@@ -1,0 +1,42 @@
+/*
+ * Стрелка роста и падения (ADR 0221, §6): треугольник в отступе у начала ячейки, посередине
+ * высоты; раскладку не меняет и гаснет вместе с заливкой вспышки.
+ */
+.flash-direction {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: calc(
+    (
+        var(--qrl-comp-cell-content-padding-x) -
+          var(--qrl-comp-flash-direction-size)
+      ) /
+      2
+  );
+  z-index: 1;
+  width: var(--qrl-comp-flash-direction-size);
+  height: var(--qrl-comp-flash-direction-size);
+  translate: 0 -50%;
+  pointer-events: none;
+  background-color: var(--qrl-comp-flash-up-color);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.flash-direction[data-flash-direction='down'] {
+  background-color: var(--qrl-comp-flash-down-color);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.flash-direction[data-out] {
+  opacity: 0;
+  transition: opacity var(--qrl-comp-flash-fade-duration)
+    var(--qrl-comp-motion-easing-out);
+}
+
+/* Высокая контрастность: заливки смены нет, направление несёт стрелка цветом текста. */
+@media (forced-colors: active) {
+  .flash-direction,
+  .flash-direction[data-flash-direction='down'] {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}

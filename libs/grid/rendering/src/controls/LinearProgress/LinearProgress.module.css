@@ -1,0 +1,347 @@
+.linear-progress {
+  position: absolute;
+  /*
+   * Ширину скроллбара измеряет useScrollbarWidthVar и кладёт в
+   * --qrl-comp-scrollbar-actual-width. Фолбэк на токен-догадку — до первого
+   * измерения (первый кадр) и на случай, если измерение отключено.
+   */
+  width: calc(
+    100% -
+      var(--qrl-comp-scrollbar-actual-width, var(--qrl-comp-scrollbar-width))
+  );
+  /* Свет начинается у нижней границы шапки и уходит вниз, на тело. */
+  transform: translateY(var(--qrl-comp-head-height));
+  z-index: var(--qrl-comp-z-index-loader);
+  opacity: var(--qrl-comp-opacity);
+  height: var(--qrl-comp-loader-glow-size);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/*
+ * Свет вырастает вниз от края шапки и убывает к нему не разом, а «языками»: маска из
+ * четырёх пятен в разных местах ширины, каждое растёт своим ходом (длительность,
+ * задержка), затем общая заливка делает свет сплошным. Синий — при показе и уходе
+ * обновления (`data-entering` — первый кадр, `data-leaving` держит слой до конца самого
+ * долгого перехода), красный — при вспышке ошибки (ADR 0096). Синий под красным гаснет.
+ * Рост и убывание — переходами: уход посреди роста идёт от текущих значений (LE20);
+ * отменённая CSS-анимация перехода от своего значения не начинает.
+ */
+@property --qrl-loader-grow-1 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --qrl-loader-grow-2 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --qrl-loader-grow-3 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --qrl-loader-grow-4 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --qrl-loader-grow-fill {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+.glows {
+  position: absolute;
+  inset: 0;
+  --qrl-loader-grow-1: 100%;
+  --qrl-loader-grow-2: 100%;
+  --qrl-loader-grow-3: 100%;
+  --qrl-loader-grow-4: 100%;
+  --qrl-loader-grow-fill: 100%;
+  mask-image:
+    radial-gradient(
+      calc(var(--qrl-loader-grow-1) * 0.55) calc(var(--qrl-loader-grow-1) * 1.6)
+        at 14% 0,
+      #000 35%,
+      transparent
+    ),
+    radial-gradient(
+      calc(var(--qrl-loader-grow-2) * 0.5) calc(var(--qrl-loader-grow-2) * 1.6)
+        at 41% 0,
+      #000 35%,
+      transparent
+    ),
+    radial-gradient(
+      calc(var(--qrl-loader-grow-3) * 0.6) calc(var(--qrl-loader-grow-3) * 1.6)
+        at 67% 0,
+      #000 35%,
+      transparent
+    ),
+    radial-gradient(
+      calc(var(--qrl-loader-grow-4) * 0.5) calc(var(--qrl-loader-grow-4) * 1.6)
+        at 91% 0,
+      #000 35%,
+      transparent
+    ),
+    linear-gradient(rgb(0 0 0 / var(--qrl-loader-grow-fill)) 0 0);
+  transition:
+    --qrl-loader-grow-1 calc(var(--qrl-comp-loader-grow-duration) * 0.75)
+      var(--qrl-comp-motion-easing-out)
+      calc(var(--qrl-comp-loader-grow-duration) * 0.05),
+    --qrl-loader-grow-2 calc(var(--qrl-comp-loader-grow-duration) * 1)
+      var(--qrl-comp-motion-easing-out)
+      calc(var(--qrl-comp-loader-grow-duration) * 0.25),
+    --qrl-loader-grow-3 calc(var(--qrl-comp-loader-grow-duration) * 0.6)
+      var(--qrl-comp-motion-easing-out),
+    --qrl-loader-grow-4 calc(var(--qrl-comp-loader-grow-duration) * 0.9)
+      var(--qrl-comp-motion-easing-out)
+      calc(var(--qrl-comp-loader-grow-duration) * 0.15),
+    --qrl-loader-grow-fill calc(var(--qrl-comp-loader-grow-duration) * 0.45)
+      var(--qrl-comp-motion-easing-out)
+      calc(var(--qrl-comp-loader-grow-duration) * 0.8),
+    opacity var(--qrl-comp-error-flash-fill-duration)
+      var(--qrl-comp-motion-easing);
+}
+
+.glows[data-entering],
+.glows[data-leaving] {
+  --qrl-loader-grow-1: 0%;
+  --qrl-loader-grow-2: 0%;
+  --qrl-loader-grow-3: 0%;
+  --qrl-loader-grow-4: 0%;
+  --qrl-loader-grow-fill: 0%;
+}
+
+.glows[data-leaving] {
+  transition:
+    --qrl-loader-grow-fill calc(var(--qrl-comp-loader-shrink-duration) * 0.35)
+      var(--qrl-comp-motion-easing),
+    --qrl-loader-grow-1 calc(var(--qrl-comp-loader-shrink-duration) * 0.7)
+      var(--qrl-comp-motion-easing)
+      calc(var(--qrl-comp-loader-shrink-duration) * 0.2),
+    --qrl-loader-grow-2 calc(var(--qrl-comp-loader-shrink-duration) * 0.55)
+      var(--qrl-comp-motion-easing)
+      calc(var(--qrl-comp-loader-shrink-duration) * 0.1),
+    --qrl-loader-grow-3 calc(var(--qrl-comp-loader-shrink-duration) * 0.85)
+      var(--qrl-comp-motion-easing)
+      calc(var(--qrl-comp-loader-shrink-duration) * 0.3),
+    --qrl-loader-grow-4 calc(var(--qrl-comp-loader-shrink-duration) * 0.6)
+      var(--qrl-comp-motion-easing)
+      calc(var(--qrl-comp-loader-shrink-duration) * 0.05);
+}
+
+.linear-progress[data-error-flash] .glows {
+  opacity: 0;
+}
+
+/*
+ * Красный свет ошибки загрузки (ADR 0096): та же размытая полоса, но ровная и цвета
+ * ошибки, и так же вырастает «языками» — поверх синего, который гаснет; держится и
+ * убывает к шапке.
+ */
+.linear-progress::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--qrl-comp-loader-glow-size) / -3);
+  left: 0;
+  right: 0;
+  /*
+   * Маска режет всё за рамкой бокса, поэтому бокс доходит до низа полосы, а цвет
+   * залит только в его верхней части — размытие сверху вниз не обрывается.
+   */
+  box-sizing: content-box;
+  height: calc(var(--qrl-comp-loader-glow-size) * 2 / 3);
+  padding-bottom: calc(var(--qrl-comp-loader-glow-size) * 2 / 3);
+  background-color: var(--qrl-comp-load-error-glow);
+  background-clip: content-box;
+  filter: blur(calc(var(--qrl-comp-loader-glow-size) / 3));
+  --qrl-loader-grow-1: 0%;
+  --qrl-loader-grow-2: 0%;
+  --qrl-loader-grow-3: 0%;
+  --qrl-loader-grow-4: 0%;
+  --qrl-loader-grow-fill: 0%;
+  mask-image:
+    radial-gradient(
+      calc(var(--qrl-loader-grow-1) * 0.55) calc(var(--qrl-loader-grow-1) * 1.2)
+        at 14% 25%,
+      #000 35%,
+      transparent
+    ),
+    radial-gradient(
+      calc(var(--qrl-loader-grow-2) * 0.5) calc(var(--qrl-loader-grow-2) * 1.2)
+        at 41% 25%,
+      #000 35%,
+      transparent
+    ),
+    radial-gradient(
+      calc(var(--qrl-loader-grow-3) * 0.6) calc(var(--qrl-loader-grow-3) * 1.2)
+        at 67% 25%,
+      #000 35%,
+      transparent
+    ),
+    radial-gradient(
+      calc(var(--qrl-loader-grow-4) * 0.5) calc(var(--qrl-loader-grow-4) * 1.2)
+        at 91% 25%,
+      #000 35%,
+      transparent
+    ),
+    linear-gradient(rgb(0 0 0 / var(--qrl-loader-grow-fill)) 0 0);
+  transition:
+    --qrl-loader-grow-fill calc(var(--qrl-comp-loader-shrink-duration) * 0.35)
+      var(--qrl-comp-motion-easing),
+    --qrl-loader-grow-1 calc(var(--qrl-comp-loader-shrink-duration) * 0.7)
+      var(--qrl-comp-motion-easing)
+      calc(var(--qrl-comp-loader-shrink-duration) * 0.2),
+    --qrl-loader-grow-2 calc(var(--qrl-comp-loader-shrink-duration) * 0.55)
+      var(--qrl-comp-motion-easing)
+      calc(var(--qrl-comp-loader-shrink-duration) * 0.1),
+    --qrl-loader-grow-3 calc(var(--qrl-comp-loader-shrink-duration) * 0.85)
+      var(--qrl-comp-motion-easing)
+      calc(var(--qrl-comp-loader-shrink-duration) * 0.3),
+    --qrl-loader-grow-4 calc(var(--qrl-comp-loader-shrink-duration) * 0.6)
+      var(--qrl-comp-motion-easing)
+      calc(var(--qrl-comp-loader-shrink-duration) * 0.05);
+}
+
+.linear-progress[data-error-flash='on']::after {
+  /* Ошибка вырастает быстрее обновления: успевает разгореться за время удержания. */
+  --qrl-loader-grow-1: 100%;
+  --qrl-loader-grow-2: 100%;
+  --qrl-loader-grow-3: 100%;
+  --qrl-loader-grow-4: 100%;
+  --qrl-loader-grow-fill: 100%;
+  transition:
+    --qrl-loader-grow-1 calc(var(--qrl-comp-error-flash-fill-duration) * 0.75)
+      var(--qrl-comp-motion-easing-out)
+      calc(var(--qrl-comp-error-flash-fill-duration) * 0.05),
+    --qrl-loader-grow-2 calc(var(--qrl-comp-error-flash-fill-duration) * 1)
+      var(--qrl-comp-motion-easing-out)
+      calc(var(--qrl-comp-error-flash-fill-duration) * 0.25),
+    --qrl-loader-grow-3 calc(var(--qrl-comp-error-flash-fill-duration) * 0.6)
+      var(--qrl-comp-motion-easing-out),
+    --qrl-loader-grow-4 calc(var(--qrl-comp-error-flash-fill-duration) * 0.9)
+      var(--qrl-comp-motion-easing-out)
+      calc(var(--qrl-comp-error-flash-fill-duration) * 0.15),
+    --qrl-loader-grow-fill
+      calc(var(--qrl-comp-error-flash-fill-duration) * 0.45)
+      var(--qrl-comp-motion-easing-out)
+      calc(var(--qrl-comp-error-flash-fill-duration) * 0.8);
+}
+
+/*
+ * Полоса оттенков синего на границе шапки, размытая один раз: видна её нижняя
+ * половина — свет. Полоса вдвое шире грида и повторяет узор через половину, поэтому
+ * сдвиг на половину зациклен без шва.
+ */
+.glow {
+  position: absolute;
+  top: calc(var(--qrl-comp-loader-glow-size) / -3);
+  left: 0;
+  width: 200%;
+  height: calc(var(--qrl-comp-loader-glow-size) * 2 / 3);
+  filter: blur(calc(var(--qrl-comp-loader-glow-size) / 3));
+}
+
+.flow {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--qrl-comp-loader-glow-1) 0%,
+    var(--qrl-comp-loader-glow-2) 12.5%,
+    var(--qrl-comp-loader-glow-3) 25%,
+    var(--qrl-comp-loader-glow-4) 37.5%,
+    var(--qrl-comp-loader-glow-1) 50%
+  );
+  animation:
+    data-grid-loader-flow var(--qrl-comp-loader-duration) linear infinite,
+    data-grid-loader-breathe calc(var(--qrl-comp-loader-duration) * 0.71)
+      ease-in-out infinite alternate;
+}
+
+/* Встречный слой медленнее и со своим дыханием: узор не повторяется заметно. */
+.counter {
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--qrl-comp-loader-glow-2) 15%,
+    transparent 30%,
+    var(--qrl-comp-loader-glow-3) 40%,
+    transparent 50%
+  );
+  animation:
+    data-grid-loader-flow calc(var(--qrl-comp-loader-duration) * 1.63) linear
+      infinite reverse,
+    data-grid-loader-breathe calc(var(--qrl-comp-loader-duration) * 1.17)
+      ease-in-out infinite alternate-reverse;
+}
+
+/* Линия только для высокой контрастности: там теней нет. Цвет — токен загрузки. */
+.line {
+  display: none;
+  /* Линия в 2px не растёт — проявляется и гаснет за то же время, что свет. */
+  animation: loader-line-in var(--qrl-comp-loader-grow-duration)
+    var(--qrl-comp-motion-easing-out);
+  transition: opacity var(--qrl-comp-loader-shrink-duration)
+    var(--qrl-comp-motion-easing);
+  background-color: var(--qrl-comp-loader-bar);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--qrl-comp-loader-height);
+}
+
+.line[data-leaving] {
+  opacity: 0;
+}
+
+@keyframes loader-line-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes data-grid-loader-flow {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes data-grid-loader-breathe {
+  from {
+    opacity: 0.55;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Высокая контрастность (ADR 0087): теней нет — линия во всю ширину цветом выбора. */
+@media (forced-colors: active) {
+  .glow,
+  .linear-progress::after {
+    display: none;
+  }
+
+  .line {
+    display: block;
+    background-color: Highlight;
+  }
+
+  /* Ошибка — та же линия цветом подсветки ошибки. */
+  .linear-progress[data-error-flash] .line {
+    forced-color-adjust: none;
+    background-color: Mark;
+  }
+}

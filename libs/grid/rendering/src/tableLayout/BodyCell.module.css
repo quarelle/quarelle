@@ -1,0 +1,663 @@
+/*
+ * Фон закреплённой ячейки сейчас — свои свойства без наследования (ADR 0213): смена прилипания
+ * блока пересчитывает стиль закреплённых ячеек, но не их содержимого.
+ */
+@property --qrl-pinned-bg-now {
+  syntax: '<color>';
+  initial-value: transparent;
+  inherits: false;
+}
+
+@property --qrl-pinned-odd-bg-now {
+  syntax: '<color>';
+  initial-value: transparent;
+  inherits: false;
+}
+
+/* Тинт и кромки читает сама ячейка. Содержимое получает готовую тень. */
+@property --qrl-cell-selection-tint {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --qrl-sel-edge-top {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --qrl-sel-edge-right {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --qrl-sel-edge-bottom {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --qrl-sel-edge-left {
+  syntax: '*';
+  inherits: false;
+}
+
+.body__cell {
+  contain: layout paint;
+  display: flex;
+  padding: 0;
+  /* Линия между колонками — токеном темы, внутри ширины колонки (ADR 0207, §4). */
+  border-right: var(--qrl-comp-column-divider-width) solid
+    var(--qrl-comp-cell-divider-color);
+
+  /* Центральная виртуализированная ячейка вынесена из потока: статичное
+     позиционирование в CSS (инлайн только динамический left) — меньше записей стиля. */
+  &[data-virtual-cell] {
+    position: absolute;
+    top: 0;
+    height: 100%;
+  }
+  /*
+   * Отступ раскрытия вложенных строк приходит как padding-left на ячейку
+   * (getCellExpandingStyles). Без border-box он прибавлялся бы к ширине и
+   * сдвигал все последующие колонки — с border-box отступ уходит внутрь,
+   * ширина колонки не меняется.
+   */
+  box-sizing: border-box;
+  transition: var(--qrl-pinned-cell-transition, var(--qrl-comp-row-transition));
+
+  /* Обводка ячейки при наведении: проявляется тем же переходом, что и кнопки внутри */
+  /* (ADR 0017, MO4) — без мгновенного скачка, который опережал их появление. */
+
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+
+  :where(:root:not([data-qrl-input='touch']))
+    :where(:global(.data-grid-theme):not([data-refreshing]))
+    &:hover:not([data-actions-column-cell='true']):is(
+      [data-cell-interact='true']
+    ) {
+    outline-color: var(--qrl-comp-cell-outline-color);
+  }
+
+  /* Выделение диапазона ячеек (плагин cellSelection). */
+
+  /* Ячейки получают roving tabindex и DOM-фокус (чтобы всплывало copy-событие);
+     нативный контур гасим — свой индикатор несёт data-cell-focused (anchor). */
+  &:focus,
+  &:focus-visible {
+    outline: none;
+  }
+
+  /* При активном cellSelection (ячейка выбираема) гасим нативное выделение текста:
+     клик/shift/drag должны выделять ЯЧЕЙКИ, а не текст. Без плагина текст
+     выделяется как обычно. */
+  &[data-cell-selectable='true'] {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Долгое нажатие пальцем открывает контекстное меню (ADR 0086, TU8): без выноски
+     iOS и выделения текста, пока у меню есть пункты. */
+  @media (pointer: coarse) {
+    :global([data-context-menu-touch]) & {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+  }
+
+  :where(:root[data-qrl-input='touch']) :global([data-context-menu-touch]) & {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  &[data-cell-selected='true'] {
+    /* Тинт поверх любого фона (в т.ч. sticky-подложки закреплённых ячеек):
+       background-image рисуется над background-color, не затирая его. */
+    --qrl-cell-selection-tint: var(--qrl-comp-cell-selected-bg);
+    /* Кромки по внешней границе выделения — inset box-shadow (без сдвига модели
+       бокса); цвет стороны приходит инлайн-переменной, transparent для внутренних. */
+    box-shadow:
+      inset 0 var(--qrl-comp-cell-selected-border-width) 0 0
+        var(--qrl-sel-edge-top, transparent),
+      inset calc(-1 * var(--qrl-comp-cell-selected-border-width)) 0 0 0
+        var(--qrl-sel-edge-right, transparent),
+      inset 0 calc(-1 * var(--qrl-comp-cell-selected-border-width)) 0 0
+        var(--qrl-sel-edge-bottom, transparent),
+      inset var(--qrl-comp-cell-selected-border-width) 0 0 0
+        var(--qrl-sel-edge-left, transparent),
+      var(--qrl-pinned-edge-shadow, 0 0 transparent);
+
+    /* Кромки выделения — и поверх содержимого: обёртка повторяет тень ячейки. */
+    & > :global(.data-grid__cell-wrapper-content) {
+      box-shadow: inherit;
+    }
+  }
+
+  /* Активная (anchor) ячейка — как в Excel/Sheets: НЕ заливается тинтом (виден фон
+     ячейки), отдельной обводки нет. Рамка одна — кромки box-shadow общего диапазона
+     (у anchor-угла остаются его внешние стороны). */
+  &[data-cell-selected='true'][data-cell-focused='true'] {
+    --qrl-cell-selection-tint: transparent;
+  }
+
+  /* Активная ячейка клавиатурной навигации (плагин keyboardNavigation): контур
+     фокуса только при клавиатурной модальности, по клику — нет. Признак ввода на
+     корне — для Firefox, где фокус от скрипта после мыши не :focus-visible (CB5). */
+  &[data-kn-cell][data-kn-active='true']:focus-visible,
+  :root[data-qrl-input='keyboard']
+    &[data-kn-cell][data-kn-active='true']:focus {
+    outline: var(--qrl-comp-focus-ring-width) solid var(--qrl-comp-focus-ring);
+    outline-offset: calc(-1 * var(--qrl-comp-focus-ring-width));
+  }
+
+  /* Sticky-ячейка закрепленной колонки слева */
+
+  &:is([data-cell-pinned='left']) {
+    will-change: transform;
+    z-index: var(--qrl-comp-z-index-pinned);
+    opacity: var(--qrl-comp-opacity);
+    --qrl-pinned-bg-now: var(--qrl-comp-cell-pinned-left-bg);
+    --qrl-pinned-odd-bg-now: var(--qrl-comp-cell-odd-pinned-left-bg);
+    background-color: var(--qrl-pinned-system-bg, var(--qrl-pinned-bg-now));
+    position: sticky;
+  }
+
+  /* Бэкграунд ячейки нечетной строки */
+
+  &:is([data-cell-odd-left-pinned='true']) {
+    background-color: var(
+      --qrl-pinned-system-bg,
+      var(--qrl-pinned-odd-bg-now)
+    ) !important;
+  }
+
+  /* Бордер для ячейки последней закрепленной колонки слева  */
+
+  &:is([data-cell-last-left-pinned='true']) {
+    border-right: 1px solid var(--qrl-comp-cell-pinned-border-color);
+  }
+
+  /* Sticky-ячейка закрепленной колонки справа */
+
+  &:is([data-cell-pinned='right']) {
+    will-change: transform;
+    z-index: var(--qrl-comp-z-index-pinned);
+    opacity: var(--qrl-comp-opacity);
+    --qrl-pinned-bg-now: var(--qrl-comp-cell-pinned-right-bg);
+    --qrl-pinned-odd-bg-now: var(--qrl-comp-cell-odd-pinned-right-bg);
+    position: sticky;
+  }
+
+  /*
+   * Фон правого закрепления. Пользовательские правозакреплённые столбцы — всегда.
+   * Служебную колонку действий — только когда есть хотя бы один пользовательский
+   * правый пин: тогда действия входят в правозакреплённый блок и получают ту же
+   * подложку. «Пин есть» ⇔ действия НЕ первые справа (`data-cell-first-right-pinned`):
+   * колонка действий всегда самая правая, поэтому первой справа она бывает только
+   * когда одна (пользовательских правых пинов нет) — по умолчанию без подложки.
+   */
+  &:is([data-cell-pinned='right']):not([data-actions-column-cell='true']) {
+    background-color: var(--qrl-pinned-system-bg, var(--qrl-pinned-bg-now));
+  }
+
+  &[data-actions-column-cell='true'][data-cell-pinned='right']:not(
+      [data-cell-first-right-pinned='true']
+    ) {
+    background-color: var(--qrl-pinned-system-bg, var(--qrl-pinned-bg-now));
+  }
+
+  /* Бэкграунд ячейки нечетной строки (закрепление справа), та же логика действий */
+
+  &:is([data-cell-odd-right-pinned='true']):not(
+      [data-actions-column-cell='true']
+    ) {
+    background-color: var(
+      --qrl-pinned-system-bg,
+      var(--qrl-pinned-odd-bg-now)
+    ) !important;
+  }
+
+  &[data-actions-column-cell='true'][data-cell-odd-right-pinned='true']:not(
+      [data-cell-first-right-pinned='true']
+    ) {
+    background-color: var(
+      --qrl-pinned-system-bg,
+      var(--qrl-pinned-odd-bg-now)
+    ) !important;
+  }
+
+  /* Бордер-разделитель для первой закрепленной колонки справа (зеркало левого);
+     служебной колонке действий разделитель не рисуем. */
+
+  &:is([data-cell-first-right-pinned='true']):not(
+      [data-actions-column-cell='true']
+    ) {
+    border-left: 1px solid var(--qrl-comp-cell-pinned-border-color);
+  }
+
+  /* Ширина и позиционирование контента первой либо единственной ячейки закрепленной справа колонки */
+
+  &:is([data-cell-pinned='right']):is([data-cell-first-right-pinned='true']),
+  &:is([data-cell-alone-right-pinned='true']) {
+    justify-content: flex-end;
+    flex-grow: 1;
+  }
+}
+
+/*
+ * Видимость hidden-кнопок ячейки — единый контракт в
+ * grid/controls/cellControls/buttonVisibility.css.
+ */
+
+/*
+ * Линии дерева (ADR 0102) — элементы в ячейке отступа (`TreeLines`). Линия заходит на
+ * верхнюю границу ячейки (раскладка grid) и не рвётся между строками: contain: paint
+ * обрезал бы её по внутреннему краю границы, поэтому обрезка — clip-path по внешнему
+ * краю (overflow-clip-margin нет в Safari).
+ */
+/* Заполнитель строки: свободное место за колонками идёт под волной вместе со строкой. */
+.body__filler {
+  position: relative;
+}
+
+/*
+ * Волна ожидания на цели действия из контекстного меню (ADR 0152, §3; ADR 0155, §1): полоса общей волны (ADR 0121) по фону
+ * ячейки, под текстом — слой ниже содержимого в изолированной ячейке. Едет анимацией WAAPI
+ * (usePendingWave): путь в координатах содержимого, общий `startTime`; в покое — за левым
+ * краем. Уменьшенное движение и большая цель — неподвижный слабый свет.
+ */
+:is(.body__cell, .body__filler)[data-pending-wave] {
+  isolation: isolate;
+}
+
+/*
+ * Подложка занятой ячейки: блик идёт поверх неё. Прозрачный разделитель края закрепления, пока
+ * блок не прилип, подложка и блик заходят и на него (`--qrl-pending-edge-*`, PW7).
+ */
+:is(.body__cell, .body__filler)[data-pending-wave]::after {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: 0 var(--qrl-pending-edge-right, 0px) 0
+    var(--qrl-pending-edge-left, 0px);
+  pointer-events: none;
+  background: var(--qrl-comp-pending-bg);
+}
+
+:where(:global([data-pending-wave-animated]))
+  :is(.body__cell, .body__filler)[data-pending-wave]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 var(--qrl-pending-edge-left, 0px);
+  width: var(--qrl-comp-skeleton-wave-width);
+  transform: translateX(-100%);
+  pointer-events: none;
+  background: linear-gradient(
+    calc(90deg + atan(var(--qrl-comp-skeleton-wave-tilt))),
+    transparent,
+    color-mix(in oklch, var(--qrl-comp-pending-wave) 10%, transparent) 10%,
+    color-mix(in oklch, var(--qrl-comp-pending-wave) 32%, transparent) 20%,
+    color-mix(in oklch, var(--qrl-comp-pending-wave) 62%, transparent) 30%,
+    color-mix(in oklch, var(--qrl-comp-pending-wave) 88%, transparent) 40%,
+    var(--qrl-comp-pending-wave) 50%,
+    color-mix(in oklch, var(--qrl-comp-pending-wave) 88%, transparent) 60%,
+    color-mix(in oklch, var(--qrl-comp-pending-wave) 62%, transparent) 70%,
+    color-mix(in oklch, var(--qrl-comp-pending-wave) 32%, transparent) 80%,
+    color-mix(in oklch, var(--qrl-comp-pending-wave) 10%, transparent) 90%,
+    transparent
+  );
+}
+
+/*
+ * Колонка действий одна справа прозрачна — её кнопки висят над содержимым; в ожидании подложка
+ * легла бы на подложку ячейки под ней второй раз. Ячейка берёт фон строки без тона прилипания и
+ * слои строки, как закреплённые (ADR 0155, PW6).
+ */
+.body__cell[data-actions-column-cell='true'][data-cell-first-right-pinned='true'][data-pending-wave] {
+  background-color: var(--qrl-comp-row-bg);
+  background-image:
+    linear-gradient(var(--qrl-flash-cell), var(--qrl-flash-cell)),
+    linear-gradient(var(--qrl-flash-column), var(--qrl-flash-column)),
+    linear-gradient(var(--qrl-flash-row), var(--qrl-flash-row)),
+    linear-gradient(
+      var(--qrl-cell-selection-tint, transparent),
+      var(--qrl-cell-selection-tint, transparent)
+    ),
+    linear-gradient(var(--qrl-highlight-cell), var(--qrl-highlight-cell)),
+    linear-gradient(var(--qrl-highlight-column), var(--qrl-highlight-column)),
+    linear-gradient(var(--qrl-highlight-row), var(--qrl-highlight-row)),
+    linear-gradient(var(--qrl-row-state), var(--qrl-row-state));
+}
+
+.body__cell[data-actions-column-cell='true'][data-cell-first-right-pinned='true'][data-cell-odd-right-pinned='true'][data-pending-wave] {
+  background-color: var(--qrl-comp-row-odd-bg);
+}
+
+.body__cell[data-tree-depth] {
+  contain: layout;
+  clip-path: inset(0);
+}
+
+/*
+ * Слои фона ячейки поверх `background-color`: сверху вниз — вспышки ячейки, колонки и строки,
+ * тинт выделения ячеек, подсветка ячейки и колонки (ADR 0080, §2; ADR 0134, §5; ADR 0221, §6).
+ * Тон вспышки непрозрачен: пока она держится, заливки под ней не видны и с ней не смешиваются.
+ * Вспышка строки повторена слоем ячейки — иначе подсветка и тинт ячейки легли бы поверх неё.
+ * Текст, кромки выделения и фокус-кольцо лежат выше и не тонируются. Подсветку строки и её
+ * состояние (наведение, выбор) рисует фон самой строки: прозрачные ячейки их пропускают, а свои
+ * слои строки получают только ячейки с непрозрачной подложкой закрепления (ADR 0126) — иначе
+ * прозрачная закреплённая ячейка поверх прокрученной удвоила бы тон.
+ */
+.body__cell:is(
+  [data-highlight],
+  [data-column-highlight],
+  [data-flash],
+  [data-column-flash],
+  [data-cell-selected='true']
+) {
+  background-image:
+    linear-gradient(var(--qrl-flash-cell), var(--qrl-flash-cell)),
+    linear-gradient(var(--qrl-flash-column), var(--qrl-flash-column)),
+    linear-gradient(var(--qrl-flash-row), var(--qrl-flash-row)),
+    linear-gradient(
+      var(--qrl-cell-selection-tint, transparent),
+      var(--qrl-cell-selection-tint, transparent)
+    ),
+    linear-gradient(var(--qrl-highlight-cell), var(--qrl-highlight-cell)),
+    linear-gradient(var(--qrl-highlight-column), var(--qrl-highlight-column));
+}
+
+.body__cell:is(
+  [data-cell-pinned='left'],
+  [data-cell-pinned='right']:not([data-actions-column-cell='true']),
+  [data-cell-pinned='right'][data-actions-column-cell='true']:not(
+      [data-cell-first-right-pinned='true']
+    )
+) {
+  background-image:
+    linear-gradient(var(--qrl-flash-cell), var(--qrl-flash-cell)),
+    linear-gradient(var(--qrl-flash-column), var(--qrl-flash-column)),
+    linear-gradient(var(--qrl-flash-row), var(--qrl-flash-row)),
+    linear-gradient(
+      var(--qrl-cell-selection-tint, transparent),
+      var(--qrl-cell-selection-tint, transparent)
+    ),
+    linear-gradient(var(--qrl-highlight-cell), var(--qrl-highlight-cell)),
+    linear-gradient(var(--qrl-highlight-column), var(--qrl-highlight-column)),
+    linear-gradient(var(--qrl-highlight-row), var(--qrl-highlight-row)),
+    linear-gradient(var(--qrl-row-state), var(--qrl-row-state));
+}
+
+/* Подсветка проявляется и гаснет одним переходом (ADR 0101), вспышка — временем итога. */
+.body__cell:is(
+  [data-highlight],
+  [data-column-highlight],
+  [data-flash],
+  [data-column-flash]
+) {
+  transition:
+    var(--qrl-pinned-cell-transition, var(--qrl-comp-row-transition)),
+    --qrl-highlight-cell var(--qrl-comp-highlight-fade-duration)
+      var(--qrl-comp-motion-easing-out),
+    --qrl-highlight-column var(--qrl-comp-highlight-fade-duration)
+      var(--qrl-comp-motion-easing-out),
+    --qrl-flash-cell var(--qrl-flash-time) var(--qrl-comp-motion-easing-out),
+    --qrl-flash-column var(--qrl-column-flash-time)
+      var(--qrl-comp-motion-easing-out);
+}
+
+/*
+ * Высокая контрастность (ADR 0087): выделенный диапазон — `Highlight`, ячейка-якорь —
+ * фон строки, как в Excel; подсветка ячейки и колонки — `Mark`. Кольцо фокуса — цветом
+ * текста своей заливки.
+ */
+@media (forced-colors: active) {
+  /*
+   * Разделители — линии между строками цветом токена (HC18); внутри заливки строки или
+   * ячейки токен — её цвет (HC15). Прозрачный контур браузер покрасил бы цветом текста.
+   */
+  .body__cell {
+    outline-style: none;
+  }
+
+  .body__cell:not([data-cell-of-first-row='true']) {
+    border-top: 1px solid var(--qrl-comp-cell-divider-color);
+  }
+
+  /*
+   * Ожидание на цели действия из контекстного меню (ADR 0152, §3): вместо волны — пунктирный контур на слое
+   * полосы. `forced-color-adjust: none` — только у него: свойство наследуется, на ячейке оно
+   * сняло бы подмену цветов и с текста.
+   */
+  :is(.body__cell, .body__filler)[data-pending-wave]::after {
+    display: none;
+  }
+
+  :is(.body__cell, .body__filler)[data-pending-wave]::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    display: block;
+    forced-color-adjust: none;
+    inset: 0;
+    width: auto;
+    transform: none;
+    pointer-events: none;
+    background: none;
+    border: 1px dotted Highlight;
+  }
+
+  /* Наведение ячейки — контур `Highlight`: цвет токена браузер подменил бы. */
+  :where(:root:not([data-qrl-input='touch']))
+    :where(:global(.data-grid-theme):not([data-refreshing]))
+    .body__cell:hover:not(
+      [data-actions-column-cell='true']
+    )[data-cell-interact='true'] {
+    outline-style: solid;
+    outline-color: Highlight;
+  }
+
+  /*
+   * Текст на заливке — системного цвета; без этого Chromium кладёт под него подложку
+   * Canvas. Сама ячейка остаётся под режимом: слои тона и кромки браузер снимает.
+   */
+  .body__cell:is(
+      [data-cell-selected='true']:not([data-cell-focused='true']),
+      [data-highlight],
+      [data-column-highlight],
+      [data-flash='reverted'],
+      [data-column-flash='reverted']
+    )
+    * {
+    forced-color-adjust: none;
+  }
+
+  /*
+   * Заливка ячейки главнее строки (ADR 0126): закреплённой — токенами её фона. Подсветка и
+   * вспышка отказа главнее выделения, как у выбранной и подсвеченной строки (ADR 0152).
+   */
+  .body__cell[data-cell-selected='true']:not(
+      [data-cell-focused='true'],
+      [data-highlight],
+      [data-column-highlight],
+      [data-flash='reverted'],
+      [data-column-flash='reverted']
+    ) {
+    --qrl-comp-focus-ring: HighlightText;
+    --qrl-comp-cell-divider-color: Highlight;
+    --qrl-comp-cell-pinned-left-bg: Highlight;
+    --qrl-comp-cell-pinned-right-bg: Highlight;
+    --qrl-comp-cell-odd-pinned-left-bg: Highlight;
+    --qrl-comp-cell-odd-pinned-right-bg: Highlight;
+    --qrl-pinned-unstuck-bg: Highlight;
+    --qrl-pinned-system-bg: initial;
+
+    background-color: Highlight;
+  }
+
+  .body__cell[data-cell-selected='true']:not(
+      [data-cell-focused='true'],
+      [data-highlight],
+      [data-column-highlight],
+      [data-flash='reverted'],
+      [data-column-flash='reverted']
+    ),
+  .body__cell[data-cell-selected='true']:not(
+      [data-cell-focused='true'],
+      [data-highlight],
+      [data-column-highlight],
+      [data-flash='reverted'],
+      [data-column-flash='reverted']
+    )
+    * {
+    color: HighlightText;
+  }
+
+  .body__cell:is(
+    [data-highlight],
+    [data-column-highlight],
+    [data-flash='reverted'],
+    [data-column-flash='reverted']
+  ) {
+    --qrl-comp-focus-ring: MarkText;
+    --qrl-comp-cell-divider-color: Mark;
+    --qrl-comp-cell-pinned-left-bg: Mark;
+    --qrl-comp-cell-pinned-right-bg: Mark;
+    --qrl-comp-cell-odd-pinned-left-bg: Mark;
+    --qrl-comp-cell-odd-pinned-right-bg: Mark;
+    --qrl-pinned-unstuck-bg: Mark;
+    /* Preserve Mark across forced colors, without computing it as an animated <color>. */
+    --qrl-pinned-system-bg: var(--qrl-pinned-unstuck-bg);
+
+    background-color: Mark;
+  }
+
+  /* Сильнее цвета выбранной строки: заливка ячейки лежит поверх её заливки. */
+  :global(.data-grid__body-row)
+    .body__cell:is(
+      [data-highlight],
+      [data-column-highlight],
+      [data-flash='reverted'],
+      [data-column-flash='reverted']
+    ),
+  :global(.data-grid__body-row)
+    .body__cell:is(
+      [data-highlight],
+      [data-column-highlight],
+      [data-flash='reverted'],
+      [data-column-flash='reverted']
+    )
+    * {
+    color: MarkText;
+  }
+
+  /*
+   * Highlight в Linux Chromium полупрозрачен. На закреплённой ячейке выбранной строки
+   * и на диапазоне поверх подсветки рисуем системную заливку один раз поверх Canvas.
+   * Подложка не должна просвечивать при горизонтальной прокрутке.
+   */
+  :global(
+      .data-grid__body-row[data-selected='true']:not(
+          [data-highlight],
+          [data-flash='reverted']
+        )
+    )
+    .body__cell[data-cell-pinned]:not(
+      [data-highlight],
+      [data-column-highlight],
+      [data-flash='reverted'],
+      [data-column-flash='reverted']
+    ),
+  :global(.data-grid__body-row)
+    .body__cell[data-cell-selected='true']:not(
+      [data-cell-focused='true'],
+      [data-highlight],
+      [data-column-highlight],
+      [data-flash='reverted'],
+      [data-column-flash='reverted']
+    ) {
+    forced-color-adjust: none;
+    background-image:
+      linear-gradient(Highlight, Highlight), linear-gradient(Canvas, Canvas);
+    box-shadow: none;
+  }
+}
+
+/* Под виртуализацией колонок спейсер в DOM первый: правые закреплённые — после него. */
+.body__cell[data-cell-pinned='right'] {
+  order: var(--qrl-virtual-end-order, 0);
+}
+
+/* Строка группы: `…` режет значение, число строк целое (ADR 0184, §8). */
+.group {
+  display: flex;
+  min-width: 0;
+}
+
+:global([data-align='end']) .group {
+  justify-content: flex-end;
+}
+
+:global([data-align='center']) .group {
+  justify-content: center;
+}
+
+.group-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.group-count {
+  flex: none;
+  white-space: pre;
+}
+
+/*
+ * Неприлипший закреплённый блок — как обычные колонки (ADR 0011, CP39): фон строки или свой тон
+ * строки и ячейки `--qrl-pinned-unstuck-bg`. Правило — на классе стороны закреплённых ячеек, а не
+ * на контейнере и не на всех ячейках: смена прилипания пересчитывает только их (ADR 0213).
+ */
+:global(.data-grid__container):not([data-pinned-left-stuck])
+  .body__cell--pinned-left,
+:global(.data-grid__container):not([data-pinned-right-stuck])
+  .body__cell--pinned-right {
+  --qrl-pinned-bg-now: var(--qrl-pinned-unstuck-bg, var(--qrl-comp-row-bg));
+  --qrl-pinned-odd-bg-now: var(
+    --qrl-pinned-unstuck-bg,
+    var(--qrl-comp-row-odd-bg)
+  );
+}
+
+/*
+ * Перенос текста в ячейке (ADR 0218, §1), атрибут ставит плагин textWrap. `clamp` — в высоте
+ * строки: целые строки, сколько помещается (`--qrl-text-wrap-fit` считает плагин), последняя —
+ * с `…`. `auto` — по содержимому: обёртка своей высоты по центру ячейки, строка растёт до неё.
+ */
+.body__cell[data-text-wrap] :global(.data-grid__cell-wrapper-content) {
+  padding-block: var(--qrl-comp-cell-wrap-padding-y);
+}
+
+.body__cell[data-text-wrap] :global(.data-grid__cell-wrapper-title) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.body__cell[data-text-wrap='clamp'] :global(.data-grid__cell-wrapper-title) {
+  -webkit-line-clamp: var(--qrl-text-wrap-fit, 2);
+  line-clamp: var(--qrl-text-wrap-fit, 2);
+}
+
+.body__cell[data-text-wrap='auto'] :global(.data-grid__cell-wrapper-content) {
+  align-self: center;
+}
+
+.body__cell[data-text-wrap='auto'] :global(.data-grid__cell-wrapper-title) {
+  max-height: none;
+  -webkit-line-clamp: var(--qrl-text-wrap-max-lines, 10);
+  line-clamp: var(--qrl-text-wrap-max-lines, 10);
+}

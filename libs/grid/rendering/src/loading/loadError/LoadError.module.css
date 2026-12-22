@@ -1,0 +1,20 @@
+/*
+ * Плашка ошибки обновления (ADR 0096, §9) — `Alert` кита под шапкой по центру видимой
+ * ширины, поверх верха тела: раскладку не сдвигает. Стоит в потоке после тулбара, как
+ * полоса загрузки, и опускается на высоту шапки.
+ */
+.banner {
+  --_visible: calc(
+    100% -
+      var(--qrl-comp-scrollbar-actual-width, var(--qrl-comp-scrollbar-width))
+  );
+  --qrl-alert-cap: calc(var(--_visible) - var(--qrl-ref-space-4) * 2);
+
+  position: absolute;
+  left: calc(var(--_visible) / 2);
+  z-index: var(--qrl-comp-z-index-loader);
+  transform: translate(
+    -50%,
+    calc(var(--qrl-comp-head-height) + calc(var(--qrl-ref-space-1) * 2))
+  );
+}

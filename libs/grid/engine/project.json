@@ -1,0 +1,6 @@
+{
+  "name": "grid-engine",
+  "projectType": "library",
+  "sourceRoot": "libs/grid/engine/src",
+  "tags": ["kind:source", "scope:grid", "layer:engine"]
+}
