@@ -1,0 +1,6 @@
+{
+  "name": "feature-column-totals",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/column-totals/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"]
+}

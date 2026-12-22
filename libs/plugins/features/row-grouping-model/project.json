@@ -1,0 +1,6 @@
+{
+  "name": "feature-row-grouping-model",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/row-grouping-model/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"]
+}

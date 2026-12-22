@@ -1,0 +1,16 @@
+/* Фильтр вариантов (ADR 0048): ширина панели и массовые действия над списком кита `ListBox`. */
+.panel {
+  composes: checklistPanel from '../../../../grid/rendering/src/settings/SettingsPanels.module.css';
+  /* Панель лежит в поверхности с полями: ширина поповера — вместе с ними. */
+  width: calc(
+    var(--qrl-comp-column-menu-width) - var(--qrl-comp-popup-surface-padding) *
+      2
+  );
+  max-width: calc(100vw - 16px - var(--qrl-comp-popup-surface-padding) * 2);
+}
+
+.bulk {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}

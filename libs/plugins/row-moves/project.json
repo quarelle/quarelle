@@ -1,0 +1,6 @@
+{
+  "name": "plugin-row-moves",
+  "projectType": "library",
+  "tags": ["kind:source", "scope:plugins", "layer:support"],
+  "sourceRoot": "libs/plugins/row-moves/src"
+}

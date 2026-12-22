@@ -1,0 +1,73 @@
+{
+  "name": "@quarelle/plugins",
+  "version": "0.0.1",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "node ../../tools/build/build-workspace.mjs"
+  },
+  "nx": {
+    "tags": [
+      "delivery:plugins",
+      "visibility:public"
+    ],
+    "targets": {
+      "build": {
+        "inputs": [
+          "packageBuild",
+          "^packageSources",
+          {
+            "dependentTasksOutputFiles": "**/*.d.ts"
+          }
+        ],
+        "outputs": [
+          "{projectRoot}/dist"
+        ]
+      }
+    }
+  },
+  "peerDependencies": {
+    "@tanstack/react-table": "^9",
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19",
+    "@quarelle/core": "workspace:*"
+  },
+  "dependencies": {
+    "@quarelle/plugins-runtime": "workspace:*",
+    "@tanstack/react-store": "^0.11.2",
+    "@quarelle/core-runtime": "workspace:*"
+  },
+  "imports": {
+    "#qrl-css/*": {
+      "browser": "./dist/*",
+      "default": "./dist/no-style.js"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/quarelle/quarelle.git",
+    "directory": "packages/plugins"
+  },
+  "homepage": "https://github.com/quarelle/quarelle#readme",
+  "bugs": {
+    "url": "https://github.com/quarelle/quarelle/issues"
+  }
+}

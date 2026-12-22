@@ -1,0 +1,7 @@
+{
+  "name": "feature-cell-editing",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/cell-editing/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"],
+  "implicitDependencies": ["grid-labels"]
+}

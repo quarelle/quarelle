@@ -1,0 +1,6 @@
+{
+  "name": "feature-quick-search-model",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/quick-search-model/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "plugin-menu-actions",
+  "projectType": "library",
+  "tags": ["kind:source", "scope:plugins", "layer:support"],
+  "sourceRoot": "libs/plugins/menu-actions/src"
+}

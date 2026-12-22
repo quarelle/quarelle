@@ -1,0 +1,7 @@
+{
+  "name": "feature-context-menu",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/context-menu/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"],
+  "implicitDependencies": ["grid-labels"]
+}

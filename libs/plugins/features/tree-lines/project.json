@@ -1,0 +1,6 @@
+{
+  "name": "feature-tree-lines",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/tree-lines/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"]
+}

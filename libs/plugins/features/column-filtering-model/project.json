@@ -1,0 +1,6 @@
+{
+  "name": "feature-column-filtering-model",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/column-filtering-model/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"]
+}

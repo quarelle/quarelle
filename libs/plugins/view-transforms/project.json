@@ -1,0 +1,6 @@
+{
+  "name": "plugin-view-transforms",
+  "projectType": "library",
+  "tags": ["kind:source", "scope:plugins", "layer:support"],
+  "sourceRoot": "libs/plugins/view-transforms/src"
+}

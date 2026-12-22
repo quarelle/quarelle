@@ -1,0 +1,6 @@
+{
+  "name": "feature-column-sorting-model",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/column-sorting-model/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"]
+}

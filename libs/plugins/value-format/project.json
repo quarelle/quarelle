@@ -1,0 +1,6 @@
+{
+  "name": "plugin-value-format",
+  "projectType": "library",
+  "tags": ["kind:source", "scope:plugins", "layer:support"],
+  "sourceRoot": "libs/plugins/value-format/src"
+}

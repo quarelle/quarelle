@@ -1,0 +1,7 @@
+{
+  "name": "plugin-calendar",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/calendar/src",
+  "tags": ["kind:source", "scope:plugins", "layer:support"],
+  "implicitDependencies": ["grid-labels"]
+}

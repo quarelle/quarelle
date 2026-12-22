@@ -1,0 +1,7 @@
+{
+  "name": "plugin-object-target",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/object-target/src",
+  "tags": ["kind:source", "scope:plugins", "layer:support"],
+  "implicitDependencies": ["grid-labels"]
+}

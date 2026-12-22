@@ -1,0 +1,7 @@
+{
+  "name": "feature-edit-history",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/edit-history/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"],
+  "implicitDependencies": ["grid-labels"]
+}

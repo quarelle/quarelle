@@ -1,0 +1,7 @@
+{
+  "name": "feature-row-expanding",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/row-expanding/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"],
+  "implicitDependencies": ["grid-labels"]
+}

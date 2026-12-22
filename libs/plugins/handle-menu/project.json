@@ -1,0 +1,6 @@
+{
+  "name": "plugin-handle-menu",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/handle-menu/src",
+  "tags": ["kind:source", "scope:plugins", "layer:support"]
+}

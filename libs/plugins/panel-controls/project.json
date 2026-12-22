@@ -1,0 +1,6 @@
+{
+  "name": "plugin-panel-controls",
+  "projectType": "library",
+  "tags": ["kind:source", "scope:plugins", "layer:support"],
+  "sourceRoot": "libs/plugins/panel-controls/src"
+}

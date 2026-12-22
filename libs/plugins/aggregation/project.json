@@ -1,0 +1,6 @@
+{
+  "name": "plugin-aggregation",
+  "projectType": "library",
+  "tags": ["kind:source", "scope:plugins", "layer:support"],
+  "sourceRoot": "libs/plugins/aggregation/src"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "plugin-drag-preview",
+  "projectType": "library",
+  "tags": ["kind:source", "scope:plugins", "layer:support"],
+  "sourceRoot": "libs/plugins/drag-preview/src"
+}

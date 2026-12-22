@@ -1,0 +1,7 @@
+{
+  "name": "plugin-status-indicators",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/status-indicators/src",
+  "tags": ["kind:source", "scope:plugins", "layer:support"],
+  "implicitDependencies": ["grid-labels"]
+}

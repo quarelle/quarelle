@@ -1,0 +1,6 @@
+{
+  "name": "plugin-selection-request",
+  "projectType": "library",
+  "tags": ["kind:source", "scope:plugins", "layer:support"],
+  "sourceRoot": "libs/plugins/selection-request/src"
+}

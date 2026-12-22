@@ -1,0 +1,80 @@
+.wrapper {
+  position: absolute;
+  display: flex;
+  /* Зона в соседней колонке и в отступе своей, черта — на границе (ADR 0111). */
+  justify-content: flex-start;
+  --qrl-resize-line-self: start;
+  --qrl-resize-line-shift: -50%;
+  --qrl-resize-line-inset: var(--qrl-comp-head-grip-start);
+  height: 100%;
+  right: calc(
+    var(--qrl-comp-head-grip-start) - var(--qrl-comp-resize-handler-width)
+  );
+  color: var(--qrl-comp-control-color);
+  z-index: 1;
+  width: var(--qrl-comp-resize-handler-width);
+  /* Палец тянет грип за всю обёртку, а не прокручивает грид (ADR 0086). */
+  touch-action: none;
+}
+
+.wrapper:hover .handler:not([aria-disabled='true']) {
+  height: 20px;
+}
+
+.wrapper[data-button-active='true'] .handler {
+  height: 20px;
+}
+
+.handler:focus-visible {
+  height: 20px;
+  outline: var(--qrl-comp-focus-ring-width) solid var(--qrl-comp-focus-ring);
+  outline-offset: 1px;
+}
+
+/*
+ * Линия границы над областью прокрутки (строка шапки обрезает содержимое), по центру черты
+ * грипа: положение и высоту задаёт грип, пока он активен (ADR 0197).
+ */
+.line {
+  position: absolute;
+  z-index: var(--qrl-comp-z-index-resize-line);
+  width: var(--qrl-comp-resize-line-width);
+  transform: translateX(-50%);
+  background-color: var(--qrl-comp-resize-line-color);
+  pointer-events: none;
+}
+
+.wrapper:hover[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+.wrapper:hover {
+  cursor: col-resize;
+}
+
+.background {
+  display: inherit;
+  justify-self: var(--qrl-resize-line-self);
+  margin-inline-start: var(--qrl-resize-line-inset);
+  transform: translateX(var(--qrl-resize-line-shift));
+}
+
+.handler {
+  border-style: solid;
+  /* Черта — цветом грипа, а не глобальным сбросом рамок окружения. */
+  border-color: currentColor;
+  align-self: center;
+  border-radius: var(--qrl-comp-resize-handler-radius, 2px);
+  /* Черта — две половины рамки пустого элемента: её ширина — токен (ADR 0197). */
+  border-width: calc(var(--qrl-comp-resize-handler-stroke-width) / 2);
+  height: 16px;
+  touch-action: none;
+  user-select: none;
+  transition: var(--qrl-comp-resize-handler-transition);
+}
+
+/* Ожидание загрузки меню ширины (ADR 0061, LZ13). */
+.wrapper[data-lazy-pending],
+.wrapper[data-lazy-pending] * {
+  cursor: progress;
+}

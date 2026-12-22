@@ -1,0 +1,6 @@
+{
+  "name": "feature-row-action-menu",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/row-action-menu/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"]
+}

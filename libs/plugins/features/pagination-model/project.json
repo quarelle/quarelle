@@ -1,0 +1,6 @@
+{
+  "name": "feature-pagination-model",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/pagination-model/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"]
+}

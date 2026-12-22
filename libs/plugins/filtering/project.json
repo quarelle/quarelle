@@ -1,0 +1,7 @@
+{
+  "name": "plugin-filtering",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/filtering/src",
+  "tags": ["kind:source", "scope:plugins", "layer:support"],
+  "implicitDependencies": ["grid-labels"]
+}

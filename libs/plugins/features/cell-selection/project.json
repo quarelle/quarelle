@@ -1,0 +1,7 @@
+{
+  "name": "feature-cell-selection",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/cell-selection/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"],
+  "implicitDependencies": ["grid-labels"]
+}

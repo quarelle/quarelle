@@ -1,0 +1,6 @@
+{
+  "name": "feature-text-wrap",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/text-wrap/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"]
+}

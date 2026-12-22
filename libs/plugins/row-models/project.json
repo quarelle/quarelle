@@ -1,0 +1,6 @@
+{
+  "name": "plugin-row-models",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/row-models/src",
+  "tags": ["kind:source", "scope:plugins", "layer:support"]
+}

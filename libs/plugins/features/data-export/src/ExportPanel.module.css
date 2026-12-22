@@ -1,0 +1,69 @@
+.popup {
+  --_popup-min-width: var(--qrl-comp-popup-min-width);
+  --_popup-max-width: var(--qrl-comp-popup-max-width);
+  display: flex;
+  flex-direction: column;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Пункт — кнопка или радио: свой фон и рамка браузера сброшены (ADR 0074, EP2). */
+.item {
+  width: 100%;
+  color: inherit;
+  /* Шрифт кнопки — от панели; высоту строки задаёт пункт поповера. */
+  font-family: inherit;
+  font-size: inherit;
+  text-align: start;
+  background-color: transparent;
+  border: 0;
+}
+
+.item:hover:not([data-disabled]) {
+  background-color: var(--qrl-comp-control-hover-bg);
+}
+
+.item:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 var(--qrl-comp-focus-ring-width)
+    var(--qrl-comp-focus-ring);
+}
+
+.item[data-disabled] {
+  color: var(--qrl-comp-control-disabled-color);
+  cursor: default;
+}
+
+/*
+ * Высокая контрастность (ADR 0087, HC10): пункт под указателем и клавиатурой — `Highlight`,
+ * как в меню; фон токена и тень фокуса браузер снял бы.
+ */
+@media (forced-colors: active) {
+  .item:is(:hover, :focus-visible):not([data-disabled]),
+  .item:is(:hover, :focus-visible):not([data-disabled]) * {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* Галочка всегда в разметке и проявляется у выбранного пункта (ADR 0074, EP5). */
+.check {
+  display: inline-flex;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: var(--qrl-comp-popup-check-transition);
+}
+
+.check[data-checked] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Край дорожки — по подписи группы и иконкам пунктов (отступ пункта поповера). */
+.segments {
+  margin: 2px 8px 4px;
+}

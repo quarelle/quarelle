@@ -1,8 +1,0 @@
-.icon {
-  transition: transform var(--tsr-comp-motion-duration)
-    var(--tsr-comp-motion-easing);
-}
-
-.expanded {
-  transform: rotate(180deg);
-}

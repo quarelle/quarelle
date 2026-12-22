@@ -1,0 +1,7 @@
+{
+  "name": "feature-pagination",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/pagination/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"],
+  "implicitDependencies": ["grid-labels"]
+}

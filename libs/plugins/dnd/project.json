@@ -1,0 +1,6 @@
+{
+  "name": "plugin-dnd",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/dnd/src",
+  "tags": ["kind:source", "scope:plugins", "layer:support"]
+}

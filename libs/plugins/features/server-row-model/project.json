@@ -1,0 +1,7 @@
+{
+  "name": "feature-server-row-model",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/server-row-model/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"],
+  "implicitDependencies": ["grid-labels"]
+}

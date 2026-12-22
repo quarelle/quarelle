@@ -1,0 +1,7 @@
+{
+  "name": "feature-row-actions",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/row-actions/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"],
+  "implicitDependencies": ["grid-labels"]
+}

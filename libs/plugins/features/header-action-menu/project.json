@@ -1,0 +1,6 @@
+{
+  "name": "feature-header-action-menu",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/header-action-menu/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"]
+}

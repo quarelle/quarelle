@@ -1,0 +1,8 @@
+.icon {
+  transition: transform var(--qrl-comp-motion-duration)
+    var(--qrl-comp-motion-easing);
+}
+
+.expanded {
+  transform: rotate(180deg);
+}

@@ -1,0 +1,34 @@
+/**
+ * Плагин cellErrors (ADR 0150) — ошибки ячеек, которые знает приложение: проверка данных,
+ * импорт, ответ сервера. `getCellError` выводит текст ошибки из контекста ячейки; ячейка с
+ * текстом показывает красный треугольник в углу (ADR 0177, §5). Работает и без `cellEditing`.
+ */
+import { definePlugin } from '../../../../grid/engine/src/extensions/definePlugin'
+import { neverInert } from '../../../../grid/engine/src/extensions/pluginDiagnostics'
+import { CellErrorMark } from './CellErrorMark'
+import type { CellErrorsHooks } from './types'
+
+export interface CellErrorsOptions {
+  /** `false` disables the plugin. */
+  enabled?: boolean
+  /** Error text of a cell by its context, or `undefined`; read live. */
+  getCellError?: CellErrorsHooks['getCellError']
+}
+
+export const cellErrors = definePlugin<CellErrorsOptions>()({
+  id: 'cellErrors',
+  // Ошибки влияют на отрисовку ячеек: новая функция — перерисовка (ADR 0039).
+  refreshOn: ['getCellError'],
+  diagnose: neverInert,
+  hooks: o => ({
+    getCellError: o.getCellError ?? (() => undefined),
+  }),
+  slots: [
+    {
+      id: 'cellErrors',
+      slot: 'rightCellSlot',
+      order: 'last',
+      component: CellErrorMark,
+    },
+  ],
+})

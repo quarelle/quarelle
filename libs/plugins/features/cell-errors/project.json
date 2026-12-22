@@ -1,0 +1,6 @@
+{
+  "name": "feature-cell-errors",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/cell-errors/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"]
+}

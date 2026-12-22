@@ -1,0 +1,7 @@
+{
+  "name": "feature-infinite-scroll",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/infinite-scroll/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"],
+  "implicitDependencies": ["grid-labels"]
+}

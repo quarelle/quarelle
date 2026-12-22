@@ -1,0 +1,93 @@
+/* История правок (ADR 0222, §11): попап со списком записей — пунктами, как выбор размера страницы. */
+.popup {
+  width: var(--qrl-comp-popup-max-width);
+}
+
+.list {
+  position: relative;
+  width: 100%;
+}
+
+/* Место записи в окне. */
+.entry {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+}
+
+/*
+ * Запись — пункт-кнопка: текущая — серой подложкой выбранного пункта кита, прочие — приглушённым
+ * цветом подписи раздела (не прозрачностью: текст держит контраст).
+ */
+.item {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--qrl-comp-popup-group-label-color);
+  font: inherit;
+  text-align: start;
+}
+
+.item[data-selected] {
+  color: inherit;
+}
+
+.item:not([data-selected]):hover,
+.item:focus-visible {
+  background-color: var(--qrl-comp-control-hover-bg);
+  outline: var(--qrl-comp-popup-item-highlighted-outline);
+  outline-offset: -1px;
+}
+
+/*
+ * Цель записи второй строкой — как строка цели в журнале отказов и пульте: кеглем пункта, цветом
+ * подписи раздела (ADR 0222, §11).
+ */
+.item [data-popup-item-caption] {
+  margin-top: 0;
+  font-size: inherit;
+  color: var(--qrl-comp-popup-group-label-color);
+}
+
+/* Действие — полужирным, как название записи журнала отказов и пульта; цель — обычным. */
+.item [data-history-label] {
+  font-weight: var(--qrl-ref-font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.time {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--qrl-comp-popup-group-label-color);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Разделитель «Применено» (ADR 0222, §14) — подписью раздела, как у пульта черновиков (PK33). */
+.applied {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--qrl-comp-popup-padding) * 2);
+  padding: var(--qrl-comp-popup-padding) var(--qrl-comp-popup-item-padding-x);
+  color: var(--qrl-comp-popup-group-label-color);
+  font-size: var(--qrl-comp-popup-title-font-size);
+  font-weight: var(--qrl-ref-font-weight-semibold);
+}
+
+/* Высокая контрастность: приглушение — системным серым, текущая запись — рамкой `Highlight`. */
+@media (forced-colors: active) {
+  .item:not([data-selected]) {
+    color: GrayText;
+  }
+
+  .item:not([data-selected]):is(:hover, :focus-visible),
+  .item:not([data-selected]):is(:hover, :focus-visible)
+    :is([data-popup-item-caption], .time) {
+    color: CanvasText;
+  }
+
+  .item[data-selected] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

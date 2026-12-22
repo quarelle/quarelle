@@ -1,0 +1,7 @@
+/* Быстрый поиск тулбара (ADR 0045, §6): поле поиска кита (ADR 0183, PK12) шириной токена. */
+.field {
+  width: var(--qrl-comp-quick-search-width);
+  max-width: 100%;
+
+  --_button-inset: var(--qrl-comp-quick-search-button-inset);
+}

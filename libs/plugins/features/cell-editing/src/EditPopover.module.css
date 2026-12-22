@@ -1,0 +1,34 @@
+/* Поповер правки (ADR 0175): текст значения в ячейке и поповер редактора под ней. */
+.anchor {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--qrl-comp-cell-font-size);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Блоки поповера — на двойном поле (ADR 0183, PK37). */
+.popup {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--qrl-comp-popup-padding) * 2);
+}
+
+/* The adapter dropdown occupies the space directly below the input. */
+.lookupRow {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--qrl-comp-popup-padding) * 2);
+  max-width: 100%;
+}
+
+.lookup {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  width: var(--qrl-comp-column-menu-width);
+  max-width: 100%;
+  gap: var(--qrl-comp-popup-padding);
+  overflow-wrap: anywhere;
+}

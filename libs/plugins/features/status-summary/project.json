@@ -1,0 +1,7 @@
+{
+  "name": "feature-status-summary",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/status-summary/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"],
+  "implicitDependencies": ["grid-labels"]
+}

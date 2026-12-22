@@ -1,0 +1,7 @@
+{
+  "name": "plugin-options",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/options/src",
+  "tags": ["kind:source", "scope:plugins", "layer:support"],
+  "implicitDependencies": ["grid-labels"]
+}

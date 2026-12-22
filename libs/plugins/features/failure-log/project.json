@@ -1,0 +1,7 @@
+{
+  "name": "feature-failure-log",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/failure-log/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"],
+  "implicitDependencies": ["grid-labels"]
+}

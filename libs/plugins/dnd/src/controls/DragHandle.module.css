@@ -1,0 +1,27 @@
+/*
+ * Ручка строки и колонки — компактная квадратная кнопка кита (ADR 0112, 0114): вид, свет
+ * ожидания и вспышка — `IconButton`; ручка добавляет только захват и свайп. Свайп по
+ * ручке тянет строку или колонку, а не прокручивает грид (ADR 0086).
+ */
+.handle {
+  cursor: grab;
+  touch-action: none;
+}
+
+/*
+ * Ручка колонки (ADR 0114). Раскрытая заходит в отступ содержимого и оставляет слева
+ * `--qrl-comp-drag-handle-inset` — после гриповой колонки слева зону её грипа
+ * (`--qrl-head-handle-inset`, ADR 0135), справа — зазор до подписи; колонка обёртки растёт
+ * ровно на сдвиг подписи. В покое обёртка съедает и зазор: подпись — вровень с текстом тела.
+ */
+.columnHandle {
+  margin-inline-end: calc(-1 * var(--qrl-comp-cell-content-gap));
+}
+
+.columnHandle > .handle {
+  margin-inline: calc(
+      var(--qrl-head-handle-inset, var(--qrl-comp-drag-handle-inset)) -
+        var(--qrl-comp-cell-content-padding-x)
+    )
+    var(--qrl-comp-cell-content-gap);
+}

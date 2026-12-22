@@ -1,0 +1,6 @@
+{
+  "name": "feature-cell-selection-model",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/cell-selection-model/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"]
+}

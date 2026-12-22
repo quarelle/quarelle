@@ -1,0 +1,6 @@
+{
+  "name": "plugin-action-feedback",
+  "projectType": "library",
+  "tags": ["kind:source", "scope:plugins", "layer:support"],
+  "sourceRoot": "libs/plugins/action-feedback/src"
+}

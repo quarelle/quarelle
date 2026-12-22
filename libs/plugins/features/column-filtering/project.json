@@ -1,0 +1,7 @@
+{
+  "name": "feature-column-filtering",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/column-filtering/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"],
+  "implicitDependencies": ["grid-labels"]
+}

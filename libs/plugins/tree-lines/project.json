@@ -1,0 +1,6 @@
+{
+  "name": "plugin-tree-lines",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/tree-lines/src",
+  "tags": ["kind:source", "scope:plugins", "layer:support"]
+}

@@ -1,0 +1,52 @@
+/* Пульт черновиков (ADR 0178, §8): поповер с черновиками плоским списком облачков (DR42). */
+.popup {
+  width: var(--qrl-comp-popup-max-width);
+}
+
+/* Ряды пульта в окне прокрутки (DR56): список и заголовок раздела — на своём месте в ряду. */
+.rows {
+  position: relative;
+  width: 100%;
+}
+
+.list {
+  position: absolute;
+  inset-inline: 0;
+}
+
+/* Место записи в своём списке; зазор между облачками — её верхнее поле, у первой его нет. */
+.entry {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  padding-block-start: var(--qrl-comp-popup-padding);
+}
+
+.entry[data-first] {
+  padding-block-start: 0;
+}
+
+/* Заголовок раздела — на линии текста записей, мельче их, как заголовок поповера (PK33). */
+.sectionTitle {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: calc(var(--qrl-comp-popup-padding) * 2)
+    var(--qrl-comp-popup-item-padding-x) var(--qrl-comp-popup-padding);
+  font-size: var(--qrl-comp-popup-title-font-size);
+  font-weight: var(--qrl-ref-font-weight-semibold);
+}
+
+/* Текст записи: цель — своей приглушённой строкой под подписью вида, значение — ниже. */
+.target {
+  display: block;
+  color: var(--qrl-comp-popup-group-label-color);
+  font-weight: normal;
+}
+
+.value {
+  display: block;
+  font-weight: normal;
+}

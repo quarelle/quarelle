@@ -1,0 +1,7 @@
+{
+  "name": "feature-row-selection-model",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/row-selection-model/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"],
+  "implicitDependencies": ["grid-labels"]
+}

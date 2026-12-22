@@ -1,0 +1,6 @@
+{
+  "name": "plugin-popup",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/popup/src",
+  "tags": ["kind:source", "scope:plugins", "layer:support"]
+}

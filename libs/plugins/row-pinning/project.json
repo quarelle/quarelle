@@ -1,0 +1,7 @@
+{
+  "name": "plugin-row-pinning",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/row-pinning/src",
+  "tags": ["kind:source", "scope:plugins", "layer:support"],
+  "implicitDependencies": ["grid-labels"]
+}

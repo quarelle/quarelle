@@ -1,0 +1,6 @@
+{
+  "name": "feature-value-change-flash",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/value-change-flash/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"]
+}

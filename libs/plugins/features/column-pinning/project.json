@@ -1,0 +1,7 @@
+{
+  "name": "feature-column-pinning",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/column-pinning/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"],
+  "implicitDependencies": ["grid-labels"]
+}

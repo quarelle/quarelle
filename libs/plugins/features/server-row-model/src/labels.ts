@@ -1,0 +1,35 @@
+/** Подписи `serverRowModel` (ADR 0182, §8): ключи словаря таблицы `serverRowModel.<ключ>`. */
+import { defineLabels } from '../../../../grid/engine/src/localization'
+
+export interface ServerRowModelLabels {
+  /** Announcement of a server row model transaction: rows added (ADR 0157) */
+  announceRowsAdded: (count: number) => string
+  /** Announcement of a server row model transaction: rows removed (ADR 0157) */
+  announceRowsRemoved: (count: number) => string
+  /** Action: load a block of rows */
+  actionLoadBlock: string
+  /** Action: a row transaction */
+  actionRowTransaction: string
+}
+
+export const serverRowModelLabels = defineLabels<ServerRowModelLabels>()(
+  'serverRowModel',
+  {
+    announceRowsAdded: 'Added {count} rows',
+    announceRowsAdded_one: 'Added {count} row',
+    announceRowsRemoved: 'Removed {count} rows',
+    announceRowsRemoved_one: 'Removed {count} row',
+    actionLoadBlock: 'Load rows',
+    actionRowTransaction: 'Change rows',
+  },
+  {
+    announceRowsAdded: ['count'],
+    announceRowsRemoved: ['count'],
+  },
+)
+
+declare module '../../../../grid/labels/src/pluginLabels' {
+  interface PluginLabels {
+    serverRowModel: typeof serverRowModelLabels
+  }
+}

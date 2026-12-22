@@ -1,0 +1,7 @@
+{
+  "name": "feature-row-grouping",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/row-grouping/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"],
+  "implicitDependencies": ["grid-labels"]
+}

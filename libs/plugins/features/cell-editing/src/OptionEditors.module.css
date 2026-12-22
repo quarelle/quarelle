@@ -1,0 +1,34 @@
+/* Редакторы вариантов (ADR 0175): поповер с полем поиска, окно виртуального списка и низ; блоки — на двойном поле (ADR 0183, PK37). */
+.popup {
+  width: max(var(--anchor-width), var(--qrl-comp-column-menu-width));
+}
+
+.scroller {
+  max-height: var(--_results-size, var(--qrl-comp-column-menu-max-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.track {
+  position: relative;
+  width: 100%;
+}
+
+.item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.multi {
+  width: var(--qrl-comp-column-menu-width);
+  max-width: 100%;
+}

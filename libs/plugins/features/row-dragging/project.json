@@ -1,0 +1,7 @@
+{
+  "name": "feature-row-dragging",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/row-dragging/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"],
+  "implicitDependencies": ["grid-labels"]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "feature-column-dragging",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/column-dragging/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"],
+  "implicitDependencies": ["grid-labels"]
+}

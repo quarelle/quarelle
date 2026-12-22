@@ -1,0 +1,6 @@
+{
+  "name": "plugin-cell-changes",
+  "projectType": "library",
+  "tags": ["kind:source", "scope:plugins", "layer:support"],
+  "sourceRoot": "libs/plugins/cell-changes/src"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "plugin-edge-scroll",
+  "projectType": "library",
+  "tags": ["kind:source", "scope:plugins", "layer:support"],
+  "sourceRoot": "libs/plugins/edge-scroll/src"
+}

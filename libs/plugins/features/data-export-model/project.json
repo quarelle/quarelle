@@ -1,0 +1,7 @@
+{
+  "name": "feature-data-export-model",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/data-export-model/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"],
+  "implicitDependencies": ["grid-labels"]
+}

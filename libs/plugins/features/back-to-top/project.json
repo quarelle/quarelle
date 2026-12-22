@@ -1,0 +1,7 @@
+{
+  "name": "feature-back-to-top",
+  "projectType": "library",
+  "sourceRoot": "libs/plugins/features/back-to-top/src",
+  "tags": ["kind:source", "scope:plugins", "layer:feature"],
+  "implicitDependencies": ["grid-labels"]
+}
