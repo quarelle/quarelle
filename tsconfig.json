@@ -16,19 +16,29 @@
     "strict": true,
     "noImplicitAny": true,
     "noFallthroughCasesInSwitch": true,
-    "noUnusedLocals": false,
-    "noUnusedParameters": false,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
 
     "declaration": false,
     "types": ["node", "vite/client"],
 
     "paths": {
-      "@/*": ["./src/*"],
-      "@tessera-grid/tessera": ["./src/index.ts"],
-      "@tessera-grid/tessera/plugins": ["./src/plugins.ts"],
-      "@tessera-grid/tessera/ui": ["./src/ui.ts"]
+      "@quarelle/core": ["./packages/core/src/index.ts"],
+      "@quarelle/plugins": ["./packages/plugins/src/index.ts"],
+      "@quarelle/ui": ["./packages/ui/src/index.ts"]
     }
   },
-  "include": ["src", "scripts/doiuse.d.ts", "website/snippets"],
+  "include": [
+    "libs",
+    "tests",
+    "apps/grid-e2e",
+    "packages/*/src",
+    "tools/build/doiuse.d.ts",
+    "examples",
+    "apps/storybook-*/vitest.config.ts",
+    "apps/storybook-*/stories",
+    "apps/storybook-*/unit",
+    "tools/storybook"
+  ],
   "exclude": ["node_modules", "dist"]
 }

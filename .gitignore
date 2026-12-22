@@ -6,6 +6,7 @@ node_modules/
 # Build output
 dist/
 build/
+!tools/build/
 out/
 *.tsbuildinfo
 
@@ -13,18 +14,21 @@ out/
 coverage/
 **/__screenshots__/
 .vitest-attachments/
+# Temporary consumer and style fixtures from tests/consumers
+/quarelle-core-??????/
+/.styles-??????/
 
 # Perf dashboard (генерируется прогоном; хранится только последний)
 performance-results/
 
 # Nx / cache
 .nx/
+packages/core-runtime/.field-build/
 .swc/
 tmp/
 
 # Storybook
 storybook-static/
-storybook-public/
 
 # Editors
 .idea/
@@ -55,8 +59,12 @@ pnpm-debug.log*
 /docs/research/v9-feature-adoption-plan.md
 
 # Docs site (ADR 0113): dependencies, build output, generated API reference and lists
-website/node_modules
-website/dist
-website/.astro
-website/src/content/docs/api
-website/src/generated
+apps/docs/node_modules
+apps/docs/dist
+apps/docs/.astro
+apps/docs/src/content/docs/api
+apps/docs/src/generated
+
+apps/storybook-*/dist/
+
+/apps/storybook-grid/generated/

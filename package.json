@@ -1,107 +1,73 @@
 {
-  "name": "@tessera-grid/tessera",
+  "name": "@quarelle/workspace",
+  "private": true,
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "packageManager": "pnpm@10.30.1",
   "version": "0.0.1",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tessera-grid/tessera.git"
+    "url": "git+https://github.com/quarelle/quarelle.git"
   },
-  "homepage": "https://github.com/tessera-grid/tessera#readme",
+  "homepage": "https://github.com/quarelle/quarelle#readme",
   "bugs": {
-    "url": "https://github.com/tessera-grid/tessera/issues"
+    "url": "https://github.com/quarelle/quarelle/issues"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12.0"
   },
   "type": "module",
-  "sideEffects": [
-    "./browser.js",
-    "./browser.cjs",
-    "**/*.css"
-  ],
-  "files": [
-    "browser.js",
-    "browser.cjs",
-    "dist",
-    "THIRD_PARTY_LICENSES.txt"
-  ],
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "import": {
-        "types": "./dist/index.d.ts",
-        "browser": "./browser.js",
-        "default": "./dist/index.js"
-      },
-      "require": {
-        "types": "./dist/index.d.cts",
-        "browser": "./browser.cjs",
-        "default": "./dist/index.cjs"
-      }
-    },
-    "./plugins": {
-      "import": {
-        "types": "./dist/plugins.d.ts",
-        "default": "./dist/plugins.js"
-      },
-      "require": {
-        "types": "./dist/plugins.d.cts",
-        "default": "./dist/plugins.cjs"
-      }
-    },
-    "./ui": {
-      "import": {
-        "types": "./dist/ui.d.ts",
-        "default": "./dist/ui.js"
-      },
-      "require": {
-        "types": "./dist/ui.d.cts",
-        "default": "./dist/ui.cjs"
-      }
-    },
-    "./style.css": "./dist/style.css"
-  },
   "scripts": {
-    "build": "vite build",
-    "check:theme": "node scripts/check-theme-dist.mjs",
-    "check:requirements": "node scripts/check-requirements.mjs",
-    "check:tree-shaking": "node scripts/check-tree-shaking.mjs",
-    "check:browsers": "node scripts/check-browsers.mjs",
-    "check:package": "node scripts/check-package.mjs",
-    "check:static": "node scripts/check-static.mjs",
-    "release": "node scripts/release.mjs",
-    "release:draft": "node scripts/release.mjs --draft",
-    "dev": "vite build --watch",
+    "build": "pnpm run build:packages",
+    "check:styles": "node tests/consumers/check-styles.mjs",
+    "check:theme": "node tools/build/check-theme-dist.mjs",
+    "check:requirements": "node tools/testing/check-requirements.mjs",
+    "check:tree-shaking": "node tools/build/check-tree-shaking.mjs",
+    "check:browsers": "node tools/build/check-browsers.mjs",
+    "generate:theme-tokens": "nx run @quarelle/workspace:generate-theme-tokens",
+    "check:theme-tokens": "nx run @quarelle/workspace:check-theme-tokens",
+    "check:unused": "knip --no-progress",
+    "check:workspace": "node tools/workspace/check-workspace.mjs",
+    "check:package-inputs": "node tools/workspace/check-package-inputs.mjs",
+    "build:packages": "nx run-many -t build -p @quarelle/core @quarelle/ui @quarelle/plugins",
+    "check:packages": "pnpm run build:packages && node tests/consumers/check-workspace-packages.mjs",
+    "check:archives": "node tests/consumers/check-workspace-packages.mjs --local",
+    "check:package": "node tools/testing/check-package.mjs",
+    "check:static": "node tools/testing/check-static.mjs",
+    "release": "node tools/release/release.mjs",
+    "release:draft": "node tools/release/release.mjs --draft",
+    "dev": "nx watch --all -- pnpm run build:packages",
     "typecheck": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/tsbuildinfo",
     "test": "vitest run",
-    "test:parallel": "node scripts/test-parallel.mjs",
+    "test:parallel": "node tools/testing/test-parallel.mjs",
     "test:watch": "vitest",
     "test:parity": "vitest run --project unit rowEngine groupStage sortedRowModel expandedRowModel lazyCoreRowModel idleRowModelPasses dataChanges rowShifts treeAria pluginModels rowSource lazyChildren clientTransactions",
     "test:browsers": "vitest run --config vitest.browsers.config.ts",
-    "test:engines": "node scripts/test-engines.mjs",
-    "test:react18": "npm ci --prefix tools/react18 --no-audit --no-fund && vitest run --config vitest.react18.config.ts",
-    "perf": "node scripts/perf.mjs",
-    "perf:compare": "node scripts/perf-compare.mjs",
+    "test:engines": "node tools/testing/test-engines.mjs",
+    "test:react18": "pnpm --dir tools/react18 install --ignore-workspace --frozen-lockfile && vitest run --config vitest.react18.config.ts",
+    "perf": "node tools/performance/perf.mjs",
+    "perf:compare": "node tools/performance/perf-compare.mjs",
     "perf:selftest": "vitest run --config vitest.perf-selftest.config.ts",
-    "perf:report": "node scripts/perf-report.mjs",
+    "perf:report": "node tools/performance/perf-report.mjs",
     "lint": "eslint . --cache --cache-strategy content --cache-location node_modules/.cache/eslint/",
     "format": "prettier --write . --cache --cache-strategy content",
     "format:check": "prettier --check . --cache --cache-strategy content",
-    "storybook": "storybook dev -p 6006",
-    "storybook:public": "node scripts/storybook-public.mjs dev",
-    "build-storybook": "storybook build",
-    "build-storybook:public": "node scripts/storybook-public.mjs build",
-    "docs:dev": "npm run dev --prefix website",
-    "docs:preview": "npm run preview --prefix website",
-    "docs:api": "node website/scripts/check-api.mjs",
-    "docs:build": "node scripts/docs-build.mjs"
-  },
-  "peerDependencies": {
-    "@tanstack/react-table": "^9",
-    "react": "^18 || ^19",
-    "react-dom": "^18 || ^19"
+    "storybook": "nx run @quarelle/storybook-grid:dev",
+    "storybook:ui": "nx run @quarelle/storybook-ui:dev",
+    "build-storybook": "nx run-many -t build --projects=@quarelle/storybook-grid,@quarelle/storybook-ui --parallel=2",
+    "docs:dev": "nx run @quarelle/docs:dev",
+    "docs:preview": "nx run @quarelle/docs:preview",
+    "docs:api": "nx run @quarelle/docs:api",
+    "docs:build": "nx run @quarelle/docs:build",
+    "docs:test": "nx run @quarelle/docs:test",
+    "docs:typecheck": "nx run @quarelle/docs:typecheck",
+    "check:storybooks": "nx run @quarelle/workspace:check-storybooks",
+    "ci": "nx run @quarelle/workspace:ci --parallel=1",
+    "prerelease": "nx run @quarelle/workspace:prerelease --parallel=1",
+    "verify-release": "nx run @quarelle/workspace:verify-release --parallel=1",
+    "build-storybook:chromatic": "nx run-many -t build-chromatic --parallel=2"
   },
   "browserslist": [
     "chrome >= 111",
@@ -120,7 +86,6 @@
     "@dnd-kit/core": "^6.1.0",
     "@dnd-kit/modifiers": "^9.0.0",
     "@dnd-kit/sortable": "^10.0.0",
-    "@dnd-kit/utilities": "^3.2.2",
     "@tanstack/react-store": "^0.11.2",
     "clsx": "^2.1.1",
     "lucide-react": "^1.28.0"
@@ -135,9 +100,14 @@
     "@guidepup/virtual-screen-reader": "^0.33.0",
     "@heroicons/react": "^2.2.0",
     "@heroui/react": "^3.2.8",
-    "@heroui/styles": "^3.2.8",
+    "@maskito/core": "5.7.0",
+    "@maskito/kit": "5.7.0",
+    "@maskito/phone": "5.7.0",
+    "@maskito/react": "5.7.0",
     "@mui/icons-material": "^9.6.0",
     "@mui/material": "^9.6.0",
+    "@nx/playwright": "24.1.1",
+    "@playwright/test": "1.63.0",
     "@storybook/addon-a11y": "11.0.0-alpha.6",
     "@storybook/addon-docs": "11.0.0-alpha.6",
     "@storybook/addon-vitest": "11.0.0-alpha.6",
@@ -145,13 +115,16 @@
     "@storybook/react-vite": "11.0.0-alpha.6",
     "@tailwindcss/vite": "^4.3.3",
     "@tanstack/react-table": "~9.3.1",
+    "@tanstack/table-core": "~9.3.1",
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^6.0.5",
+    "@vitest/browser": "4.1.11",
     "@vitest/browser-playwright": "^4.1.11",
     "axe-core": "^4.14.0",
     "chromatic": "^18.12.0",
+    "country-flag-icons": "1.6.20",
     "doiuse": "^6.0.6",
     "eslint": "^10.8.0",
     "eslint-config-prettier": "^10.1.8",
@@ -159,7 +132,12 @@
     "exceljs": "^4.4.0",
     "globals": "^17.8.0",
     "happy-dom": "^20.14.5",
+    "intl-tel-input": "29.5.13",
+    "knip": "6.57.0",
+    "libphonenumber-js": "1.13.18",
+    "nx": "24.1.1",
     "playwright": "^1.62.1",
+    "postcss": "8.5.34",
     "prettier": "3.9.6",
     "publint": "^0.3.25",
     "react": "^19.2.8",
@@ -172,8 +150,289 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.65.0",
     "vite": "^8.2.0",
-    "vite-plugin-dts": "^5.0.3",
     "vitest": "^4.1.11",
     "vitest-browser-react": "^2.2.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "nx"
+    ]
+  },
+  "nx": {
+    "includedScripts": [
+      "typecheck",
+      "lint",
+      "test",
+      "storybook"
+    ],
+    "targets": {
+      "generate-theme-tokens": {
+        "command": "node tools/build/generate-theme-tokens.mjs",
+        "cache": false
+      },
+      "check-theme-tokens": {
+        "command": "node tools/build/generate-theme-tokens.mjs --check",
+        "cache": true,
+        "inputs": [
+          "environment",
+          "{projectRoot}/package.json",
+          "{projectRoot}/tools/build/generate-theme-tokens.mjs",
+          "{projectRoot}/tools/build/themeTokens.ts",
+          "{projectRoot}/tools/build/readTheme.ts",
+          "{projectRoot}/libs/ui/theme/src/theme.css",
+          "{projectRoot}/libs/ui/**/tokens.css",
+          "{projectRoot}/libs/grid/rendering/src/gridTheme.css",
+          "{projectRoot}/libs/ui/theme/src/themeTokens.ts",
+          "{projectRoot}/libs/grid/rendering/src/theme/themeTokens.ts"
+        ],
+        "outputs": []
+      },
+      "typecheck": {
+        "cache": false,
+        "inputs": [
+          "library",
+          "{projectRoot}/tools/{build,docs,workspace,testing}/**/*",
+          "{workspaceRoot}/examples/**/*",
+          "{workspaceRoot}/packages/*/src/**/*",
+          "{workspaceRoot}/packages/*/package.json",
+          "{projectRoot}/.storybook/**/*",
+          "{workspaceRoot}/apps/storybook-*/stories/**/*",
+          "{workspaceRoot}/apps/storybook-*/unit/**/*",
+          "{workspaceRoot}/tools/storybook/**/*",
+          "{projectRoot}/*.ts",
+          "{projectRoot}/*.json",
+          "{workspaceRoot}/tests/**/*",
+          "{workspaceRoot}/apps/storybook-*/vitest.config.ts"
+        ],
+        "outputs": []
+      },
+      "check-storybooks": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "node tools/docs/check-storybooks.mjs"
+        },
+        "cache": false,
+        "dependsOn": [
+          {
+            "projects": [
+              "@quarelle/storybook-tests"
+            ],
+            "target": "check-tests"
+          },
+          {
+            "projects": [
+              "@quarelle/storybook-ui",
+              "@quarelle/storybook-grid"
+            ],
+            "target": "build"
+          }
+        ]
+      },
+      "ci": {
+        "executor": "nx:noop",
+        "cache": false,
+        "dependsOn": [
+          "ci-static",
+          "ci-packages",
+          "ci-apps",
+          "ci-tests",
+          "ci-browsers"
+        ]
+      },
+      "ci-static": {
+        "executor": "nx:noop",
+        "cache": false,
+        "dependsOn": [
+          "ci-format",
+          "lint",
+          "typecheck",
+          "ci-requirements",
+          "ci-workspace",
+          "ci-unused",
+          "check-theme-tokens"
+        ]
+      },
+      "ci-format": {
+        "command": "pnpm run format:check",
+        "cache": false
+      },
+      "ci-requirements": {
+        "command": "pnpm run check:requirements",
+        "cache": false
+      },
+      "ci-unused": {
+        "command": "pnpm run check:unused",
+        "cache": false
+      },
+      "ci-workspace": {
+        "command": "pnpm run check:workspace",
+        "cache": false
+      },
+      "ci-inputs": {
+        "command": "pnpm run check:package-inputs",
+        "dependsOn": [
+          "ci-build"
+        ],
+        "cache": false
+      },
+      "ci-build": {
+        "executor": "nx:noop",
+        "cache": false,
+        "dependsOn": [
+          {
+            "target": "build",
+            "projects": [
+              "@quarelle/core",
+              "@quarelle/plugins",
+              "@quarelle/ui"
+            ]
+          }
+        ]
+      },
+      "ci-packages": {
+        "executor": "nx:noop",
+        "cache": false,
+        "dependsOn": [
+          "ci-inputs",
+          "ci-archives",
+          "ci-styles",
+          "ci-tree",
+          "ci-theme",
+          "ci-css"
+        ]
+      },
+      "ci-archives": {
+        "command": "pnpm run check:archives --smoke",
+        "cache": false,
+        "dependsOn": [
+          "ci-build"
+        ]
+      },
+      "ci-styles": {
+        "command": "pnpm run check:styles",
+        "cache": false,
+        "parallelism": false,
+        "dependsOn": [
+          "ci-build"
+        ]
+      },
+      "ci-tree": {
+        "command": "pnpm run check:tree-shaking",
+        "cache": false,
+        "dependsOn": [
+          "ci-build"
+        ]
+      },
+      "ci-theme": {
+        "command": "pnpm run check:theme",
+        "cache": false,
+        "dependsOn": [
+          "ci-build"
+        ]
+      },
+      "ci-css": {
+        "command": "pnpm run check:browsers",
+        "cache": false,
+        "dependsOn": [
+          "ci-build"
+        ]
+      },
+      "ci-apps": {
+        "command": "pnpm --dir apps/docs run test:search",
+        "cache": false,
+        "dependsOn": [
+          {
+            "target": "build",
+            "projects": [
+              "@quarelle/docs"
+            ]
+          },
+          "check-storybooks"
+        ]
+      },
+      "ci-tests": {
+        "command": "node tools/testing/ci-shard.mjs merge",
+        "cache": false,
+        "parallelism": false,
+        "dependsOn": [
+          "ci-shard-1",
+          "ci-shard-2",
+          "ci-shard-3",
+          "ci-shard-4"
+        ]
+      },
+      "ci-shard-1": {
+        "command": "node tools/testing/ci-shard.mjs 1",
+        "cache": false,
+        "parallelism": true
+      },
+      "ci-shard-2": {
+        "command": "node tools/testing/ci-shard.mjs 2",
+        "cache": false,
+        "parallelism": true
+      },
+      "ci-shard-3": {
+        "command": "node tools/testing/ci-shard.mjs 3",
+        "cache": false,
+        "parallelism": true
+      },
+      "ci-shard-4": {
+        "command": "node tools/testing/ci-shard.mjs 4",
+        "cache": false,
+        "parallelism": true
+      },
+      "ci-browsers": {
+        "command": "pnpm run test:browsers",
+        "cache": false,
+        "parallelism": false
+      },
+      "prerelease": {
+        "executor": "nx:noop",
+        "cache": false,
+        "dependsOn": [
+          "pre-engines",
+          "pre-react18",
+          "pre-packages"
+        ]
+      },
+      "pre-engines": {
+        "command": "pnpm run test:engines",
+        "cache": false,
+        "parallelism": false
+      },
+      "pre-react18": {
+        "command": "pnpm run test:react18",
+        "cache": false,
+        "parallelism": false
+      },
+      "pre-packages": {
+        "executor": "nx:run-commands",
+        "cache": false,
+        "parallelism": false,
+        "dependsOn": [
+          "ci-build"
+        ],
+        "options": {
+          "parallel": false,
+          "commands": [
+            "node tools/testing/check-min-node.mjs",
+            "pnpm run check:package",
+            "node tests/consumers/check-workspace-packages.mjs"
+          ]
+        }
+      },
+      "verify-release": {
+        "executor": "nx:noop",
+        "cache": false,
+        "dependsOn": [
+          "ci",
+          "prerelease"
+        ]
+      }
+    },
+    "implicitDependencies": [
+      "ui-field"
+    ]
   }
 }

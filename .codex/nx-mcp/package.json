@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "dependencies": {
+    "nx-mcp": "0.25.5"
+  }
+}

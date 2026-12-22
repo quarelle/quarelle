@@ -3,28 +3,60 @@ import prettier from 'eslint-config-prettier'
 import reactHooks from 'eslint-plugin-react-hooks'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
+import {
+  forbiddenImports,
+  packageNames,
+} from './tools/workspace/workspacePackages.ts'
+import { readSourceProjects } from './tools/workspace/sourceProjects.mjs'
+import { sourceBoundaries } from './tools/workspace/sourceBoundaries.mjs'
 
 export default tseslint.config(
   {
     ignores: [
+      '.nx',
+      // Generated package archives, extracted fixtures and Nx probes.
+      'tmp/',
       'dist',
       'node_modules',
-      'storybook-static',
-      'storybook-public',
+      '**/storybook-static/**',
       'coverage',
       'performance-results',
       // Сайт документации (ADR 0113): зависимости, сборка, сгенерированный справочник.
-      'website/node_modules',
-      'website/dist',
-      'website/.astro',
-      'website/src/generated',
+      'apps/docs/node_modules',
+      'apps/docs/dist',
+      'apps/storybook-*/dist',
+      'packages/*/dist',
+      'apps/docs/.astro',
+      'apps/docs/src/generated',
       '.claude',
       // Исходники upstream с патчем (ADR 0143): свой стиль, правки — только патчем.
-      'src/vendor',
+      'libs/runtime/virtualization/src',
     ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
+  {
+    files: ['**/*.{ts,tsx,js,mjs,cjs,mts,cts}'],
+    plugins: { quarelle: { rules: { 'source-boundaries': sourceBoundaries } } },
+    rules: { 'quarelle/source-boundaries': ['error', readSourceProjects()] },
+  },
+  ...packageNames.map(name => ({
+    files: [`packages/${name}/src/**/*.{ts,tsx,js,mjs}`],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: forbiddenImports(name),
+              caseSensitive: true,
+              message: 'Use an allowed package export (ADR 0424).',
+            },
+          ],
+        },
+      ],
+    },
+  })),
   {
     files: ['**/*.{ts,tsx}'],
     languageOptions: {
@@ -53,7 +85,7 @@ export default tseslint.config(
         { allowInterfaces: 'with-single-extends' },
       ],
       '@typescript-eslint/no-unused-vars': [
-        'warn',
+        'error',
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
       ],
     },
@@ -70,8 +102,8 @@ export default tseslint.config(
   // Инверсия выполнена целиком, включая `createHooks` (types-mode b: `PluginsHooks`
   // пуст, тип хуков выводится из набора `plugins`), поэтому уровень — `error`.
   {
-    files: ['src/lib/core/**/*.{ts,tsx}'],
-    ignores: ['src/lib/core/**/__tests__/**'],
+    files: ['libs/grid/engine/src/**/*.{ts,tsx}'],
+    ignores: ['libs/grid/engine/src/**/__tests__/**'],
     rules: {
       'no-restricted-imports': [
         'error',
@@ -90,7 +122,12 @@ export default tseslint.config(
   // Тестовые хосты отдают тесту экземпляр таблицы и сеттеры через переменные модуля —
   // это канал наблюдения, а не состояние компонента.
   {
-    files: ['src/**/__tests__/**/*.{ts,tsx}'],
+    files: [
+      'tests/**/*.{ts,tsx}',
+      'libs/**/test/**/*.{ts,tsx}',
+      '{apps/storybook-*,tools/storybook}/unit/**/*.{ts,tsx}',
+      '**/stories/__tests__/**/*.{ts,tsx}',
+    ],
     rules: {
       'react-hooks/globals': 'off',
       'react-hooks/immutability': 'off',
@@ -98,21 +135,23 @@ export default tseslint.config(
   },
   // Демо-истории — послабления
   {
-    files: ['src/lib/stories/**/*.{ts,tsx}'],
+    files: [
+      '{apps/storybook-*,tools/storybook}/stories/**/*.{ts,tsx}',
+      'examples/storybook/**/*.{ts,tsx}',
+    ],
     languageOptions: {
       globals: { ...globals.browser, ...globals.node },
-    },
-    rules: {
-      '@typescript-eslint/no-unused-vars': 'off',
     },
   },
   // Node-скрипты сборки/отчётов
   {
     files: [
-      'scripts/**/*.{js,mjs,cjs}',
+      'tools/**/*.{js,mjs,cjs}',
+      'tests/consumers/**/*.{js,mjs,cjs}',
+      '.agents/skills/monitor-ci/scripts/*.mjs',
       // Сайт документации (ADR 0113): конфиги и скрипты сборки — в Node.
-      'website/*.mjs',
-      'website/scripts/**/*.mjs',
+      'apps/docs/*.mjs',
+      'apps/docs/scripts/**/*.mjs',
     ],
     languageOptions: {
       globals: { ...globals.node },

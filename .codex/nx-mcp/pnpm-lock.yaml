@@ -1,0 +1,23 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      nx-mcp:
+        specifier: 0.25.5
+        version: 0.25.5
+
+packages:
+
+  nx-mcp@0.25.5:
+    resolution: {integrity: sha512-NvJ3Sr0dMsRHJR1B1wDgPPRY0YQTM6GGxexr9+Vfl/WP7hFXPH1xtA0t8urvuTdeYi/BYBD26aj7toAbtDaf3g==}
+    hasBin: true
+
+snapshots:
+
+  nx-mcp@0.25.5: {}

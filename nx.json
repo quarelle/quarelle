@@ -1,0 +1,96 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "neverConnectToCloud": true,
+  "plugins": [
+    {
+      "plugin": "@nx/playwright/plugin",
+      "include": ["apps/grid-e2e/**"],
+      "options": { "targetName": "e2e", "ciTargetName": false }
+    }
+  ],
+  "pluginsConfig": {
+    "@nx/js": {
+      "analyzeSourceFiles": true
+    }
+  },
+  "namedInputs": {
+    "environment": [
+      "{workspaceRoot}/pnpm-lock.yaml",
+      "{workspaceRoot}/pnpm-workspace.yaml",
+      "{workspaceRoot}/nx.json",
+      "{workspaceRoot}/.nvmrc",
+      {
+        "runtime": "node -p \"process.version + process.platform + process.arch\""
+      },
+      {
+        "env": "NODE_ENV"
+      }
+    ],
+    "default": ["{projectRoot}/**/*", "environment"],
+    "library": [
+      "environment",
+      "{workspaceRoot}/libs/**/*",
+      "{projectRoot}/package.json",
+      "{projectRoot}/tsconfig.json",
+      "{projectRoot}/vite.config.ts",
+      "{projectRoot}/browser-targets.ts",
+      "{projectRoot}/tools/build/browserEntries.ts",
+      "{projectRoot}/tools/build/publicEntries.ts",
+      "{projectRoot}/tools/build/declarations.ts"
+    ],
+    "packageBuild": [
+      "environment",
+      "{projectRoot}/src/**/*",
+      "{projectRoot}/package.json",
+      "{workspaceRoot}/package.json",
+      "{workspaceRoot}/tsconfig.json",
+      "{workspaceRoot}/browser-targets.ts",
+      "{workspaceRoot}/tools/build/browserEntries.ts",
+      "{workspaceRoot}/tools/build/declarations.ts",
+      "{workspaceRoot}/tools/build/build-workspace.mjs",
+      "{workspaceRoot}/tools/build/field-runtime.mjs",
+      "{workspaceRoot}/LICENSE",
+      "{projectRoot}/THIRD_PARTY_LICENSES.txt",
+      "{workspaceRoot}/THIRD_PARTY_LICENSES.txt"
+    ],
+    "storybook": [
+      "environment",
+      "{projectRoot}/**/*",
+      "!{projectRoot}/**/__tests__/**/*",
+      "!{projectRoot}/**/*.{test,spec}.{ts,tsx}",
+      "{workspaceRoot}/libs/{grid,runtime,ui}/**/src/**/*",
+      "{workspaceRoot}/packages/{core,ui}/src/**/*",
+      "!{workspaceRoot}/examples/**/__tests__/**/*",
+      "{workspaceRoot}/examples/**/*",
+      "{workspaceRoot}/.storybook/**/*",
+      "{workspaceRoot}/brand/**/*",
+      "{workspaceRoot}/package.json",
+      "{workspaceRoot}/tsconfig.json",
+      "{workspaceRoot}/vite.config.ts",
+      "{workspaceRoot}/tools/{build,docs,workspace,testing}/**/*"
+    ],
+    "packageSources": ["allPackageSources"],
+    "allPackageSources": ["sourceFiles"],
+    "sourceFiles": [
+      "{projectRoot}/src/**/*.{ts,tsx,css}",
+      "!{projectRoot}/**/*.test.{ts,tsx}",
+      "!{projectRoot}/**/__tests__/**/*",
+      "!{projectRoot}/**/tokens.css",
+      "!{projectRoot}/**/theme.css",
+      "{projectRoot}/package.json"
+    ],
+    "runtimeSources": ["packageSources"],
+    "runtimeContracts": [
+      "sourceFiles",
+      "!{projectRoot}/**/*.tsx",
+      "!{projectRoot}/**/*.css"
+    ]
+  },
+  "targetDefaults": {
+    "build": {
+      "cache": true,
+      "dependsOn": ["^build"]
+    }
+  },
+  "analytics": false
+}

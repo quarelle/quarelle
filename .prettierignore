@@ -1,16 +1,20 @@
+.nx
 dist
 node_modules
 storybook-static
-storybook-public
 coverage
+# Local archive consumer created and removed by check:archives
+/quarelle-core-*/
 graphify-out
-package-lock.json
+pnpm-lock.yaml
 .claude
-src/vendor
+libs/runtime/virtualization/src
 
 # Docs site (ADR 0113): dependencies, build output, generated API reference and lists
-website/node_modules
-website/dist
-website/.astro
-website/src/content/docs/api
-website/src/generated
+apps/docs/node_modules
+apps/docs/dist
+apps/docs/.astro
+apps/docs/src/content/docs/api
+apps/docs/src/generated
+
+apps/storybook-*/dist/

@@ -1,0 +1,52 @@
+{
+  "workspaces": {
+    ".": {
+      "entry": [
+        "apps/grid-e2e/playwright.config.ts",
+        "apps/grid-e2e/e2e/*.ts",
+        "apps/storybook-*/stories/**/*.{ts,tsx}",
+        "tests/**/*.{ts,tsx}",
+        "libs/**/{test,src}/**/*.{test,contract}.{ts,tsx}",
+        "libs/runtime/react/src/useSyncExternalStore.ts",
+        "libs/plugins/features/data-export-model/src/xlsx.worker.ts",
+        "examples/**/*.{ts,tsx}",
+        "tools/**/*.{ts,mjs}",
+        "apps/storybook-*/unit/**/*.{ts,tsx}",
+        ".storybook/global.css",
+        "apps/storybook-*/stories/**/*.mdx"
+      ],
+      "project": [
+        "libs/**/src/**/*.{ts,tsx}",
+        "!libs/runtime/virtualization/src/tanstack-virtual/**",
+        "apps/storybook-*/stories/**/*.{ts,tsx}",
+        "tests/**/*.{ts,tsx}",
+        "apps/storybook-*/stories/**/*.mdx",
+        "apps/storybook-*/stories/**/*.css"
+      ],
+      "ignoreDependencies": [
+        "@arethetypeswrong/cli",
+        "country-flag-icons",
+        "shadcn"
+      ]
+    },
+    "packages/*": {
+      "entry": ["src/*.ts"],
+      "project": ["src/**/*.{ts,tsx}"],
+      "ignoreDependencies": [
+        "@quarelle/core-runtime",
+        "@quarelle/plugins-runtime",
+        "@tanstack/react-store"
+      ]
+    },
+    "apps/docs": {
+      "entry": [
+        "snippets/**/*.{ts,tsx}",
+        "src/**/*.{astro,tsx,ts}",
+        "src/**/*.mdx"
+      ],
+      "project": ["src/**/*.{ts,tsx,astro,mdx}"]
+    }
+  },
+  "ignoreExportsUsedInFile": true,
+  "include": ["files", "exports", "types", "dependencies", "devDependencies"]
+}

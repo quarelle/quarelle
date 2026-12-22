@@ -1,6 +1,6 @@
-# AGENTS.md — Tessera
+# AGENTS.md — Quarelle
 
-Операционный контракт для языковой модели, работающей над **`@tessera-grid/tessera`**.
+Операционный контракт для языковой модели, работающей над монорепозиторием Quarelle ([пакеты](docs/architecture/packages.md)).
 
 > **Ваша роль:** core-контрибьютор. Вы меняете саму библиотеку — ядро, плагины,
 > рендеринг, типы. Вы **полуавтономны**: свободно читаете, редактируете код, запускаете
@@ -13,7 +13,7 @@
 
 Документ состоит из шести частей:
 
-1. [Контекст](#1-context) — что такое Tessera и как удерживать её в голове
+1. [Контекст](#1-context) — что такое Quarelle и как удерживать её в голове
 2. [Инструменты](#2-tools) — команды и инструменты, к которым Вы можете обращаться
 3. [Память](#3-memory) — какое долговременное знание хранить и где
 4. [Проверки](#4-checks) — барьер, который изменение должно пройти, прежде чем считаться «готовым»
@@ -24,7 +24,9 @@
 
 ## 1. Контекст
 
-### Что такое Tessera
+### Что такое Quarelle
+
+Для публичного API и внутренних типов применяйте [стандарт именования TypeScript](docs/decisions/0433-typescript-naming.md). Начинайте с предметного имени. Не добавляйте название библиотеки автоматически.
 
 **Headless, plugin-driven data grid** для React, скомпонованный поверх трёх
 upstream-библиотек headless-ядра — он никогда их не форкает:
@@ -36,7 +38,7 @@ upstream-библиотек headless-ядра — он никогда их не 
 Публичная поверхность — два вызова: `useCreateTable(...)` строит сконфигурированный
 экземпляр таблицы; `<DataGrid table={...} />` его рендерит. Контролы построены на
 примитивах **Base UI** (фундамент shadcn), а их стили, раскладка и тема грида — на
-**CSS Modules** поверх кастомных свойств `--tsr-comp-*`.
+**CSS Modules** поверх кастомных свойств `--qrl-comp-*`.
 
 > **Полный технический стек — источник правды: [ADR 0003](docs/decisions/0003-formalize-tech-stack.md).**
 > Там перечислены все слои (peer, headless-ядро, примитивы Base UI, Tailwind/shadcn,
@@ -56,8 +58,8 @@ upstream-библиотек headless-ядра — он никогда их не 
 | --- | --------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | L0  | Основание (upstream)        | `upstream-foundations.md`                                                                          | TanStack Table v9 (модель + композиция фич `tableFeatures()`), TanStack Virtual (виртуализация), dnd-kit (DnD-контексты). Фундамент, на котором стоит всё остальное. **Компонуй, не форкай.**                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | L1  | Контракт                    | входы `useCreateTable` + пропы `<DataGrid>`                                                        | Публичная поверхность: `columns`, `data`, `state`+`handlers` (только срезы колонок; срез плагина — аргументами его фабрики, ADR 0120), `plugins` (presence-based, ADR 0010), ядровые `loading` (состояние загрузки) и `enableFooter`/`enableToolbar`/`enableStatusBar` (имена — ADR 0106), `icons`, `localization`, `colorMode`. Бизнес-колбэки задаются в аргументах фабрики плагина (`rowSelection({ onSelectRow })`, ADR 0027) и читаются живо через `table.getHooks()`; типы слайсов (`RowSelectionHooks`, `ColumnVisibilityHooks`…) — из `/plugins`. Канал вниз/вверх: хуки = бизнес-контракт (не рендерит), `state` = динамика (рендерит через реактивность). |
-| L2  | Сборка (ядро)               | `core/useCreateTable.ts` · `table-assembly.md`                                                     | `buildTesseraFeatures` (`tableFeatures()`) → `foldEntries` (опции/слоты/сервисные колонки/setups) → `injectServiceColumns` → контролируемые срезы (pinning/sizing) → `useCreateHooks` → `useTable`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| L3  | Расширение (плагины+слоты)  | `core/features.ts`, `core/commonFeature.ts` · `plugins-and-slots.md`                               | Плагин = запись `TesseraFeatureEntry` (presence-based, ADR 0010) поверх v9 `TableFeature`. `commonFeature` (always-on) в `constructTableAPIs` ставит `getHooks/getRenderSlots/setRenderSlot` + помощники строк/заголовков. Расширение UI: слот (`setRenderSlot`) или `renderComponent`.                                                                                                                                                                                                                                                                                                                                                                             |
+| L2  | Сборка (ядро)               | `core/useCreateTable.ts` · `table-assembly.md`                                                     | `buildGridFeatures` (`tableFeatures()`) → `foldEntries` (опции/слоты/сервисные колонки/setups) → `injectServiceColumns` → контролируемые срезы (pinning/sizing) → `useCreateHooks` → `useTable`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| L3  | Расширение (плагины+слоты)  | `core/features.ts`, `core/commonFeature.ts` · `plugins-and-slots.md`                               | Плагин = запись `PluginEntry` (presence-based, ADR 0010) поверх v9 `TableFeature`. `commonFeature` (always-on) в `constructTableAPIs` ставит `getHooks/getRenderSlots/setRenderSlot` + помощники строк/заголовков. Расширение UI: слот (`setRenderSlot`) или `renderComponent`.                                                                                                                                                                                                                                                                                                                                                                                     |
 | L4  | Рендеринг                   | `grid/DataGrid.tsx` · `rendering.md` (+ `virtualization.md`, `dnd.md`, `theming-and-overrides.md`) | Провайдеры (Icons/Localization/FastScroll) → виртуализаторы → DnD-обёртки → Head/Body/Footer; `RenderSlot` + `renderComponent`. Механики рендер-слоя разнесены по отдельным докам.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | ↕   | **Реактивность (сквозная)** | `core/reactivity.ts` · `reactivity.md`                                                             | Пронизывает L1–L4: идентичность ссылок (широкий радиус) + TanStack Store (`table.atoms`, гранулярно). Определяет, что именно перерисуется при изменении входов/состояния. Подробно ниже.                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 
@@ -73,15 +75,15 @@ upstream-библиотек headless-ядра — он никогда их не 
    (В v9 незатронутые срезы состояния сохраняют референс-идентичность — смена одного слайса
    больше не перестраивает всю модель.)
 2. **TanStack Store** (`table.atoms`/`table.store`) — **единственный** механизм реакции на
-   состояние: гранулярный ре-рендер по срезу через `useSelector`. Тонкая обёртка Tessera —
-   [`core/reactivity.ts`](src/lib/core/reactivity.ts): `useSlice(table, key)` (один атом) и
+   состояние: гранулярный ре-рендер по срезу через `useSelector`. Тонкая обёртка Quarelle —
+   [`core/reactivity.ts`](libs/grid/engine/src/state/reactivity.ts): `useSlice(table, key)` (один атом) и
    `useTableState(table, selector)` (проекция из общего store с shallow-сравнением).
    Собственный Pub-Sub удалён (ADR 0026).
 
 ### Плагины и слоты (модель расширения)
 
-Плагин — это фабрика, возвращающая запись `TesseraFeatureEntry`
-([`core/features.ts`](src/lib/core/features.ts), presence-based, ADR 0010): фрагмент карты
+Плагин — это фабрика, возвращающая запись `PluginEntry`
+([`core/features.ts`](libs/grid/engine/src/assembly/features.ts), presence-based, ADR 0010): фрагмент карты
 фич в `slot`, а сервисная колонка, тонкие опции, слоты/действия и императивный `setup` —
 в остальных полях. Под записью лежит v9 `TableFeature`:
 `constructTableAPIs/getDefaultTableOptions/getInitialState` выполняются **один раз**; методы
@@ -95,28 +97,26 @@ upstream-библиотек headless-ядра — он никогда их не 
 ### Карта репозитория
 
 ```
-src/lib/
-  core/       useCreateTable + features/foldEntries (composition), commonFeature (bootstrap),
-              reactivity (TanStack Store subscriptions),
-              createColumns/State/Hooks/Slots, localization, virtualization, fastScroll,
-              keyboardNavigation (опция ядра, ADR 0170)
-  plugins/    rowSelection, rowExpanding, rowDragging, rowGrouping, rowActions, cellEditing,
-              cellSelection, contextMenu,
-              columnPinning, columnSizing, columnSorting, columnDragging, columnVisibility,
-              header/rowActionMenu, failureLog
-  grid/       DataGrid + подкомпоненты (Head/Body/Footer, Cell, overlays, DnD-обёртки, layout)
-  ui/         примитивы: IconButton, Tooltip, Switch, Skeleton, LinearProgress, Bubble, icons,
-              CellButton/RowButton; theme (colorMode → CSS vars, ADR 0166)
-  shared/     код, общий у плагинов: rowModels, filtering…; ядро и грид его не импортируют (ADR 0163)
-  util/       листовые утилиты без импортов src/lib: logger, cssTime, useLatest… (ADR 0166)
-  stories/    Storybook stories + neutral _shims (no external UI deps)
-              __tests__/  Vitest browser tests (reuse stories via composeStories)
-  types.ts    ре-экспорт v9-типов TanStack (параметризованных TFeatures)
-              (аугментация @tanstack/react-table — в commonFeature.types.ts + per-plugin *Feature.ts)
-docs/architecture/   contributor deep-dive (source of truth — see below)
+apps/             docs, storybook-grid, storybook-ui
+libs/             проекты Nx, в каждом src и при необходимости test
+  runtime/        React, DOM, вычисления, диагностика, виртуализация
+  ui/             модели, адаптеры и компоненты UI Kit
+  grid/           types, labels, localization-react, engine, rendering
+  plugins/        общие механизмы по назначению, features/<имя> для конкретной функции
+packages/         core, plugins, ui и внутренние core-runtime, plugins-runtime
+tests/            architecture, integration, consumers
+tools/            сборка, контроль графа, тестирование, документация и выпуск
+docs/architecture/  контракты и правила разработки
 ```
 
 ### Подробная документация — источник истины
+
+**До рекомендации, согласования и реализации** всегда сверяйте решение с существующими
+продуктами и библиотеками, которые решают ту же задачу. Это относится и к ревью,
+и к небольшим изменениям. Сравните варианты по одинаковым критериям, приведите
+первичные источники, укажите различия и объясните выбор для Quarelle. Если точного
+аналога нет, явно назовите границы сравнения. Для интерфейсов применяйте
+[правила проверки рыночных аналогов](docs/ui-kit/README.md#проверка-рыночных-аналогов).
 
 **Перед правкой** прочтите соответствующий ADR и изучите ближайший работающий аналог
 в библиотеке. Сверьте предполагаемое изменение с решением в ADR и поведением аналога.
@@ -153,45 +153,51 @@ docs/architecture/   contributor deep-dive (source of truth — see below)
   конкретную. Сверяйтесь с фактическим окружением сессии и подстраивайте пути и команды
   под него. Шеллы: **PowerShell** и **Bash** (POSIX) — у каждого свой синтаксис; не
   смешивайте их в одной команде.
-- **Пакетный менеджер:** **npm** (`package-lock.json` — lockfile). Node 25, npm 11.
-  Никогда не вносите артефакты pnpm/yarn/bun.
+- **Пакетный менеджер:** **pnpm 10.30.1** (поле packageManager), Node 26.15.1 LTS из .nvmrc. Установка по pnpm-lock.yaml через pnpm install --frozen-lockfile.
+  Библиотека и сайт используют единый pnpm-workspace.yaml и корневой lockfile. Для изолированной фикстуры React 18 используйте pnpm --dir tools/react18 install --ignore-workspace --frozen-lockfile. Не вносите lockfile npm/yarn/bun. npm допускается для проверки потребителей и исторических ревизий до миграции.
 
-### Команды (все через npm)
+### Команды (все через pnpm)
 
-| Задача                        | Команда                          | Примечания                                                                               |
-| ----------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------- |
-| Сборка библиотеки             | `npm run build`                  | Vite lib mode → `dist/` (ESM + CJS + `.d.ts` + `style.css`).                             |
-| Инварианты темы в `dist`      | `npm run check:theme`            | После `build`: проверяет `dist/style.css` (ADR 0018/0019).                               |
-| Требования ↔ тесты            | `npm run check:requirements`     | Сверка ID таблиц ADR с именами тестов (ADR 0043, TQ10).                                  |
-| Tree-shaking плагинов         | `npm run check:tree-shaking`     | После `build`: плагин не тянет другие (IV3), `DataGrid` — в бюджете (LB3–LB4).           |
-| Пересборка при правках        | `npm run dev`                    | `vite build --watch`. Долгоживущая — запускать в фоне.                                   |
-| Проверка типов                | `npm run typecheck`              | `tsc --noEmit` инкрементально (`node_modules/.cache/tsc`). **Включает stories.**         |
-| Линт                          | `npm run lint`                   | Плоский конфиг ESLint, кэш по содержимому в `node_modules/.cache/eslint`.                |
-| Форматирование (запись)       | `npm run format`                 | Prettier.                                                                                |
-| Форматирование (проверка)     | `npm run format:check`           | Немутирующая, с кэшем prettier; используйте в проходе проверок.                          |
-| Статика барьера разом         | `npm run check:static`           | Шаги 1–4 барьера одновременно; вывод шага — по его окончании.                            |
-| Storybook (live)              | `npm run storybook`              | Все истории, включая `Tessera/Common`, на :6006. Долгоживущий — в фоне.                  |
-| Storybook (live, публичный)   | `npm run storybook:public`       | Как увидит посетитель Pages: без `*.dev` и `*.vr`, на :6008.                             |
-| Storybook (сборка)            | `npm run build-storybook`        | Сборка для Chromatic; хороший headless smoke-тест.                                       |
-| Storybook (сборка, публичная) | `npm run build-storybook:public` | Для Pages: без `*.dev` и `*.vr` (ADR 0117 §8).                                           |
-| Тесты                         | `npm test`                       | Vitest **browser mode** (Playwright/Chromium). Реальная раскладка.                       |
-| Тесты шардами                 | `npm run test:parallel`          | Набор `npm test` в N процессах (`--shards=N`, по умолчанию 4), итог — `--merge-reports`. |
-| Тесты (watch)                 | `npm run test:watch`             | Vitest watch mode.                                                                       |
-| Паритет движка строк          | `npm run test:parity`            | Наборы движка против стоковых моделей; раз в неделю — против свежей 9.x (ADR 0200).      |
-| Тесты в Firefox и WebKit      | `npm run test:browsers`          | Наборы, зависящие от движка (сессии правки, фокус, ADR 0040/0084).                       |
-| Все наборы в движках          | `npm run test:engines`           | Firefox, WebKit, эмуляция iPhone/Pixel (ADR 0084). ~25 мин.                              |
-| Порог браузеров в CSS         | `npm run check:browsers`         | После `build`: `dist/style.css` в `browserslist` (ADR 0084).                             |
-| Наборы на React 18            | `npm run test:react18`           | Браузерные наборы и SSR на React 18 из `tools/react18` (ADR 0091).                       |
-| Пакет у потребителя           | `npm run check:package`          | После `build`: publint, attw, фикстуры из npm (ADR 0091). Сеть.                          |
-| Перф-матрица + дашборд        | `npm run perf`                   | Prod-конфиг (`vitest.perf.config.ts`) → `performance-results/`.                          |
-| Перф-дашборд (пересбор)       | `npm run perf:report`            | Пересобирает борд из `latest.json` без прогона.                                          |
-| Перф против ревизии           | `npm run perf:compare`           | `-- <ref> [--cases …]`: вперемешку, вердикт по 10 % (ADR 0099).                          |
-| Самопроверка сравнения        | `npm run perf:selftest`          | PF15–PF16: A против A и подмешанная работа, ~20 мин.                                     |
-| Черновик выпуска              | `npm run release:draft`          | Раздел версии в `CHANGELOG.md` из коммитов, без коммита (ADR 0103).                      |
-| Выпуск версии                 | `npm run release`                | Версия, тег и пуш; только по просьбе автора (ADR 0103).                                  |
-| Сайт документации (live)      | `npm run docs:dev`               | Astro в `website/`; зависимости — `npm ci --prefix website` (ADR 0113).                  |
-| Справочник API (проверка)     | `npm run docs:api`               | TypeDoc без предупреждений, описания публичных типов на английском (DC7, DC15).          |
-| Сайт документации (сборка)    | `npm run docs:build`             | Справочник, сайт и публичный Storybook в `website/dist`; `-- --no-storybook` — без него. |
+Nx запускается из корня через `pnpm exec nx`. Список проектов — `pnpm exec nx show projects`, граф — `pnpm exec nx graph`. Сборка библиотеки с локальным кэшем — `pnpm run build:packages`. Для проверки с нуля добавьте `--skip-nx-cache`. Сборка сайта `pnpm exec nx run @quarelle/docs:build` запускает проверки API, типов и тесты через граф задач. Отдельно доступны `pnpm run docs:typecheck` и `pnpm run docs:test`. `pnpm run docs:build` собирает только сайт для Pages. Storybook публикуется отдельно через Chromatic. Не кэшируйте выпуск, тесты потребителей и браузерные прогоны ([ADR 0407](docs/decisions/0407-node-lts-pnpm-workspaces-nx.md)).
+
+Приложения в `apps/` запускайте через `pnpm exec nx run @quarelle/<имя>:dev` и собирайте через `:build`. Доступны `docs` (4321), `storybook-ui` (6007), `storybook-grid` (6006). Для проверки состава каталогов используйте `pnpm run check:storybooks` ([ADR 0432](docs/decisions/0432-nx-source-projects.md)).
+
+Перед изменением состава пакетов применяйте [стандарт структуры пакетов](docs/architecture/package-ownership.md). Сначала определите ответственность и потребителей. Обновляйте граф в `tools/workspace/workspacePackages.ts`, состав внутренних пакетов в `tools/workspace/packageOwnership.ts` и при необходимости входы кэша в `nx.json`. Не расширяйте разрешения до целого каталога для прохождения проверки. Выполните `pnpm run check:workspace`, `pnpm run build:packages` и `pnpm run check:archives`. Файл `.local.env` хранит только общую настройку Nx для короткого пути сокетов. Не добавляйте в него секреты. При запрете доступа к демону в песочнице можно задать `NX_DAEMON=false` в процессе. См. [ADR 0412](docs/decisions/0412-nx-workspace-checks.md).
+
+| Задача                     | Команда                              | Примечания                                                                                        |
+| -------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| Сборка библиотеки          | `pnpm run build`                     | Nx → `packages/*/dist/` (ESM, декларации и CSS).                                                  |
+| Инварианты темы в `dist`   | `pnpm run check:theme`               | После `build`: проверяет CSS из `dist` (ADR 0018/0019).                                           |
+| Требования ↔ тесты         | `pnpm run check:requirements`        | Сверка ID таблиц ADR с именами тестов (ADR 0043, TQ10).                                           |
+| Мёртвый код                | `pnpm run check:unused`              | Knip проверяет файлы библиотеки, экспорты и зависимости.                                          |
+| Tree-shaking плагинов      | `pnpm run check:tree-shaking`        | После `build`: плагин не тянет другие (IV3), `DataGrid` — в бюджете (LB3–LB4).                    |
+| Пересборка при правках     | `pnpm run dev`                       | `vite build --watch`. Долгоживущая — запускать в фоне.                                            |
+| Проверка типов             | `pnpm run typecheck`                 | `tsc --noEmit` инкрементально (`node_modules/.cache/tsc`). **Включает stories.**                  |
+| Линт                       | `pnpm run lint`                      | Плоский конфиг ESLint, кэш по содержимому в `node_modules/.cache/eslint`.                         |
+| Форматирование (запись)    | `pnpm run format`                    | Prettier.                                                                                         |
+| Форматирование (проверка)  | `pnpm run format:check`              | Немутирующая, с кэшем prettier; используйте в проходе проверок.                                   |
+| Статика барьера разом      | `pnpm run check:static`              | Шаги 1–4 барьера одновременно; вывод шага — по его окончании.                                     |
+| Storybook (live)           | `pnpm run storybook`                 | DataGrid на :6006. UI Kit отдельно через `pnpm run storybook:ui` на :6007. Долгоживущий — в фоне. |
+| Storybook (сборка)         | `pnpm run build-storybook`           | Два отдельных каталога для проверки.                                                              |
+| Storybook (Chromatic)      | `pnpm run build-storybook:chromatic` | Две сборки со статистикой TurboSnap, без публикации.                                              |
+| Тесты                      | `pnpm test`                          | Vitest **browser mode** (Playwright/Chromium). Реальная раскладка.                                |
+| Тесты шардами              | `pnpm run test:parallel`             | Набор `pnpm test` в N процессах (`--shards=N`, по умолчанию 4), итог — `--merge-reports`.         |
+| Тесты (watch)              | `pnpm run test:watch`                | Vitest watch mode.                                                                                |
+| Паритет движка строк       | `pnpm run test:parity`               | Наборы движка против стоковых моделей; раз в неделю — против свежей 9.x (ADR 0200).               |
+| Тесты в Firefox и WebKit   | `pnpm run test:browsers`             | Наборы, зависящие от движка (сессии правки, фокус, ADR 0040/0084).                                |
+| Все наборы в движках       | `pnpm run test:engines`              | Firefox, WebKit, эмуляция iPhone/Pixel (ADR 0084). ~25 мин.                                       |
+| Порог браузеров в CSS      | `pnpm run check:browsers`            | После `build`: CSS из `dist` в `browserslist` (ADR 0084).                                         |
+| Наборы на React 18         | `pnpm run test:react18`              | Браузерные наборы и SSR на React 18 из `tools/react18` (ADR 0091).                                |
+| Пакет у потребителя        | `pnpm run check:package`             | После `build`: publint, attw, фикстуры из npm (ADR 0091). Сеть.                                   |
+| Перф-матрица + дашборд     | `pnpm run perf`                      | Prod-конфиг (`vitest.perf.config.ts`) → `performance-results/`.                                   |
+| Перф-дашборд (пересбор)    | `pnpm run perf:report`               | Пересобирает борд из `latest.json` без прогона.                                                   |
+| Перф против ревизии        | `pnpm run perf:compare`              | `-- <ref> [--cases …]`: вперемешку, вердикт по 10 % (ADR 0099).                                   |
+| Самопроверка сравнения     | `pnpm run perf:selftest`             | PF15–PF16: A против A и подмешанная работа, ~20 мин.                                              |
+| Черновик выпуска           | `pnpm run release:draft`             | Раздел версии в `CHANGELOG.md` из коммитов, без коммита (ADR 0103).                               |
+| Выпуск версии              | `pnpm run release`                   | Версия, тег и пуш; только по просьбе автора (ADR 0103).                                           |
+| Сайт документации (live)   | `pnpm run docs:dev`                  | Astro в `apps/docs/`; зависимости — `pnpm install --frozen-lockfile` (ADR 0113).                  |
+| Справочник API (проверка)  | `pnpm run docs:api`                  | TypeDoc без предупреждений, описания публичных типов на английском (DC7, DC15).                   |
+| Сайт документации (сборка) | `pnpm run docs:build`                | Только сайт и справочник в `apps/docs/dist`.                                                      |
 
 Тесты выполняются в **реальном браузере**, а не в jsdom — см. [Проверки](#4-checks).
 
@@ -234,11 +240,11 @@ docs/architecture/   contributor deep-dive (source of truth — see below)
 
 ### В репозитории (закоммичено — общий источник истины)
 
-| Что                              | Где                                                                                                              | Соглашение                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Архитектурные решения (ADR)**  | `docs/decisions/NNNN-kebab-title.md`                                                                             | Одно решение на файл: _Context → Decision → Consequences_. Нумеруйте последовательно. Фиксируйте _почему_ и отвергнутые альтернативы — например, TypeScript удержан на 6 (TS 7 ломает typescript-eslint + dts-тулинг), Vite `cssFileName: 'style'` чтобы сохранить экспорт `./style.css`. Создайте папку на первом ADR. **Любая потребность библиотеки начинается с ADR, несущего обязательный нумерованный список требований `R<n>` ([ADR 0001](docs/decisions/0001-spec-driven-development.md)) — спецификация первична, код и тесты производны.** |
-| **Обновления известных проблем** | `docs/roadmap.md` «Известные проблемы» + соответствующий `docs/architecture/*.md`                                | Когда край закрыт или обнаружен новый, обновляйте и список в roadmap, и подробный документ, которому он принадлежит. Держите их синхронными.                                                                                                                                                                                                                                                                                                                                                                                                         |
-| **Подводные камни / ловушки**    | соответствующий `docs/architecture/*.md` (создавайте `gotchas.md` только если это перерастёт существующие файлы) | Неочевидные ловушки, достойные заметки: устаревший буфер консоли браузера при диагностике, `build.lib.cssFileName`, фиксирующий имя CSS, TS 7, ломающий JS Compiler API, цель ES2022, нужная для `.at()`.                                                                                                                                                                                                                                                                                                                                            |
+| Что                              | Где                                                                                                              | Соглашение                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Архитектурные решения (ADR)**  | `docs/decisions/NNNN-kebab-title.md`                                                                             | Одно решение на файл: _Context → Decision → Consequences_. Нумеруйте последовательно. Фиксируйте _почему_ и отвергнутые альтернативы — например, TypeScript удержан на 6 (TS 7 ломает typescript-eslint + dts-тулинг), автоматическое подключение CSS по ADR 0474. Создайте папку на первом ADR. **Любая потребность библиотеки начинается с ADR, несущего обязательный нумерованный список требований `R<n>` ([ADR 0001](docs/decisions/0001-spec-driven-development.md)) — спецификация первична, код и тесты производны.** |
+| **Обновления известных проблем** | `docs/roadmap.md` «Известные проблемы» + соответствующий `docs/architecture/*.md`                                | Когда край закрыт или обнаружен новый, обновляйте и список в roadmap, и подробный документ, которому он принадлежит. Держите их синхронными.                                                                                                                                                                                                                                                                                                                                                                                  |
+| **Подводные камни / ловушки**    | соответствующий `docs/architecture/*.md` (создавайте `gotchas.md` только если это перерастёт существующие файлы) | Неочевидные ловушки, достойные заметки: устаревший буфер консоли браузера при диагностике, повторное подключение CSS, TS 7, ломающий JS Compiler API, цель ES2022, нужная для `.at()`.                                                                                                                                                                                                                                                                                                                                        |
 
 Писать эти файлы автономно — нормально. **Коммитить их — нет** — см.
 [Ограничения](#6-constraints). Никогда не коммитьте без одобрения.
@@ -268,30 +274,30 @@ docs/architecture/   contributor deep-dive (source of truth — see below)
 
 Изменение **не готово**, пока весь барьер не зелёный. Проходите его в этом порядке —
 сначала самый дешёвый и быстрый сигнал — и исправляйте то, что выявляет каждый шаг, прежде
-чем двигаться дальше. **До любого долгого прогона (`npm test`, `test:browsers`, `test:engines`,
+чем двигаться дальше. **До любого долгого прогона (`pnpm test`, `test:browsers`, `test:engines`,
 `perf`) обязательны зелёные быстрый барьер и сборка. Не запускайте долгие тесты до них и не
 ждите часами результат, если форматирование, линт, типы или сборка ещё не проверены.**
 
-| #   | Барьер               | Команда                      | Блокирующий?                                      |
-| --- | -------------------- | ---------------------------- | ------------------------------------------------- |
-| 1   | Формат               | `npm run format:check`       | да                                                |
-| 2   | Линт                 | `npm run lint`               | да                                                |
-| 3   | Типы                 | `npm run typecheck`          | да                                                |
-| 4   | Требования ↔ тесты   | `npm run check:requirements` | да                                                |
-| 5   | Сборка библиотеки    | `npm run build`              | да                                                |
-| 6   | Tree-shaking         | `npm run check:tree-shaking` | да                                                |
-| 7   | Инварианты темы      | `npm run check:theme`        | да — **при правках темы**                         |
-| 8   | Порог браузеров      | `npm run check:browsers`     | да                                                |
-| 9   | Тесты                | `npm test` _(vitest)_        | да — **см. примечание**                           |
-| 10  | Движки браузеров     | `npm run test:browsers`      | да — **при правках сессий правки и фокуса**       |
-| 11  | Все наборы в движках | `npm run test:engines`       | перед публикацией в npm                           |
-| 12  | Наборы на React 18   | `npm run test:react18`       | перед публикацией в npm                           |
-| 13  | Пакет у потребителя  | `npm run check:package`      | перед публикацией в npm                           |
-| 14  | Сайт документации    | `npm run docs:build`         | да — **при правках `website/` и публичных типов** |
+| #   | Барьер               | Команда                       | Блокирующий?                                        |
+| --- | -------------------- | ----------------------------- | --------------------------------------------------- |
+| 1   | Формат               | `pnpm run format:check`       | да                                                  |
+| 2   | Линт                 | `pnpm run lint`               | да                                                  |
+| 3   | Типы                 | `pnpm run typecheck`          | да                                                  |
+| 4   | Требования ↔ тесты   | `pnpm run check:requirements` | да                                                  |
+| 5   | Сборка библиотеки    | `pnpm run build`              | да                                                  |
+| 6   | Tree-shaking         | `pnpm run check:tree-shaking` | да                                                  |
+| 7   | Инварианты темы      | `pnpm run check:theme`        | да — **при правках темы**                           |
+| 8   | Порог браузеров      | `pnpm run check:browsers`     | да                                                  |
+| 9   | Тесты                | `pnpm test` _(vitest)_        | да — **см. примечание**                             |
+| 10  | Движки браузеров     | `pnpm run test:browsers`      | да — **при правках сессий правки и фокуса**         |
+| 11  | Все наборы в движках | `pnpm run test:engines`       | перед публикацией в npm                             |
+| 12  | Наборы на React 18   | `pnpm run test:react18`       | перед публикацией в npm                             |
+| 13  | Пакет у потребителя  | `pnpm run check:package`      | перед публикацией в npm                             |
+| 14  | Сайт документации    | `pnpm run docs:build`         | да — **при правках `apps/docs/` и публичных типов** |
 
-Шаги 1–4 можно пройти одним `npm run check:static`. `npm run test:parallel` — быстрый
+Шаги 1–4 можно пройти одним `pnpm run check:static`. `pnpm run test:parallel` — быстрый
 прогон для внутреннего цикла, не барьер: под общей нагрузкой тесты, чувствительные к
-таймингу, падают, поэтому каждое его падение перепроверяется `npm test`.
+таймингу, падают, поэтому каждое его падение перепроверяется `pnpm test`.
 Формат, линт и типы кэшируются в `node_modules/.cache`: кэш ESLint сбрасывается сменой
 конфига, но не обновлением плагина — после обновления зависимостей линта удалите
 `node_modules/.cache/eslint`.
@@ -307,42 +313,42 @@ docs/architecture/   contributor deep-dive (source of truth — see below)
 browsers · tests**. Шаги 12–13 — не барьер, но обязательны перед публикацией
 ([ADR 0091](docs/decisions/0091-environment-compatibility.md)): `test:react18` гоняет
 браузерные наборы и серверный рендер на React 18 (исключения с причиной —
-`src/lib/stories/__tests__/react18.ts`); `check:package` после `build` проверяет архив
-`npm pack` publint и arethetypeswrong, директиву `'use client'` во входах и ставит
+`examples/storybook/shared/__tests__/react18.ts`); `check:package` после `build` проверяет пять архивов
+`pnpm pack` publint и arethetypeswrong, директиву `'use client'` во входах и ставит
 архив в приложения-фикстуры из npm — нужна сеть. Перед каждым файлом браузерных тестов идёт сборка мусора (`.storybook/collectGarbage.ts`): без неё страница падает на 6-й минуте с «Browser connection was closed». В проектах историй файл заканчивается пустой историей: иначе Storybook не размонтирует последнюю, её открытый поповер держит обработчики на окне оркестратора, и iframe файла не освобождается. Браузерные тесты идут в
 **StrictMode** (`vitest.setup.ts`): эффекты и обновители состояния запускаются дважды —
-тест, считающий вызовы, считает живые, а не все. Шаг 8 (`check:browsers`) — после `build`: собранный `dist/style.css` не
+тест, считающий вызовы, считает живые, а не все. Шаг 8 (`check:browsers`) — после `build`: собранный CSS из `dist` не
 выходит за порог браузеров `browserslist` (doiuse плюс свои правила, исключения с
-причиной — `scripts/browsers.ts`, ADR 0084). Шаг 11 (`test:engines`) — не барьер, но
+причиной — `tools/build/browsers.ts`, ADR 0084). Шаг 11 (`test:engines`) — не барьер, но
 обязателен перед публикацией: все визуальные наборы в Firefox и WebKit, кроме
-исключений с причиной (`src/lib/stories/__tests__/engines.ts`), и мобильная эмуляция;
+исключений с причиной (`examples/storybook/shared/__tests__/engines.ts`), и мобильная эмуляция;
 агент предлагает его при правках CSS-раскладки, фокуса и клавиатуры. Шаг 4
 (`check:requirements`) сверяет таблицы требований принятых ADR с именами тестов: у
 каждого ID ровно один тест, у каждого ID в имени теста есть требование, ID не
 определён в нескольких ADR. Расхождения на момент ADR 0043 — в
-`scripts/requirements-baseline.json` с причиной; список только сокращается: закрыли
+`tools/testing/requirements-baseline.json` с причиной; список только сокращается: закрыли
 расхождение — удалите запись, иначе шаг упадёт. Требование ADR, внедряемого этапами, до
 своего этапа помечено видом `этап N` — тест с его ID роняет шаг, пока вид не сменят. Шаг 6 (`check:tree-shaking`) — после
 `build`: для каждого плагина собирает vite-приложение из одного импорта поверх `dist` и
 падает, если в сборку попали модули других плагинов (ADR 0010, IV3). `dist` собран с
 `preserveModules` — модуль на файл; общий код двух плагинов живёт в `shared/` (ADR 0163).
 Тот же шаг собирает `DataGrid` с `useCreateTable` без плагинов: модулей плагинов в нём нет,
-кроме базы, а размер после gzip не растёт больше чем на 1 % от `scripts/core-budget.json`
+кроме базы, а размер после gzip не растёт больше чем на 1 % от `tools/build/core-budget.json`
 (LB3–LB4) — новое значение записывают осознанно.
 Шаг 7 (`check:theme`) —
-пост-build-страж: он проверяет собранный `dist/style.css` (нехешированные классы
+пост-build-страж: он проверяет собранный CSS из `dist` (нехешированные классы
 темы, три уровня токенов — ADR 0018/0019), чего браузерные тесты по исходникам не
 видят; запускайте его после `build`, когда изменение задевает тему, токены или
 CSS-модули. Проверку работающей истории в Storybook дополняют
 [визуальные регрессионные тесты](#тесты--раннер-и-как-они-работают).
 
 **CI** ([ADR 0103](docs/decisions/0103-ci-and-releases.md)) гоняет весь барьер на каждый
-пуш в `master` и на PR (`.github/workflows/ci.yml`, `npm test` — шардами) и отдаёт
+пуш в `master` и на PR (`.github/workflows/ci.yml`, `pnpm test` — шардами) и отдаёт
 Storybook в Chromatic; шаги перед публикацией — раз в неделю и гейтом выпуска
 (`prerelease.yml`), `perf:compare` — ручным запуском (`perf.yml`). Локальный барьер
 CI не заменяет и наоборот: CI — на Linux, разработка — на любой ОС. Изменения вида,
 найденные Chromatic, принимает человек; агент в отчёте перечисляет истории, вид которых
-поменял. Выпуск версии — `npm run release:draft` и `npm run release` по просьбе автора,
+поменял. Выпуск версии — `pnpm run release:draft` и `pnpm run release` по просьбе автора,
 инструкция — [docs/releasing.md](docs/releasing.md).
 
 ### Тесты — раннер и как они работают
@@ -386,19 +392,19 @@ CI не заменяет и наоборот: CI — на Linux, разрабо�
 
 Раннер — **Vitest browser mode** (`vitest.config.ts`) — тесты выполняются в реальном
 Chromium через Playwright, а **не** в jsdom, потому что виртуализация и поведение
-производительности Tessera зависят от реальной раскладки и тайминга кадров, которые jsdom
+производительности Quarelle зависят от реальной раскладки и тайминга кадров, которые jsdom
 обеспечить не может. Stories переиспользуются как фикстуры через `composeStories`
-(`src/lib/stories/__tests__/helpers.tsx`). Модульные тесты логики (`src/lib/__tests__/**`) идут
-в том же `npm test` отдельным проектом `unit` в node (`vitest.node.config.ts`).
+(`apps/storybook-grid/stories/__tests__/helpers.tsx`). Модульные тесты логики (`tests/**`) идут
+в том же `pnpm test` отдельным проектом `unit` в node (`vitest.node.config.ts`).
 
-- `npm test` — прогнать один раз (оба проекта); один проект —
-  `npm test -- --project unit` или `--project browser`. `npm run test:watch` — watch-режим.
-- `npm run perf` — прогнать только перф-матрицу и собрать локальный дашборд
+- `pnpm test` — прогнать один раз (оба проекта); один проект —
+  `pnpm test --project unit` или `--project browser`. `pnpm run test:watch` — watch-режим.
+- `pnpm run perf` — прогнать только перф-матрицу и собрать локальный дашборд
   `performance-results/index.html` (значения против целей RAIL, гейт кейсов фич против
-  базы, тренд по `history.json`); `npm run perf:report` пересобирает борд из последнего
-  `performance-results/latest.json` без прогона; `npm run perf:compare -- <ref>` —
+  базы, тренд по `history.json`); `pnpm run perf:report` пересобирает борд из последнего
+  `performance-results/latest.json` без прогона; `pnpm run perf:compare <ref>` —
   перф-кейсы рабочей копии против ревизии вперемешку. Каталог в `.gitignore`.
-- Наборы разложены по виду в три папки под `src/lib/stories/__tests__/` (см.
+- Визуальные тесты находятся в `stories/__tests__/visual` своего приложения, совместные в `tools/storybook/stories/__tests__/visual`. Наборы грида разложены по виду в три папки под `apps/storybook-grid/stories/__tests__/` (см.
   [ADR 0009](docs/decisions/0009-test-coverage-visual-and-performance.md)). Общие
   `helpers.tsx`, `perf.commands.ts`, `perf.constants.ts` — в корне `__tests__/`;
   оси перф-матрицы — в `performance/perf-cases.ts`. Один тест = одно требование,
@@ -432,7 +438,7 @@ Chromium через Playwright, а **не** в jsdom, потому что вир
       и тач, уход из DOM, флаг, axe), перф OT11 — в `scroll`
       ([ADR 0075](docs/decisions/0075-overflow-tooltip.md)).
     - _Подсказки цветных точек:_ `dot-hints` (MH1–MH2, MH4–MH6 — область точки от края пункта до
-      подписи у `PopupEntry` и `PopupItem`, нажатие проходит к пункту, тексты из словарей пульта,
+      подписи у `PopupListItem` и `PopupItem`, нажатие проходит к пункту, тексты из словарей пульта,
       журнала, «Настроек вида» и истории, скрытость от скринридера, axe и `forced-colors`), MH3 — в
       `touch` (удержание пальцем), перф MH7 — в `interaction`, история «Panels/Unsaved changes — Dot
       hint» (S1) ([ADR 0224](docs/decisions/0224-dot-hints.md)).
@@ -634,7 +640,7 @@ false`), `work-counters` (CO10), `play` историй «Columns/Dragging —
       `forced-colors`, закреплённые ячейки залиты как обычные, наведение заливку не меняет;
       в обычном и повышенном режимах состояние не увеличивает ступень закрепления),
       модульный `cellFillTokens` (FP4 — правила режима заливают закреплённые ячейки токенами
-      их фона); наведение и выбор — слой `--tsr-row-state` поверх фона строки, помощник
+      их фона); наведение и выбор — слой `--qrl-row-state` поверх фона строки, помощник
       `rowState` из `__tests__/helpers.tsx`
       ([ADR 0126](docs/decisions/0126-cell-fill-precedence.md)).
     - _Повышенный контраст:_ `increased-contrast` (MC1–MC9, MC11–MC12 — рычаги тонов,
@@ -678,7 +684,7 @@ false`), `work-counters` (CO10), `play` историй «Columns/Dragging —
       тронутой ячейки, грип, перенос после удержания 250 мс, долгое нажатие для контекстного меню,
       зона нажатия во всю высоту ячейки, axe, история `Touch`; TU15 — `data-touched`
       снимается при перетаскивании и нажатии мимо, выделение и активная ячейка сохраняются) — проект `touch` в
-      `npm test` и `mobile` в `test:engines`; перф TU13 — `performance/touch` в
+      `pnpm test` и `mobile` в `test:engines`; перф TU13 — `performance/touch` в
       проектах `perf` и `perf-touch` ([ADR 0086](docs/decisions/0086-touch-support.md)).
     - _Касания для каждой фичи:_ модульные `touchRegistry` (TV1 — строка реестра касаний у каждого плагина,
       ID с тестом в наборах касаний) и `inputModality.dom` (TV2 — признак ввода «касание»), визуальный
@@ -940,7 +946,7 @@ false`), `work-counters` (CO10), `play` историй «Columns/Dragging —
       полная панель только в песочнице, условия базовых `dataCount`/`columnCount`;
       SN28 — у истории сценария с гайдом контролов нет, у файла есть `Playground`; SN30 — у
       историй `UI/*` контролы только у `Playground`; SN31 — каждый раздел вне
-      `Tessera/Common` начинается `Playground`; SN32 — у неё свои контролы сверх базовых)
+      `Quarelle/Common` начинается `Playground`; SN32 — у неё свои контролы сверх базовых)
       и `storyScenarios` (SN7–SN8 — у каждого сценария таблицы «Сценарии»
       ADR своя история с `parameters.scenario`, один к одному; SN11–SN13 — `play`
       истории сценария только в тестах каталога, мета без `play`, три сборки историй:
@@ -950,7 +956,7 @@ false`), `work-counters` (CO10), `play` историй «Columns/Dragging —
       сценария рисует `DemoStory`; SN39 — `play` у `Playground` событий не делает); панель гайда — `guide-panel` (SN14–SN15, SN17, SN21–SN26 —
       свёрнута по умолчанию и плавное раскрытие, заливка полоски и затем шаг, откат «Назад», переход к шагу нажатием, шаги одной высоты, воспроизведение,
       уменьшенное движение, значок не обрезан, конфетти следуют за значком; SN33 — шаг назад через действие возвращает таблицу в состояние шага; SN34 — линия прогресса свёрнутой панели; SN35 — нажатие на панель не забирает фокус у таблицы; SN40–SN44 — ввод человека в таблицу: пометка «Таблица изменена» и «Вернуть шаг», переход открывает таблицу заново, пауза воспроизведения, щит на время действия шага, удержание перетаскивания прокручивает страницу к ручке); SN62 — стирание поля действием шага доходит событием `input`; SN69 — первое нажатие на панель при открытом контекстном меню срабатывает; SN70 — прокрутка человека не сбивает перетаскивание шага; SN71 — шаг 1 без действия; SN72 — `reset` гайда перед каждым открытием таблицы; SN74 — панель не сворачивается, пока шаг выполняется; `guide-fresh` (SN73 — каждый шаг каждого гайда достижим из свежей таблицы: в прежнем режиме его восстанавливает действие шага, в атомарном — навигатор, база `guide-fresh-baseline.json` только сокращается); `guide-atomic` (SN75–SN76 — opt-in атомарных шагов, молчаливый replay предыдущих, ожидание и отмена восстановления); `play` песочницы
-      `Tessera/Common/Guide panel` (SN16 — последний шаг выполняется при переходе, SN18 — лента шагов, SN19 — узкая
+      `Quarelle/Common/Guide panel` (SN16 — последний шаг выполняется при переходе, SN18 — лента шагов, SN19 — узкая
       ширина, SN20 — минимальная ширина)
       ([ADR 0117](docs/decisions/0117-story-controls.md)).
     - _Консоль историй:_ `story-console` (CL1, CL3, CL7–CL12, CL15–CL16 — место и
@@ -959,7 +965,7 @@ false`), `work-counters` (CO10), `play` историй «Columns/Dragging —
       счётчик в каталоге, действие грида, шаг гайда и смена аргумента), модульный
       `storyConsole` (CL2, CL4, CL6, CL13–CL14, CL17 — колбэки и длительность, группы
       действий и склейка в них, записи истории, предел журнала и значений, закрытие
-      группы), `play` песочницы `Tessera/Common/Console` (CL5 — жизненный цикл)
+      группы), `play` песочницы `Quarelle/Common/Console` (CL5 — жизненный цикл)
       ([ADR 0124](docs/decisions/0124-story-console.md)).
     - _Язык гайдов и консоли:_ `story-language` (GT1–GT2, GT9 — панель гайда и консоль на
       языке истории, смена языка на лету, узкая панель на обоих языках), модульные
@@ -967,7 +973,7 @@ false`), `work-counters` (CO10), `play` историй «Columns/Dragging —
       `{ ru, en }` шагов, словарь оболочки вне словаря таблицы, имена шагов `play`, единый
       перевод названий, кириллица только в поле `ru`), `play` истории «Common/Console —
       Switch language» (GT10); тексты оболочки — `demos/storyShell.ts`, пара —
-      `__mocks__/storyText.ts`, проверка файла — `node scripts/check-story-language.ts`
+      `__mocks__/storyText.ts`, проверка файла — `node tools/docs/check-story-language.ts`
       ([ADR 0225](docs/decisions/0225-story-guides-and-console-language.md)).
     - _Перерисовка по ответу предиката:_ модульный `predicateResult.dom` (RP1 — договор
       `usePredicateResult`), визуальный `predicate-results` (RP2–RP6, RP8 — новая ссылка с прежним
@@ -1058,7 +1064,7 @@ false`), `work-counters` (CO10), `play` историй «Columns/Dragging —
       со всеми плагинами против без них, `frameMs` у `measureScrollWork`)
       ([ADR 0149](docs/decisions/0149-plugin-cost-on-scroll.md)).
     - _Кит поповеров:_ `popup-kit` (PK2–PK6, PK12–PK16, PK18–PK21, PK27–PK30 — блоки поповера и
-      контролы по историям `Tessera/UI/*`, потребители по исходникам; PP11–PP13 ADR 0017 — раскладка
+      контролы по историям `Quarelle/UI/*`, потребители по исходникам; PP11–PP13 ADR 0017 — раскладка
       панели; PK37 — двойное поле между блоками поповеров правки — в `option-editors`), модульный `popupKit` (PK1, PK7 — поверхность только `PopupSurface`, календарь без
       ядра и только в ленивых модулях), PK11 — `check:tree-shaking`, перф PK10 — в `interaction`
       ([ADR 0183](docs/decisions/0183-popup-kit.md)).
@@ -1537,28 +1543,28 @@ false`), `work-counters` (CO10), `play` историй «Columns/Dragging —
     - _UI-примитивы:_ `ui-components` (IB/TT/SW/SK/PR/IC/BU,
       [ADR 0017](docs/decisions/0017-ui-components.md) — `IconButton`, `Tooltip`,
       `Switch`, `Skeleton`, `LinearProgress`, иконки; SK4 — `Skeleton` в `/ui` — в
-      модульном `uiStories`); `derived-buttons` (DB1–DB2 — общие пропсы занятости, отказа и
+      модульном `uiStories`); `derived-buttons` (DB1–DB2 — общие пропсы занятости и
       тултипа выключенной у семи производных кнопок, `revealOnHover` и видимость занятой и
-      отмеченной кнопки; DB5 — `active` у `CellButton` и `RowButton`), модульный
+      включённой кнопки; DB5 — `active` у действий ячейки и строки), модульный
       `derivedButtons` (DB3–DB4 — имена в публичных типах `/ui`, устройство историй)
       ([ADR 0128](docs/decisions/0128-derived-button-contract.md)); `active-state` (AV1–AV3,
       AV5–AV6, AV10 — бабл включённой кнопки в базе `IconButton`: точка, число `count` на
       углу кнопки, свой значок, `indicator`, производные кнопки и счётчики тулбара,
-      раскрытие без бабла, ожидание и отказ главнее, контраст и `forced-colors`), модульный
+      раскрытие без бабла, при ожидании бабл скрыт, контраст и `forced-colors`), модульный
       `activeState.dom` (AV4, AV8–AV9 — узел бабла только с `active`, предупреждение о
       неизменной подписи, истории), перф AV11 — в `scroll`
       ([ADR 0129](docs/decisions/0129-button-active-state.md));
       `tooltip-pass-through` (TP1–TP2 —
       подсказка без обрезки пропускает указатель насквозь, W8 сужен,
       [ADR 0100](docs/decisions/0100-pass-through-tooltips.md)); `button-states` (BS1, BS2,
-      BS13, BS19 — занятость `pending`, отметка отказа, угасание и остановка дуги),
+      BS13, BS19 — занятость `pending`, доступность и затухание движущейся дуги),
       `ring-press` (BS18 — смена фазы дуги посреди нажатия не теряет клик, ещё и в
       `test:browsers`) ([ADR 0055](docs/decisions/0055-button-pending-and-error-flash.md));
       `pending-arc` (IR1–IR6, IR11, IR31–IR32 — дуга по контуру кнопки, её длина и
       круг, рамка и тень, занятость без наведения, кольцо фокуса снаружи, уменьшенное
-      движение, приглушённая подпись занятой кнопки, рамка после остановки дуги; FB1 — отказ:
-      дуга встаёт и гаснет, без отметки и контура),
-      `play` истории «UI/IconButton — Async action» (IR12); IR14 — модульный в
+      движение, приглушённая подпись занятой кнопки, возврат рамки при затухании; FB1, UPB1 — единое затухание,
+      внешняя занятость и повтор во время затухания, [ADR 0250](docs/decisions/0250-unified-button-pending.md)),
+      `play` истории «UI/IconButton — Variants» (IR12); IR14 — модульный в
       `serverActions.dom`, IR17 — в `async-callbacks`, IR18 — в `menu-actions-async`;
       IR28 — `pending-arc-fills` (дуга на заливках тела по пикселям); итог на цели, а не на кнопке — FB5 в `server-actions`,
       FB6 в `export-xlsx`, FB7 в `forced-colors`, FB8–FB9 в `active-state`, модульные FB3
@@ -1640,7 +1646,7 @@ false`), `work-counters` (CO10), `play` историй «Columns/Dragging —
     сессия: узлы, обработчики, куча и состояние по наклону), `handlers` (LK15 — кнопка не
     держит обработчики прошлых рендеров), `detector` (LK11–LK12 —
     детектор ловит подсаженные утечки и печатает путь удержания); модульный `memory`
-    (LK10 — страж кэшей уровня модуля, LK14 — проект `memory-prod` в `npm run perf`)
+    (LK10 — страж кэшей уровня модуля, LK14 — проект `memory-prod` в `pnpm run perf`)
     и `heapSnapshotParser` (LK16 — снимок кучи по кускам, без строки целиком; LK17 —
     рёбра сверх предела обычного массива V8).
     Грид монтируется своим корнем, мышь — по координатам: `expect.poll` и `userEvent` с
@@ -1653,9 +1659,9 @@ false`), `work-counters` (CO10), `play` историй «Columns/Dragging —
   цели / вне цели». Кейс фичи гейтится против базы того же теста: `againstBase`
   (`performance/baseline.ts`) меряет базу и вариант по три раза вперемешку, потолок —
   `max(база × k, база + Δ)` с ценой фичи из её требования. Регрессию между ревизиями
-  ловит `npm run perf:compare -- <ref>` (вперемешку, бутстреп, порог 10 %). Машина
+  ловит `pnpm run perf:compare <ref>` (вперемешку, бутстреп, порог 10 %). Машина
   дрейфует: серии подряд на разных коммитах не сравнивают — только вперемешку.
-- **Дашборд.** `npm run perf` собирает `performance-results/index.html` и при красном
+- **Дашборд.** `pnpm run perf` собирает `performance-results/index.html` и при красном
   прогоне: цели RAIL, гейт против базы, тренд по `history.json` (последние 50 прогонов),
   раздел `compare.json`. Каталог в `.gitignore`.
 - **Скорость прокрутки в замере.** Скорость задаётся в px/s по реальному времени кадра
@@ -1679,7 +1685,7 @@ false`), `work-counters` (CO10), `play` историй «Columns/Dragging —
   perf-тест флакует, подтвердите на тихой машине прежде чем считать это регрессией.
   Веб-защита антивируса (например, Kaspersky) внедряет в страницу свой скрипт и
   обходит DOM на каждую мутацию — на замерах это до +50% к кадру; отключайте её на
-  время `npm run perf`.
+  время `pnpm run perf`.
 - **Клик мышью там, где важен фокус** (кнопки, открывающие редактор или меню, клик
   мимо редактора), — `humanClick` из `__tests__/helpers.tsx`: настоящий клик
   Playwright с паузой между нажатием и отпусканием. Мгновенный `userEvent.click`
@@ -1694,7 +1700,7 @@ false`), `work-counters` (CO10), `play` историй «Columns/Dragging —
   `data-testid` или публичный класс `.data-grid__*`. Части имени CSS-модуля
   (`[class*=…]`) и классов библиотеки иконок нет — иконку проверяют по `data-icon`; у
   элемента без семантики кит ставит свой `data-*`. Страж `testSelectors`.
-- Не выдумывайте проходящий `npm test` — если что-то не покрыто, так и скажите.
+- Не выдумывайте проходящий `pnpm test` — если что-то не покрыто, так и скажите.
 
 ### Как относиться к падающей проверке
 
@@ -1706,7 +1712,7 @@ false`), `work-counters` (CO10), `play` историй «Columns/Dragging —
   массовым `eslint-disable`, приведением к `any`, `@ts-ignore`, пропуском теста или обходом
   хуков. Если правило действительно не должно применяться, обоснуйте это узко и объясните
   почему в отчёте.
-- **Формат безопасен для мутаций:** `npm run format` его чинит; затем перезапустите `format:check`.
+- **Формат безопасен для мутаций:** `pnpm run format` его чинит; затем перезапустите `format:check`.
 - **Примечание про линт:** конфиг запускает полный набор `react-hooks@7` (правила React
   Compiler). Узкие исключения — в `eslint.config.js` с причиной:
   `globals`/`immutability` в `__tests__` (хосты отдают тесту экземпляр). Ref на последнее
@@ -1720,7 +1726,7 @@ false`), `work-counters` (CO10), `play` историй «Columns/Dragging —
 ### Правило честности
 
 Сообщайте результаты проверок правдиво. Если тесты падают, так и скажите — с выводом. Если
-шаг был пропущен (например, `npm test` ещё не подключён), скажите об этом. Никогда не
+шаг был пропущен (например, `pnpm test` ещё не подключён), скажите об этом. Никогда не
 заявляйте, что изменение верифицировано, когда барьер был красным или не запускался.
 
 ---
@@ -1778,7 +1784,7 @@ false`), `work-counters` (CO10), `play` историй «Columns/Dragging —
 
 ### Spec-driven development — потребность начинается со спецификации
 
-**Разработка Tessera ведётся spec-driven: любая потребность сначала описывается как ADR
+**Разработка Quarelle ведётся spec-driven: любая потребность сначала описывается как ADR
 с обязательным нумерованным списком требований (`R<n>`), и только затем реализуется**
 ([ADR 0001](docs/decisions/0001-spec-driven-development.md)). Спецификация — источник
 истины; код и тесты выводятся из неё, а не наоборот. Спецификации предшествует [прожарка](#прожарка--перед-любой-фичей-до-adr). Нет спецификации — нет реализации:
@@ -1807,6 +1813,9 @@ ADR и не с кода.** Прожарка — короткий диалог с
    доступность, новые зависимости, ломающие изменения публичного API. Группируйте
    вопросы, у каждого давайте рекомендованный вариант с причиной; не спрашивайте
    то, у чего есть разумное умолчание по существующим ADR.
+   При обязательном согласовании через интерактивное окно дождитесь ответа автора
+   в текущем ходе. Не завершайте ход сообщением об отправленных вопросах, иначе
+   окно выбора может исчезнуть. После получения ответа продолжите работу.
 4. **Требования — вслух и до записи.** Сведите ответы в черновой список требований
    (будущие `R<n>`) с видом теста для каждого и таблицу клиентских сценариев (будущие
    `S<n>`, у каждого — своя история) и покажите их человеку. Переберите действия над данными
@@ -1815,7 +1824,7 @@ ADR и не с кода.** Прожарка — короткий диалог с
    ([ADR 0117](docs/decisions/0117-story-controls.md) §5). Явно назовите:
    что войдёт, что осознанно вне объёма, какие связи с существующими ADR и плагинами
    затронуты, какие риски (перф, API, a11y), в каком слое каждый новый модуль и почему не
-   в плагине — это строка «Слой» в шапке ADR
+   в плагине — это строка `- **Слой:** …` в шапке ADR до первого раздела
    ([ADR 0163](docs/decisions/0163-layer-boundaries-and-guards.md), LB10).
 5. **Только после согласия** — ADR со списком требований
    ([ADR 0001](docs/decisions/0001-spec-driven-development.md)), затем код, тесты и
@@ -1828,7 +1837,13 @@ ADR и не с кода.** Прожарка — короткий диалог с
 
 ### Истории Storybook — на каждую фичу и её сценарий
 
-- **Для UI-kit одна история показывает один компонент в одном варианте.** Текущий
+- **Для UI-kit после Playground обязателен Variants** — сводный обзор вариантов и состояний
+  ([ADR 0249](docs/decisions/0249-ui-component-guides.md)). При создании или ревью компонента соберите
+  [комплект материалов](docs/ui-kit/README.md#что-остаётся-после-ревью) и обновите
+  [карточку](docs/ui-kit/catalog.md). При изменении поведения синхронизируйте весь комплект.
+  Начинайте описание с задачи пользователя. Для каждого специфичного состояния нужен
+  [отдельный подраздел с объяснением и примером](docs/ui-kit/README.md#как-документировать-состояния) в гайде и обеих локалях Docs. При ревью применяйте [критерии описания компонента](docs/ui-kit/README.md#как-описать-компонент) во всех локалях.
+  В отдельных историях показывайте один компонент в одном варианте. Текущий
   вариант и прототип размещайте отдельными историями в одной группе. Для сравнения
   давайте ссылку на каждую историю.
 - В прототипах навигации демонстрируйте смену раздела внутри истории. Обычный
@@ -1858,7 +1873,7 @@ ADR и не с кода.** Прожарка — короткий диалог с
 панели. Событие шага — перетаскивание, нажатие по таблице, ответ «сервера» — делает
 действие шага (`enter`, для идущего во времени — `stepAction`), а не `play`: человек
 нажимает «Далее» и видит то же, что тест (SN36, страж `guidePlay`). Исключение — раздел
-`Tessera/Customization/*`: его истории показывают код подключения, гайдов не рисуют, и их
+`Quarelle/Customization/*`: его истории показывают код подключения, гайдов не рисуют, и их
 `play` сам проходит сценарий (SN79). Перед «ОК» гайд
 проходится в живом Storybook только кнопками панели. Требование, чью формулировку сценарий проверяет целиком, доказывается в этом
 `play` (`parameters.requirements`), отдельного теста у него нет; требование шире
@@ -1870,15 +1885,14 @@ ADR и не с кода.** Прожарка — короткий диалог с
 реестра каталога, `pseudo` — наведение или фокус, которые человек делает сам,
 `immediate` — короткое состояние. Истории `State: …` уходят при переводе файлов на
 `Playground` и гайды. Мета историй `play` не несёт (SN12).
-Раздел `Tessera/Common` — истории для разработки Tessera, а не для пользователя грида
+Раздел `Quarelle/Common` — истории для разработки Quarelle, а не для пользователя грида
 (ADR 0117 §8, SN13): песочницы обвязки `*.dev.stories.tsx` — в `storybook dev` и тестах,
-но ни в одной сборке; истории только для снимков `*.vr.stories.tsx` — в `storybook dev` и
-сборке для Chromatic (`build-storybook`), но не в публичной (`build-storybook:public`).
-Живой Storybook — в двух режимах: полный `npm run storybook` и публичный
-`npm run storybook:public` (тот же набор, что в публичной сборке).
+но ни в одной сборке. В Grid Storybook фиксированные состояния для снимков лежат
+в `Quarelle/Visual tests` (`*.vr.stories.tsx`). Они доступны в Vitest и сборке Chromatic.
+Grid и UI Kit запускаются отдельными приложениями через `pnpm run storybook` и `pnpm run storybook:ui`.
 
 Каждая история — ещё и тест каталога визуальных состояний
-([ADR 0093](docs/decisions/0093-visual-state-catalog.md)): `npm test` гоняет все истории
+([ADR 0093](docs/decisions/0093-visual-state-catalog.md)): `pnpm test` гоняет все истории
 проектами `storybook` и `storybook-dark` — рендер в StrictMode без `console.error`,
 `play` и axe с `color-contrast` в обеих темах; история, которая показывает падение,
 перечисляет свои сообщения параметром `consoleErrors` с причиной (VR18). История заканчивается в покое: `play`
@@ -1887,20 +1901,18 @@ ADR и не с кода.** Прожарка — короткий диалог с
 с причиной в `__tests__/catalog.ts`. Узловая история (тело, шапка, меню) —
 тег `vr-modes` вместе с `parameters: vrModes(...)` из `__mocks__/catalog.tsx`: снимок во
 всех режимах осей; режимы вручную не ставятся. История вне снимков — `chromatic.disableSnapshot` с причиной
-`vrSkipReason`; бюджет снимков — `scripts/catalog.ts`. История, доказывающая требование,
+`vrSkipReason`; бюджет снимков — `tools/docs/catalog.ts`. История, доказывающая требование,
 несёт его ID в `parameters.requirements` — сверка требований считает её тестом. Новое видимое
 состояние — история `State: …` с `parameters: vrStates('area.state')` из реестра
 `CATALOG_STATES` (`__mocks__/catalog.tsx`): `play` доводит грид до состояния
 помощниками `__mocks__/catalogPlay.ts` (`openPopup` и `expectPopupInCanvas` для меню и
 панелей, `applyPseudoStates(id, …)` для наведения и фокуса), либо шаг гайда с `states`.
 Матрица контраста проверяет каждое состояние реестра (VR14): новое состояние попадает и в неё.
-У истории каталога (`vrStates`) — близнец высокой контрастности в `Tessera/Common/High contrast`
-(`HighContrast.vr.stories.tsx`):
-строка `HighContrast<Экспорт>` с `twin(meta, story)` и тегом `!test` — снимок Chromatic
-в `forced-colors` (VR17).
-У каждого шага каждого гайда — тоже близнец: строка `HighContrast<Экспорт>Step<n>` с
-`twinStep(<модуль>, <модуль>.<Экспорт>, n)`, его `play` останавливается после шага `n`;
-новый шаг `step(...)` в `play` истории сценария требует нового близнеца (страж DG3,
+В Grid Storybook для каждого состояния с `vrStates(...)` и каждого шага `step(...)`
+сценария `tools/docs/highContrast.ts` генерирует историю с `forcedColors: 'active'`
+и тегом `!test` при сборке Chromatic (VR17). Меняйте только исходную историю.
+Файл `apps/storybook-grid/generated/HighContrast.vr.stories.tsx` в Git не добавляйте.
+Номера шагов проверяет тест каталога (страж DG3,
 [ADR 0130](docs/decisions/0130-dnd-catalog-and-step-twins.md)).
 
 - **Как писать гайд** — [ADR 0117](docs/decisions/0117-story-controls.md) §6а: шаг — одно
@@ -1921,16 +1933,16 @@ ADR и не с кода.** Прожарка — короткий диалог с
   название и пояснение шага, название гайда и свои подписи истории — пары `{ ru, en }`;
   русский пишется первым и идёт на ревью, английский переводит агент и отвечает за него;
   имя шага `play` — `STEPS[i]!.title.ru`; описания контролов, имена историй и сообщения
-  разработчику — на английском; кириллицы вне поля `ru` нет (страж GT8).
+  разработчику — на английском; русский текст допустим в словарях, русской ветке локализации и парах переводов (ADR 0225, GT8).
 - **Каждый раздел начинается историей `Playground`** (ADR 0117, SN31–SN32): фича в покое
   и все её нужные контролы — тумблер, подопции, которые меняют результат её сценариев, и
   базовый набор без того, что на раздел не влияет; без лишних. Историй `Default` и
   `Basic` нет; экспорт — `<Префикс>Playground`. Исключения — только с причиной в
-  `WITHOUT_PLAYGROUND` стража `storyControls`; раздел `Tessera/Common` правило не касается.
+  `WITHOUT_PLAYGROUND` стража `storyControls`; раздел `Quarelle/Common` правило не касается.
 - **Фича — минимум одна история**, включающая её через тумблеры и аргументы, как
   соседние (`enableColumnVisibility`, `enablePagination`). Файл на фичу —
-  `src/lib/stories/DataGrid.<Группа>.<Фича>.stories.tsx` с заголовком
-  `Tessera/DataGrid/<Группа>/<Фича>`; название истории — вариант на английском (Tree lines,
+  `apps/storybook-grid/stories/DataGrid.<Группа>.<Фича>.stories.tsx` с заголовком
+  `Quarelle/DataGrid/<Группа>/<Фича>`; название истории — вариант на английском (Tree lines,
   Narrow); имя экспорта уникально среди всех историй (тесты берут истории по нему). Аргументы
   плагинов — по правилу [ADR 0106](docs/decisions/0106-flag-and-predicate-naming.md):
   тумблер `enable<Фабрика>`, подопции `<фабрика><Опция>`, колбэки `on*` из API; их тип
@@ -1944,8 +1956,8 @@ ADR и не с кода.** Прожарка — короткий диалог с
   сценариев (подопция — только если влияет, и только с тумблером). Базовый
   контрол, не влияющий на историю, убирается вторым аргументом с причиной; списки
   проверяет тот же страж (SN1–SN6, [ADR 0117](docs/decisions/0117-story-controls.md)).
-- **Публичный примитив `/ui`** (экспорт `src/ui.ts`) — история `UI.<Компонент>.stories.tsx`
-  с заголовком `Tessera/UI/<Компонент>` на холсте `__mocks__/UiCanvas`: контролы по пропам —
+- **Публичный примитив `/ui`** (экспорт `packages/ui/src/uiKit.ts`) — история `UI.<Компонент>.stories.tsx`
+  с заголовком `Quarelle/UI/<Компонент>` на холсте `__mocks__/UiCanvas`: контролы по пропам —
   только у `Playground`, первой истории файла; варианты — истории состояний без вкладки
   Controls (`noControls()`, ADR 0117, SN30). Экспорт без истории роняет страж `uiStories`.
 - **Асинхронное действие — ответ и отказ** ([ADR 0151](docs/decisions/0151-scenario-completeness.md)):
@@ -1967,24 +1979,24 @@ ADR и не с кода.** Прожарка — короткий диалог с
 - **В комментарии истории** — одна-две строки: что показывает и что включить, чтобы
   увидеть вариации.
 - Истории — не замена visual-тестам: корректность по-прежнему гарантируют тесты.
-- Типизация историй проходит в `npm run typecheck`; `npm run build-storybook` — дымовая
+- Типизация историй проходит в `pnpm run typecheck`; `pnpm run build-storybook` — дымовая
   проверка сборки, когда трогали много историй.
 
 ### UI-кит — каждый новый компонент
 
 **Каждый новый визуальный компонент (кнопка, поле, плашка, бейдж и т. п.) добавляется в
-UI-кит `src/lib/ui`, а не собирается по месту в плагине или гриде.** Полный гайд — [docs/architecture/ui-kit.md](docs/architecture/ui-kit.md).
+UI-кит `libs/ui`, а не собирается по месту в плагине или гриде.** Полный гайд — [docs/architecture/ui-kit.md](docs/architecture/ui-kit.md).
 
-- **Сначала — существующий примитив.** Перед вёрсткой проверьте `src/lib/ui` и
+- **Сначала — существующий примитив.** Перед вёрсткой проверьте `libs/ui` и
   соседние плагины: подходит готовый — используйте его, а не копию с похожими стилями.
-- **Нет подходящего — новый примитив кита**: свой модуль в `src/lib/ui`, вид только из
-  токенов темы (скругление, высота, отступы, рамка — `--tsr-comp-*`, напр.
-  `--tsr-comp-control-radius`), состояния — общими хуками (`useButtonStates`), история
+- **Нет подходящего — новый примитив кита**: свой модуль в `libs/ui`, вид только из
+  токенов темы (скругление, высота, отступы, рамка — `--qrl-comp-*`, напр.
+  `--qrl-comp-control-radius`), состояния — общими хуками (`useButtonStates`), история
   `UI.<Компонент>` и требования в ADR.
 - **Никаких своих значений «на глаз».** Не подбирайте радиус, высоту или отступ
   вычислением или литералом, если в ките есть токен этой роли.
 - **Трудности — к человеку.** Неясен вид, поведение, публичность (экспорт из
-  `src/ui.ts`) или примитив расходится с китом — остановитесь и уточните спецификацию
+  `packages/ui/src/uiKit.ts`) или примитив расходится с китом — остановитесь и уточните спецификацию
   у человека до реализации, а не решайте сами.
 
 ### ADR обязательны к исполнению — не обсуждается
@@ -2003,7 +2015,7 @@ UI-кит `src/lib/ui`, а не собирается по месту в плаг
 который Вы создаёте. Код, идентификаторы, имена API, пути к файлам и subject коммитов
 оставляйте как есть; проза — на русском. Исключения — то, что читают потребители пакета:
 `CHANGELOG.md` — на английском ([ADR 0103](docs/decisions/0103-ci-and-releases.md));
-сайт документации `website/` — источник на английском, перевод в `/ru/`, может отставать;
+сайт документации `apps/docs/` — источник на английском, перевод в `/ru/`, может отставать;
 `README.md` — на английском, `README.ru.md` — на русском
 ([ADR 0113](docs/decisions/0113-documentation-site.md)).
 
@@ -2020,7 +2032,7 @@ UI-кит `src/lib/ui`, а не собирается по месту в плаг
   репозитория: `feat(…)`, `fix(…)`, `refactor(…)`, `chore(…)`), и завершайте сообщение
   обязательным трейлером `Co-Authored-By: Claude <noreply@anthropic.com>`.
 - **Пушем** куда-либо — агент никогда не пушит самостоятельно.
-- **Публикацией** в npm и **выпуском версии** (`npm run release`).
+- **Публикацией** в npm и **выпуском версии** (`pnpm run release`).
 - **Установкой или обновлением зависимостей** — включая добавление новой.
 
 ### Жёсткие инварианты — никогда не нарушать
@@ -2033,7 +2045,7 @@ UI-кит `src/lib/ui`, а не собирается по месту в плаг
   коде библиотеки их нет, тесты требований используют нейтральную фикстуру `_shims`.
 - **Только утверждённый стек контролов ([ADR 0003](docs/decisions/0003-formalize-tech-stack.md)).**
   Контролы — примитивы **Base UI** (фундамент shadcn); стили контролов, раскладка и тема
-  грида — **CSS Modules** поверх `--tsr-comp-*`, выведенных из токенов shadcn. Не добавляйте
+  грида — **CSS Modules** поверх `--qrl-comp-*`, выведенных из токенов shadcn. Не добавляйте
   сторонние UI-kit'ы и не вводите CSS-in-JS: стилизация — только CSS Modules, тема — только
   переопределяемые CSS-переменные. Tailwind — только сборка мостов токенов Storybook, в
   `dist` его нет (TI-11).
@@ -2052,12 +2064,12 @@ UI-кит `src/lib/ui`, а не собирается по месту в плаг
   импортирует `grid`, `ui` и плагины; грид — плагины; `ui` — только `util`. Код, нужный
   только плагинам, — в `shared/`, а не в ядре. Собственную опцию плагина читают только он и
   его модели; опции объявляют в `CommonOptions` или карте фичи, а не кастом `….options as …`.
-  Нарушение вне базы `architecture.baseline.ts` роняет `npm test`.
-- **Анимации — только через токены движения** (`--tsr-comp-motion-duration`,
-  `--tsr-comp-motion-easing`, [ADR 0017](docs/decisions/0017-ui-components.md), MO1–MO6):
+  Нарушение вне базы `architecture.baseline.ts` роняет `pnpm test`.
+- **Анимации — только через токены движения** (`--qrl-comp-motion-duration`,
+  `--qrl-comp-motion-easing`, [ADR 0017](docs/decisions/0017-ui-components.md), MO1–MO6):
   никаких литералов `ms`/`cubic-bezier` в компонентах; скрытые кнопки ячейки и строки
-  проявляются через `--tsr-comp-reveal-transition`, ширина кнопки ячейки — через
-  `--tsr-comp-reveal-size-transition` (ADR 0076); `prefers-reduced-motion` гасит тема
+  проявляются через `--qrl-comp-reveal-transition`, ширина кнопки ячейки — через
+  `--qrl-comp-reveal-size-transition` (ADR 0076); `prefers-reduced-motion` гасит тема
   одним правилом, а не компоненты по отдельности.
 - **Реагируйте на состояние только через TanStack Store** (`table.atoms`/`table.store`,
   обёртки `useSlice`/`useTableState`) — это единственный механизм; не вводите перестройки
@@ -2088,22 +2100,29 @@ UI-кит `src/lib/ui`, а не собирается по месту в плаг
 
 ### Зависимости — свежие, но безопасные
 
+- Перед рекомендацией и добавлением каждой новой прямой зависимости, включая
+  прототипы, devDependencies и peerDependencies, проверьте активность проекта.
+  Укажите дату проверки, число звёзд основного репозитория, дату последнего коммита
+  основной ветки, версию и дату последнего стабильного релиза пакета, число стабильных
+  релизов за последние 12 месяцев. Для npm считайте публикации версий конкретного
+  пакета без предварительных выпусков. У зеркала и монорепозитория подпишите,
+  к какому проекту относятся звёзды. Дайте ссылки на реестр и репозиторий.
+  Отразите результаты в сравнении кандидатов и в ответе автору. Если метрика
+  недоступна, укажите это явно. Звёзды сами по себе не определяют выбор.
 - Держите зависимости актуальными, но никогда ценой сломанного тулчейна. **TypeScript
   зафиксирован на `~6`** — TS 7 ломает typescript-eslint и dts-плагин (нет JS Compiler API).
   Не поднимайте, пока этот тулинг не поддержит 7.
-- **Мажорные апгрейды требуют одобрения.** npm остаётся пакетным менеджером. В
-  `vite.config.ts` держите вынесенными в `external` **только** `react`, `react-dom`,
-  `react/jsx-runtime`, `@tanstack/*`, `@dnd-kit/*`; примитивы (`@base-ui/react`, `clsx`,
-  `lucide-react`) **бандлятся** в `dist`
-  ([ADR 0003](docs/decisions/0003-formalize-tech-stack.md)). Держите
-  `build.lib.cssFileName: 'style'`, чтобы экспорт `./style.css` сохранялся.
-  Ошибка генерации `.d.ts` роняет `npm run build` (`afterDiagnostic`, ADR 0003): тип,
+- **Мажорные апгрейды требуют одобрения.** pnpm остаётся пакетным менеджером. В
+  `tools/build/build-workspace.mjs` соблюдайте границы пяти пакетов и их зависимости
+  ([ADR 0003](docs/decisions/0003-formalize-tech-stack.md)). По [ADR 0474](docs/decisions/0474-automatic-css-only.md)
+  сохраняйте автоматические импорты CSS без отдельного экспорта `./style.css`.
+  Ошибка генерации `.d.ts` роняет `pnpm run build` (Compiler API, ADR 0475): тип,
   попадающий в публичную декларацию, экспортируется из своего модуля.
 
 ### Публичный API — до 1.0, ломать, но флагать
 
 Ломающие изменения публичной поверхности (`useCreateTable`, пропы `<DataGrid>`, контракт
-`TesseraFeatureEntry`) допустимы, пока до 1.0, но каждое должно быть **явно названо в отчёте и
+`PluginEntry`) допустимы, пока до 1.0, но каждое должно быть **явно названо в отчёте и
 задокументировано** (ADR в `docs/decisions/` и обновление соответствующего
 `docs/architecture/`). Никаких тихих поломок.
 
@@ -2124,3 +2143,27 @@ UI-кит `src/lib/ui`, а не собирается по месту в плаг
 
 _Этот контракт сам является живой документацией — когда правило здесь перестаёт соответствовать
 реальности, обновите его (и зафиксируйте решение согласно [§3](#3-memory))._
+
+<!-- nx configuration start-->
+<!-- Leave the start & end comments to automatically receive updates. -->
+
+## General Guidelines for working with Nx
+
+- For navigating/exploring the workspace, invoke the `nx-workspace` skill first - it has patterns for querying projects, targets, and dependencies
+- When running tasks (for example build, lint, test, e2e, etc.), always prefer running the task through `nx` (i.e. `nx run`, `nx run-many`, `nx affected`) instead of using the underlying tooling directly
+- Prefix nx commands with the workspace's package manager (e.g., `pnpm nx build`, `npm exec nx test`) - avoids using globally installed CLI
+- You have access to the Nx MCP server and its tools, use them to help the user
+- For Nx plugin best practices, check `node_modules/@nx/<plugin>/PLUGIN.md`. Not all plugins have this file - proceed without it if unavailable.
+- NEVER guess CLI flags - always check nx_docs or `--help` first when unsure
+
+## Scaffolding & Generators
+
+- For scaffolding tasks (creating apps, libs, project structure, setup), ALWAYS invoke the `nx-generate` skill FIRST before exploring or calling MCP tools
+
+## When to use nx_docs
+
+- USE for: advanced config options, unfamiliar flags, migration guides, plugin configuration, edge cases
+- DON'T USE for: basic generator syntax (`nx g @nx/react:app`), standard commands, things you already know
+- The `nx-generate` skill handles generator discovery internally - don't call nx_docs just to look up generator syntax
+
+<!-- nx configuration end-->
