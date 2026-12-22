@@ -1,0 +1,9 @@
+.trigger {
+  flex-shrink: 0;
+}
+
+/* Меню действий (ADR 0024): поверхность — `PopupSurface`, пункты и группы — `PopupItem`, `PopupGroup`. */
+.popup {
+  --_popup-min-width: 180px;
+  --_popup-max-width: var(--qrl-comp-popup-max-width);
+}

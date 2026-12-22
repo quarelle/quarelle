@@ -1,0 +1,11 @@
+{
+  "name": "ui-alert",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/alert/src",
+  "tags": ["kind:source", "scope:ui", "layer:widget"],
+  "namedInputs": {
+    "runtimeSources": ["sourceFiles"],
+    "allPackageSources": ["runtimeContracts"]
+  },
+  "implicitDependencies": ["ui-styles"]
+}

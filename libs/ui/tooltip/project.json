@@ -1,0 +1,10 @@
+{
+  "name": "ui-tooltip",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/tooltip/src",
+  "tags": ["kind:source", "scope:ui", "layer:view"],
+  "namedInputs": {
+    "runtimeSources": ["sourceFiles"],
+    "allPackageSources": ["runtimeContracts"]
+  }
+}

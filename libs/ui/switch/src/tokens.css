@@ -1,0 +1,25 @@
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  /* Switch — монохром: accent-трек во включённом, thumb цвета surface. */
+  --qrl-comp-switch-readonly-opacity: var(--qrl-comp-readonly-opacity);
+  --qrl-comp-switch-disabled-opacity: var(--qrl-comp-disabled-opacity);
+  --qrl-comp-switch-track-off: transparent;
+  --qrl-comp-switch-track-on: var(--qrl-sys-accent);
+  --qrl-comp-switch-thumb: var(--qrl-sys-surface);
+  --qrl-comp-switch-thumb-off: var(--qrl-comp-control-border);
+  --qrl-comp-switch-thumb-shadow: 0 1px 2px var(--qrl-sys-shadow-elevated);
+  /* Дорожка и бегунок — как у shadcn: бегунок на 2px ниже дорожки, по 1px зазора. */
+  --qrl-comp-switch-label-gap: var(--qrl-comp-choice-label-gap);
+  --qrl-comp-switch-width: 32px;
+  --qrl-comp-switch-height: 18px;
+  --qrl-comp-switch-thumb-size: 16px;
+  /* Контур выключенного (ADR 0088) — `outline` целиком. */
+  --qrl-comp-switch-off-outline: 1px solid currentColor;
+  --_qrl-switch-disabled-track: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) calc(var(--qrl-sys-tint-fill) * 2.5),
+    transparent
+  );
+  --_qrl-switch-disabled-outline: none;
+  --_qrl-switch-disabled-thumb: var(--qrl-comp-switch-thumb);
+}

@@ -1,0 +1,27 @@
+.noteTrigger {
+  min-width: 0;
+  background: transparent;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: var(--qrl-ref-space-1);
+  cursor: pointer;
+  text-align: start;
+}
+.noteTrigger[data-readonly]:not(:disabled) {
+  opacity: var(--qrl-comp-field-readonly-opacity);
+}
+.noteTrigger span {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.noteTrigger svg {
+  flex: none;
+  color: var(--qrl-comp-control-color);
+}
+.noteTrigger [data-placeholder] {
+  color: var(--_placeholder, var(--qrl-comp-field-placeholder-color));
+}

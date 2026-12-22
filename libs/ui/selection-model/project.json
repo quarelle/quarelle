@@ -1,0 +1,6 @@
+{
+  "name": "selection-model",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/selection-model/src",
+  "tags": ["kind:source", "scope:ui", "layer:model"]
+}

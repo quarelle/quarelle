@@ -1,0 +1,17 @@
+/* Текст ошибки под полем. */
+.error {
+  color: var(--qrl-comp-error-text-color);
+  composes: caption from '../../../styles/src/typography.module.css';
+}
+
+/* В ячейке — мельче и в одну строку: строка не растёт. */
+.error[data-compact] {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  font-size: var(--qrl-comp-caption-font-size-compact);
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

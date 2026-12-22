@@ -1,0 +1,40 @@
+/*
+ * Затемнение краёв прокрутки (ADR 0183, PK31): содержимое тает к краю, за которым есть ещё
+ * записи, как лента шагов гайда; полоса прокрутки — без маски. Расстояния до краёв ставит
+ * `useScrollFade`, затемнение растёт с ними до `--qrl-comp-popup-scroll-fade`.
+ */
+.scrollFade {
+  --_fade-top: min(
+    var(--qrl-comp-popup-scroll-fade),
+    var(--qrl-scroll-fade-above, 0px)
+  );
+  --_fade-bottom: min(
+    var(--qrl-comp-popup-scroll-fade),
+    var(--qrl-scroll-fade-below, 0px)
+  );
+  --_scrollbar: var(--qrl-scroll-fade-scrollbar, 0px);
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent,
+      #000 var(--_fade-top),
+      #000 calc(100% - var(--_fade-bottom)),
+      transparent
+    ),
+    linear-gradient(#000, #000);
+  mask-size:
+    calc(100% - var(--_scrollbar)) 100%,
+    var(--_scrollbar) 100%;
+  mask-position:
+    left top,
+    right top;
+  mask-repeat: no-repeat;
+  /* Выбранный и фокусный пункт прокрутка ставит вне затемнения. */
+  scroll-padding-block: var(--qrl-comp-popup-scroll-fade);
+}
+
+.cardsScroll {
+  composes: scrollFade;
+  overflow-y: auto;
+  max-height: min(60vh, calc(var(--qrl-comp-popup-item-min-height) * 10));
+}

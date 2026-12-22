@@ -1,0 +1,9 @@
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  /* Знак «действие включено» (ADR 0062): точка на кнопке и счётчики — цветом info. Цифры — цветом поверхности: белые на синем тёмной темы не держат 4,5:1. */
+  --qrl-comp-active-indicator: var(--qrl-sys-info);
+  --qrl-comp-active-indicator-fg: var(--qrl-sys-surface);
+  /* Число бабла — мельче подписи кнопки, под которой стоит. */
+  --qrl-comp-bubble-font-size: 0.625rem;
+  --qrl-comp-shadow-drop-bubble: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+}

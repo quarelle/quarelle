@@ -1,0 +1,15 @@
+.match {
+  background-color: var(--qrl-comp-search-match-bg);
+  border-radius: var(--qrl-comp-search-match-radius);
+  text-decoration: var(--qrl-comp-search-match-decoration);
+  color: var(--qrl-comp-search-match-color);
+}
+
+@media (forced-colors: active) {
+  .match {
+    forced-color-adjust: preserve-parent-color;
+    background-color: transparent;
+    color: inherit;
+    text-decoration: underline;
+  }
+}

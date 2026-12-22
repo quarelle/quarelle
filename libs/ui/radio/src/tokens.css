@@ -1,0 +1,10 @@
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  /* Radio (ADR 0183, PK14) — собственный размер кружка, точка выбранного — вполовину. */
+  --qrl-comp-radio-readonly-opacity: var(--qrl-comp-readonly-opacity);
+  --qrl-comp-radio-disabled-opacity: var(--qrl-comp-disabled-opacity);
+  --qrl-comp-radio-label-gap: var(--qrl-comp-choice-label-gap);
+  --qrl-comp-radio-group-gap: calc(var(--qrl-ref-space-1) * 3);
+  --qrl-comp-radio-size: var(--qrl-comp-choice-size);
+  --qrl-comp-radio-radius: 50%;
+}

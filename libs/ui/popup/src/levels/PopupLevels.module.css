@@ -1,0 +1,130 @@
+/* Уровень поповера-панели (ADR 0215, §3): во всю ширину поповера — ширину задаёт поповер. */
+.level {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/*
+ * Шапка уровня — заголовок и «назад»: кеглем и жирностью подписей групп (ADR 0183, PK4); от шапки
+ * до содержимого — двойное поле (PK33).
+ */
+.heading {
+  flex-shrink: 0;
+  margin-bottom: calc(var(--qrl-comp-popup-padding) * 2);
+  font-size: var(--qrl-comp-popup-title-font-size);
+  font-weight: 600;
+}
+
+/* Стрелка центрируется по первой строке заголовка и при переносе подписи. */
+.heading[data-popup-level-back],
+.heading[data-menu-back] {
+  --_line: 1lh;
+}
+
+/*
+ * Простой текст без рамки сразу под заголовком — на одном поле (ADR 0183, PK33): строка заголовка
+ * несёт половину своей высоты под текстом, от текста до текста выходит шаг пунктов.
+ */
+.heading + [data-popup-text] {
+  margin-block-start: calc(-1 * var(--qrl-comp-popup-padding));
+}
+
+/* Заголовок уровня — не кнопка: без указателя-руки. */
+.title {
+  --_item-cursor: default;
+}
+
+/* Разделы меню (ADR 0079): окно следует размеру уровня переходом. */
+.sections {
+  position: relative;
+  /* clip, а не hidden: фокус пункта во въезжающем уровне не прокручивает окно. */
+  overflow: clip;
+  transition:
+    width var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing),
+    height var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing);
+}
+
+.movingLevel {
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  max-width: calc(
+    var(--_surface-max-width) - 2 * var(--qrl-comp-popup-surface-padding)
+  );
+  min-width: calc(
+    min(
+        var(--qrl-comp-popup-surface-min-width, 180px),
+        var(--_surface-max-width)
+      ) -
+      2 * var(--qrl-comp-popup-surface-padding)
+  );
+}
+
+/* The level measures its themed limit. Its content must also fit the
+ * positioner when the theme leaves max-height at none. */
+.viewport {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  max-block-size: calc(
+    var(--_level-height-limit, var(--available-height, 100dvh)) - 2 *
+      var(--qrl-comp-popup-surface-padding)
+  );
+}
+
+.ghostHost {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.enterForward {
+  animation: sectionInFromEnd var(--qrl-comp-motion-duration)
+    var(--qrl-comp-motion-easing);
+}
+
+.enterBack {
+  animation: sectionInFromStart var(--qrl-comp-motion-duration)
+    var(--qrl-comp-motion-easing);
+}
+
+.leaveForward {
+  animation: sectionOutToStart var(--qrl-comp-motion-duration)
+    var(--qrl-comp-motion-easing) forwards;
+}
+
+.leaveBack {
+  animation: sectionOutToEnd var(--qrl-comp-motion-duration)
+    var(--qrl-comp-motion-easing) forwards;
+}
+
+@keyframes sectionInFromEnd {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes sectionInFromStart {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes sectionOutToStart {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes sectionOutToEnd {
+  to {
+    transform: translateX(100%);
+  }
+}

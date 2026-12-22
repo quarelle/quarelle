@@ -1,0 +1,151 @@
+/*
+ * Плашка (ADR 0096, §9): карточка поповера с иконкой, текстом, действием и закрытием.
+ * Положение — у потребителя; появление и уход — сдвигом `translate`, он складывается с
+ * его `transform`.
+ */
+.alert {
+  composes: messageText from '../../styles/src/typography.module.css';
+  display: flex;
+  align-items: center;
+  gap: calc(var(--qrl-ref-space-1) * 2);
+  box-sizing: border-box;
+  /* Кнопка кита и отступ плашки сверху и снизу. */
+  min-height: calc(var(--qrl-comp-button-size) + var(--qrl-ref-space-1) * 2);
+  padding: var(--qrl-ref-space-1) var(--qrl-ref-space-1) var(--qrl-ref-space-1)
+    calc(var(--qrl-ref-space-1) * 3);
+  color: var(--qrl-comp-fg);
+  font-size: var(--qrl-comp-alert-font-size);
+  background-color: var(--qrl-comp-alert-bg);
+  border-radius: var(--qrl-comp-alert-radius);
+  box-shadow: var(--qrl-comp-alert-shadow);
+  outline: var(--qrl-comp-popup-outline);
+  outline-offset: -1px;
+}
+
+.alert,
+.custom {
+  max-width: min(var(--qrl-comp-alert-max-width), var(--qrl-alert-cap, 100%));
+  /* Появление и уход — токенами движения: проявление со сдвигом вниз на 4px. */
+  transition:
+    opacity var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing-out),
+    translate var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing-out);
+}
+
+:is(.alert, .custom):is([data-alert-start], [data-leaving]) {
+  opacity: 0;
+  pointer-events: none;
+  translate: 0 calc(var(--qrl-ref-space-1) * -1);
+}
+
+:is(.alert, .custom)[data-alert-start] {
+  transition: none;
+}
+
+:is(.alert, .custom)[data-leaving] {
+  transition-timing-function: var(--qrl-comp-motion-easing);
+}
+
+.icon {
+  flex: none;
+  display: inline-flex;
+  color: var(--qrl-comp-alert-icon-color);
+}
+
+.alert[data-tone='success'] .icon {
+  color: var(--qrl-comp-alert-success-color);
+}
+
+.alert[data-tone='warning'] .icon {
+  color: var(--qrl-comp-alert-warning-color);
+}
+
+.alert[data-tone='neutral'] .icon {
+  color: var(--qrl-comp-alert-neutral-color);
+}
+
+/* Плашка шире содержимого — свободное место за текстом, кнопки у правого края (LE22). */
+.text,
+.message {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--qrl-ref-space-1) * 2);
+  min-width: 0;
+}
+
+.text {
+  align-items: center;
+}
+
+.action {
+  display: flex;
+  flex: none;
+  width: max-content;
+}
+
+/* Без кнопок справа текст отстоит от края, как иконка слева. */
+.text:last-child:has(.message:last-child),
+:is(.stacked, [data-alert-reflow]) .text:last-child {
+  padding-right: calc(var(--qrl-ref-space-1) * 2);
+}
+
+.title {
+  flex: none;
+  font-weight: var(--qrl-comp-message-title-font-weight);
+  white-space: nowrap;
+}
+
+/* Описание — одной строкой, полный текст в тултипе (ADR 0083). */
+.description {
+  min-width: 3ch;
+  overflow: hidden;
+  color: var(--qrl-comp-alert-description-color);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dismiss {
+  flex: none;
+}
+
+:is(.stacked, [data-alert-reflow]) {
+  align-items: flex-start;
+}
+
+:is(.stacked, [data-alert-reflow]) .text,
+:is(.stacked, [data-alert-reflow]) .message {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--qrl-ref-space-1);
+}
+
+:is(.stacked, [data-alert-reflow]) .text,
+:is(.stacked, [data-alert-reflow]) .icon {
+  margin-block-start: max(0px, calc((var(--qrl-comp-button-size) - 1lh) / 2));
+}
+
+:is(.stacked, [data-alert-reflow]) .icon {
+  block-size: 1lh;
+  align-items: center;
+}
+
+:is(.stacked, [data-alert-reflow]) .title,
+:is(.stacked, [data-alert-reflow]) .description {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+:is(.stacked, [data-alert-reflow]) .action {
+  align-self: start;
+  max-width: 100%;
+  margin-block-start: var(--qrl-ref-space-1);
+}
+
+/* Высокая контрастность (ADR 0087): плашка — с контуром, тени нет. */
+@media (forced-colors: active) {
+  .alert {
+    outline: 1px solid CanvasText;
+  }
+}

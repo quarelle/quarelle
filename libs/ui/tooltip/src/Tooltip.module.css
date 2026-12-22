@@ -1,0 +1,90 @@
+.positioner {
+  z-index: var(--qrl-comp-z-index-tooltip);
+}
+
+/* Bound the positioner so the popup can still use its own max-width. */
+.bounded {
+  max-width: var(--available-width, 100vw);
+}
+
+.passThrough,
+.passThrough * {
+  pointer-events: none;
+}
+
+.content {
+  background-color: var(--qrl-comp-tooltip-bg);
+  color: var(--qrl-comp-tooltip-fg);
+  padding: var(--qrl-comp-tooltip-padding);
+  border-radius: var(--qrl-comp-tooltip-radius);
+  /* Портал вне грида: шрифт — темы, а не страницы (ADR 0017, TT7). */
+  font-family: var(--qrl-comp-font-family);
+  font-weight: var(--qrl-comp-text-font-weight);
+  font-style: normal;
+  letter-spacing: normal;
+  font-size: var(--qrl-comp-tooltip-font-size);
+  line-height: 1.4;
+  max-width: var(--qrl-comp-tooltip-max-width);
+  /* Длинное слово без пробелов переносится, а не вылезает за подложку. */
+  overflow-wrap: anywhere;
+  box-shadow: var(--qrl-comp-tooltip-shadow);
+  user-select: none;
+
+  transform-origin: var(--transform-origin);
+  transition: var(--qrl-comp-tooltip-transition);
+}
+
+.selectable {
+  user-select: text;
+}
+
+.content[data-starting-style],
+.content[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.content[data-instant] {
+  transition-duration: 0ms;
+}
+
+.arrow {
+  display: flex;
+  fill: var(--qrl-comp-tooltip-bg);
+}
+
+.arrow svg {
+  display: block;
+}
+
+@media (forced-colors: active) {
+  .content {
+    background-color: Canvas;
+    color: CanvasText;
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  .arrow {
+    fill: CanvasText;
+  }
+}
+
+.arrow[data-side='top'] {
+  bottom: -5px;
+}
+
+.arrow[data-side='bottom'] {
+  top: -5px;
+  transform: rotate(180deg);
+}
+
+.arrow[data-side='left'] {
+  right: -8px;
+  transform: rotate(270deg);
+}
+
+.arrow[data-side='right'] {
+  left: -8px;
+  transform: rotate(90deg);
+}

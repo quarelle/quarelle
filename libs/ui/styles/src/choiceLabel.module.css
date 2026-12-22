@@ -1,0 +1,29 @@
+/* ADR 0345. The control occupies one line, the caption spans both tracks. */
+.label {
+  composes: choiceLabel from './typography.module.css';
+  display: inline-grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: 1lh auto;
+  align-items: center;
+  max-width: 100%;
+  color: var(--qrl-comp-fg);
+  overflow-wrap: anywhere;
+  user-select: none;
+  cursor: default;
+}
+
+.label > :last-child {
+  grid-area: 1 / 2 / span 2;
+}
+
+/* A sibling label keeps the control mounted when the caption changes. */
+.label > label {
+  margin-inline-start: calc(-1 * var(--_choice-gap));
+  padding-inline-start: var(--_choice-gap);
+  cursor: inherit;
+  user-select: none;
+}
+
+.label > label > span:last-child {
+  display: block;
+}

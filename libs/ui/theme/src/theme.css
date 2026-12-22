@@ -1,0 +1,885 @@
+@import '../../alert/src/tokens.css';
+@import '../../bubble/src/tokens.css';
+@import '../../button/src/tokens.css';
+@import '../../calendar/src/tokens.css';
+@import '../../checkbox/src/tokens.css';
+@import '../../field/src/tokens.css';
+@import '../../icon-button/src/tokens.css';
+@import '../../list-box/src/tokens.css';
+@import '../../load-more-error/src/tokens.css';
+@import '../../popup/src/tokens.css';
+@import '../../radio/src/tokens.css';
+@import '../../segments/src/tokens.css';
+@import '../../select-trigger/src/tokens.css';
+@import '../../skeleton/src/tokens.css';
+@import '../../spinner/src/tokens.css';
+@import '../../stub/src/tokens.css';
+@import '../../switch/src/tokens.css';
+@import '../../text-link/src/tokens.css';
+@import '../../tooltip/src/tokens.css';
+
+/* ADR 0256. Только внешний самостоятельный контрол задаёт токены.
+ * Внутри темы или другого контрола сохраняем унаследованные значения. */
+/*
+ * Общая тема UI Kit и DataGrid — трёхуровневая система (ADR 0019).
+ *
+ *   Tier 1  PRIMITIVE  --qrl-ref-*   сырые шкалы, без смысла, БЕЗ light/dark
+ *   Tier 2  SEMANTIC   --qrl-sys-*   роли, ТЕМА-ЗАВИСИМЫ, + мост к shadcn
+ *   Tier 3  COMPONENT  --qrl-comp-*  компоненты и общие роли
+ *
+ * Ссылки строго вниз: comp → sys → ref. Мост к апстрим-палитре shadcn
+ * (`--foreground`/`--card`/…) существует ТОЛЬКО в Semantic: `var(--<shadcn>, <ref>)`
+ * — если потребитель задал shadcn, его значение наследуется в обёртку и побеждает;
+ * иначе берётся наш primitive-дефолт. Дженерик-имена в глобальный скоуп НЕ
+ * выносятся (грид не мешает чужому UI-фреймворку).
+ *
+ * Тема-зависимость — только в Semantic: light/dark переключают, какой primitive
+ * играет роль. Selectors dark: класс `.dark` на обёртке (`colorMode="dark"`) или
+ * на её предке, кроме `colorMode="light"` (ADR 0090). Всё объявлено через `:where()` (нулевая специфичность) — правило
+ * или `style` потребителя (спец. ≥ 0,1,0) перебивает дефолт без `!important`.
+ * Рантайм-переменные (высоты шапки/тела, drag-офсеты) сюда НЕ входят — их DataGrid
+ * вешает инлайн. См. ADR 0018 (шиппинг слоя) и ADR 0019 (архитектура токенов).
+ */
+
+/* ============================================================================
+ * Tier 1 — PRIMITIVE (--qrl-ref-*). Сырые шкалы. Числа для цвета/spacing,
+ * t-shirt для радиуса. Мода-НЕЗАВИСИМЫ. Не публичная поверхность переопределения.
+ * ========================================================================== */
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  --qrl-ref-font-size-12: 0.75rem;
+  --qrl-ref-font-size-13: 0.8125rem;
+  --qrl-ref-font-weight-regular: 400;
+  --qrl-ref-font-weight-medium: 500;
+  --qrl-ref-font-weight-semibold: 600;
+  --qrl-ref-neutral-0: #fff;
+  --qrl-ref-neutral-50: oklch(98.5% 0 none);
+  --qrl-ref-neutral-100: oklch(97% 0 none);
+  --qrl-ref-neutral-200: oklch(92.2% 0 none);
+  --qrl-ref-neutral-800: oklch(26.9% 0 none);
+  --qrl-ref-neutral-900: oklch(20.5% 0 none);
+  --qrl-ref-neutral-950: oklch(14.5% 0 none);
+  --qrl-ref-neutral-1000: #000;
+
+  --qrl-ref-blue-400: oklch(70.7% 0.165 254.624);
+  --qrl-ref-blue-600: oklch(54.6% 0.245 262.881);
+  --qrl-ref-brand-blue-light: #0070f3;
+  --qrl-ref-brand-blue-dark: #3b82f6;
+  --qrl-ref-red-400: oklch(70.4% 0.191 22.216);
+  --qrl-ref-red-600: oklch(57.7% 0.245 27.325);
+  --qrl-ref-amber-400: oklch(82.8% 0.189 84.429);
+  --qrl-ref-amber-500: oklch(76.9% 0.188 70.08);
+  --qrl-ref-amber-700: oklch(55.5% 0.163 48.998);
+  --qrl-ref-orange-400: oklch(75% 0.183 55.934);
+  --qrl-ref-green-400: oklch(79.2% 0.209 151.711);
+  --qrl-ref-green-500: oklch(72.3% 0.219 149.579);
+  --qrl-ref-green-600: oklch(62.7% 0.194 149.214);
+  --qrl-ref-sky-400: oklch(74.6% 0.16 232.661);
+  --qrl-ref-sky-500: oklch(68.5% 0.169 237.323);
+  --qrl-ref-sky-600: oklch(58.8% 0.158 241.966);
+  --qrl-ref-indigo-400: oklch(67.3% 0.182 276.935);
+  --qrl-ref-indigo-500: oklch(58.5% 0.233 277.117);
+  --qrl-ref-violet-400: oklch(70.2% 0.183 293.541);
+  --qrl-ref-violet-500: oklch(60.6% 0.25 292.717);
+
+  --qrl-ref-space-1: 4px;
+  --qrl-ref-space-3: 12px;
+  --qrl-ref-space-4: 16px;
+
+  --qrl-ref-radius-sm: 6px;
+  --qrl-ref-radius-md: 8px;
+  --qrl-ref-radius-lg: 10px;
+}
+
+/* ============================================================================
+ * Tier 2 — SEMANTIC (--qrl-sys-*). Роли, тема-зависимы. Мост к shadcn ТОЛЬКО
+ * здесь. Публичный mid-рычаг: переопредели роль — изменится вся группа.
+ * ========================================================================== */
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  /* Базовые роли (light). Первый слот — токен shadcn потребителя, второй —
+   * primitive-дефалт. В dark-блоке ниже меняется только второй слот. */
+  --qrl-sys-fg: var(--foreground, var(--qrl-ref-neutral-950));
+  --qrl-sys-bg: var(--background, var(--qrl-ref-neutral-0));
+  --qrl-sys-surface: var(--card, var(--qrl-ref-neutral-0));
+  /* Нечётная строка: фон и поверхность светлой темы совпадают, зебру даёт примесь текста. */
+  --qrl-sys-stripe: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) 2%,
+    var(--qrl-sys-surface)
+  );
+  --qrl-sys-muted: var(--muted, var(--qrl-ref-neutral-100));
+  --qrl-sys-accent: var(--primary, var(--qrl-ref-neutral-900));
+  --qrl-sys-accent-fg: var(--primary-foreground, var(--qrl-ref-neutral-50));
+  --qrl-sys-border: var(--border, var(--qrl-ref-neutral-200));
+  /* Кольцо фокуса — из текста, без моста `--ring`: стандартное кольцо shadcn на белом 2,58:1 (ADR 0191). */
+  --qrl-sys-ring: var(--qrl-sys-fg);
+  --qrl-sys-danger: var(--destructive, var(--qrl-ref-red-600));
+  --qrl-sys-info: var(--info, var(--qrl-ref-blue-600));
+  --qrl-sys-link: color-mix(
+    in srgb,
+    var(--qrl-ref-brand-blue-light) 88%,
+    var(--qrl-ref-neutral-900)
+  );
+  /* Оттенки свечения загрузки рядом с info (ADR 0094). */
+  --qrl-sys-info-sky: var(--qrl-ref-sky-600);
+  /* ADR 0315. Контраст спиннера на выбранной строке. */
+  --qrl-sys-spinner-sky: color-mix(
+    in srgb,
+    var(--qrl-sys-info-sky) 93%,
+    var(--qrl-ref-neutral-1000)
+  );
+  --qrl-sys-info-indigo: var(--qrl-ref-indigo-500);
+  --qrl-sys-info-violet: var(--qrl-ref-violet-500);
+  /* Сила свечения загрузки: на тёмном фоне свет нужен плотнее. */
+  --qrl-sys-glow-strength: 70%;
+  /* Блик: светлее поверхности — на светлой теме почти белый, на тёмной слабее. */
+  --qrl-sys-shine: color-mix(
+    in oklch,
+    var(--qrl-ref-neutral-0) 85%,
+    transparent
+  );
+  /* Тоны подсветки (ADR 0080): внимание и подтверждение. */
+  --qrl-sys-warning: var(--warning, var(--qrl-ref-amber-500));
+  --qrl-sys-search-match-bg: color-mix(
+    in srgb,
+    var(--qrl-sys-warning) 42%,
+    transparent
+  );
+  /* Несохранённое (ADR 0178, §4): черновики — не ниже 3:1 к фону, цифры на нём — 4,5:1. */
+  --qrl-sys-unsaved: var(--qrl-ref-amber-700);
+  --qrl-sys-success: var(--success, var(--qrl-ref-green-500));
+  /* Успех значком на поверхности (ADR 0227, §8): не ниже 3:1 к ней — ступень 600, в тёмной
+   * теме 400; без моста: `--success` приложения — тон заливки. */
+  --qrl-sys-success-strong: var(--qrl-ref-green-600);
+  /* Смена значения извне (ADR 0221): синий, янтарь и зелёный заняты. */
+  --qrl-sys-changed: var(--qrl-ref-violet-500);
+
+  /* Схема темы (ADR 0090): `color-scheme` грида и порталов — нативные полосы
+   * прокрутки и поля; по ней же порталы и проверка палитры узнают фактическую тему. */
+  --qrl-sys-scheme: light;
+
+  /* Шрифт — шрифт приложения (`--font-sans` shadcn и Tailwind), без него — системный. */
+  --qrl-sys-font-family: var(
+    --font-sans,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Arial,
+    sans-serif
+  );
+
+  /* Размерные роли — t-shirt из ref, мост к шкале скруглений shadcn. */
+  --qrl-sys-radius: var(--radius-md, var(--qrl-ref-radius-md));
+  /* Элемент внутри поверхности — пункт меню, день календаря (`rounded-sm` shadcn). */
+  --qrl-sys-radius-inner: var(--radius-sm, var(--qrl-ref-radius-sm));
+  /* Крупный край блока — конец липких строк и закреплённых колонок. */
+  --qrl-sys-radius-outer: var(--radius-lg, var(--qrl-ref-radius-lg));
+
+  /* Рычаги тонов грида (ADR 0088): доля цвета текста в смешении. Из них выводятся
+   * наведение, выбор, подложка закреплённых, линии дерева и заливки без текста. */
+  --qrl-sys-tint-hover: 4%;
+  --qrl-sys-tint-selected: 17%;
+  --qrl-sys-tint-pinned: 3%;
+  --qrl-sys-tint-line: 3%;
+  /* Направляющие (линии дерева, ADR 0102): заметнее линий грида. */
+  --qrl-sys-tint-guide: 12%;
+  --qrl-sys-tint-fill: 10%;
+  /* Тонкая линия грида: линии дерева, в режиме контраста — разделители и контуры. */
+  --qrl-sys-line: color-mix(
+    in srgb,
+    var(--qrl-sys-fg) var(--qrl-sys-tint-line),
+    transparent
+  );
+
+  /* Производные интеракций. Объявлены один раз; в dark пересчитываются сами, т.к.
+   * ссылаются на --qrl-sys-fg. */
+  --qrl-sys-overlay-hover: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) var(--qrl-sys-tint-hover),
+    transparent
+  );
+  --qrl-sys-overlay-selected: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) var(--qrl-sys-tint-selected),
+    transparent
+  );
+  --qrl-sys-overlay-selected-strong: color-mix(
+    in oklch,
+    var(--qrl-sys-fg)
+      calc(var(--qrl-sys-tint-selected) + var(--qrl-sys-tint-hover)),
+    transparent
+  );
+
+  /* Тон elevation-теней — единый рычаг. */
+  --qrl-sys-shadow-color: rgba(0, 0, 0, 0.1);
+
+  /* Приподнятая поверхность: меню, поповеры, кнопки поверх контента. В светлой теме
+   * совпадает с surface и отделяется тенью; в тёмной светлее surface (ниже). */
+  --qrl-sys-elevated: var(--qrl-sys-surface);
+  --qrl-sys-thumbnail-border: rgb(0 0 0 / 13%);
+  --qrl-sys-shadow-elevated: rgb(0 0 0 / 20%);
+}
+
+/* Dark: переопределяем ТОЛЬКО primitive-слот роли; мост var(--shadcn,…) сохранён,
+ * поэтому shadcn-палитра потребителя по-прежнему побеждает и в тёмном режиме. */
+:where(.qrl-theme.dark),
+:where(.data-grid-theme.dark),
+:where(
+  .dark
+    :is(
+      .qrl-theme,
+      .data-grid-theme,
+      [data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)
+    ):not([data-qrl-color-mode='light'], [data-qrl-color-mode='light'] *)
+) {
+  --qrl-sys-scheme: dark;
+  --qrl-sys-fg: var(--foreground, var(--qrl-ref-neutral-50));
+  --qrl-sys-bg: var(--background, var(--qrl-ref-neutral-950));
+  --qrl-sys-surface: var(--card, var(--qrl-ref-neutral-900));
+  --qrl-sys-stripe: var(--qrl-sys-bg);
+  --qrl-sys-muted: var(--muted, var(--qrl-ref-neutral-800));
+  --qrl-sys-accent: var(--primary, var(--qrl-ref-neutral-200));
+  --qrl-sys-accent-fg: var(--primary-foreground, var(--qrl-ref-neutral-900));
+  --qrl-sys-border: var(
+    --border,
+    color-mix(in oklch, var(--qrl-ref-neutral-0) 10%, transparent)
+  );
+  --qrl-sys-ring: var(--qrl-sys-fg);
+  --qrl-sys-danger: var(--destructive, var(--qrl-ref-red-400));
+  --qrl-sys-info: var(--info, var(--qrl-ref-blue-400));
+  --qrl-sys-link: color-mix(
+    in srgb,
+    var(--qrl-ref-brand-blue-dark) 68%,
+    var(--qrl-ref-neutral-50)
+  );
+  /* Оттенки свечения загрузки рядом с info (ADR 0094). */
+  --qrl-sys-info-sky: var(--qrl-ref-sky-400);
+  --qrl-sys-spinner-sky: var(--qrl-sys-info-sky);
+  --qrl-sys-info-indigo: var(--qrl-ref-indigo-400);
+  --qrl-sys-info-violet: var(--qrl-ref-violet-400);
+  --qrl-sys-glow-strength: 100%;
+  --qrl-sys-shine: color-mix(
+    in oklch,
+    var(--qrl-ref-neutral-0) 26%,
+    transparent
+  );
+  --qrl-sys-warning: var(--warning, var(--qrl-ref-amber-400));
+  --qrl-sys-search-match-bg: color-mix(
+    in srgb,
+    var(--qrl-sys-warning) 22%,
+    transparent
+  );
+  --qrl-sys-unsaved: var(--qrl-ref-orange-400);
+  --qrl-sys-success: var(--success, var(--qrl-ref-green-400));
+  --qrl-sys-success-strong: var(--qrl-ref-green-400);
+  --qrl-sys-changed: var(--qrl-ref-violet-400);
+  --qrl-sys-elevated: color-mix(
+    in oklch,
+    var(--qrl-sys-surface),
+    var(--qrl-sys-fg) 8%
+  );
+  --qrl-sys-thumbnail-border: rgb(255 255 255 / 20%);
+  --qrl-sys-shadow-elevated: rgb(0 0 0 / 60%);
+}
+
+/* ============================================================================
+ * Tier 3 — COMPONENT (--qrl-comp-*). Общие токены UI Kit и таблицы.
+ * Токены только для таблицы находятся в grid/gridTheme.css. Публичная поверхность точечного переопределения.
+ * ========================================================================== */
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  --qrl-comp-z-index-popup: 1499;
+  --qrl-comp-z-index-tooltip: 1500;
+
+  /* Скроллбар */
+  --qrl-comp-scrollbar-width: 6px;
+  --qrl-comp-scrollbar-thumb: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) calc(var(--qrl-sys-tint-fill) * 2.5),
+    transparent
+  );
+  --qrl-comp-scrollbar-thumb-hover: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) calc(var(--qrl-sys-tint-fill) * 4),
+    transparent
+  );
+
+  /* Движение (ADR 0017, MO1–MO3): все переходы собираются из двух базовых токенов.
+   * Длительность и кривая нигде больше не пишутся литералами. */
+  --qrl-comp-motion-duration: 150ms;
+  --qrl-comp-motion-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Для появления: быстрый старт, плавное завершение. */
+  --qrl-comp-motion-easing-out: cubic-bezier(0, 0, 0.2, 1);
+  /* Проявление скрытых кнопок ячейки и строки: одно правило для обеих. */
+  --qrl-comp-reveal-transition: opacity var(--qrl-comp-motion-duration)
+    var(--qrl-comp-motion-easing-out);
+  --qrl-comp-control-error-color: var(--qrl-sys-danger);
+  /*
+   * Красный текст ошибки у поля правки — причина отказа, ошибка проверки значения:
+   * тон ошибки, подмешанный к тексту, держит 4.5:1; в повышенном контрасте — 7:1, и на
+   * облачке записи поповера: режим поднимает его тон.
+   */
+  --qrl-comp-error-text-color: color-mix(
+    in oklch,
+    var(--qrl-sys-danger) 80%,
+    var(--qrl-sys-fg)
+  );
+  /*
+   * Тон опасного действия (ADR 0206): подпись и значок — цветом текста ошибки (контраст текста во
+   * всех режимах), рамка — тоном опасности, наведение и подсветка — его бледной заливкой.
+   */
+  --qrl-comp-danger-text-color: var(--qrl-comp-error-text-color);
+  --qrl-comp-danger-border-color: var(--qrl-sys-danger);
+  --qrl-comp-danger-hover-bg: var(--qrl-comp-highlight-danger-bg);
+  --qrl-comp-error-flash-duration: var(--qrl-comp-flash-duration);
+  /* Иконка упавшего пункта меню и отметка ошибки на кебабе (ADR 0078). */
+  --qrl-comp-action-error-color: var(--qrl-sys-danger);
+  /*
+   * Публичная подсветка (ADR 0080): заливка тона слоем фона ячейки — под текстом и
+   * индикаторами, поверх фона строки и подложки закреплённых. Синего тона нет: синий
+   * занят выделением ячеек, приходом и загрузкой. Блик — более плотная полоса тона.
+   */
+  --qrl-comp-highlight-danger-bg: color-mix(
+    in srgb,
+    var(--qrl-sys-danger) 15%,
+    transparent
+  );
+  --qrl-comp-flash-duration: 300ms;
+  /* Общий шрифт контролов и порталов. */
+  --qrl-comp-font-family: var(--qrl-sys-font-family);
+  /* ADR 0305. Общая шкала, независимые настройки ролей. */
+  --qrl-comp-choice-label-font-size: var(--qrl-ref-font-size-13);
+  --qrl-comp-text-font-weight: var(--qrl-ref-font-weight-regular);
+  --qrl-comp-message-title-font-weight: var(--qrl-ref-font-weight-medium);
+  --qrl-comp-text-line-height: 1.5;
+
+  /* Контролы шапки (сортировка/пиннинг/группировка). Иконки — заметный тон
+   * (ink ~78%), активное состояние — полный ink. */
+  --qrl-comp-control-color: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) 78%,
+    var(--qrl-sys-bg)
+  );
+  --qrl-comp-control-active-color: var(--qrl-sys-fg);
+  --qrl-comp-control-active-hover-bg: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) calc(var(--qrl-sys-tint-hover) * 2),
+    transparent
+  );
+  --qrl-comp-control-hover-bg: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) calc(var(--qrl-sys-tint-hover) * 1.25),
+    transparent
+  );
+  --qrl-comp-control-disabled-color: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) 32%,
+    transparent
+  );
+  --qrl-comp-control-radius: var(--qrl-sys-radius);
+  /* Граница контрола (чекбокс) — контраст ≥ 3:1 к фону (WCAG 1.4.11). */
+  --qrl-comp-control-border: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) 55%,
+    transparent
+  );
+  /* Компенсация прозрачности самой границы до приглушения контрола (SOP4). */
+  --_qrl-readonly-border: color-mix(
+    in srgb,
+    var(--qrl-comp-control-border) 55%,
+    var(--qrl-sys-fg)
+  );
+
+  /* Базовый размер однострочного контрола. */
+  --qrl-comp-control-height: 32px;
+  /*
+   * Отступ содержимого контрола от его внешнего края (ADR 0183, PK25): текст и значок пункта,
+   * записи, поля, списка и кнопки с подписью, значок кнопки в пункте — на одной линии.
+   */
+  --qrl-comp-control-padding-x: 8px;
+  --qrl-comp-control-gap: 6px;
+
+  /* Формы радиуса (shape): кнопки — `--qrl-comp-button-radius-*`; пилюля — переключатель, бабл, полоса прокрутки. */
+  --qrl-comp-radius-pill: 999px;
+
+  /* ADR 0339. Непрозрачность состояний. У кнопок остаётся control-disabled-color. */
+  --qrl-comp-readonly-opacity: 0.65;
+  --qrl-comp-disabled-opacity: 0.5;
+  /* Сплошной: контраст ≥ 3:1 к фону ячейки (WCAG 1.4.11). */
+  --qrl-comp-focus-ring: var(--qrl-sys-ring);
+  --qrl-comp-focus-ring-width: 2px;
+
+  /* Общие размеры и переходы контролов выбора. */
+  --qrl-comp-choice-mark-transition:
+    opacity var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing),
+    transform var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing);
+  --qrl-comp-choice-frame-transition:
+    color var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing),
+    background-color var(--qrl-comp-motion-duration)
+      var(--qrl-comp-motion-easing),
+    opacity var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing);
+  --qrl-comp-choice-size: 16px;
+  --qrl-comp-choice-label-gap: calc(var(--qrl-ref-space-1) * 2);
+
+  /* Цвет текста грида (ADR 0018, TH10): задаётся на корне, а не наследуется от страницы. */
+  --qrl-comp-fg: var(--qrl-sys-fg);
+  /* Фон грида (TH11): полупрозрачные состояния строк смешиваются с ним, а не со страницей. */
+  --qrl-comp-bg: var(--qrl-sys-bg);
+  /* Вспомогательный текст рядом с основным: подсказка пункта, день недели, ошибка поля. */
+  --qrl-comp-caption-font-size: var(--qrl-ref-font-size-12);
+  /* Он же в ячейке — строка не растёт. */
+  --qrl-comp-caption-font-size-compact: 0.6875rem;
+
+  --qrl-comp-accent: var(--qrl-sys-accent);
+  --qrl-comp-accent-fg: var(--qrl-sys-accent-fg);
+  /* Несохранённое (ADR 0178, §4): уголок ячейки, кольцо кнопки, бабл пульта. */
+  --qrl-comp-draft-color: var(--qrl-sys-unsaved);
+  --qrl-comp-draft-color-fg: var(--qrl-sys-surface);
+
+  /* Тени (elevation). Цвет основных — единый рычаг --qrl-comp-shadow-color
+   * (= sys-тон); полные значения по поверхностям переопределяемы целиком.
+   * `-drop-bubble`/`-action` держат собственную плотность (0.08/0.2). */
+  --qrl-comp-shadow-color: var(--qrl-sys-shadow-color);
+  --qrl-comp-shadow-action: 0px 0px 4px 2px var(--qrl-sys-shadow-elevated);
+}
+
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  color-scheme: var(--qrl-sys-scheme);
+  /* Касание без двойного нажатия для масштаба и его задержки; грип и ручки — `none` (ADR 0231, §4). */
+  touch-action: manipulation;
+}
+
+/*
+ * Полоса прокрутки — одна на всё (ADR 0183): таблица, порталы поповеров и меню, списки кита.
+ * Своих полос прокрутки компоненты не объявляют. Только webkit-псевдоэлементы: стандартное
+ * `scrollbar-width` в Chromium перебивает их и даёт другую ширину, и линейный прогресс
+ * (100% - ширина полосы) перестаёт совпадать с краем содержимого.
+ */
+:where(.qrl-theme, .data-grid-theme)::-webkit-scrollbar,
+:where(.qrl-theme, .data-grid-theme) ::-webkit-scrollbar {
+  width: var(--qrl-comp-scrollbar-width);
+  height: var(--qrl-comp-scrollbar-width);
+}
+
+/* Дорожка и угол, где сходятся полосы, — прозрачные: иначе Chromium красит угол белым. */
+:where(.qrl-theme, .data-grid-theme)::-webkit-scrollbar-track,
+:where(.qrl-theme, .data-grid-theme) ::-webkit-scrollbar-track,
+:where(.qrl-theme, .data-grid-theme)::-webkit-scrollbar-corner,
+:where(.qrl-theme, .data-grid-theme) ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+:where(.qrl-theme, .data-grid-theme)::-webkit-scrollbar-thumb,
+:where(.qrl-theme, .data-grid-theme) ::-webkit-scrollbar-thumb {
+  border-radius: var(--qrl-comp-radius-pill);
+  background-color: var(--qrl-comp-scrollbar-thumb);
+}
+
+:where(.qrl-theme, .data-grid-theme)::-webkit-scrollbar-thumb:hover,
+:where(.qrl-theme, .data-grid-theme) ::-webkit-scrollbar-thumb:hover {
+  background-color: var(--qrl-comp-scrollbar-thumb-hover);
+}
+
+/* Смена темы (ADR 0090): на кадр смены грид гасит переходы, и цвета темы меняются
+ * сразу, а не переходом из старых цветов. Атрибут на `<html>` ставит и снимает грид. */
+:root[data-qrl-theme-switching] [data-qrl-ui],
+:root[data-qrl-theme-switching] [data-qrl-ui] *,
+:root[data-qrl-theme-switching] [data-qrl-ui] *::before,
+:root[data-qrl-theme-switching] [data-qrl-ui] *::after,
+:root[data-qrl-theme-switching] :is(.qrl-theme, .data-grid-theme),
+:root[data-qrl-theme-switching] :is(.qrl-theme, .data-grid-theme) *,
+:root[data-qrl-theme-switching] :is(.qrl-theme, .data-grid-theme) *::before,
+:root[data-qrl-theme-switching] :is(.qrl-theme, .data-grid-theme) *::after {
+  transition: none !important;
+}
+
+/* Единый гаситель движения (ADR 0017, MO3): система просит меньше анимации — все
+ * переходы и бесконечные анимации грида, включая порталы (у них тот же класс темы),
+ * выключаются одним правилом, а не по компонентам. */
+@media (prefers-reduced-motion: reduce) {
+  [data-qrl-ui],
+  [data-qrl-ui]::before,
+  [data-qrl-ui]::after,
+  [data-qrl-ui] *,
+  [data-qrl-ui] *::before,
+  [data-qrl-ui] *::after,
+  :is(.qrl-theme, .data-grid-theme),
+  :is(.qrl-theme, .data-grid-theme) *,
+  :is(.qrl-theme, .data-grid-theme) *::before,
+  :is(.qrl-theme, .data-grid-theme) *::after {
+    transition-duration: 0ms !important;
+    transition-delay: 0ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/*
+ * Повышенный контраст (ADR 0088): система просит контраста (`prefers-contrast: more`)
+ * или грид получил `contrast="more"` (атрибут `data-qrl-contrast` на обёртке, портале
+ * или предке). Поднимаются рычаги тонов, запасная рамка и тексты грида; роли из палитры
+ * shadcn приложения не меняются. Тело одно на оба пути — держите их одинаковыми (MC7).
+ * Тон за текстом держит 7:1 для текста, различимость 3:1 добирает контур.
+ */
+@media (prefers-contrast: more) {
+  :where(
+    :is(
+      .qrl-theme,
+      .data-grid-theme,
+      [data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)
+    ):not([data-qrl-contrast='standard'], [data-qrl-contrast='standard'] *)
+  ) {
+    --qrl-sys-tint-hover: 8%;
+    --qrl-comp-field-readonly-opacity: max(
+      0.75,
+      var(--qrl-comp-readonly-opacity)
+    );
+    --qrl-comp-search-match-decoration: underline;
+    --qrl-sys-tint-selected: 12%;
+    --qrl-sys-tint-pinned: 6%;
+    --qrl-sys-tint-line: 55%;
+    --qrl-sys-tint-guide: 55%;
+    --qrl-sys-tint-fill: 50%;
+    --qrl-sys-border: var(
+      --border,
+      color-mix(in oklch, var(--qrl-sys-fg) 55%, transparent)
+    );
+    --qrl-comp-control-color: color-mix(
+      in oklch,
+      var(--qrl-sys-fg) 92%,
+      var(--qrl-sys-bg)
+    );
+    --qrl-comp-load-more-reason-color: color-mix(
+      in srgb,
+      var(--qrl-sys-fg) 85%,
+      transparent
+    );
+    --qrl-comp-error-text-color: color-mix(
+      in oklch,
+      var(--qrl-sys-danger) 40%,
+      var(--qrl-sys-fg)
+    );
+    --qrl-comp-popup-group-label-color: color-mix(
+      in srgb,
+      var(--qrl-sys-fg) 85%,
+      transparent
+    );
+    --qrl-comp-scrollbar-thumb: color-mix(
+      in oklch,
+      var(--qrl-sys-fg) var(--qrl-sys-tint-fill),
+      transparent
+    );
+    --qrl-comp-scrollbar-thumb-hover: color-mix(
+      in oklch,
+      var(--qrl-sys-fg) 75%,
+      transparent
+    );
+    --_qrl-switch-disabled-track: var(--qrl-comp-switch-track-off);
+    --_qrl-switch-disabled-thumb: var(--qrl-comp-switch-thumb-off);
+    --_qrl-switch-disabled-outline: var(--qrl-comp-switch-off-outline);
+    --qrl-comp-segments-track-outline: 1px solid var(--qrl-sys-line);
+    --qrl-comp-popup-outline: 1px solid var(--qrl-sys-line);
+    --qrl-comp-popup-item-highlighted-outline: 1px solid var(--qrl-sys-line);
+    --qrl-comp-popup-card-outline: 1px solid var(--qrl-sys-line);
+    --qrl-comp-popup-card-hover-bg: var(--qrl-comp-popup-card-bg);
+    --qrl-comp-popup-card-hover-outline: 1px solid var(--qrl-sys-accent);
+    --qrl-comp-active-indicator: color-mix(
+      in oklch,
+      var(--qrl-sys-info) 55%,
+      var(--qrl-sys-fg)
+    );
+    --qrl-comp-draft-color: color-mix(
+      in oklch,
+      var(--qrl-sys-unsaved) 70%,
+      var(--qrl-sys-fg)
+    );
+    --qrl-comp-action-error-color: color-mix(
+      in oklch,
+      var(--qrl-sys-danger) 55%,
+      var(--qrl-sys-fg)
+    );
+  }
+}
+
+:where(
+  [data-qrl-contrast='more']
+    [data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *),
+  :is(.qrl-theme, .data-grid-theme)[data-qrl-contrast='more'],
+  [data-qrl-contrast='more']
+    :is(.qrl-theme, .data-grid-theme):not([data-qrl-contrast])
+) {
+  --qrl-sys-tint-hover: 8%;
+  --qrl-comp-field-readonly-opacity: max(
+    0.75,
+    var(--qrl-comp-readonly-opacity)
+  );
+  --qrl-comp-search-match-decoration: underline;
+  --qrl-sys-tint-selected: 12%;
+  --qrl-sys-tint-pinned: 6%;
+  --qrl-sys-tint-line: 55%;
+  --qrl-sys-tint-guide: 55%;
+  --qrl-sys-tint-fill: 50%;
+  --qrl-sys-border: var(
+    --border,
+    color-mix(in oklch, var(--qrl-sys-fg) 55%, transparent)
+  );
+  --qrl-comp-control-color: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) 92%,
+    var(--qrl-sys-bg)
+  );
+  --qrl-comp-load-more-reason-color: color-mix(
+    in srgb,
+    var(--qrl-sys-fg) 85%,
+    transparent
+  );
+  --qrl-comp-error-text-color: color-mix(
+    in oklch,
+    var(--qrl-sys-danger) 40%,
+    var(--qrl-sys-fg)
+  );
+  --qrl-comp-popup-group-label-color: color-mix(
+    in srgb,
+    var(--qrl-sys-fg) 85%,
+    transparent
+  );
+  --qrl-comp-scrollbar-thumb: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) var(--qrl-sys-tint-fill),
+    transparent
+  );
+  --qrl-comp-scrollbar-thumb-hover: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) 75%,
+    transparent
+  );
+  --_qrl-switch-disabled-track: var(--qrl-comp-switch-track-off);
+  --_qrl-switch-disabled-thumb: var(--qrl-comp-switch-thumb-off);
+  --_qrl-switch-disabled-outline: var(--qrl-comp-switch-off-outline);
+  --qrl-comp-segments-track-outline: 1px solid var(--qrl-sys-line);
+  --qrl-comp-popup-outline: 1px solid var(--qrl-sys-line);
+  --qrl-comp-popup-item-highlighted-outline: 1px solid var(--qrl-sys-line);
+  --qrl-comp-popup-card-outline: 1px solid var(--qrl-sys-line);
+  --qrl-comp-popup-card-hover-bg: var(--qrl-comp-popup-card-bg);
+  --qrl-comp-popup-card-hover-outline: 1px solid var(--qrl-sys-accent);
+  --qrl-comp-active-indicator: color-mix(
+    in oklch,
+    var(--qrl-sys-info) 55%,
+    var(--qrl-sys-fg)
+  );
+  --qrl-comp-draft-color: color-mix(
+    in oklch,
+    var(--qrl-sys-unsaved) 70%,
+    var(--qrl-sys-fg)
+  );
+  --qrl-comp-action-error-color: color-mix(
+    in oklch,
+    var(--qrl-sys-danger) 55%,
+    var(--qrl-sys-fg)
+  );
+}
+
+/*
+ * Светлая тема под тёмным предком (ADR 0090, `colorMode="light"`): палитра
+ * приложения внутри тёмного поддерева унаследована тёмной, а светлой здесь нет —
+ * роли берут запасные светлые значения грида, без моста к shadcn.
+ */
+:where(
+  .dark
+    :is(
+      .qrl-theme,
+      .data-grid-theme,
+      [data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)
+    ):is([data-qrl-color-mode='light'], [data-qrl-color-mode='light'] *)
+) {
+  --qrl-sys-fg: var(--qrl-ref-neutral-950);
+  --qrl-sys-bg: var(--qrl-ref-neutral-0);
+  --qrl-sys-surface: var(--qrl-ref-neutral-0);
+  --qrl-sys-stripe: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) 2%,
+    var(--qrl-sys-surface)
+  );
+  --qrl-sys-muted: var(--qrl-ref-neutral-100);
+  --qrl-sys-accent: var(--qrl-ref-neutral-900);
+  --qrl-sys-accent-fg: var(--qrl-ref-neutral-50);
+  /* ~`neutral-200` на белом; в повышенном контрасте (ADR 0088) — рычаг линий, 3:1. */
+  --qrl-sys-border: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) max(9%, var(--qrl-sys-tint-line)),
+    transparent
+  );
+  --qrl-sys-danger: var(--qrl-ref-red-600);
+  --qrl-sys-info: var(--qrl-ref-blue-600);
+  /* Оттенки свечения загрузки рядом с info (ADR 0094). */
+  --qrl-sys-info-sky: var(--qrl-ref-sky-600);
+  --qrl-sys-spinner-sky: color-mix(
+    in srgb,
+    var(--qrl-sys-info-sky) 93%,
+    var(--qrl-ref-neutral-1000)
+  );
+  --qrl-sys-info-indigo: var(--qrl-ref-indigo-500);
+  --qrl-sys-info-violet: var(--qrl-ref-violet-500);
+  --qrl-sys-glow-strength: 70%;
+  --qrl-sys-warning: var(--qrl-ref-amber-500);
+  --qrl-sys-search-match-bg: color-mix(
+    in srgb,
+    var(--qrl-sys-warning) 42%,
+    transparent
+  );
+  --qrl-sys-success: var(--qrl-ref-green-500);
+  --qrl-sys-changed: var(--qrl-ref-violet-500);
+}
+
+/*
+ * Высокая контрастность Windows (ADR 0087): браузер заменяет цвета палитрой
+ * пользователя и снимает фоны, кроме заданных системным цветом. Токены состояний
+ * переходят на системные цвета — выбор и выделение `Highlight`, подсветка `Mark`,
+ * линии и скелет `GrayText`; остальное — правила режима в модулях.
+ */
+@media (forced-colors: active) {
+  :where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+  :where(.qrl-theme, .data-grid-theme) {
+    --qrl-comp-focus-ring: Highlight;
+    --qrl-comp-pending-spinner-1: Highlight;
+    --qrl-comp-pending-spinner-2: Highlight;
+    --qrl-comp-pending-spinner-3: Highlight;
+    --qrl-comp-pending-spinner-4: Highlight;
+    --qrl-comp-skeleton-bg: GrayText;
+    --qrl-comp-checkbox-checked-bg: Highlight;
+    --qrl-comp-checkbox-check-color: HighlightText;
+    --qrl-comp-switch-track-on: Highlight;
+    --qrl-comp-segments-selected-bg: Highlight;
+    --qrl-comp-segments-selected-color: HighlightText;
+    --qrl-comp-popup-outline: none;
+    --qrl-comp-popup-item-highlighted-outline: none;
+    /* Подложку облачка режим снимает: границу держит контур. */
+    --qrl-comp-popup-card-outline: 1px solid CanvasText;
+    --qrl-comp-popup-card-hover-outline: 1px solid CanvasText;
+    --qrl-comp-segments-track-outline: none;
+    /* Тон опасного действия (ADR 0206, DX7): наведение — как у кнопки без тона. */
+    --qrl-comp-danger-hover-bg: var(--qrl-comp-control-hover-bg);
+  }
+}
+
+/*
+ * Сброс браузерных стилей внутри таблицы (ADR 0019, TK7): только под корнем темы, страницу
+ * приложения он не трогает. Слой `base` — ниже стилей приложения, в приложении на Tailwind это
+ * его же слой сброса.
+ */
+@layer base {
+  :where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+  :where(.qrl-theme, .data-grid-theme) {
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where(
+    :is(.qrl-theme, .data-grid-theme),
+    :is(.qrl-theme, .data-grid-theme) *,
+    [data-qrl-ui],
+    [data-qrl-ui] *
+  ),
+  :where(
+    :is(.qrl-theme, .data-grid-theme),
+    :is(.qrl-theme, .data-grid-theme) *,
+    [data-qrl-ui],
+    [data-qrl-ui] *
+  )::before,
+  :where(
+    :is(.qrl-theme, .data-grid-theme),
+    :is(.qrl-theme, .data-grid-theme) *,
+    [data-qrl-ui],
+    [data-qrl-ui] *
+  )::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+
+  :where(.qrl-theme, .data-grid-theme) :where(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  :where([data-qrl-ui], [data-qrl-ui] *):where(a),
+  :where(.qrl-theme, .data-grid-theme) :where(a) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  :where(.qrl-theme, .data-grid-theme) :where(ol, ul, menu) {
+    list-style: none;
+  }
+
+  :where([data-qrl-ui], [data-qrl-ui] *):where(img, svg, video, canvas),
+  :where(.qrl-theme, .data-grid-theme) :where(img, svg, video, canvas) {
+    display: block;
+    vertical-align: middle;
+  }
+
+  :where([data-qrl-ui], [data-qrl-ui] *):where(
+    button,
+    input,
+    select,
+    optgroup,
+    textarea
+  ),
+  :where(.qrl-theme, .data-grid-theme)
+    :where(button, input, select, optgroup, textarea) {
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    background-color: transparent;
+    border-radius: 0;
+  }
+
+  :where(.qrl-theme, .data-grid-theme) ::placeholder {
+    opacity: 1;
+  }
+}
+/* The open surface identifies its trigger, including button roles supplied by an adapter. */
+:where(.data-grid, .qrl-theme, .data-grid-theme)
+  button[aria-haspopup][aria-expanded='true'],
+:where(.data-grid, .qrl-theme, .data-grid-theme)
+  button[data-action-panel-open] {
+  color: var(--qrl-comp-control-active-color);
+  background-color: var(--qrl-comp-control-active-hover-bg);
+}
+
+@media (forced-colors: active) {
+  :where(.data-grid, .qrl-theme, .data-grid-theme)
+    button[aria-haspopup][aria-expanded='true'],
+  :where(.data-grid, .qrl-theme, .data-grid-theme)
+    button[data-action-panel-open] {
+    color: HighlightText;
+    background-color: Highlight;
+    outline: 1px solid Highlight;
+  }
+
+  /* HC23. Без этой пары Chromium перекрывает Highlight подложкой Canvas
+   * под текстом. ButtonFace сохраняет непрозрачность при полупрозрачном Highlight. */
+  button[data-qrl-ui][data-variant]:is(
+      [aria-haspopup][aria-expanded='true'],
+      [data-popup-open],
+      [data-action-panel-open]
+    ) {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background-color: ButtonFace;
+    background-image: linear-gradient(Highlight, Highlight);
+    box-shadow: none;
+    outline: var(--_open-focus, none);
+    outline-offset: 1px;
+  }
+
+  button[data-qrl-ui][data-variant]:focus-visible {
+    --_open-focus: var(--qrl-comp-focus-ring-width) solid Highlight;
+  }
+}

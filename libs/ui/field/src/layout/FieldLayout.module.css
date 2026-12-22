@@ -1,0 +1,33 @@
+.layout {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.message {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+}
+.message > * {
+  margin-block-start: var(--qrl-ref-space-1);
+}
+.description {
+  composes: caption from '../../../styles/src/typography.module.css';
+  color: var(--qrl-comp-control-color);
+}
+.header {
+  margin-block-end: var(--qrl-ref-space-1);
+  composes: caption from '../../../styles/src/typography.module.css';
+  color: var(--qrl-comp-control-color);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+}
+.required {
+  color: var(--qrl-comp-error-text-color);
+}
+.counter {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}

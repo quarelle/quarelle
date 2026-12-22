@@ -1,0 +1,56 @@
+:where(.skeleton) {
+  width: 100%;
+  height: var(--qrl-comp-skeleton-text-height, 14px);
+}
+
+.skeleton {
+  display: block;
+  background-color: var(--qrl-comp-skeleton-bg);
+  border-radius: var(--qrl-comp-skeleton-radius, 4px);
+}
+
+.skeleton[data-shape='rectangle'] {
+  border-radius: 0;
+}
+
+:where(.skeleton[data-shape='circle']) {
+  width: var(--qrl-comp-skeleton-text-height, 14px);
+  height: auto;
+  aspect-ratio: 1;
+  align-self: center;
+}
+
+.skeleton[data-shape='circle'] {
+  border-radius: 50%;
+}
+
+.wave {
+  position: relative;
+  overflow: hidden;
+}
+
+.wave::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--qrl-comp-skeleton-wave),
+    transparent
+  );
+  animation: data-grid-skeleton-wave var(--qrl-comp-skeleton-wave-duration)
+    linear var(--qrl-comp-skeleton-wave-delay) infinite;
+}
+
+@keyframes data-grid-skeleton-wave {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* При первой загрузке блик рисует общий слой рамки (ADR 0121). */
+:global([data-skeleton-wave]) .wave::after {
+  display: none;
+}

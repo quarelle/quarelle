@@ -1,0 +1,14 @@
+{
+  "name": "ui-switch",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/switch/src",
+  "tags": ["kind:source", "scope:ui", "layer:widget"],
+  "namedInputs": {
+    "packageSources": [
+      "allPackageSources",
+      "!{projectRoot}/src/Switch.*",
+      "!{projectRoot}/src/index.ts"
+    ]
+  },
+  "implicitDependencies": ["ui-styles"]
+}

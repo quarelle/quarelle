@@ -1,0 +1,19 @@
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  --qrl-comp-field-readonly-opacity: var(--qrl-comp-readonly-opacity);
+  --qrl-comp-field-disabled-opacity: var(--qrl-comp-disabled-opacity);
+  --qrl-comp-search-match-radius: min(var(--qrl-sys-radius-inner), 2px);
+  --qrl-comp-search-match-color: currentColor;
+  --qrl-comp-search-match-bg: var(--qrl-sys-search-match-bg);
+  --qrl-comp-search-match-decoration: none;
+  /* Поле ввода кита (ADR 0183, PK5): свой кегль — одинаково в поповере, тулбаре и на холсте. */
+  --qrl-comp-field-font-size: var(--qrl-comp-popup-font-size);
+  --qrl-comp-phone-flag-border-color: var(--qrl-sys-thumbnail-border);
+  --qrl-comp-phone-flag-radius: min(var(--qrl-sys-radius-inner), 1px);
+  /* Отступ текста поля внутри рамки — как у подписи `Button`: текст на отступе контрола. */
+  --qrl-comp-field-padding-x: calc(var(--qrl-comp-control-padding-x) - 1px);
+  --qrl-comp-field-height: var(--qrl-comp-control-height);
+  --qrl-comp-field-gap: var(--qrl-comp-control-gap);
+  /* Подпись-заполнитель пустого поля: текст, порог 4.5:1 (ADR 0183, PK26). */
+  --qrl-comp-field-placeholder-color: var(--qrl-comp-control-color);
+}

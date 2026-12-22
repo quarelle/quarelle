@@ -1,0 +1,9 @@
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  /* Иллюстрация компактной заглушки кита (`Stub size="compact"`) — в поповерах. */
+  --qrl-comp-stub-media-size-compact: 80px;
+  /* Текст заглушки в теле таблицы; компактная — кеглем поповера. */
+  --qrl-comp-stub-font-size: 0.875rem;
+  --qrl-comp-stub-description-font-size: calc(1em * 13 / 14);
+  --qrl-comp-stub-description-font-size-compact: calc(1em * 12 / 13);
+}

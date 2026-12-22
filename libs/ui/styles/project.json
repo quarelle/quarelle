@@ -1,0 +1,6 @@
+{
+  "name": "ui-styles",
+  "projectType": "library",
+  "tags": ["kind:source", "scope:ui", "layer:adapter"],
+  "sourceRoot": "libs/ui/styles/src"
+}

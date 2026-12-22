@@ -1,0 +1,10 @@
+{
+  "name": "ui-button",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/button/src",
+  "tags": ["kind:source", "scope:ui", "layer:view"],
+  "namedInputs": {
+    "runtimeSources": ["sourceFiles"],
+    "allPackageSources": ["runtimeContracts"]
+  }
+}

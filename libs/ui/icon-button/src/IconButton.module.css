@@ -1,0 +1,176 @@
+/* Кнопка-иконка кита (ADR 0098): размер, формы и палитра — общие токены кнопок. */
+.iconButton {
+  --_icon-size: var(--qrl-comp-button-icon-size, 16px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  /* Литералы-фолбэки: примитив держит размер и форму и вне слоя темы (ADR 0017). */
+  width: var(--qrl-comp-button-size, 32px);
+  height: var(--qrl-comp-button-size, 32px);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: var(--qrl-comp-button-radius-circle, 50%);
+  background-color: transparent;
+  color: var(--qrl-comp-button-color);
+  cursor: pointer;
+  outline: 0;
+  -webkit-tap-highlight-color: transparent;
+  transition: var(--qrl-comp-action-button-transition);
+}
+
+.iconButton[data-size='compact'] {
+  --_icon-size: var(--qrl-comp-button-icon-size-compact, 14px);
+  width: var(--qrl-comp-button-size-compact, 24px);
+  height: var(--qrl-comp-button-size-compact, 24px);
+}
+
+.iconButton[data-size='xs'] {
+  --_icon-size: var(--qrl-comp-button-icon-size-xs, 12px);
+  --_size-xs: var(--qrl-comp-button-size-xs, 20px);
+  --_hit-inset: max(
+    0px,
+    (max(24px, var(--qrl-comp-button-size-compact, 24px)) - var(--_size-xs)) / 2
+  );
+  width: var(--_size-xs);
+  height: var(--_size-xs);
+  margin: var(--_hit-inset);
+}
+
+/* ADR 0300. The transparent target occupies only the reserved margin. */
+.iconButton[data-size='xs']::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * (var(--_hit-inset) + var(--qrl-ring-border, 0px)));
+}
+
+.iconButton[data-shape='square'] {
+  border-radius: var(--qrl-comp-button-radius-square);
+}
+
+.iconButton[data-shape='square']:is([data-size='compact'], [data-size='xs']) {
+  border-radius: var(--qrl-comp-button-radius-square-compact);
+}
+
+/* Размер значка задаёт кнопка независимо от атрибутов SVG. */
+.iconButton > svg {
+  flex: none;
+  width: var(--_icon-size);
+  height: var(--_icon-size);
+}
+
+/* Низкая специфичность — любой прикладной hover перекрывает базовый; при pending нет наведения */
+:where(:root:not([data-qrl-input='touch']))
+  :where(.iconButton:not(:disabled, [data-disabled], [data-pending])):hover {
+  background-color: var(--qrl-comp-control-hover-bg);
+}
+
+/*
+ * Активное (включённое действие) — цвет и точка, фон — при наведении; открытый поповер
+ * кнопки — ещё и фон: кнопка «нажата», пока её поповер открыт.
+ */
+.iconButton:is([data-active], [data-popup-open]) {
+  color: var(--qrl-comp-control-active-color);
+}
+
+:where(:root:not([data-qrl-input='touch']))
+  :where(.iconButton[data-active]):hover,
+.iconButton[data-popup-open] {
+  background-color: var(--qrl-comp-control-active-hover-bg);
+}
+
+/* ADR 0253. Левый нижний угол Bubble привязан к правому верхнему углу иконки. */
+.indicator {
+  --_icon-corner: calc(50% + var(--_icon-size) / 2);
+  position: absolute;
+  bottom: var(--_icon-corner);
+  left: var(--_icon-corner);
+  translate: calc(-1 * var(--qrl-comp-indicator-inset, 0px))
+    var(--qrl-comp-indicator-inset, 0px);
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing),
+    transform var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing);
+}
+
+.indicator[data-count] {
+  translate: var(--qrl-comp-indicator-count-offset, -1px 2px);
+}
+
+.indicator[data-shown='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+/*
+ * Тон опасного действия (ADR 0206, DX2): значок красный и в покое, наведение и фокус с клавиатуры —
+ * бледно-красная подложка. Выключенная и ожидающая с блокировкой — без тона (DX4).
+ */
+.iconButton[data-tone='danger']:not(
+    :disabled,
+    [data-disabled],
+    [data-pending]
+  ) {
+  color: var(--qrl-comp-button-danger-color);
+}
+
+:where(:root:not([data-qrl-input='touch']))
+  .iconButton[data-tone='danger']:not(
+    :disabled,
+    [data-disabled],
+    [data-pending]
+  ):where(:not([data-variant='overlay'])):hover,
+.iconButton[data-tone='danger']:not(
+    :disabled,
+    [data-disabled],
+    [data-pending]
+  ):where(:not([data-variant='overlay'])):focus-visible {
+  background-color: var(--qrl-comp-danger-hover-bg);
+}
+
+/* Единый disabled кнопок: гаснут цветом (не только курсором). */
+.iconButton:is(:disabled, [data-disabled]) {
+  color: var(--qrl-comp-control-disabled-color);
+  cursor: default;
+}
+
+.iconButton:is(:disabled, [data-disabled]):where(
+    :not([data-variant='overlay'])
+  ) {
+  background-color: transparent;
+}
+
+/* При блокировке повторного запуска приглушаем содержимое (ADR 0127, IR31). */
+.iconButton[data-pending] {
+  color: var(--qrl-comp-control-disabled-color);
+}
+
+/*
+ * Высокая контрастность (ADR 0087): активная кнопка — `Highlight`, бабл на ней — парой
+ * `Canvas`. Без пары Firefox снимает фон бабла в `Canvas`, а цвет числа наследует от
+ * кнопки — `HighlightText`, и число пропадает.
+ */
+@media (forced-colors: active) {
+  /* Тон опасного действия (ADR 0206, DX7): системный цвет кнопки, без красного. */
+  .iconButton[data-tone='danger']:not(:disabled, [data-disabled]) {
+    color: ButtonText;
+  }
+
+  .iconButton:is([data-active], [data-popup-open]) {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .iconButton .indicator {
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  /* Точка неприменённого — на кнопке без заливки: цвет текста, а не фона. */
+  .iconButton[data-draft]:not([data-active]) .indicator {
+    background-color: CanvasText;
+  }
+}

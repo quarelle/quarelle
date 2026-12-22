@@ -1,0 +1,47 @@
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  /* Hover кнопки «поверх контента»: светлый слой над непрозрачным фоном. */
+  --qrl-comp-overlay-hover-transition: opacity var(--qrl-comp-motion-duration)
+    var(--qrl-comp-motion-easing);
+  --qrl-comp-action-button-transition:
+    background-color var(--qrl-comp-motion-duration)
+      var(--qrl-comp-motion-easing),
+    border-color var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing),
+    color var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing);
+  /* Значок кнопки в тоне danger: скрытая до наведения кнопка гасит его, как цвет кнопки. */
+  --qrl-comp-button-danger-color: var(--qrl-comp-danger-text-color);
+  --qrl-comp-button-size: var(--qrl-comp-control-height);
+  /* Компактная кнопка (ADR 0114): ручки перетаскивания; не меньше зоны нажатия 24×24. */
+  --qrl-comp-button-size-compact: 24px;
+  --qrl-comp-button-size-xs: 20px;
+  --qrl-comp-button-icon-size: 16px;
+  --qrl-comp-button-icon-size-compact: 14px;
+  --qrl-comp-button-icon-size-xs: 12px;
+  /* Формы кнопок: `square` — скруглённый квадрат (и `Button`), `circle` — круг. */
+  --qrl-comp-button-radius-square: var(--qrl-comp-control-radius);
+  --qrl-comp-button-radius-square-compact: max(
+    0px,
+    var(--qrl-comp-button-radius-square) - var(--qrl-ref-space-1)
+  );
+  --qrl-comp-button-radius-circle: 50%;
+  --qrl-comp-button-color: var(--qrl-comp-control-color);
+  /* Кнопка с подписью (ADR 0097): отступы внутри рамки 1px — от края, как у контрола. */
+  --qrl-comp-button-padding-x: calc(var(--qrl-comp-control-padding-x) - 1px);
+  /* Слева при иконке — как без неё: значок на отступе контрола, как значок пункта. */
+  --qrl-comp-button-padding-x-icon: var(--qrl-comp-button-padding-x);
+  --qrl-comp-button-gap: var(--qrl-comp-control-gap);
+  --qrl-comp-button-font-size: var(--qrl-ref-font-size-13);
+  --qrl-comp-button-font-weight: var(--qrl-ref-font-weight-medium);
+  /* Рамка `outline` — цвет границ грида: не спорит со светом ожидания. */
+  --qrl-comp-button-border: var(--qrl-sys-border);
+
+  /* Кнопки действий: цвет значка — `control-color`. Фон, hover и тень — вариант
+   * «поверх контента» (кнопки действий строки над прозрачной колонкой действий,
+   * ADR 0017): непрозрачный фон, светлый непрозрачный hover, тень. */
+  --qrl-comp-action-button-bg: var(--qrl-sys-elevated);
+  --qrl-comp-action-button-hover-bg: color-mix(
+    in oklch,
+    var(--qrl-sys-elevated),
+    var(--qrl-sys-fg) calc(var(--qrl-sys-tint-hover) * 1.5)
+  );
+}

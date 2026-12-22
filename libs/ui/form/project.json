@@ -1,0 +1,9 @@
+{
+  "name": "ui-form",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/form/src",
+  "tags": ["kind:source", "scope:ui", "layer:view"],
+  "namedInputs": {
+    "packageSources": ["allPackageSources", "!{projectRoot}/src/Form.tsx"]
+  }
+}

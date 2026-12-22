@@ -1,0 +1,11 @@
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  --qrl-comp-checkbox-size: var(--qrl-comp-choice-size);
+  --qrl-comp-checkbox-label-gap: var(--qrl-comp-choice-label-gap);
+  --qrl-comp-checkbox-readonly-opacity: var(--qrl-comp-readonly-opacity);
+  --qrl-comp-checkbox-disabled-opacity: var(--qrl-comp-disabled-opacity);
+  --qrl-comp-checkbox-readonly-empty-opacity: 0.9;
+  --qrl-comp-checkbox-radius: 4px;
+  --qrl-comp-checkbox-checked-bg: var(--qrl-sys-accent);
+  --qrl-comp-checkbox-check-color: var(--qrl-sys-accent-fg);
+}

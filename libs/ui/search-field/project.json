@@ -1,0 +1,6 @@
+{
+  "name": "ui-search-field",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/search-field/src",
+  "tags": ["kind:source", "scope:ui", "layer:widget"]
+}

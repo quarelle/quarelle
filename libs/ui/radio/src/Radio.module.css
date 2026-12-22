@@ -1,0 +1,107 @@
+/* Радио кита (ADR 0183, PK14) поверх Base UI `Radio`: кружок с точкой выбранного. */
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qrl-comp-radio-group-gap);
+}
+
+.bare {
+  display: contents;
+}
+
+.label {
+  composes: label from '../../styles/src/choiceLabel.module.css';
+  --_choice-gap: var(--qrl-comp-radio-label-gap);
+  gap: 0 var(--_choice-gap);
+  line-height: max(var(--qrl-comp-radio-size), 1.2em);
+}
+
+.label:has(> .radio:not([data-disabled], [data-readonly])),
+.group .radio:not([data-disabled], [data-readonly]) {
+  cursor: pointer;
+}
+
+.label:hover > .radio:not([data-disabled], [data-readonly]),
+.group .radio:hover:not([data-disabled], [data-readonly]) {
+  color: var(--qrl-comp-control-active-color);
+}
+
+.group .radio:is([data-disabled], [data-readonly]) {
+  cursor: default;
+}
+.group .radio[data-readonly]:not([data-disabled]) {
+  opacity: var(--qrl-comp-radio-readonly-opacity);
+}
+
+.radio[data-readonly]:not([data-checked], [data-disabled]) {
+  color: var(--_qrl-readonly-border);
+}
+
+.radio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: var(--qrl-comp-radio-size, 16px);
+  height: var(--qrl-comp-radio-size, 16px);
+  padding: 0;
+  background-color: transparent;
+  /* currentColor анимирует обычную рамку. Фокус задаёт border-color напрямую. */
+  color: var(--qrl-comp-control-border);
+  border: 1px solid currentColor;
+  transition: var(--qrl-comp-choice-frame-transition);
+  /* Литерал-фолбэк: форма держится и вне слоя темы (ADR 0017). */
+  border-radius: var(--qrl-comp-radio-radius, 50%);
+  cursor: inherit;
+}
+
+.radio[data-checked] {
+  color: var(--qrl-comp-control-active-color);
+}
+
+.radio[data-disabled] {
+  opacity: var(--qrl-comp-radio-disabled-opacity, 0.5);
+}
+
+/* Рамка 1px перекрашивается в цвет кольца, кольцо добирает остаток до ширины токена.
+   Клавиатурный ввод по признаку на корне — Firefox не даёт :focus-visible фокусу, который
+   переводит стрелка скриптом (ADR 0084). */
+.radio:focus-visible,
+:root[data-qrl-input='keyboard'] .radio:focus {
+  outline: none;
+  border-color: var(--qrl-comp-focus-ring);
+  box-shadow: 0 0 0 calc(var(--qrl-comp-focus-ring-width) - 1px)
+    var(--qrl-comp-focus-ring);
+}
+
+.dot {
+  width: calc(var(--qrl-comp-radio-size, 16px) / 2);
+  height: calc(var(--qrl-comp-radio-size, 16px) / 2);
+  /* Точка — той же формы, что кружок. */
+  border-radius: inherit;
+  background-color: var(--qrl-comp-control-active-color);
+  transition: var(--qrl-comp-choice-mark-transition);
+}
+
+.radio:not([data-checked]) .dot {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+/*
+ * Высокая контрастность (ADR 0087): заливку точки браузер снял бы — точка системным цветом
+ * выделения, рамка — цветом текста.
+ */
+@media (forced-colors: active) {
+  .radio {
+    border-color: CanvasText;
+  }
+
+  .dot {
+    forced-color-adjust: none;
+    background-color: Highlight;
+  }
+}

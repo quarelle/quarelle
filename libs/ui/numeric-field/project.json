@@ -1,0 +1,7 @@
+{
+  "name": "ui-numeric-field",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/numeric-field/src",
+  "tags": ["kind:source", "scope:ui", "layer:widget"],
+  "implicitDependencies": ["ui-styles"]
+}

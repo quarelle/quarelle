@@ -1,0 +1,357 @@
+/*
+ * Единая поверхность всплывающих меню и панелей и пункт списка (ADR 0017, PP1–PP4).
+ * Остальные модули подключают её через `composes`, а свои размеры (ширина, внешний
+ * отступ панели с полями) добавляют поверх.
+ */
+.positioner {
+  z-index: var(--qrl-comp-z-index-popup);
+  outline: none;
+}
+
+/* ADR 0323. The positioner limits the available space, the surface keeps
+ * the theme's own max-height (including none). */
+.bounded {
+  --_popover-limit: 100dvh;
+  display: flex;
+  flex-direction: column;
+  max-height: min(
+    100dvh,
+    var(--_level-height-limit, var(--available-height, 100dvh)),
+    var(--_popover-limit)
+  );
+  --_popup-available-width: var(--available-width, 100vw);
+}
+
+.popup {
+  --_search-ring-space: max(0px, calc(var(--qrl-comp-focus-ring-width) - 1px));
+  box-sizing: border-box;
+  --_surface-max-width: min(
+    var(
+      --qrl-comp-popup-surface-max-width,
+      max(
+        var(--qrl-comp-popup-surface-min-width, 0px),
+        var(--_popup-max-width, 100vw)
+      )
+    ),
+    calc(100vw - 16px),
+    var(--_popup-available-width, 100vw)
+  );
+  min-width: min(
+    var(--qrl-comp-popup-surface-min-width, var(--_popup-min-width, 0px)),
+    var(--_surface-max-width)
+  );
+  max-width: var(--_surface-max-width);
+  min-height: min(
+    var(--qrl-comp-popup-surface-min-height),
+    var(--_level-height-limit, var(--available-height, 100dvh))
+  );
+  max-height: var(--qrl-comp-popup-surface-max-height);
+  overflow-y: auto;
+  padding: var(--qrl-comp-popup-surface-padding);
+  background-color: var(--qrl-comp-popup-bg);
+  color: var(--qrl-comp-popup-color);
+  /* Без рамки: поверхность отделяет тень (и в тёмной теме — более светлый фон);
+   * в режиме контраста — ещё и контур (ADR 0088). */
+  border: 0;
+  border-radius: var(--qrl-comp-popup-surface-radius);
+  box-shadow: var(--qrl-comp-shadow-action);
+  composes: listText from '../../../styles/src/typography.module.css';
+  outline: var(--qrl-comp-popup-outline);
+  outline-offset: -1px;
+  transform-origin: var(--transform-origin);
+  transition:
+    var(--qrl-comp-tooltip-transition),
+    width var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing);
+}
+
+.popup.popover {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.popover > .panel {
+  margin-block: var(--qrl-comp-popup-padding);
+}
+
+.popover > .panel > [data-popup-level-title],
+.popover > .panel > .panelFooter,
+.popoverBody {
+  padding-inline: var(--qrl-comp-popover-padding-x);
+}
+
+.popover > .panel {
+  min-block-size: 0;
+  overflow: auto;
+}
+
+.popover > .panel > .popoverBody:not(:only-child) {
+  min-block-size: var(--qrl-comp-popup-item-min-height);
+}
+
+.popover > .panel[data-scroll-panel] > .popoverBody {
+  flex-shrink: 0;
+  overflow: visible;
+  mask-image: none;
+}
+
+.popover > .panel > .panelFooter {
+  flex-wrap: wrap;
+  gap: calc(var(--qrl-ref-space-1) * 2);
+}
+
+/*
+ * Прокручиваемый список записей в поповере: полоса прокрутки — в правом поле поповера, место под
+ * неё отведено всегда. Запись отступает справа на `--qrl-comp-popup-scroll-inset` — край её
+ * содержимого совпадает с краем заголовка и подвала, есть полоса или нет.
+ */
+.scrollList {
+  margin-inline-end: calc(-1 * var(--qrl-comp-popup-padding));
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.popoverBody {
+  min-block-size: 0;
+  overflow: auto;
+}
+
+/* PanelStack owns scrolling below its fixed header. */
+.popoverBody:has(> [data-panel-stack]) {
+  overflow: clip;
+  mask-image: none;
+  padding-inline: max(
+    0px,
+    calc(
+      var(--qrl-comp-popover-padding-x) - var(--qrl-comp-popup-item-padding-x)
+    )
+  );
+}
+
+/* Reserve the scrollbar and its inset within the section padding. */
+.popoverBody:is([data-fade-top], [data-fade-bottom]) {
+  margin-inline-end: var(--qrl-comp-popover-scroll-inset);
+  padding-inline-end: max(
+    0px,
+    calc(
+      var(--qrl-comp-popover-padding-x) - var(--qrl-comp-popover-scroll-inset) -
+        var(--qrl-scroll-fade-scrollbar, 0px)
+    )
+  );
+}
+
+/* Keep the outer field focus ring inside the scroll viewport. */
+.popoverBody:has(
+  :is(input, textarea):not(
+    [data-popup-level-snapshot] *,
+    [data-panel-page][hidden] *
+  )
+) {
+  padding-block: var(--_search-ring-space);
+}
+
+.panelText {
+  padding-block: var(--qrl-comp-popup-padding);
+}
+
+/*
+ * Раскладка поповера-панели (ADR 0017, PP11–PP12; ADR 0183, PK33): две линии от края —
+ * рамки пунктов, облачков, полей и кнопок стоят на поле поповера, текст заголовка и подписей —
+ * на линии текста пунктов (ещё поле пункта). Сверху и снизу содержимое — на поле поповера, между
+ * заголовком, содержимым и кнопками — двойное поле; над кнопками разделителя нет.
+ */
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Одна область для выдачи, ожидания и пустого состояния: поиск не двигает якорь. */
+.searchResults {
+  --_results-size: var(
+    --_popup-results-height,
+    min(35vh, var(--qrl-comp-popup-results-max-height))
+  );
+  max-block-size: var(--_results-size);
+  block-size: var(--_search-initial-size, auto);
+  overflow-y: auto;
+}
+
+/* Передаём ограничение высоты через уровни панели до списка. Соседние
+ * элементы (поиск, заголовок, подвал) сохраняют свою высоту. */
+.popup:has(:is(.searchResults, [data-popup-scroller])),
+.popup
+  :where(:has(:is(.searchResults, [data-popup-scroller]))):not(
+    [data-popup-level-snapshot],
+    [data-popup-level-snapshot] *
+  ) {
+  display: flex;
+  flex-direction: column;
+}
+
+.popup :where(:has(:is(.searchResults, [data-popup-scroller]))) {
+  min-block-size: 0;
+}
+
+.popup :where([data-popup-scroller], .searchResults) {
+  min-block-size: 0;
+  overflow-y: auto;
+}
+
+/* Keep the last usable row reachable even when controls exceed the budget. */
+.popup :is(.searchResults, [data-popup-scroller]):not(:empty) {
+  min-block-size: var(--qrl-comp-popup-item-min-height);
+}
+
+.popup :where([data-popup-level], [data-popup-levels], .panel, .fieldStack) {
+  max-inline-size: 100%;
+}
+
+.popup
+  :where(
+    [data-search-field],
+    [data-popup-footer],
+    [data-popup-level-back],
+    [data-popup-level-title]
+  ) {
+  flex-shrink: 0;
+}
+
+.popup [data-popup-levels],
+.popup [data-menu-sections] {
+  display: block;
+}
+
+/* Flex measures the live content and passes the remaining space below the search field to the list. */
+.popup [data-popup-levels='content'] {
+  display: flex;
+  flex-direction: column;
+}
+
+.popup [data-popup-level],
+.popup [data-menu-level] {
+  max-block-size: calc(
+    var(--qrl-comp-popup-surface-max-height) - 2 *
+      var(--qrl-comp-popup-surface-padding)
+  );
+}
+
+/* Когда над окном уровня расположен поиск, пределом служит оставшееся
+ * этому окну место. Без ограничения высоты уровень измеряется по содержимому. */
+.popup [data-popup-level]:has(> .searchResults) {
+  max-block-size: min(
+    100%,
+    calc(
+      var(--qrl-comp-popup-surface-max-height) - 2 *
+        var(--qrl-comp-popup-surface-padding)
+    )
+  );
+}
+
+.fieldStack {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Одно расстояние и до списка, и до сообщения о пустом результате. */
+:is(.popup, .panel) [data-search-field] + *,
+.popup [data-search-field] + [role='status']:empty + [data-popup-scroller],
+.fieldStack > * + * {
+  margin-block-start: calc(var(--qrl-comp-popup-padding) * 2);
+}
+
+.panelFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--qrl-comp-popup-padding);
+  padding: calc(var(--qrl-comp-popup-padding) * 2) 0 0;
+}
+
+.popup[data-starting-style],
+.popup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+/* При открытии через navigation поверхность может монтироваться уже открытой. */
+@keyframes openFromSource {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.popup[data-open][data-navigation-entry] {
+  animation: openFromSource var(--qrl-comp-motion-duration)
+    var(--qrl-comp-motion-easing);
+}
+
+/*
+ * Наследники через `composes` меняют пункт приватными переменными, а не свойствами:
+ * у двух классов одной специфичности победил бы тот, что раньше в сборке (PP10).
+ */
+.item {
+  display: flex;
+  align-items: var(--_item-align, center);
+  --_item-gap: 8px;
+  gap: var(--_item-gap);
+  box-sizing: border-box;
+  min-height: var(--qrl-comp-popup-item-min-height);
+  padding: var(--_item-padding-block, 6px)
+    var(--_item-padding-end, var(--qrl-comp-popup-item-padding-x))
+    var(--_item-padding-block, 6px) var(--qrl-comp-popup-item-padding-x);
+  border-radius: var(--qrl-comp-popup-item-radius);
+  line-height: 1.2;
+  cursor: var(--_item-cursor, pointer);
+  user-select: none;
+  outline: none;
+  transition: var(--qrl-comp-popup-item-transition);
+}
+
+/*
+ * Выбранный пункт — облачко, как пункт под указателем (ADR 0183, PK27). Пункт-подпись флажка или
+ * радио (PK14) подсвечивается наведением: подсветки меню у него нет.
+ */
+.item[data-highlighted],
+.item[data-selected],
+.item[data-checked],
+.item:has(> [data-popup-item-mark='checked']),
+label.item:not(:has([data-disabled])):hover {
+  background-color: var(--qrl-comp-control-hover-bg);
+  outline: var(--qrl-comp-popup-item-highlighted-outline);
+  outline-offset: -1px;
+}
+
+/* Недоступный пункт гаснет цветом, как кнопки (ADR 0017), а не прозрачностью. */
+.item[data-disabled] {
+  color: var(--qrl-comp-control-disabled-color);
+  cursor: default;
+  pointer-events: none;
+}
+
+/*
+ * Высокая контрастность (ADR 0087): пункт под указателем и клавиатурой — `Highlight`.
+ * Цвета системные; без `forced-color-adjust: none` Chromium кладёт под текст подложку Canvas.
+ */
+@media (forced-colors: active) {
+  .popup {
+    background-color: Canvas;
+    outline: 1px solid CanvasText;
+  }
+
+  .item[data-highlighted],
+  .item[data-highlighted] * {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+.emptyResult {
+  block-size: 100%;
+  min-block-size: 0;
+  overflow: auto;
+  text-align: center;
+  align-content: safe center;
+}

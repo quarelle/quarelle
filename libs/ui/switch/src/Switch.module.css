@@ -1,0 +1,149 @@
+.switch {
+  /* Литералы-фолбэки: примитив держит размер и вне слоя темы (ADR 0017). */
+  --_track-w: var(--qrl-comp-switch-width, 32px);
+  --_track-h: var(--qrl-comp-switch-height, 18px);
+  --_thumb: var(--qrl-comp-switch-thumb-size, 16px);
+  --_gap: calc((var(--_track-h) - var(--_thumb)) / 2);
+
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  width: var(--_track-w);
+  height: var(--_track-h);
+  padding: 0;
+  border: 0;
+  border-radius: var(--qrl-comp-radius-pill, 999px);
+  color: var(--qrl-comp-switch-thumb-off);
+  --_hover: var(--qrl-comp-switch-track-off);
+  background-color: var(--qrl-comp-switch-track-off);
+  cursor: pointer;
+  outline: 0;
+  -webkit-tap-highlight-color: transparent;
+  transition: var(--qrl-comp-choice-frame-transition);
+}
+
+/* base-ui выставляет data-checked (не radix data-state), как и у чекбокса. */
+.switch:not([data-checked]) {
+  outline: var(--qrl-comp-switch-off-outline);
+  outline-offset: -1px;
+}
+
+.switch[data-checked] {
+  --_hover: color-mix(
+    in oklch,
+    var(--qrl-comp-switch-track-on) 85%,
+    var(--qrl-comp-switch-thumb)
+  );
+  background-color: var(--qrl-comp-switch-track-on);
+}
+
+.label {
+  composes: label from '../../styles/src/choiceLabel.module.css';
+  --_choice-gap: var(--qrl-comp-switch-label-gap);
+  gap: 0 var(--_choice-gap);
+  line-height: max(var(--qrl-comp-switch-height), 1.2em);
+}
+
+.label:has(.switch:not([data-disabled], [data-readonly])) {
+  cursor: pointer;
+}
+
+:is(.label:hover .switch, .switch:hover):not(
+  [data-disabled],
+  [data-readonly],
+  :focus-visible
+) {
+  color: var(--qrl-comp-control-active-color);
+  background-color: var(--_hover);
+}
+
+.switch[data-readonly]:not([data-checked], [data-disabled]) {
+  color: color-mix(
+    in srgb,
+    var(--qrl-comp-switch-thumb-off) 55%,
+    var(--qrl-sys-fg)
+  );
+}
+
+.switch:where([data-disabled]):not([data-checked]) {
+  color: var(--_qrl-switch-disabled-thumb);
+  background-color: var(--_qrl-switch-disabled-track);
+  outline: var(--_qrl-switch-disabled-outline);
+}
+
+.switch[data-readonly] {
+  cursor: default;
+  opacity: var(--qrl-comp-switch-readonly-opacity);
+}
+
+.switch:focus-visible {
+  box-shadow: 0 0 0 var(--qrl-comp-focus-ring-width) var(--qrl-comp-focus-ring);
+}
+
+.switch:disabled,
+.switch[data-disabled] {
+  opacity: var(--qrl-comp-switch-disabled-opacity, 0.5);
+  cursor: default;
+}
+
+.thumb {
+  display: block;
+  width: var(--_thumb);
+  height: var(--_thumb);
+  border-radius: 50%;
+  background-color: currentColor;
+  box-shadow: var(--qrl-comp-switch-thumb-shadow);
+  transform: translateX(var(--_gap));
+  transition: transform var(--qrl-comp-motion-duration)
+    var(--qrl-comp-motion-easing);
+  will-change: transform;
+}
+
+.thumb[data-checked] {
+  background-color: var(--qrl-comp-switch-thumb);
+  transform: translateX(calc(var(--_track-w) - var(--_thumb) - var(--_gap)));
+}
+
+/* Высокая контрастность (ADR 0087): дорожка с контуром, ползунок виден в обоих положениях. */
+@media (forced-colors: active) {
+  /* Контур дорожки остаётся на самом переключателе в обоих положениях. */
+  .label > .switch:focus-visible {
+    position: relative;
+  }
+
+  .label > .switch:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .label > .switch:focus-visible::after,
+  .host:has(> .switch:focus-visible) {
+    border-radius: var(--qrl-comp-radius-pill, 999px);
+    outline: var(--qrl-comp-focus-ring-width, 2px) solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .switch,
+  .switch:not([data-checked]) {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+
+  .thumb {
+    background-color: ButtonText;
+  }
+
+  .thumb[data-checked] {
+    background-color: HighlightText;
+  }
+}
+
+.host {
+  display: inline-flex;
+  flex: 0 0 auto;
+  vertical-align: middle;
+}

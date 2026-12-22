@@ -1,0 +1,243 @@
+/* Календарь дат фильтра и редактора (ADR 0047, ADR 0175): разметка `@daypicker/react`, стили — на токенах. */
+.calendar {
+  position: relative;
+  width: max-content;
+}
+
+.months {
+  display: flex;
+}
+
+.month {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  gap: 2px;
+}
+
+.navButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--qrl-comp-calendar-day-size);
+  height: var(--qrl-comp-calendar-day-size);
+  padding: 0;
+  color: var(--qrl-comp-control-color);
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--qrl-comp-popup-item-radius);
+  cursor: pointer;
+  transition: var(--qrl-comp-action-button-transition);
+}
+
+.navButton:hover:not([aria-disabled='true']) {
+  background-color: var(--qrl-comp-control-hover-bg);
+}
+
+.navButton[aria-disabled='true'] {
+  color: var(--qrl-comp-control-disabled-color);
+  cursor: default;
+}
+
+.caption {
+  contain: inline-size;
+  display: flex;
+  align-items: center;
+  height: var(--qrl-comp-calendar-day-size);
+  /* Место под кнопки листания справа. */
+  padding-right: calc(var(--qrl-comp-calendar-day-size) * 2 + 4px);
+}
+
+.captionLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 600;
+}
+
+.dropdowns {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.dropdownTrigger:first-child {
+  flex: 1;
+}
+
+.dropdownTrigger:last-child {
+  flex-shrink: 0;
+}
+
+.monthName {
+  display: block;
+  position: relative;
+}
+
+/* Полная ширина доступна для измерения и после сокращения названия. */
+.measure {
+  position: absolute;
+  visibility: hidden;
+  width: max-content;
+}
+
+.measure::before {
+  content: attr(data-name);
+}
+
+/*
+ * Кнопка месяца и года — `SelectTrigger` кита без рамки в покое: подпись календаря, а не поле
+ * (PK19). Вес двух классов — над классом кнопки кита.
+ */
+.dropdowns .dropdownTrigger {
+  min-width: 0;
+  height: 28px;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.dropdowns .dropdownTrigger:focus-visible {
+  border-color: var(--qrl-comp-focus-ring);
+}
+
+/*
+ * Список года длинный — прокручивается список, а не поповер: маска затемнения краёв не гасит
+ * тень поверхности (PK31); полоса — темы (PK17).
+ */
+.dropdownList {
+  max-height: var(--qrl-comp-popup-results-max-height);
+  overflow-y: auto;
+}
+
+.chevron {
+  display: inline-flex;
+}
+
+.grid {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.weekday {
+  width: var(--qrl-comp-calendar-day-size);
+  height: 24px;
+  color: var(--qrl-comp-control-color);
+  font-size: var(--qrl-comp-caption-font-size);
+  font-weight: 400;
+}
+
+.day {
+  width: var(--qrl-comp-calendar-day-size);
+  height: var(--qrl-comp-calendar-day-size);
+  padding: 0;
+  text-align: center;
+}
+
+.dayAnchor {
+  display: block;
+  border-radius: inherit;
+}
+
+.dayButton {
+  box-sizing: border-box;
+  width: var(--qrl-comp-calendar-day-size);
+  height: var(--qrl-comp-calendar-day-size);
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--qrl-comp-popup-item-radius);
+  cursor: pointer;
+  /* Конец диапазона, ставший серединой, теряет углы вместе с заливкой (PK23). */
+  transition:
+    var(--qrl-comp-action-button-transition),
+    border-radius var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing);
+}
+
+.dayButton:hover {
+  background-color: var(--qrl-comp-control-hover-bg);
+}
+
+.dayButton:focus-visible,
+:root[data-qrl-input='keyboard'] .dayButton:focus {
+  outline: none;
+  box-shadow: 0 0 0 var(--qrl-comp-focus-ring-width) var(--qrl-comp-focus-ring);
+}
+
+.today .dayButton {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Заливка продолжается под скруглёнными кнопками до края видимого ряда. */
+.rangeStart:not(.rangeEnd):has(+ .selected:not(.hidden)),
+.selected:not(.hidden) + .rangeEnd:not(.rangeStart),
+.rangeMiddle {
+  background-color: var(--qrl-comp-calendar-range-bg);
+}
+
+.rangeStart,
+.rangeMiddle:first-child,
+.hidden + .rangeMiddle {
+  border-start-start-radius: var(--qrl-comp-popup-item-radius);
+  border-end-start-radius: var(--qrl-comp-popup-item-radius);
+}
+
+.rangeEnd,
+.rangeMiddle:last-child,
+.rangeMiddle:has(+ .hidden) {
+  border-start-end-radius: var(--qrl-comp-popup-item-radius);
+  border-end-end-radius: var(--qrl-comp-popup-item-radius);
+}
+
+.rangeMiddle .dayButton {
+  /* DF17: текст на заливке выбранного диапазона. */
+  color: var(--qrl-comp-control-active-color);
+  border-radius: inherit;
+}
+
+.selected:not(.rangeMiddle) .dayButton,
+.rangeStart .dayButton,
+.rangeEnd .dayButton {
+  color: var(--qrl-comp-calendar-day-selected-fg);
+  background-color: var(--qrl-comp-calendar-day-selected-bg);
+}
+
+.outside {
+  color: var(--qrl-comp-control-disabled-color);
+}
+
+.disabled .dayButton {
+  color: var(--qrl-comp-control-disabled-color);
+  cursor: default;
+}
+
+.hidden {
+  visibility: hidden;
+}
+
+.focused {
+  position: relative;
+}
+
+.container {
+  composes: fieldValue from '../../styles/src/typography.module.css';
+  width: max-content;
+  max-width: 100%;
+  color: var(--qrl-comp-control-color);
+}
+
+.container[aria-busy='true'] .grid {
+  cursor: progress;
+}

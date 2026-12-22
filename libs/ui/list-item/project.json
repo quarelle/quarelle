@@ -1,0 +1,11 @@
+{
+  "name": "ui-list-item",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/list-item/src",
+  "tags": ["kind:source", "scope:ui", "layer:widget"],
+  "namedInputs": {
+    "runtimeSources": ["sourceFiles"],
+    "allPackageSources": ["runtimeContracts"]
+  },
+  "implicitDependencies": ["ui-styles"]
+}

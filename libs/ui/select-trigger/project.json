@@ -1,0 +1,7 @@
+{
+  "name": "ui-select-trigger",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/select-trigger/src",
+  "tags": ["kind:source", "scope:ui", "layer:view"],
+  "implicitDependencies": ["ui-styles"]
+}

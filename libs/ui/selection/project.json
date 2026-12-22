@@ -1,0 +1,14 @@
+{
+  "name": "ui-selection",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/selection/src",
+  "tags": ["kind:source", "scope:ui", "layer:view"],
+  "namedInputs": {
+    "packageSources": [
+      "allPackageSources",
+      "!{projectRoot}/src/useSelectionSummary.tsx",
+      "!{projectRoot}/src/SelectionSummary.module.css",
+      "!{projectRoot}/src/useListPopup.ts"
+    ]
+  }
+}

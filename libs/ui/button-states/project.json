@@ -1,0 +1,6 @@
+{
+  "name": "ui-button-states",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/button-states/src",
+  "tags": ["kind:source", "scope:ui", "layer:adapter"]
+}

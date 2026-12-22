@@ -1,0 +1,142 @@
+/*
+ * Спиннер ожидания (ADR 0315).
+ * `::before` не трогаем — им пользуются слои наведения кнопок строки.
+ */
+
+.ring {
+  position: relative;
+}
+
+/* Блокировка повторного запуска (IR5). Фоновая работа сохраняет курсор действия. */
+.ring[data-pending] {
+  cursor: default;
+  --_busy-transition: none;
+}
+
+.pendingHost {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  vertical-align: middle;
+}
+
+@property --qrl-spinner-tone {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@keyframes spinnerTurn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes spinnerTones {
+  0%,
+  100% {
+    --qrl-spinner-tone: var(--qrl-comp-pending-spinner-1);
+  }
+  25% {
+    --qrl-spinner-tone: var(--qrl-comp-pending-spinner-2);
+  }
+  50% {
+    --qrl-spinner-tone: var(--qrl-comp-pending-spinner-3);
+  }
+  75% {
+    --qrl-spinner-tone: var(--qrl-comp-pending-spinner-4);
+  }
+}
+
+.spinner {
+  --_t: var(--qrl-comp-pending-glow-duration);
+  --_w: var(--qrl-comp-pending-ring-width);
+  /* Без движения анимация оборвана — дуга стоит от верха по часовой первым оттенком. */
+  --qrl-spinner-tone: var(--qrl-comp-pending-spinner-1);
+
+  position: relative;
+  border-radius: 50%;
+  animation:
+    spinnerTurn calc(var(--_t) * 0.5) linear infinite,
+    spinnerTones calc(var(--_t) * 1.7) ease-in-out infinite;
+}
+
+/* Дуга: сектор от верха по часовой, как у круглой кнопки, — хвост от прозрачного к
+   оттенку, круг-голова на средней линии на его конце; под ней дорожка, всё под маской
+   кольца. */
+.spinner::after {
+  --_a: var(--qrl-comp-pending-spinner-arc);
+  --_m: calc(50% - var(--_w) / 2);
+  --_track: color-mix(
+    in srgb,
+    var(--qrl-spinner-tone) var(--qrl-comp-pending-track-strength),
+    transparent
+  );
+
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at calc(50% + sin(var(--_a)) * var(--_m))
+        calc(50% - cos(var(--_a)) * var(--_m)),
+      var(--qrl-spinner-tone) calc(var(--_w) / 2 - 0.35px),
+      transparent calc(var(--_w) / 2 + 0.35px)
+    ),
+    conic-gradient(
+      transparent 0turn,
+      var(--qrl-spinner-tone) var(--_a),
+      transparent var(--_a)
+    ),
+    linear-gradient(var(--_track), var(--_track));
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - var(--_w) - 0.5px),
+    #000 calc(100% - var(--_w))
+  );
+}
+
+@media (forced-colors: active) {
+  .spinner::after {
+    --_track: transparent;
+  }
+}
+
+.pendingSpinner {
+  display: inline-block;
+  flex: none;
+  width: var(--qrl-comp-button-icon-size);
+  height: var(--qrl-comp-button-icon-size);
+  pointer-events: none;
+  transition: var(--qrl-comp-reveal-transition);
+}
+.pendingSpinner[data-phase='leaving'] {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pendingSpinner {
+    animation: none;
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .pendingSpinner {
+    forced-color-adjust: none;
+  }
+}
+
+/* Positive selectors also work with simulated Storybook hover and focus. */
+.ring[aria-busy='true'] {
+  --_busy-content: 0;
+}
+.ring[aria-busy='true']:not([data-pending], :disabled, [data-disabled]):is(
+    :hover,
+    :focus-visible
+  ) {
+  --_busy-content: 1;
+}
+.ring[aria-busy='true'] > .pendingSpinner[data-phase='pending'] {
+  opacity: calc(1 - var(--_busy-content));
+  transition: var(--_busy-transition, var(--qrl-comp-reveal-transition));
+}

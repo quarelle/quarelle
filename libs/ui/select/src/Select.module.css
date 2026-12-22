@@ -1,0 +1,31 @@
+.control {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  composes: fieldValue from '../../styles/src/typography.module.css';
+}
+.control button.trigger {
+  width: 100%;
+  min-width: 0;
+}
+.popup {
+  position: relative;
+  min-width: min(
+    max(220px, var(--_popup-min-width, 0px)),
+    var(--_surface-max-width)
+  );
+}
+
+.decorated {
+  display: flex;
+  align-items: center;
+  gap: var(--qrl-ref-space-1);
+  min-width: 0;
+}
+.decorated > :first-child {
+  display: inline-flex;
+  flex: none;
+}
+.decorated > :last-child {
+  flex: 1;
+}

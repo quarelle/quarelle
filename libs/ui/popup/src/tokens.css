@@ -1,0 +1,71 @@
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  /* Подсветка пункта поповера — в темпе подсветки строки таблицы (ADR 0017, PP9). */
+  --qrl-comp-popup-item-transition:
+    background-color var(--qrl-comp-motion-duration)
+      var(--qrl-comp-motion-easing),
+    color var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing);
+  /* Подпись группы в меню и панелях: приглушённый текст не ниже 4.5:1 (ADR 0089). */
+  --qrl-comp-popup-group-label-color: color-mix(
+    in srgb,
+    var(--qrl-sys-fg) 70%,
+    transparent
+  );
+  /* Всплывающие меню и панели (ADR 0017, PP1–PP4): единая поверхность и пункт. */
+  --qrl-comp-popup-bg: var(--qrl-sys-elevated);
+  --qrl-comp-popup-surface-radius: var(--qrl-sys-radius-outer);
+  --qrl-comp-popup-padding: 4px;
+  /* Поля поверхности можно менять независимо от интервалов внутри панели. */
+  --qrl-comp-popup-surface-padding: var(--qrl-comp-popup-padding);
+  --qrl-comp-popover-padding-x: var(--qrl-ref-space-3);
+  --qrl-comp-popover-scroll-inset: var(--qrl-ref-space-1);
+  --qrl-comp-popup-font-size: var(--qrl-ref-font-size-13);
+  /* Заголовок поповера со списком — мельче пунктов. */
+  --qrl-comp-popup-title-font-size: var(--qrl-ref-font-size-12);
+  --qrl-comp-popup-color: var(--qrl-comp-control-color);
+  /* Необязательные границы всей поверхности. initial оставляет собственный размер меню. */
+  --qrl-comp-popup-surface-min-width: initial;
+  --qrl-comp-popup-surface-max-width: initial;
+  --qrl-comp-popup-surface-min-height: 0px;
+  --qrl-comp-popup-surface-max-height: none;
+  --qrl-comp-popup-item-min-height: 32px;
+  /*
+   * Поле пункта по горизонтали (ADR 0183, PK33): текст пунктов, заголовков и подписей — на
+   * поле поповера плюс это поле; рамки пунктов, полей и кнопок — на поле поповера.
+   */
+  --qrl-comp-popup-item-padding-x: var(--qrl-comp-control-padding-x);
+  --qrl-comp-popup-item-radius: var(--qrl-sys-radius-inner);
+  /* Предел ширины меню: длинная подпись пункта переносится (ADR 0083, TX1). */
+  --qrl-comp-popup-max-width: 320px;
+  /* Наименьшая ширина поповера с подвалом кнопок (ADR 0178, §6). */
+  --qrl-comp-popup-min-width: 240px;
+  /* Правый отступ записи прокручиваемого списка: край текста — как у заголовка, полоса — в поле. */
+  --qrl-comp-popup-scroll-inset: calc(
+    var(--qrl-comp-popup-padding) * 3 - var(--qrl-comp-scrollbar-width)
+  );
+  /* Высота затемнения у края прокручиваемого списка поповера (ADR 0183, PK31). */
+  --qrl-comp-popup-scroll-fade: 24px;
+  /* Разделители внутри меню и панелей: мягче границы контролов. */
+  --qrl-comp-popup-divider-color: var(--qrl-sys-border);
+  /* Облачко записи в списке поповера (ADR 0178, §8): подложка поверх поверхности. */
+  --qrl-comp-popup-card-bg: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) var(--qrl-sys-tint-hover),
+    transparent
+  );
+  --qrl-comp-popup-card-hover-bg: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) calc(var(--qrl-sys-tint-hover) * 2),
+    transparent
+  );
+  --qrl-comp-popup-card-outline: none;
+  --qrl-comp-popup-card-hover-outline: var(--qrl-comp-popup-card-outline);
+  /* Рамка поверхности и пункта под указателем (ADR 0088) — `outline` целиком. */
+  --qrl-comp-popup-outline: none;
+  --qrl-comp-popup-item-highlighted-outline: none;
+  /* Галочка выбранного пункта меню проявляется (ADR 0074, EP5). */
+  --qrl-comp-popup-check-transition:
+    opacity var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing),
+    transform var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing);
+  --qrl-comp-popup-results-max-height: 320px;
+}

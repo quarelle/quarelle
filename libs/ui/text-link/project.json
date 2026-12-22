@@ -1,0 +1,6 @@
+{
+  "name": "ui-text-link",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/text-link/src",
+  "tags": ["kind:source", "scope:ui", "layer:view"]
+}

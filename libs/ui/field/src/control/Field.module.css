@@ -1,0 +1,220 @@
+/* Поле ввода кита (ADR 0183, PK5): рамка, кольцо фокуса, ошибка. */
+.plain {
+  display: contents;
+}
+.field {
+  composes: fieldValue from '../../../styles/src/typography.module.css';
+}
+.frame {
+  composes: fieldValue from '../../../styles/src/typography.module.css';
+}
+.field,
+.frame {
+  /* ADR 0336. Keep the action equidistant from the outer edges, including the 1px border. */
+  --_field-action-padding: max(
+    0px,
+    var(
+        --_button-inset,
+        (var(--qrl-comp-field-height) - var(--qrl-comp-button-size-compact)) / 2
+      ) -
+      1px
+  );
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--qrl-comp-field-height);
+  padding: 0 var(--qrl-comp-field-padding-x);
+  color: inherit;
+  background-color: transparent;
+  border: 1px solid var(--qrl-comp-control-border);
+  border-radius: var(--qrl-comp-control-radius);
+  outline: none;
+  /* Плейсхолдер в узком поле — с многоточием (ADR 0083, TX9). */
+  text-overflow: ellipsis;
+}
+
+.field:where([readonly], [data-readonly]):where(
+    :not(:disabled, [aria-disabled='true'])
+  ) {
+  border-color: var(--_qrl-readonly-border);
+  --_placeholder: color-mix(
+    in oklch,
+    var(--qrl-comp-field-placeholder-color),
+    var(--qrl-sys-fg)
+  );
+}
+
+.field[readonly]:not(:disabled) {
+  opacity: var(--qrl-comp-field-readonly-opacity);
+  caret-color: transparent;
+}
+
+.field:disabled {
+  opacity: var(--qrl-comp-field-disabled-opacity);
+  cursor: default;
+}
+
+.field::placeholder {
+  color: var(--_placeholder, var(--qrl-comp-field-placeholder-color));
+}
+
+/* Свой крестик поля поиска: нативную кнопку очистки `type="search"` прячем. */
+.field::-webkit-search-cancel-button,
+.search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+/* Рамка 1px перекрашивается в цвет кольца, кольцо добирает остаток до ширины токена. */
+.field:focus-visible,
+.frame:has(> .field:focus-visible) {
+  border-color: var(--qrl-comp-focus-ring);
+  box-shadow: 0 0 0 calc(var(--qrl-comp-focus-ring-width) - 1px)
+    var(--qrl-comp-focus-ring);
+}
+
+.field[aria-invalid='true'],
+.frame:has(> .field[aria-invalid='true']) {
+  border-color: var(--qrl-comp-control-error-color);
+}
+
+/* Края занимают свою ширину, всё оставшееся место получает input. */
+.frame {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+}
+
+.frame > .field {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+  box-shadow: none;
+}
+
+.frame > span {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--qrl-comp-control-color);
+}
+
+.frame > span:empty {
+  display: none;
+}
+
+.frame > span:first-child {
+  margin-inline-start: var(--_side-inset, var(--qrl-comp-field-padding-x));
+}
+.frame > span:last-child {
+  margin-inline-end: var(--_side-inset, var(--qrl-comp-field-padding-x));
+}
+.frame > span:has(button, [role='button']) {
+  --_side-inset: var(--_field-action-padding);
+}
+.frame > span:not(:empty) + .field {
+  padding-inline-start: var(--qrl-comp-field-gap);
+}
+.frame > .field:has(+ span:not(:empty)) {
+  padding-inline-end: var(--qrl-comp-field-gap);
+}
+
+.frame:where(:has(> .field[readonly])) {
+  border-color: color-mix(
+    in srgb,
+    var(--_qrl-readonly-border)
+      calc(100% * var(--qrl-comp-field-readonly-opacity)),
+    transparent
+  );
+}
+
+.frame:where(:has(> .field:disabled)) {
+  border-color: color-mix(
+    in srgb,
+    var(--qrl-comp-control-border)
+      calc(100% * var(--qrl-comp-field-disabled-opacity)),
+    transparent
+  );
+}
+
+.search {
+  padding: var(--_search-ring-space, 0px);
+  min-width: 0;
+}
+
+.searchIcon {
+  display: inline-flex;
+  pointer-events: none;
+}
+
+/* ADR 0284. The preview shares the input column and never captures clicks. */
+.frame:has(> [data-field-preview]) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.frame:has(> [data-field-preview]) > span:first-child {
+  grid-area: 1 / 1;
+}
+.frame:has(> [data-field-preview]) > span:last-child {
+  grid-area: 1 / 3;
+}
+.frame:has(> [data-field-preview]) > .field,
+.frame > [data-field-preview] {
+  grid-area: 1 / 2;
+}
+.frame > .field:has(+ [data-field-preview]) {
+  padding-inline-end: var(--qrl-comp-field-padding-x);
+}
+.frame > .field:has(+ [data-field-preview] + span:not(:empty)) {
+  padding-inline-end: var(--qrl-comp-field-gap);
+}
+/* Storybook expands negated focus selectors into independent alternatives. */
+.frame > .field:has(+ [data-field-preview]) {
+  opacity: 0;
+}
+.frame > .field:focus:has(+ [data-field-preview]) {
+  opacity: 1;
+}
+.frame > [data-field-preview] {
+  min-width: 0;
+  overflow: hidden;
+  white-space: pre;
+  padding-inline: var(--qrl-comp-field-padding-x);
+  pointer-events: none;
+  user-select: none;
+  color: inherit;
+}
+.frame > span:not(:empty) + .field + [data-field-preview] {
+  padding-inline-start: var(--qrl-comp-field-gap);
+}
+.frame > [data-field-preview]:has(+ span:not(:empty)) {
+  padding-inline-end: var(--qrl-comp-field-gap);
+}
+.frame > [data-field-preview] > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.frame > [data-field-preview] > span:last-child {
+  flex: none;
+}
+.frame > .field:focus + [data-field-preview] {
+  display: none;
+}
+.frame > .field[readonly]:focus:has(+ [data-field-preview]),
+.frame > .field[readonly] + [data-field-preview] {
+  opacity: var(--qrl-comp-field-readonly-opacity);
+}
+.frame > .field:disabled + [data-field-preview] {
+  opacity: var(--qrl-comp-field-disabled-opacity);
+}
+
+/* Keyboard stepping leaves focus on the button. Show the digits that changed. */
+.frame:focus-within > [data-field-preview][data-stepped]::before {
+  content: '…';
+}
+.frame:focus-within > [data-field-preview][data-stepped] > span:first-child {
+  display: flex;
+  justify-content: flex-end;
+  text-overflow: clip;
+}

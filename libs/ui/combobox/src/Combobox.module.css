@@ -1,0 +1,78 @@
+.anchor {
+  composes: fieldValue from '../../styles/src/typography.module.css';
+  color: var(--qrl-comp-control-color);
+  display: grid;
+  min-width: 0;
+}
+.popup {
+  position: relative;
+  width: var(--anchor-width);
+}
+.popup [role='option'][data-highlighted] {
+  background: var(--qrl-comp-control-hover-bg);
+}
+.control {
+  border-radius: var(--qrl-comp-control-radius);
+  position: relative;
+  min-width: 0;
+}
+.summary {
+  position: absolute;
+  inset: 0 var(--qrl-comp-field-padding-x);
+  align-content: center;
+  pointer-events: none;
+}
+.control[data-multiple] [data-field-frame] {
+  position: relative;
+}
+.control[data-multiple]:not([data-expanded]) [data-field-frame] > input {
+  padding-inline-start: var(--qrl-comp-field-padding-x);
+}
+.control[data-expanded] [data-field-frame] {
+  align-content: flex-start;
+  --row: var(--qrl-comp-button-size-compact);
+  --space: var(--qrl-ref-space-1);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+  height: auto;
+  max-height: calc(3 * (var(--row) + var(--space)) + var(--space));
+  padding: calc(var(--space) - 1px);
+  overflow-y: auto;
+}
+.control[data-multiple] [data-field-frame] > span:first-child {
+  display: contents;
+}
+.control[data-expanded] [data-field-frame] > input {
+  flex: 1 1 5em;
+  min-width: 0;
+  height: var(--row);
+  padding: 0 var(--space);
+}
+.control[data-expanded] [data-field-frame] > span:last-child {
+  margin: 0;
+}
+
+.saving {
+  display: inline-grid;
+  place-items: center;
+  width: var(--qrl-comp-button-size-compact);
+  height: var(--qrl-comp-button-size-compact);
+}
+.control [data-field-frame] > span:has(> .saving) {
+  position: relative;
+  --_side-inset: var(--_field-action-padding);
+}
+.control [data-field-frame] button + .saving:has([data-phase='leaving']) {
+  position: absolute;
+  inset-inline-end: 0;
+  pointer-events: none;
+}
+
+.valueStart {
+  display: inline-flex;
+  align-items: center;
+}
+.valueStart[data-draft] {
+  visibility: hidden;
+}

@@ -1,0 +1,6 @@
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  /* От угла иконки (ADR 0253): точка без сдвига, счётчик растёт вправо. */
+  --qrl-comp-indicator-inset: 0px;
+  --qrl-comp-indicator-count-offset: -1px 2px;
+}

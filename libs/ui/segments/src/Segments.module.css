@@ -1,0 +1,99 @@
+.track {
+  --_gap: var(--qrl-comp-segments-gap);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--_count), minmax(0, 1fr));
+  gap: var(--_gap);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  min-width: 0;
+  min-height: var(--qrl-comp-segments-height);
+  padding: var(--qrl-comp-segments-padding);
+  border-radius: var(--qrl-comp-segments-radius);
+  background-color: var(--qrl-comp-segments-track-bg);
+  outline: var(--qrl-comp-segments-track-outline);
+  outline-offset: -1px;
+}
+
+/* Рамка выбранного: ширина сегмента, сдвиг на `--_index` сегментов вместе с промежутками. */
+.indicator {
+  position: absolute;
+  top: var(--qrl-comp-segments-padding);
+  bottom: var(--qrl-comp-segments-padding);
+  left: var(--qrl-comp-segments-padding);
+  width: calc(
+    (
+        100% - 2 * var(--qrl-comp-segments-padding) - (var(--_count) - 1) *
+          var(--_gap)
+      ) /
+      var(--_count)
+  );
+  border-radius: var(--qrl-comp-segments-item-radius);
+  background-color: var(--qrl-comp-segments-selected-bg);
+  box-shadow: var(--qrl-comp-segments-selected-shadow);
+  transform: translateX(calc(var(--_index) * (100% + var(--_gap))));
+  transition: var(--qrl-comp-segments-indicator-transition);
+  pointer-events: none;
+}
+
+.segment {
+  text-decoration: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 var(--qrl-comp-segments-item-padding-x);
+  color: var(--qrl-comp-segments-color);
+  font-family: var(--qrl-comp-font-family);
+  font-style: normal;
+  letter-spacing: normal;
+  font-size: var(--qrl-comp-segments-font-size);
+  font-weight: var(--qrl-comp-segments-font-weight);
+  line-height: max(var(--qrl-comp-button-icon-size), 1.2em);
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--qrl-comp-segments-item-radius);
+  cursor: pointer;
+  transition: var(--qrl-comp-segments-transition);
+}
+
+.segment[data-checked] {
+  color: var(--qrl-comp-segments-selected-color);
+}
+
+.track .segment:hover:not([data-checked]):not([data-disabled]) {
+  color: var(--qrl-comp-segments-selected-color);
+}
+
+.segment:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--qrl-comp-focus-ring-width) var(--qrl-comp-focus-ring);
+}
+
+.segment[data-disabled] {
+  color: var(--qrl-comp-control-disabled-color);
+  cursor: default;
+}
+
+.label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Высокая контрастность (ADR 0087): выбранный — `Highlight` токенами; наведение на
+   невыбранный — цвет текста, а не `HighlightText` выбранного. */
+@media (forced-colors: active) {
+  /* Подпись выбранного — системного цвета; без этого Chromium кладёт под неё подложку Canvas. */
+  .segment[data-checked],
+  .segment[data-checked] * {
+    forced-color-adjust: none;
+  }
+
+  .track .segment:hover:not([data-checked]):not([data-disabled]) {
+    color: CanvasText;
+  }
+}

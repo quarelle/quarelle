@@ -1,0 +1,25 @@
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  /* Волна скелета (ADR 0060, SL20): проход блика и пауза перед первым проходом. */
+  --qrl-comp-skeleton-wave-duration: calc(
+    var(--qrl-comp-motion-duration) * 32 / 3
+  );
+  --qrl-comp-skeleton-wave-delay: calc(
+    var(--qrl-comp-motion-duration) * 10 / 3
+  );
+
+  /* Загрузка */
+  --qrl-comp-skeleton-bg: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) var(--qrl-sys-tint-fill),
+    transparent
+  );
+  --qrl-comp-skeleton-wave: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) calc(var(--qrl-sys-tint-fill) / 2),
+    transparent
+  );
+  --qrl-comp-skeleton-text-height: 14px;
+  --qrl-comp-skeleton-menu-height: 12px;
+  --qrl-comp-skeleton-radius: 4px;
+}

@@ -1,0 +1,167 @@
+.root {
+  min-width: 0;
+  display: grid;
+  gap: var(--qrl-ref-space-1);
+}
+.frame {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid var(--qrl-comp-control-border);
+  border-radius: var(--qrl-comp-control-radius);
+}
+.window {
+  composes: listText from '../../styles/src/typography.module.css';
+  color: var(--qrl-comp-popup-color);
+  overflow-y: auto;
+  min-width: 0;
+  max-height: 270px;
+  outline: none;
+}
+.frame > .window {
+  border-radius: inherit;
+}
+.popupSkeleton {
+  --qrl-scroll-fade-below: var(--qrl-comp-popup-scroll-fade);
+  max-block-size: var(--_results-size, 270px);
+  overflow: clip;
+}
+.window:focus-visible:not([aria-activedescendant]) {
+  outline-offset: calc(-1 * var(--qrl-comp-focus-ring-width));
+  outline: var(--qrl-comp-focus-ring-width) solid var(--qrl-comp-focus-ring);
+}
+.rows,
+.skeleton {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 2px;
+}
+.rows {
+  position: relative;
+}
+.window:has(> .rows > .searchSkeleton) {
+  overflow-y: hidden;
+}
+.waiting > [aria-hidden='true'],
+.rows:has(> .searchSkeleton) > [role='option'] {
+  visibility: hidden;
+}
+/* Keep the measured rows in flow, even when the viewport is scrolled. */
+.searchSkeleton {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.searchSkeleton > .skeleton {
+  position: sticky;
+  top: 0;
+}
+.tail {
+  margin-block-start: 2px;
+  pointer-events: none;
+}
+.skeleton {
+  composes: listText from '../../styles/src/typography.module.css';
+}
+.option,
+.skeleton > div {
+  --_item-padding-block: 4px;
+  line-height: 1.2;
+  height: max(32px, 1lh + 8px);
+}
+.option:hover:not([aria-disabled='true']) {
+  background: var(--qrl-comp-control-hover-bg);
+}
+.option[aria-disabled='true'] {
+  opacity: var(--qrl-comp-listbox-disabled-opacity, 0.5);
+  cursor: default;
+}
+.window:focus-visible .option[data-current] {
+  outline: var(--qrl-comp-focus-ring-width) solid var(--qrl-comp-focus-ring);
+  outline-offset: calc(-1 * var(--qrl-comp-focus-ring-width));
+}
+.text {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.embedded {
+  display: contents;
+}
+.embedded .window {
+  max-height: var(--_results-size, var(--qrl-comp-popup-results-max-height));
+}
+.end {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--qrl-comp-control-color);
+  font-variant-numeric: tabular-nums;
+}
+.status {
+  composes: caption from '../../styles/src/typography.module.css';
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--qrl-ref-space-1);
+  padding-block: var(--qrl-ref-space-1);
+  overflow-wrap: anywhere;
+}
+.status [role='alert'] {
+  color: var(--qrl-comp-error-text-color);
+}
+.pageError {
+  contain: inline-size;
+  flex: none;
+  min-width: 0;
+}
+
+/* Keep the focus indicator at full contrast during an entrance. */
+.window:focus-visible[aria-activedescendant] > .rows,
+.message:focus-within,
+.pageError:focus-within {
+  opacity: 1 !important;
+}
+
+@keyframes revealCollection {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal,
+  .searchSkeleton,
+  .tail,
+  .pageError {
+    animation: revealCollection var(--qrl-comp-motion-duration)
+      var(--qrl-comp-motion-easing-out);
+  }
+}
+
+.option[data-description] {
+  height: max(48px, 2lh + 12px);
+}
+.copy {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.description {
+  composes: caption from '../../styles/src/typography.module.css';
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--qrl-comp-control-color);
+}
+.start {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}

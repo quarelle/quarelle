@@ -1,0 +1,112 @@
+/* Кнопка с подписью (ADR 0097): размер, форма и цвета — общие токены кнопок (ADR 0098). */
+.button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--qrl-comp-button-gap);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  min-height: var(--qrl-comp-button-size);
+  margin: 0;
+  padding: min(
+      var(--qrl-ref-space-1),
+      max(0px, (var(--qrl-comp-button-size) - 1lh) / 2 - 1px)
+    )
+    var(--qrl-comp-button-padding-x);
+  color: var(--qrl-comp-button-color);
+  font-family: var(--qrl-comp-font-family);
+  font-style: normal;
+  letter-spacing: normal;
+  /* Подпись — из токенов, а не шрифт окружения. */
+  font-size: var(--qrl-comp-button-font-size);
+  font-weight: var(--qrl-comp-button-font-weight);
+  line-height: max(var(--qrl-comp-button-icon-size), 1.2em);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-decoration: none;
+  background-color: transparent;
+  border: 1px solid transparent;
+  /* Дуга ожидания отсчитывает внешний край кнопки от рамки (ADR 0127). */
+  --qrl-ring-border: 1px;
+  border-radius: var(--qrl-comp-button-radius-square);
+  outline: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: var(--qrl-comp-action-button-transition);
+}
+
+/* Иконка одного размера с иконками `IconButton` (ADR 0098). */
+.button > svg {
+  flex: none;
+  width: var(--qrl-comp-button-icon-size);
+  height: var(--qrl-comp-button-icon-size);
+}
+
+.addition {
+  overflow-wrap: normal;
+}
+
+.button[data-with-start] {
+  padding-inline-start: var(--qrl-comp-button-padding-x-icon);
+}
+
+.button[data-with-end] {
+  padding-inline-end: var(--qrl-comp-button-padding-x-icon);
+}
+
+/*
+ * Тон опасного действия (ADR 0206, DX1): красные подпись и у `outline` рамка, наведение —
+ * бледно-красная заливка. Выключенная и ожидающая с блокировкой — без тона (DX4, правила ниже).
+ */
+.button[data-tone='danger'] {
+  color: var(--qrl-comp-danger-text-color);
+}
+
+:where(:root:not([data-qrl-input='touch']))
+  .button[data-tone='danger']:not(
+    :disabled,
+    [data-disabled],
+    [data-pending]
+  ):where(:not([data-variant='overlay'])):hover {
+  background-color: var(--qrl-comp-danger-hover-bg);
+}
+
+/* Низкая специфичность — прикладной hover перекрывает базовый. */
+:where(:root:not([data-qrl-input='touch']))
+  :where(.button:not(:disabled, [data-disabled], [data-pending])):hover {
+  background-color: var(--qrl-comp-control-hover-bg);
+}
+
+/* При блокировке повторного запуска приглушаем содержимое (ADR 0127, IR31). */
+.button:is(:disabled, [data-disabled], [data-pending]) {
+  color: var(--qrl-comp-control-disabled-color);
+  cursor: default;
+}
+
+/* Высокая контрастность (ADR 0087): тени нет — фокус контуром `Highlight`. */
+@media (forced-colors: active) {
+  .button {
+    color: ButtonText;
+  }
+
+  /* Тон опасного действия (ADR 0206, DX7): системные цвета кнопки, без красного. */
+  .button[data-tone='danger']:not(:disabled, [data-disabled]) {
+    color: ButtonText;
+  }
+
+  :where(:root:not([data-qrl-input='touch']))
+    .button[data-tone='danger']:not(
+      :disabled,
+      [data-disabled],
+      [data-pending]
+    ):where(:not([data-variant='overlay'])):hover {
+    background-color: var(--qrl-comp-control-hover-bg);
+  }
+
+  .button:disabled {
+    color: GrayText;
+  }
+}

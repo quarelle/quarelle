@@ -1,0 +1,7 @@
+{
+  "name": "ui-select",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/select/src",
+  "tags": ["kind:source", "scope:ui", "layer:widget"],
+  "implicitDependencies": ["ui-styles"]
+}

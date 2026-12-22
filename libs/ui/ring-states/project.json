@@ -1,0 +1,6 @@
+{
+  "name": "ui-ring-states",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/ring-states/src",
+  "tags": ["kind:source", "scope:ui", "layer:adapter"]
+}

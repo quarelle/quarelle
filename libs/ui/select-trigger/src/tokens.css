@@ -1,0 +1,9 @@
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  --qrl-comp-select-trigger-height: var(--qrl-comp-control-height);
+  --qrl-comp-select-trigger-padding-x: calc(
+    var(--qrl-comp-control-padding-x) - 1px
+  );
+  --qrl-comp-select-trigger-gap: var(--qrl-ref-space-1);
+  --qrl-comp-select-trigger-ghost-gap: calc(var(--qrl-ref-space-1) * 2);
+}

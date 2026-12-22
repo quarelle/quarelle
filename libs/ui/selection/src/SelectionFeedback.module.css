@@ -1,0 +1,18 @@
+.footer {
+  composes: caption from '../../styles/src/typography.module.css';
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--qrl-ref-space-1) calc(2 * var(--qrl-ref-space-1));
+}
+.hint {
+  composes: caption from '../../styles/src/typography.module.css';
+}
+.footer,
+.hint:not(.error) {
+  color: var(--qrl-comp-control-color);
+}
+
+.error {
+  composes: error from '../../field/src/control/FieldError.module.css';
+}

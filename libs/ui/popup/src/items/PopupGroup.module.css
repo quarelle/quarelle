@@ -1,0 +1,30 @@
+/* Группа пунктов поповера (ADR 0183, PK4): подпись и разделитель между группами. */
+.group {
+  display: flex;
+  flex-direction: column;
+}
+
+.divided {
+  margin-top: var(--qrl-comp-popup-padding);
+  padding-top: var(--qrl-comp-popup-padding);
+  border-top: 1px solid var(--qrl-comp-popup-divider-color);
+}
+
+/* Подпись — стилем заголовка поповера (PK4), по краю подписей пунктов, на поле поповера сверху и снизу. */
+.label {
+  padding: var(--qrl-comp-popup-padding) var(--qrl-comp-popup-item-padding-x);
+  font-size: var(--qrl-comp-popup-title-font-size);
+  font-weight: 600;
+}
+
+/* Подпись первой группы — у верхнего края, на поле поповера (ADR 0183, PK33). */
+.group:first-child > .label {
+  padding-top: 0;
+}
+
+.separator {
+  margin-block: var(--qrl-comp-popup-padding);
+  height: 1px;
+  flex-shrink: 0;
+  background: var(--qrl-comp-popup-divider-color);
+}

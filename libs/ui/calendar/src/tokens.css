@@ -1,0 +1,9 @@
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  /* Календарь фильтра дат (ADR 0047): выбранный день — заливка accent, как чекбокс;
+   * дни внутри диапазона — подложка выбора. */
+  --qrl-comp-calendar-day-size: 32px;
+  --qrl-comp-calendar-day-selected-bg: var(--qrl-sys-accent);
+  --qrl-comp-calendar-day-selected-fg: var(--qrl-sys-accent-fg);
+  --qrl-comp-calendar-range-bg: var(--qrl-sys-overlay-selected-strong);
+}

@@ -1,0 +1,7 @@
+{
+  "name": "ui-radio",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/radio/src",
+  "tags": ["kind:source", "scope:ui", "layer:widget"],
+  "implicitDependencies": ["ui-styles"]
+}

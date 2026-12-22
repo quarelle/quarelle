@@ -1,0 +1,6 @@
+{
+  "name": "ui-combobox",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/combobox/src",
+  "tags": ["kind:source", "scope:ui", "layer:widget"]
+}

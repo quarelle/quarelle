@@ -1,0 +1,24 @@
+{
+  "name": "ui-field",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/field/src",
+  "tags": ["kind:source", "scope:ui", "layer:view"],
+  "namedInputs": {
+    "packageSources": [
+      "allPackageSources",
+      "!{projectRoot}/src/phone/PhoneCountry.tsx",
+      "!{projectRoot}/src/phone/PhoneField.module.css",
+      "!{projectRoot}/src/phone/PhoneField.tsx",
+      "!{projectRoot}/src/phone/phoneAdapter.ts",
+      "!{projectRoot}/src/phone/countryFlagLoader.ts",
+      "!{projectRoot}/src/text-area/TextArea.module.css",
+      "!{projectRoot}/src/text-area/TextArea.tsx",
+      "!{projectRoot}/src/text-area-popover/TextAreaPopover.module.css",
+      "!{projectRoot}/src/text-area-popover/TextAreaPopover.tsx",
+      "!{projectRoot}/src/TextField.tsx",
+      "!{projectRoot}/src/editing/useClearFocus.ts",
+      "!{projectRoot}/src/editing/useClippedValue.ts",
+      "!{projectRoot}/src/text/useTextControl.ts"
+    ]
+  }
+}

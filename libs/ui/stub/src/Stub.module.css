@@ -1,0 +1,92 @@
+.stub {
+  display: flex;
+  flex-direction: column;
+  align-items: safe center;
+  justify-content: safe center;
+  gap: calc(var(--qrl-ref-space-1) * 2);
+  box-sizing: border-box;
+  min-height: 0;
+  padding: calc(var(--qrl-ref-space-4) * 2) var(--qrl-ref-space-4);
+  min-width: 0;
+  overflow: auto;
+  color: var(--qrl-comp-control-color);
+  font-family: var(--qrl-comp-font-family);
+  font-style: normal;
+  letter-spacing: normal;
+  line-height: var(--qrl-comp-text-line-height);
+  font-size: var(--qrl-comp-stub-font-size);
+  text-align: center;
+}
+
+/* Компактная заглушка — в поповерах и панелях. */
+.stub[data-size='compact'] {
+  gap: var(--qrl-ref-space-1);
+  padding: var(--qrl-ref-space-4) var(--qrl-ref-space-3);
+  font-size: var(--qrl-comp-popup-font-size);
+}
+
+.pageError {
+  --_stub-title-color: var(--qrl-comp-load-more-title-color);
+  width: 100%;
+}
+
+.result[data-size='compact'] {
+  height: 100%;
+  max-height: var(--_results-size, none);
+}
+
+.stub[data-size='compact'] .media svg {
+  width: var(--qrl-comp-stub-media-size-compact);
+  height: var(--qrl-comp-stub-media-size-compact);
+}
+
+/* Иллюстрация целиком или никак: не умещается с текстом — скрыта (Stub.tsx). */
+.media {
+  display: flex;
+  justify-content: center;
+  width: max-content;
+}
+
+.media[hidden] {
+  display: none;
+}
+
+.stub > * {
+  flex-shrink: 0;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: inherit;
+  width: 100%;
+  min-width: 0;
+}
+
+.title {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  margin: 0;
+  color: var(--_stub-title-color, var(--qrl-comp-fg));
+  font-weight: var(--qrl-comp-message-title-font-weight);
+}
+
+.stub[data-size='compact'] .description {
+  font-size: var(--qrl-comp-stub-description-font-size-compact);
+}
+
+.description {
+  composes: text from '../../tooltip/src/TooltipTrigger.module.css';
+  font-size: var(--qrl-comp-stub-description-font-size);
+  font-weight: var(--qrl-comp-text-font-weight);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  max-width: min(100%, 480px);
+  margin: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--qrl-comp-load-more-reason-color);
+}

@@ -1,0 +1,13 @@
+{
+  "name": "ui-segments",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/segments/src",
+  "tags": ["kind:source", "scope:ui", "layer:widget"],
+  "namedInputs": {
+    "packageSources": [
+      "allPackageSources",
+      "!{projectRoot}/src/SegmentedLinks.tsx",
+      "!{projectRoot}/src/index.ts"
+    ]
+  }
+}

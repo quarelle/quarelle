@@ -1,0 +1,234 @@
+/**
+ * Уровни поповера со сдвигом (ADR 0079; ADR 0215, §3): новый уровень въезжает сбоку, уходящий —
+ * снимок на своём слое — уезжает в другую сторону, окно подстраивает размер переходом. То же
+ * движение, что у разделов меню (`MenuSections`), но для поповера-панели: уровни — любая разметка,
+ * строка «назад» — кнопка.
+ */
+import {
+  type MouseEvent,
+  type ReactNode,
+  type RefObject,
+  useCallback,
+  useRef,
+  useState,
+} from 'react'
+
+import clsx from 'clsx'
+
+import {
+  type LevelDirection,
+  snapshotLevel,
+} from '../../../../runtime/navigation/src/levelSnapshot'
+import { useIsomorphicLayoutEffect } from '../../../../runtime/react/src/useIsomorphicLayoutEffect'
+import { PopupItem } from '../items/PopupItem'
+import { PopupNavItem } from './PopupNavItem'
+
+import styles from './PopupLevels.module.css'
+
+/** Классы снимка уходящего уровня: их читает снимок со слоя снимков. */
+export const LEVEL_GHOST_CLASSES = {
+  'data-leave-forward': clsx(
+    styles.movingLevel,
+    styles.ghost,
+    styles.leaveForward,
+  ),
+  'data-leave-back': clsx(styles.movingLevel, styles.ghost, styles.leaveBack),
+}
+
+/** Окно следует размеру уровня: переход ширины и высоты — в CSS. */
+export const useFitToLevel = (
+  wrapRef: RefObject<HTMLDivElement | null>,
+  levelRef: RefObject<HTMLDivElement | null>,
+  levelKey: string,
+  sizing: 'both' | 'height' | 'content' = 'both',
+) =>
+  useIsomorphicLayoutEffect(() => {
+    const wrap = wrapRef.current
+    const current = levelRef.current
+    if (!wrap || !current || sizing === 'content') return
+    const fit = () => {
+      if (sizing === 'both') wrap.style.width = `${current.offsetWidth}px`
+      wrap.style.height = `${current.offsetHeight}px`
+    }
+    fit()
+    // Размер окна — в следующем кадре: без перехода смена размера внутри обработчика
+    // наблюдателя даёт ошибку «ResizeObserver loop».
+    let frame = 0
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(fit)
+    })
+    observer.observe(current)
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [sizing, levelKey, levelRef, wrapRef])
+
+// Base UI can flip a growing panel inside its ResizeObserver. Applying the new
+// limit synchronously resizes the observed positioner again (ADR 0017, PP8).
+// Keep the initial CSS fallback and apply later limits on the next frame.
+export function useLevelPositioner() {
+  const cleanup = useRef<(() => void) | undefined>(undefined)
+  return useCallback((node: HTMLDivElement | null) => {
+    cleanup.current?.()
+    cleanup.current = undefined
+    if (!node) return
+    const style = node.style
+    let frame = 0
+    const sync = () => {
+      frame = 0
+      const next = style.getPropertyValue('--available-height')
+      if (next !== style.getPropertyValue('--_level-height-limit'))
+        style.setProperty('--_level-height-limit', next)
+    }
+    const observer = new MutationObserver(() => {
+      if (
+        !frame &&
+        style.getPropertyValue('--available-height') !==
+          style.getPropertyValue('--_level-height-limit')
+      )
+        frame = requestAnimationFrame(sync)
+    })
+    observer.observe(node, { attributeFilter: ['style'] })
+    sync()
+    cleanup.current = () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+      style.removeProperty('--_level-height-limit')
+    }
+  }, [])
+}
+
+export interface PopupLevelsState {
+  levelRef: RefObject<HTMLDivElement | null>
+  ghostRef: RefObject<HTMLDivElement | null>
+  direction: LevelDirection | null
+  /** Сдвиг к уровню: снимок уходящего — до смены уровня. */
+  go: (towards: LevelDirection) => void
+  settle: () => void
+}
+
+export const usePopupLevels = (): PopupLevelsState => {
+  const levelRef = useRef<HTMLDivElement>(null)
+  const ghostRef = useRef<HTMLDivElement>(null)
+  const [direction, setDirection] = useState<LevelDirection | null>(null)
+  return {
+    levelRef,
+    ghostRef,
+    direction,
+    go: towards => {
+      snapshotLevel(levelRef.current, ghostRef.current, towards)
+      setDirection(towards)
+    },
+    settle: () => setDirection(null),
+  }
+}
+
+interface PopupLevelsProps {
+  /** Preserve keyed child panels across level changes. */
+  preserveChildren?: boolean
+  levels: PopupLevelsState
+  /** Ключ уровня: новый ключ — новый уровень. */
+  levelKey: string
+  /** Ширина и раскладка уровня. */
+  className?: string
+  /** Use natural flex sizing for a scrollable level below fixed controls. */
+  sizing?: 'both' | 'height' | 'content'
+  children: ReactNode
+}
+
+export const PopupLevels = ({
+  preserveChildren,
+  levels,
+  levelKey,
+  className,
+  sizing,
+  children,
+}: PopupLevelsProps) => {
+  const { levelRef, ghostRef, direction, settle } = levels
+  const wrapRef = useRef<HTMLDivElement>(null)
+  useFitToLevel(wrapRef, levelRef, levelKey, sizing)
+  return (
+    <div
+      ref={wrapRef}
+      className={styles.sections}
+      data-popup-levels={sizing ?? 'both'}
+    >
+      <div
+        ref={ghostRef}
+        className={styles.ghostHost}
+        {...LEVEL_GHOST_CLASSES}
+      />
+      <div
+        key={preserveChildren ? undefined : levelKey}
+        ref={levelRef}
+        className={clsx(
+          styles.level,
+          className,
+          direction === 'forward' && styles.enterForward,
+          direction === 'back' && styles.enterBack,
+        )}
+        data-popup-level={levelKey}
+        onAnimationEnd={event => {
+          if (event.target === event.currentTarget) settle()
+        }}
+      >
+        {children}
+      </div>
+    </div>
+  )
+}
+
+interface PopupLevelBackProps {
+  /** Название уровня — подпись строки. */
+  label: ReactNode
+  /** Доступное имя: «Назад, <уровень>». */
+  ariaLabel: string
+  onClick: (event: MouseEvent<HTMLButtonElement>) => void
+}
+
+/** Строка «назад» уровня — шрифтом подписей групп (ADR 0183, PK4), как заголовок поповера. */
+export const PopupLevelBack = ({
+  label,
+  ariaLabel,
+  onClick,
+}: PopupLevelBackProps) => {
+  return (
+    <>
+      <PopupNavItem
+        wrap
+        direction="back"
+        onAction={onClick}
+        className={styles.heading}
+        aria-label={ariaLabel}
+        data-popup-level-back=""
+        title={label}
+      />
+    </>
+  )
+}
+
+/**
+ * Заголовок поповера и первого уровня — шрифтом подписей групп (PK4), тем же видом, что строка
+ * «назад» раздела, без стрелки:
+ * одна шапка у всех поповеров-панелей (ADR 0183, PK33; ADR 0215, §3).
+ */
+export const PopupLevelTitle = ({
+  label,
+  id,
+}: {
+  label: ReactNode
+  /** id подписи — для `aria-labelledby` попапа. */
+  id?: string
+}) => (
+  <>
+    <PopupItem
+      wrap
+      className={clsx(styles.heading, styles.title)}
+      id={id}
+      data-popup-level-title=""
+      label={label}
+    />
+  </>
+)

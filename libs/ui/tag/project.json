@@ -1,0 +1,7 @@
+{
+  "name": "ui-tag",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/tag/src",
+  "tags": ["kind:source", "scope:ui", "layer:widget"],
+  "implicitDependencies": ["ui-styles"]
+}

@@ -1,0 +1,10 @@
+.root {
+  display: grid;
+  min-width: 0;
+}
+.label {
+  margin-block-end: var(--qrl-ref-space-1);
+  composes: caption from '../../styles/src/typography.module.css';
+  overflow-wrap: anywhere;
+  color: var(--qrl-comp-control-color);
+}

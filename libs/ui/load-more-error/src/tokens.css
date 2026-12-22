@@ -1,0 +1,9 @@
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  --qrl-comp-load-more-title-color: var(--qrl-sys-fg);
+  --qrl-comp-load-more-reason-color: color-mix(
+    in srgb,
+    var(--qrl-sys-fg) 62%,
+    transparent
+  );
+}

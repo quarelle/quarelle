@@ -1,0 +1,10 @@
+{
+  "name": "ui-spinner",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/spinner/src",
+  "tags": ["kind:source", "scope:ui", "layer:view"],
+  "namedInputs": {
+    "runtimeSources": ["sourceFiles"],
+    "allPackageSources": ["runtimeContracts"]
+  }
+}

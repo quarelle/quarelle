@@ -1,0 +1,13 @@
+{
+  "name": "ui-checkbox",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/checkbox/src",
+  "tags": ["kind:source", "scope:ui", "layer:widget"],
+  "namedInputs": {
+    "packageSources": [
+      "allPackageSources",
+      "!{projectRoot}/src/CheckboxGroup.*"
+    ]
+  },
+  "implicitDependencies": ["ui-styles"]
+}

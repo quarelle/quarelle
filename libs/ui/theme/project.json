@@ -1,0 +1,10 @@
+{
+  "name": "ui-theme",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/theme/src",
+  "tags": ["kind:source", "scope:ui", "layer:adapter"],
+  "namedInputs": {
+    "runtimeSources": ["sourceFiles"],
+    "allPackageSources": ["runtimeContracts"]
+  }
+}

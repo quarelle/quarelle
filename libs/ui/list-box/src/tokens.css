@@ -1,0 +1,4 @@
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  --qrl-comp-listbox-disabled-opacity: var(--qrl-comp-disabled-opacity);
+}

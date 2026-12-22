@@ -1,0 +1,61 @@
+.control {
+  min-width: 0;
+}
+.scroll {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.time {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  margin-inline-start: calc(2 * var(--qrl-ref-space-1));
+}
+.picker {
+  display: grid;
+  grid-template-columns: max-content;
+  gap: calc(2 * var(--qrl-ref-space-1));
+}
+.divider {
+  height: 1px;
+  background: var(--qrl-comp-popup-divider-color);
+  margin-inline: calc(-1 * var(--qrl-comp-popup-surface-padding));
+}
+.clocks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(2 * var(--qrl-ref-space-1));
+  width: 0;
+  min-width: 100%;
+}
+.range {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+}
+.dates,
+.endpoint {
+  display: inline-flex;
+  align-items: center;
+}
+.endpoint + .endpoint::before {
+  content: '—';
+  margin-inline: calc(2 * var(--qrl-ref-space-1));
+}
+@container (max-width:418px) {
+  .range .control {
+    /* The action spans both rows. Keep the original edge spacing. */
+    --_field-action-padding: calc(var(--qrl-ref-space-1) - 1px);
+    height: auto;
+    min-height: calc(var(--qrl-comp-field-height) * 2 - 8px);
+  }
+  .dates {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .endpoint + .endpoint::before {
+    content: none;
+  }
+}

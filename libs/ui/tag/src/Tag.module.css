@@ -1,0 +1,58 @@
+/* ADR 0301. The input owns wrapping only in the inline composition. */
+.group {
+  position: relative;
+  align-content: flex-start;
+  transition-property: opacity;
+  transition-duration: var(--qrl-comp-motion-duration);
+  transition-timing-function: var(--qrl-comp-motion-easing);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qrl-ref-space-1);
+  min-width: 0;
+  max-width: 100%;
+}
+.inline {
+  transition-property: opacity;
+  transition-duration: var(--qrl-comp-motion-duration);
+  transition-timing-function: var(--qrl-comp-motion-easing);
+  display: contents;
+}
+.tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--qrl-ref-space-1);
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  height: var(--qrl-comp-button-size-compact);
+  padding-inline: calc(2 * var(--qrl-ref-space-1));
+  background: var(--qrl-comp-control-hover-bg);
+  border-radius: var(--qrl-comp-radius-pill);
+  composes: caption from '../../styles/src/typography.module.css';
+  color: var(--qrl-comp-control-color);
+}
+.tag[data-removable] {
+  gap: calc(var(--qrl-ref-space-1) / 2);
+  padding-inline-end: 0;
+}
+.text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.group:focus-visible {
+  outline: var(--qrl-comp-focus-ring-width) solid var(--qrl-comp-focus-ring);
+  outline-offset: -1px;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* A tag reached by keyboard must be visible even during its entrance. */
+.group > .tag:focus-within,
+.inline > .tag:focus-within {
+  opacity: 1 !important;
+}

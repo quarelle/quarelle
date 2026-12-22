@@ -1,0 +1,6 @@
+{
+  "name": "ui-load-more-error",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/load-more-error/src",
+  "tags": ["kind:source", "scope:ui", "layer:widget"]
+}

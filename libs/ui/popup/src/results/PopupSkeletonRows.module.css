@@ -1,0 +1,7 @@
+.row {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--qrl-comp-popup-item-min-height);
+  padding: 0 var(--qrl-comp-popup-item-padding-x);
+}

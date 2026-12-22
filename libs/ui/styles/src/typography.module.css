@@ -1,0 +1,34 @@
+/* ADR 0305. Resolve each role at the point of use so local theme overrides work. */
+.fieldValue,
+.caption,
+.choiceLabel,
+.messageText,
+.listText {
+  font-family: var(--qrl-comp-font-family);
+  font-weight: var(--qrl-comp-text-font-weight);
+  font-style: normal;
+  letter-spacing: normal;
+}
+
+.fieldValue,
+.caption,
+.messageText,
+.listText {
+  line-height: var(--qrl-comp-text-line-height);
+}
+
+.fieldValue {
+  font-size: var(--qrl-comp-field-font-size);
+}
+
+.caption {
+  font-size: var(--qrl-comp-caption-font-size);
+}
+
+.choiceLabel {
+  font-size: var(--qrl-comp-choice-label-font-size);
+}
+
+.listText {
+  font-size: var(--qrl-comp-popup-font-size);
+}

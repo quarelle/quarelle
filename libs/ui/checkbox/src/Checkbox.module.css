@@ -1,0 +1,163 @@
+/* Флажок кита (ADR 0183, PK15) поверх Base UI `Checkbox`: отмечен, частично, выключен. */
+.label {
+  composes: label from '../../styles/src/choiceLabel.module.css';
+  --_choice-gap: var(--qrl-comp-checkbox-label-gap);
+  gap: 0 var(--_choice-gap);
+  line-height: max(var(--qrl-comp-checkbox-size), 1.2em);
+}
+
+.label.interactive {
+  cursor: pointer;
+}
+
+.checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  appearance: none;
+  -webkit-appearance: none;
+  width: var(--qrl-comp-checkbox-size);
+  height: var(--qrl-comp-checkbox-size);
+  padding: 0;
+  margin: 0;
+  /* currentColor анимирует обычную рамку. Фокус задаёт border-color напрямую. */
+  color: var(--qrl-comp-control-border);
+  border: 1px solid currentColor;
+  transition: var(--qrl-comp-choice-frame-transition);
+  border-radius: var(--qrl-comp-checkbox-radius, 4px);
+  background-color: transparent;
+  cursor: pointer;
+  outline: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Прозрачная зона нажатия не меньше 24×24 (WCAG 2.5.8, ADR 0034); вид не меняется. */
+.checkbox::before {
+  content: '';
+  position: absolute;
+  inset: min(0px, calc((100% - 24px) / 2));
+}
+
+.interactive:hover .checkbox,
+.checkbox:hover:not(:disabled, [data-disabled], [data-readonly]) {
+  color: var(--qrl-comp-control-active-color);
+}
+
+/* base-ui выставляет data-checked / data-indeterminate (не radix data-state) */
+.checkbox[data-checked],
+.checkbox[data-indeterminate] {
+  background-color: var(--qrl-comp-checkbox-checked-bg);
+  color: var(--qrl-comp-checkbox-checked-bg);
+}
+
+/* Рамка 1px перекрашивается в цвет кольца, кольцо добирает остаток до ширины токена. */
+.checkbox:focus-visible {
+  border-color: var(--qrl-comp-focus-ring);
+  box-shadow: 0 0 0 calc(var(--qrl-comp-focus-ring-width) - 1px)
+    var(--qrl-comp-focus-ring);
+}
+
+.checkbox:disabled,
+.checkbox[data-disabled] {
+  opacity: var(--qrl-comp-checkbox-disabled-opacity, 0.5);
+  cursor: default;
+}
+
+.indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--qrl-comp-checkbox-check-color);
+}
+
+.marks {
+  display: inline-grid;
+  place-items: center;
+}
+
+.marks .icon {
+  grid-area: 1 / 1;
+  transition: var(--qrl-comp-choice-mark-transition);
+}
+
+.marks .hidden {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.indicator .icon {
+  width: 14px;
+  height: 14px;
+  stroke-width: 3;
+}
+
+/*
+ * Высокая контрастность (ADR 0087): рамку не системного цвета браузер красит цветом
+ * галочки — пустой флажок пропал бы; залитый различим и на выбранной строке.
+ */
+@media (forced-colors: active) {
+  .checkbox {
+    border-color: CanvasText;
+  }
+
+  .interactive:hover .checkbox,
+  .checkbox:hover:not(:disabled, [data-disabled], [data-readonly]) {
+    border-color: Highlight;
+  }
+
+  .checkbox[data-checked],
+  .checkbox[data-indeterminate] {
+    border-color: HighlightText;
+  }
+}
+
+/* Значение не принято (правка булевой ячейки, ADR 0175): рамка цветом ошибки. */
+.checkbox[aria-invalid='true'] {
+  border-color: var(--qrl-comp-control-error-color);
+}
+
+/* Только значение (PK18; ADR 0172, DT18): не нажимается — обычный курсор, в строке не сжимается. */
+.checkbox[data-readonly] {
+  flex: none;
+  cursor: default;
+  opacity: var(--qrl-comp-checkbox-readonly-opacity);
+  vertical-align: middle;
+}
+
+/* Пустая рамка уже полупрозрачна. Сохраняем её контраст с ячейкой. */
+.checkbox[data-readonly]:where(:not([data-checked], [data-indeterminate])) {
+  opacity: var(--qrl-comp-checkbox-readonly-empty-opacity);
+}
+
+.checkbox[data-readonly]::before {
+  content: none;
+}
+
+@media (forced-colors: active) {
+  .checkbox:focus-visible {
+    outline: var(--qrl-comp-focus-ring-width, 2px) solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .checkbox[data-readonly] {
+    opacity: 1;
+  }
+
+  .checkbox[data-readonly]:is([data-checked], [data-indeterminate]) {
+    border-color: CanvasText;
+    background-color: CanvasText;
+    color: Canvas;
+  }
+
+  .checkbox[data-readonly] .indicator {
+    color: inherit;
+  }
+}
+
+.host {
+  display: inline-flex;
+  flex: 0 0 auto;
+  vertical-align: middle;
+}

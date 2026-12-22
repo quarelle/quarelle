@@ -1,0 +1,66 @@
+.bubble {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--qrl-comp-radius-pill, 999px);
+  box-shadow: var(--qrl-comp-shadow-drop-bubble);
+  background-color: var(--_bubble-tone);
+  color: var(--_bubble-tone-fg);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  pointer-events: none;
+}
+
+.accent {
+  --_bubble-tone: var(--qrl-comp-accent);
+  --_bubble-tone-fg: var(--qrl-comp-accent-fg);
+}
+
+.active {
+  --_bubble-tone: var(--qrl-comp-active-indicator);
+  --_bubble-tone-fg: var(--qrl-comp-active-indicator-fg);
+}
+
+.draft {
+  --_bubble-tone: var(--qrl-comp-draft-color);
+  --_bubble-tone-fg: var(--qrl-comp-draft-color-fg);
+}
+
+.error {
+  --_bubble-tone: var(--qrl-comp-action-error-color);
+  --_bubble-tone-fg: var(--qrl-sys-surface);
+}
+
+.sm {
+  box-sizing: border-box;
+  white-space: nowrap;
+  min-width: 15px;
+  height: 15px;
+  /* bottom 1px — оптический сдвиг цифр к центру (у цифр descent=0). */
+  padding: 0 4px 1px;
+  font-family: var(--qrl-comp-font-family);
+  font-style: normal;
+  letter-spacing: normal;
+  font-size: var(--qrl-comp-bubble-font-size);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  box-shadow: none;
+}
+
+/*
+ * Высокая контрастность (ADR 0136, FB7): отметка отказа — системный `Mark`. Цвет темы
+ * режим перекрашивает в `Canvas` — на кнопке `Canvas` точку не видно.
+ */
+@media (forced-colors: active) {
+  .error {
+    forced-color-adjust: none;
+    background-color: Mark;
+    color: MarkText;
+  }
+}

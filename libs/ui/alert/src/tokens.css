@@ -1,0 +1,26 @@
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  /* Плашка — примитив кита Alert (ADR 0096, §9). */
+  --qrl-comp-alert-font-size: var(--qrl-ref-font-size-13);
+  --qrl-comp-alert-bg: var(--qrl-comp-popup-bg);
+  --qrl-comp-alert-shadow: var(--qrl-comp-shadow-action);
+  /* ADR 0338. Контур плашки сохраняется независимо от состава действий. */
+  --qrl-comp-alert-radius: calc(
+    var(--qrl-comp-control-radius) +
+      min(var(--qrl-ref-space-1), var(--qrl-comp-control-radius))
+  );
+  --qrl-comp-alert-max-width: 36rem;
+  --qrl-comp-alert-icon-color: var(--qrl-sys-danger);
+  /* Тон успеха (ADR 0227, §8): только иконка — зелёный значка успеха, без смеси с текстом:
+   * в oklch она уводит оттенок к жёлтому. */
+  --qrl-comp-alert-success-color: var(--qrl-sys-success-strong);
+  /* Нейтральный тон (ADR 0227, §8): иконка — приглушённым цветом значков кнопок кита. */
+  --qrl-comp-alert-warning-color: color-mix(
+    in oklch,
+    var(--qrl-sys-warning) 68%,
+    var(--qrl-comp-fg)
+  );
+  --qrl-comp-alert-neutral-color: var(--qrl-comp-control-color);
+  /* Приглушённое описание — как причина отказа ленты, с её надстройкой контраста. */
+  --qrl-comp-alert-description-color: var(--qrl-comp-load-more-reason-color);
+}

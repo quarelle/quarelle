@@ -1,0 +1,22 @@
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  /* Tooltip — инверсная поверхность: тёмный пузырёк на light, светлый на dark
+   * (роли fg/bg меняются местами). Полупрозрачность сохранена через color-mix. */
+  --qrl-comp-tooltip-bg: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) 96%,
+    transparent
+  );
+  --qrl-comp-tooltip-fg: var(--qrl-sys-bg);
+  --qrl-comp-tooltip-radius: var(--qrl-sys-radius);
+  /* Кегль и поля подсказки — как у shadcn (`text-xs`, `px-3 py-1.5`). */
+  --qrl-comp-tooltip-font-size: var(--qrl-ref-font-size-12);
+  --qrl-comp-tooltip-padding: 6px 12px;
+  --qrl-comp-tooltip-max-width: 300px;
+  --qrl-comp-tooltip-shadow:
+    0 4px 12px var(--qrl-comp-shadow-color),
+    0 1px 3px var(--qrl-comp-shadow-color);
+  --qrl-comp-tooltip-transition:
+    opacity var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing),
+    transform var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing);
+}

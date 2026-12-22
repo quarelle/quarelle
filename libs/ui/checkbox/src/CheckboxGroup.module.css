@@ -1,0 +1,17 @@
+.root,
+.items {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qrl-comp-radio-group-gap);
+  min-width: 0;
+}
+.root {
+  gap: var(--qrl-ref-space-1);
+}
+.items {
+  width: 100%;
+}
+.items:focus {
+  outline: none;
+}

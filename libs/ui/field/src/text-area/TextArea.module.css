@@ -1,0 +1,29 @@
+.box {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.box > .area,
+.box > .measure {
+  --pad: var(--qrl-ref-space-1);
+  grid-area: 1/1;
+  min-width: 0;
+  padding-block: var(--pad);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  min-height: calc(var(--area-min) * 1lh + 2 * var(--pad) + 2px);
+}
+.box > .area {
+  resize: none;
+  height: 100%;
+  overflow-y: auto;
+}
+.box > .measure {
+  height: auto;
+  max-height: calc(var(--area-max) * 1lh + 2 * var(--pad) + 2px);
+  visibility: hidden;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}

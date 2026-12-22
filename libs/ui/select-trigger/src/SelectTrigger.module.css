@@ -1,0 +1,112 @@
+/* Кнопка выпадающего списка (ADR 0183, PK13): значение и шеврон, ожидание. */
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qrl-comp-select-trigger-gap);
+  box-sizing: border-box;
+  min-width: 64px;
+  height: var(--qrl-comp-select-trigger-height);
+  /* Common axis for the arrow, spinner and Ghost leading square, inside the border. */
+  --_action-center: calc(var(--qrl-comp-select-trigger-height) / 2 - 1px);
+  --_arrow-size: 14px;
+  /*
+   * Значение — на поле текста поля ввода, шеврон — на месте значка кнопки в поле поиска и
+   * времени: компактная кнопка с отступом от рамки (ADR 0183, PK35).
+   */
+  padding-inline: var(--qrl-comp-select-trigger-padding-x)
+    max(0px, var(--_action-center) - var(--_arrow-size) / 2);
+  border: 1px solid var(--qrl-comp-control-border);
+  border-radius: var(--qrl-comp-control-radius);
+  background-color: transparent;
+  color: inherit;
+  composes: fieldValue from '../../styles/src/typography.module.css';
+  cursor: pointer;
+  outline: 0;
+  transition: var(--qrl-comp-action-button-transition);
+}
+
+.trigger:not(:disabled, [data-disabled], [data-pending]):hover {
+  background-color: var(--qrl-comp-control-hover-bg);
+}
+
+.trigger:is(:disabled, [data-disabled]) {
+  color: var(--qrl-comp-control-disabled-color);
+}
+.trigger:is(:disabled, [data-disabled], [data-pending]) {
+  cursor: default;
+}
+
+.trigger > [data-pending-spinner] {
+  position: absolute;
+  right: max(0px, var(--_action-center) - var(--qrl-comp-button-icon-size) / 2);
+}
+.trigger:is([aria-busy='true'], [data-pending-leaving]) > .icon {
+  opacity: var(--_busy-content, 1);
+  transition: var(--_busy-transition, var(--qrl-comp-reveal-transition));
+}
+/* Рамка 1px перекрашивается в цвет кольца, кольцо добирает остаток до ширины токена. */
+.trigger:focus-visible {
+  border-color: var(--qrl-comp-focus-ring);
+  box-shadow: 0 0 0 calc(var(--qrl-comp-focus-ring-width) - 1px)
+    var(--qrl-comp-focus-ring);
+}
+
+.icon > svg {
+  width: var(--_arrow-size);
+  height: var(--_arrow-size);
+}
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+/* Значение без места — многоточием, шеврон остаётся у края (PK39). */
+.value {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: start;
+}
+
+/*
+ * Вариант без рамки (PK38): строка выбора, как `Button` `ghost` — рамка прозрачна до наведения,
+ * значок — в квадрате компактной кнопки с рамкой контрола, шеврон приглушён.
+ */
+.ghost {
+  gap: var(--qrl-comp-select-trigger-ghost-gap);
+  padding-inline-start: max(
+    0px,
+    var(--_action-center) - var(--qrl-comp-button-size-compact) / 2
+  );
+  border-color: transparent;
+}
+
+.ghost:not(:disabled, [data-disabled], [data-pending]) > .icon {
+  color: var(--qrl-comp-popup-group-label-color);
+}
+
+@media (forced-colors: active) {
+  .ghost[aria-expanded='true'] > .icon {
+    color: inherit;
+  }
+}
+
+.lead {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--qrl-comp-button-size-compact);
+  height: var(--qrl-comp-button-size-compact);
+  border: 1px solid var(--qrl-comp-control-border);
+  border-radius: var(--qrl-comp-button-radius-square-compact);
+}
+
+.lead > svg {
+  width: 14px;
+  height: 14px;
+}

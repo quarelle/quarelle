@@ -1,0 +1,41 @@
+/* Колонки часов, минут и половины суток — прокручиваются по отдельности. */
+.columns {
+  display: flex;
+  max-height: calc(
+    var(--qrl-comp-popup-surface-max-height) - 2 *
+      var(--qrl-comp-popup-surface-padding)
+  );
+  gap: var(--qrl-comp-popup-padding);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  min-width: 56px;
+  max-height: var(--qrl-comp-popup-results-max-height);
+  overflow-y: auto;
+}
+
+.option {
+  width: 100%;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: start;
+  background-color: transparent;
+  border: 0;
+}
+
+.option:disabled {
+  color: var(--qrl-comp-control-disabled-color);
+  cursor: default;
+}
+.option:hover:not(:disabled) {
+  background-color: var(--qrl-comp-control-hover-bg);
+}
+
+.option:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 var(--qrl-comp-focus-ring-width)
+    var(--qrl-comp-focus-ring);
+}

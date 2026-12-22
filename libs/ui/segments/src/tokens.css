@@ -1,0 +1,36 @@
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  /* Сегменты (ADR 0074, SG2): дорожка, приподнятый выбранный сегмент. */
+  --qrl-comp-segments-height: 28px;
+  --qrl-comp-segments-padding: 2px;
+  /* Промежуток между сегментами и отступ подписи внутри сегмента. */
+  --qrl-comp-segments-gap: 2px;
+  --qrl-comp-segments-item-padding-x: 8px;
+  /* Подпись — как у кнопки с подписью (ADR 0097), а не шрифт окружения (SG6). */
+  --qrl-comp-segments-font-size: var(--qrl-comp-button-font-size);
+  --qrl-comp-segments-font-weight: var(--qrl-comp-button-font-weight);
+  /* ADR 0338. При нулевом радиусе пункта дорожка тоже прямоугольная. */
+  --qrl-comp-segments-item-radius: var(--qrl-comp-control-radius);
+  --qrl-comp-segments-radius: calc(
+    var(--qrl-comp-segments-item-radius) +
+      min(
+        var(--qrl-comp-segments-padding),
+        var(--qrl-comp-segments-item-radius)
+      )
+  );
+  --qrl-comp-segments-track-bg: color-mix(
+    in oklch,
+    var(--qrl-sys-fg) 10%,
+    transparent
+  );
+  --qrl-comp-segments-track-outline: none;
+  --qrl-comp-segments-color: var(--qrl-comp-control-color);
+  --qrl-comp-segments-selected-bg: var(--qrl-sys-elevated);
+  --qrl-comp-segments-selected-color: var(--qrl-sys-fg);
+  --qrl-comp-segments-selected-shadow: 0 1px 2px var(--qrl-comp-shadow-color);
+  --qrl-comp-segments-transition: color var(--qrl-comp-motion-duration)
+    var(--qrl-comp-motion-easing);
+  /* Рамка выбранного переезжает к новому сегменту (SG4). */
+  --qrl-comp-segments-indicator-transition: transform
+    var(--qrl-comp-motion-duration) var(--qrl-comp-motion-easing);
+}

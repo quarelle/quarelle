@@ -1,0 +1,16 @@
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  /* Спиннер ожидания (ADR 0315). */
+  --qrl-comp-pending-ring-width: 2px;
+  --qrl-comp-pending-track-strength: 15%;
+  --qrl-comp-pending-spinner-1: var(--qrl-sys-info);
+  --qrl-comp-pending-spinner-2: var(--qrl-sys-spinner-sky);
+  --qrl-comp-pending-spinner-3: var(--qrl-sys-info-indigo);
+  --qrl-comp-pending-spinner-4: var(--qrl-sys-info-violet);
+  /* Длина дуги спиннера (доля круга). */
+  --qrl-comp-pending-spinner-arc: 0.3turn;
+  /* Период ожидания: круг дуги кнопки — половина, цикл оттенков — 1,7. */
+  --qrl-comp-pending-glow-duration: 2s;
+  /* Устарел (ADR 0250). Дуга использует общий переход проявления. */
+  --qrl-comp-pending-stop-duration: 200ms;
+}

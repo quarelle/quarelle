@@ -1,0 +1,10 @@
+{
+  "name": "ui-icon-button",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/icon-button/src",
+  "tags": ["kind:source", "scope:ui", "layer:view"],
+  "namedInputs": {
+    "runtimeSources": ["sourceFiles"],
+    "allPackageSources": ["runtimeContracts"]
+  }
+}

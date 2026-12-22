@@ -1,0 +1,14 @@
+{
+  "name": "ui-popup",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/popup/src",
+  "tags": ["kind:source", "scope:ui", "layer:view"],
+  "namedInputs": {
+    "packageSources": [
+      "allPackageSources",
+      "!{projectRoot}/src/menu/Menu.tsx",
+      "!{projectRoot}/src/panel-stack/PanelStack.module.css",
+      "!{projectRoot}/src/panel-stack/PanelStack.tsx"
+    ]
+  }
+}

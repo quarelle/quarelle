@@ -1,0 +1,8 @@
+/* Фокус виден до загрузки попапа и независимо от обрезки текста. */
+.text:focus-visible {
+  outline: none;
+  text-decoration: underline dotted currentColor
+    var(--qrl-comp-focus-ring-width, 2px);
+  text-underline-offset: 3px;
+  text-decoration-skip-ink: none;
+}

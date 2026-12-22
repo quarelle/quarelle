@@ -1,0 +1,12 @@
+:where([data-qrl-ui]:not(.qrl-theme *, .data-grid-theme *, [data-qrl-ui] *)),
+:where(.qrl-theme, .data-grid-theme) {
+  --qrl-comp-link-font-weight: var(--qrl-ref-font-weight-semibold);
+  --qrl-comp-link-muted-font-weight: var(--qrl-ref-font-weight-medium);
+  --qrl-comp-link-color: var(--qrl-sys-link);
+  --qrl-comp-link-muted-color: var(--qrl-comp-segments-color);
+  --qrl-comp-link-hover-color: color-mix(
+    in srgb,
+    var(--qrl-sys-link) 72%,
+    var(--qrl-sys-fg)
+  );
+}

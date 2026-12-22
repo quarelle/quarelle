@@ -1,0 +1,10 @@
+{
+  "name": "ui-icons",
+  "projectType": "library",
+  "sourceRoot": "libs/ui/icons/src",
+  "tags": ["kind:source", "scope:ui", "layer:adapter"],
+  "namedInputs": {
+    "runtimeSources": ["sourceFiles"],
+    "allPackageSources": ["runtimeContracts"]
+  }
+}
