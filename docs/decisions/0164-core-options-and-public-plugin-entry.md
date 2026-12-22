@@ -8,7 +8,7 @@
   опции кастом. Плагинов не касается: это контракт между ними и ядром.
 - **Изменяет:**
   - [ADR 0010](0010-invert-core-plugins-registry.md) — публичный `TablePlugin` больше не равен
-    внутренней записи `TesseraFeatureEntry`.
+    внутренней записи `PluginEntry`.
   - [ADR 0120](0120-model-and-interface-plugins.md) — хелперы `use*State`, которые разворачивались
     в аргументы плагинов, удалены.
 - **Связано:**
@@ -71,10 +71,10 @@ ADR 0039), `pluginStateListeners` (колбэки локальных срезо�
 
 `TablePlugin` — поля, которые задаёт автор плагина: `id`, `features`, `enabled`, `options`,
 `hooks`, `slots`, `slotActions`, `stubs`, `contextMenuActions`, `keyboardActions`, `actionMenu`,
-`diagnose`, `column`, `setup`, `narrow`, `reconcile`, `model`. Внутренняя `TesseraFeatureEntry`
+`diagnose`, `column`, `setup`, `narrow`, `reconcile`, `model`. Внутренняя `PluginEntry`
 расширяет его полями ядра и `definePlugin`: `args`, `argsKey`, `lifetimeArgs`, `refreshArgs`,
 `controlledState`, `stateSlices`, `includedBy`, `inertReason`, `configure`. `useCreateTable`
-принимает `TablePlugin[]`; запись `definePlugin` подходит ему как есть. Снимок контракта LB8
+принимает `TablePlugin[]`. Фабрика `definePlugin` возвращает `TablePlugin<TFeatures>` без полей внутренней сборки в публичном типе ([ADR 0448](0448-plugin-factory-types.md)). Снимок контракта LB8
 ведёт оба перечня.
 
 ### 4. Хелперов состояния нет
@@ -127,7 +127,7 @@ ADR 0039), `pluginStateListeners` (колбэки локальных срезо�
   каналами; `CORE_OPTION_KEYS` в `useCreateTable`; типизированный доступ `commonOptionsOf`
   (`core/commonFeature.ts`) — `DataGrid`, `definePlugin` и ленивые дети `rowExpanding` читают
   опции без каста. База LB9 в `DataGrid.tsx` — 2 каста вместо 13.
-- **Запись плагина** — `TablePlugin` и `TesseraFeatureEntry extends TablePlugin` в
+- **Запись плагина** — `TablePlugin` и `PluginEntry extends TablePlugin` в
   `core/features.ts`; снимок LB8 ведёт оба перечня.
 - **Хелперы** удалены из `core/createState.ts` и `src/index.ts`; README, истории
   (`DataGridStory`, `Theming`) и тесты (`theming-matrix`, MP8) — на `useState`. MP8 ADR 0120

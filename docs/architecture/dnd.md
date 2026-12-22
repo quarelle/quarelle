@@ -1,6 +1,6 @@
 # Drag & drop
 
-Tessera строит перетаскивание рендер-слоя поверх **dnd-kit** (что это такое
+Quarelle строит перетаскивание рендер-слоя поверх **dnd-kit** (что это такое
 концептуально — в [upstream-foundations.md](upstream-foundations.md)). Поддержаны
 два вида: переупорядочивание **столбцов** (в заголовке) и переупорядочивание
 **строк** (в body, с иерархией). Этот документ описывает общий механизм DnD в
@@ -25,15 +25,15 @@ dnd-kit и логика перетаскивания живут в плагин�
   `useSortable` строки, отдаёт `BodyRow` привязку (`RowDragBinding`) и сам сдвигает её
   элемент; `DroppablePendingRow` — незагруженная строка как место броска.
 - Обёртки тела и шапки собираются и у выключенного плагина: начатая сессия доживает до
-  отмены (RX14). Облака рисует грид по `renderCloud` обёртки, ручку облака строки даёт плагин.
+  отмены (RX14). Вход [drag](../../packages/plugins/src/drag.tsx) связывает обёртки с облаками строк и колонок. В отдельную сборку ядра эти представления и их стили не входят ([ADR 0416](../decisions/0416-standalone-drag.md)).
 - Закреплённые строки используют тот же `BodyBoundary`, `SortableRow` и облако строки.
-  Каждый край задаёт собственный список соседей в `SortableContext`. Бросок внутри края
+  `rowDragging` передаёт `SortablePins` через `pluginViews`, а `rowPinning` предоставляет команду `movePinnedRow`. Когда доступны обе части, каждый край задаёт собственный список соседей в `SortableContext`. Бросок внутри края
   обновляет порядок закреплений через `onRowPin`; бросок за его пределами отменяется.
   Автопрокрутка ограничена исходным блоком `[data-body-edge]` при его переполнении.
   Основное окно сохраняет положение по обеим осям (ADR 0241, RPN37).
 - Общее у двух плагинов — `shared/dnd` (сенсоры, доступность, замер, модель ручки
-  `DragHandler` и её контекст) и `shared/handleMenu` (модель меню ручки). Вид — в ките:
-  кнопка-ручка `ui/DragHandle` и попап меню `ui/Popup/HandleMenuPopup` (ADR 0168, DM3).
+  `DragHandler` и её контекст) и `shared/handleMenu` (модель меню ручки). У каждой модели своё представление.
+  Кнопка-ручка `shared/dnd/controls/DragHandle` и попап меню `shared/handleMenu/controls/HandleMenuPopup` (ADR 0168, DM3).
 
 > **Ловушка.** `DndContext` по умолчанию рендерит свой live region
 > (`role="status"`) и скрытые инструкции **на месте** — то есть внутри
@@ -50,8 +50,8 @@ dnd-kit и логика перетаскивания живут в плагин�
 flowchart TB
     DHW["HeadBoundary (columnDragging)<br/>DndContext + SortableContext (столбцы)"]
     DBW["BodyBoundary (rowDragging)<br/>DndContext + SortableContext (строки)"]
-    OHC["OverlayHeadCell (облако столбца, грид)"]
-    OBR["OverlayBodyRow (облако строки, грид)"]
+    OHC["OverlayHeadCell (облако столбца, drag)"]
+    OBR["OverlayBodyRow (облако строки, drag)"]
     DHW --> OHC
     DBW --> OBR
 ```
@@ -71,7 +71,7 @@ flowchart TB
 Слот строки — сама перетаскиваемая строка, нарисованная скелетом на уровне броска
 (ADR [0108](../decisions/0108-row-drop-preview.md)): `Body` передаёт ей `slotDepth`,
 ячейки рисуют полоски и отступ этой глубины. Недопустимое место — `data-row-drop-invalid`
-на контейнере: облако залито `--tsr-comp-row-drop-invalid-overlay-bg`, полоски слота
+на контейнере: облако залито `--qrl-comp-row-drop-invalid-overlay-bg`, полоски слота
 обычные, линии — по проекции, как на допустимом месте (ADR
 [0137](../decisions/0137-invalid-drop-on-row-cloud.md)). Уровень слота — ближайший к уровню
 указателя допустимый уровень места (`getAllowedDepth`: пределы места, строка с детьми —
@@ -115,7 +115,7 @@ flowchart TB
 
 ## Collision detection и modifiers
 
-Tessera поставляет **кастомную стратегию коллизий** для столбцов и **модификаторы**
+Quarelle поставляет **кастомную стратегию коллизий** для столбцов и **модификаторы**
 для ограничения движения (`plugins/columnDragging`, `shared/dnd/parameters.ts`). Автоскролл у края ограничен
 **только вертикальной осью** (`autoScroll={autoScrollOnlyY}`,
 `core/dnd/parameters.ts`): удержание указателя у верхнего/нижнего края скроллит

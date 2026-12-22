@@ -9,7 +9,7 @@
   (`columnSorting`, `rowGrouping`). Факт — в ядре, а не в плагине: меню «Колонки» не может
   импортировать плагины сортировки, фильтрации и группировки
   ([ADR 0163](0163-layer-boundaries-and-guards.md), LB1; [ADR 0010](0010-invert-core-plugins-registry.md), IV3).
-  Своих компонентов нет: сводки собраны из кита (`ToolbarButton`, `PopupPanel`, `PopupEntry`,
+  Своих компонентов нет: сводки собраны из кита (`ToolbarButton`, `PopupPanel`, `PopupListItem`,
   ADR 0183).
 - **Изменяет:**
   - [ADR 0045](0045-filtering.md) §5 — фильтр на скрытой колонке виден не только в сводке

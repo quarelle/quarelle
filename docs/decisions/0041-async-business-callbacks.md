@@ -13,7 +13,7 @@
   ожидание тоггла — блик базовой кнопки ([ADR 0055](0055-button-pending-and-error-flash.md)).
   2026-10-06 — §2: ожидание ячейки — блик по контуру вместо приглушения, отказ —
   вспышка контура перед меткой, успех — подсветка ячейки; токен
-  `--tsr-comp-cell-pending-color` удалён ([ADR 0057](0057-async-cell-edit-feedback.md)).
+  `--qrl-comp-cell-pending-color` удалён ([ADR 0057](0057-async-cell-edit-feedback.md)).
   2026-10-06 — AS14 меряет со скоростью ниже порога быстрой прокрутки: шаг 100 px на
   кадр включал её, ячейки становились скелетами, и замер не видел их состояний.
   2026-10-14 — §1: промис `onRowDragEnd` больше не игнорируется — ожидание на ручке
@@ -107,7 +107,7 @@
 - **Контракты переопределения:** иконка `icons.saveFailed` (по умолчанию
   `CircleAlert`), подписи `saveFailed` («Couldn't save») и
   `announceSaveFailed(column, error)` («Age: …»), токены
-  `--tsr-comp-cell-error-color` (вид ожидания и итогов — ADR 0057).
+  `--qrl-comp-cell-error-color` (вид ожидания и итогов — ADR 0057).
 
 ```ts
 onCellEdit: (commit: CellEditCommit) => void | Promise<unknown>
@@ -178,7 +178,7 @@ onEditCancel: (end: {
 | S1  | Сохранение правки ждёт сервера: ожидание на кнопке правки, подсветка успеха, отказ с отметкой и повторная правка с причиной | AS2, AS5, AS6, DS1 | `EditingServer`      |
 | S2  | Раскрытие строки ждёт сервера и подтверждается                                                                              | DS4                | `ExpandingConfirmed` |
 
-Истории — в `src/lib/stories/DataGrid.Cells.Editing.stories.tsx` (`Tessera/DataGrid/Cells/Editing`).
+Истории — в `apps/storybook-grid/stories/DataGrid.Cells.Editing.stories.tsx` (`Tessera/DataGrid/Cells/Editing`).
 
 ## Требования
 

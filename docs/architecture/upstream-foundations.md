@@ -1,8 +1,8 @@
 # Upstream-основания
 
-Tessera компонует три headless-библиотеки. Эта страница своими словами резюмирует
-те части каждой из них, что важны для Tessera, и помечает точные точки расширения,
-в которые Tessera врезается. За авторитетными деталями API обращайтесь к
+Quarelle компонует три headless-библиотеки. Эта страница своими словами резюмирует
+те части каждой из них, что важны для Quarelle, и помечает точные точки расширения,
+в которые Quarelle врезается. За авторитетными деталями API обращайтесь к
 документации каждой библиотеки.
 
 ## TanStack Table v9
@@ -11,7 +11,7 @@ TanStack Table — это **headless** ядро таблицы: оно вычи�
 столбцы, заголовки, футеры) из `columns` + `data` + `state` и выдаёт инстанс с
 методами — само по себе оно ничего не рендерит.
 
-Концепции, на которые опирается Tessera:
+Концепции, на которые опирается Quarelle:
 
 - **Instance** — создаётся через `useTable(options)`; стабильный объект, чьи методы
   (`getHeaderGroups`, `getRowModel`, …) читаются во время рендера. Состояние живёт в
@@ -24,19 +24,19 @@ TanStack Table — это **headless** ядро таблицы: оно вычи�
   [reactivity.md](reactivity.md)).
 - **Состояние controlled/uncontrolled по слайсам.** Вы можете передать `state.X` +
   `onXChange`, чтобы контролировать слайс, либо отдать его во владение таблице.
-  Tessera формализует это в разделение core/external (см.
+  Quarelle формализует это в разделение core/external (см.
   [table-assembly.md](table-assembly.md)).
 - **`features` (`tableFeatures({...})`).** API кастомных фич. В v9 набор фич —
   типизированная карта, собираемая `tableFeatures()` (tree-shakeable). Фича вешает
   методы на **прототипы** (`assign*Prototype`, используют `this`), кладёт мутабельные
   данные на инстанс (`init*InstanceData`), аугментирует API таблицы
-  (`constructTableAPIs`) и вносит дефолтные опции/состояние. **Плагин Tessera строится
-  на этом `TableFeature`**; карту фич Tessera собирает из записей presence-based
-  (`buildTesseraFeatures`).
+  (`constructTableAPIs`) и вносит дефолтные опции/состояние. **Плагин Quarelle строится
+  на этом `TableFeature`**; карту фич Quarelle собирает из записей presence-based
+  (`buildGridFeatures`).
 - **`meta`** — произвольный контекстный «мешок» на столбец (`column.columnDef.meta`),
   используемый потребителями для переноса метаданных поля.
 
-Точки соприкосновения Tessera: ядровая row-модель включается автоматически (v9;
+Точки соприкосновения Quarelle: ядровая row-модель включается автоматически (v9;
 прочие row-модели приходят слотами фич), `getHeaderGroups` с флагами первой/последней
 группы через `commonFeature`, карта `features` и аугментация инстанса через
 `constructTableAPIs` фичи `commonFeature` (добавляет `getHooks`, `getRenderSlots`,
@@ -70,18 +70,18 @@ TanStack Virtual вычисляет, **какие элементы в scroll-к�
 padding, нужный для сохранения размера прокрутки. Это измерение + математика; он
 ничего не рендерит.
 
-Концепции, на которые опирается Tessera:
+Концепции, на которые опирается Quarelle:
 
 - **Virtualizer** — конфигурируется через `count`, `getScrollElement`,
   `estimateSize` и (опционально) `getItemKey` / динамическое измерение. Он выдаёт
   `virtualItems` (index, start, size) и `totalSize`.
-- **Range extractor** — функция, решающая, какие индексы «в диапазоне». Tessera
+- **Range extractor** — функция, решающая, какие индексы «в диапазоне». Quarelle
   кастомизирует её, чтобы всегда удерживать pinned/action-столбцы и расширять
   диапазон строк (см. `core/virtualization`).
 - **Динамическое измерение строк** — строки могут измерять свою реальную высоту
   через `measureElement`, так что строки переменной высоты работают.
 
-Как именно Tessera это использует — два виртуализатора (строки всегда, столбцы
+Как именно Quarelle это использует — два виртуализатора (строки всегда, столбцы
 только при плоском layout), кастомные range extractors, filler-столбцы для padding
 и динамическое измерение строк — см. [virtualization.md](virtualization.md).
 
@@ -89,28 +89,28 @@ padding, нужный для сохранения размера прокрут�
 
 dnd-kit — это headless-тулкит drag-and-drop для React.
 
-Концепции, на которые опирается Tessera:
+Концепции, на которые опирается Quarelle:
 
 - **`DndContext`** — предоставляет состояние перетаскивания, подключает сенсоры,
-  эмитит `onDragStart/Over/End`. Tessera оборачивает head и body в
+  эмитит `onDragStart/Over/End`. Quarelle оборачивает head и body в
   обёртки плагинов `HeadBoundary` / `BodyBoundary` (ADR 0168).
 - **`SortableContext` + `useSortable`** — упорядоченные, сортируемые списки;
   используются для переупорядочивания столбцов (header) и строк (body).
-- **Sensors / collision detection / modifiers** — Tessera поставляет кастомную
+- **Sensors / collision detection / modifiers** — Quarelle поставляет кастомную
   стратегию коллизий для столбцов и модификаторы для ограничения движения.
 - **Drag overlay** — плавающий элемент, рендерящийся во время перетаскивания;
-  Tessera рендерит для этого `OverlayHeadCell` / `OverlayBodyRow`.
+  Quarelle рендерит для этого `OverlayHeadCell` / `OverlayBodyRow`.
 
 ## Движок строк поверх TanStack
 
-Строки, их порядок, видимость и место строит свой движок Tessera
+Строки, их порядок, видимость и место строит свой движок Quarelle
 ([ADR 0200](../decisions/0200-own-row-engine.md)): хранилище строк
-([`memoryStore.ts`](../../src/lib/core/rowEngine/memoryStore.ts), словарь с версиями
-[`rowDict.ts`](../../src/lib/core/rowEngine/rowDict.ts)), конвейер стадий в плагинах моделей
+([`memoryStore.ts`](../../libs/grid/engine/src/rows/rowEngine/memoryStore.ts), словарь с версиями
+[`rowDict.ts`](../../libs/grid/engine/src/rows/rowEngine/rowDict.ts)), конвейер стадий в плагинах моделей
 (фильтр и поиск → группировка → сортировка → раскрытие → страница) и источник строк. Слоты
 моделей TanStack — обёртки над стадиями; `table.get*RowModel()` собирает стоковый вид лениво
-([`stockView.ts`](../../src/lib/core/rowEngine/stockView.ts)). Ядро, грид и плагины читают
-строки через [`rowsOf`](../../src/lib/core/rowEngine/rows.ts) (страж SD2). Серверная модель —
+([`stockView.ts`](../../libs/grid/engine/src/rows/rowEngine/stockView.ts)). Ядро, грид и плагины читают
+строки через [`rowsOf`](../../libs/grid/engine/src/rows/rowEngine/rows.ts) (страж SD2). Серверная модель —
 хранилище блоков движка; стадии на клиенте в её режиме не идут.
 
 ### На что опираемся
@@ -133,28 +133,28 @@ TanStack; они читают ленивые виды движка (ADR 0200, §
 
 ### При обновлении TanStack
 
-1. Паритет: `npm run test:parity` — наборы движка против стоковых моделей. Тот же набор раз в
+1. Паритет: `pnpm run test:parity` — наборы движка против стоковых моделей. Тот же набор раз в
    неделю идёт против свежей 9.x в `prerelease.yml` (ADR 0200, EN23).
-2. Перф: `npm run perf:compare -- <ref>`.
+2. Перф: `pnpm run perf:compare <ref>`.
 
 Peer — `^9` (ADR 0200, EN22): новая минорная версия TanStack не требует нашего выпуска.
 Последняя сверка исходников — 9.2.4 → 9.3.1 (ADR 0200, этап 0); с этапа 5 сверять нечего.
 
 ## Обходы апстрима
 
-Ошибки upstream, которые Tessera обходит композицией (без форка). У каждого обхода —
+Ошибки upstream, которые Quarelle обходит композицией (без форка). У каждого обхода —
 условие снятия: проверяйте его при обновлении зависимости.
 
 Сейчас обходов нет. Ошибка `createSortedRowModel` в 9.2.4–9.3.1 — `rowsById` указывает на
-строку вне модели, когда сортировка переставила детей, — Tessera не задевает: сортировку строит
+строку вне модели, когда сортировка переставила детей, — Quarelle не задевает: сортировку строит
 своя стадия без копий, а стоковый вид кладёт копии и в словарь (ADR 0200, EN6; CS24
 [ADR 0012](../decisions/0012-column-sorting.md)).
 
-## Где находится Tessera
+## Где находится Quarelle
 
 ```mermaid
 flowchart TB
-    subgraph tessera["Tessera"]
+    subgraph quarelle["Quarelle"]
         PL["Слой Plugin + Slot"]
         PS["Реактивность: TanStack Store (table.atoms)"]
         THEME["Темизация на CSS-переменных<br/>(Base UI + нативные контролы)"]
@@ -176,4 +176,4 @@ flowchart TB
 Практическое правило при чтении кодовой базы: всё, что названо `assign*Prototype` /
 `init*InstanceData` на фиче, `features`, `getRowModel`, `table.atoms` / `table.store` —
 это **TanStack** (v9); всё, что названо `setRenderSlot`, `getRenderSlots`, `getHooks`,
-`useSlice` / `useTableState`, `TesseraFeatureEntry` — это расширение **самой Tessera**.
+`useSlice` / `useTableState`, `PluginEntry` — это расширение **самой Quarelle**.

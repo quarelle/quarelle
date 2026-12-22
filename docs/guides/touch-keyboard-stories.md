@@ -1,6 +1,6 @@
 # Гайды Storybook: касание и клавиатура
 
-Гайд для сценарных историй Tessera: как писать шаги, которые сами выполняют действия
+Гайд для сценарных историй Quarelle: как писать шаги, которые сами выполняют действия
 пользователя в режимах touch и keyboard, сохраняют состояние при переходах и не меняют
 вид таблицы визуализацией. Спецификации — ADR
 [0117](../decisions/0117-story-controls.md),
@@ -69,7 +69,7 @@ const BUTTONS: readonly DemoStoryStep[] = [
 
 ## Touch и keyboard — не одно и то же
 
-- `data-tsr-input` показывает последний ввод: `touch`, `pointer`, `keyboard`.
+- `data-qrl-input` показывает последний ввод: `touch`, `pointer`, `keyboard`.
 - В touch-заголовке при `headerActionMenu` постоянно видны кебаб и ручка переноса; остальные
   действия, включая активные, — в меню, активность показывает bubble. Не проверять инлайн-кнопку
   сортировки в такой истории: её там намеренно нет. Без `headerActionMenu` кнопки остаются инлайн.
@@ -150,7 +150,7 @@ enter: afterRows(root => {
 | Волна есть, нажатия нет               | Только `pointerdown/up`                    | Полный tap с `mousedown/up`, `click` и фокусом       |
 | Два действия вместо одного            | Подготовительный tap + кнопка              | Replay предыдущего шага, затем только цель           |
 | Серая подложка                        | `pseudo-*` на кнопке или предках           | Для `[data-action-menu]` не добавлять их вовсе       |
-| Прямоугольник фокуса                  | Голый `.click()` в режиме `pointer`        | Полный `tapButton`, затем проверить `data-tsr-input` |
+| Прямоугольник фокуса                  | Голый `.click()` в режиме `pointer`        | Полный `tapButton`, затем проверить `data-qrl-input` |
 | Кнопка остаётся после drag/клика мимо | Нет очистки `data-touched`                 | Снимать его, не сбрасывая выделение                  |
 | Другие истории меняют вид             | Глобальный `hasTouch`                      | CDP-события только на tap, без смены медиа-признаков |
 | Прямой переход требует действий       | Состояние пытаются получить из самого шага | Молчаливый replay предыдущих шагов                   |
@@ -158,10 +158,10 @@ enter: afterRows(root => {
 
 ## Файлы
 
-- `src/lib/stories/demos/DemoStory.tsx` — атомарная навигация и replay.
-- `src/lib/stories/demos/guideDemo.ts` — волны и псевдоклассы действий.
-- `src/lib/stories/demos/guideFocus.ts` — фокус и ввод шагов.
-- `src/lib/stories/__mocks__/touchGuides.ts` — полный tap, CDP-драйвер, `realTapTarget`.
-- `src/lib/stories/__tests__/pointer.commands.ts` — настоящие события Playwright/CDP.
+- `apps/storybook-grid/stories/demos/DemoStory.tsx` — атомарная навигация и replay.
+- `apps/storybook-grid/stories/demos/guideDemo.ts` — волны и псевдоклассы действий.
+- `apps/storybook-grid/stories/demos/guideFocus.ts` — фокус и ввод шагов.
+- `apps/storybook-grid/stories/__mocks__/touchGuides.ts` — полный tap, CDP-драйвер, `realTapTarget`.
+- `examples/storybook/shared/__tests__/pointer.commands.ts` — настоящие события Playwright/CDP.
 - `src/lib/core/touchedCell.ts` — перенос и очистка `data-touched`.
 - `src/lib/core/keyboardNavigation/` — активная ячейка и её следование за строкой.

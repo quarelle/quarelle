@@ -13,8 +13,7 @@
   (`ColumnSortingComponent`→`SortButton`) на единый дескриптор `slotActions`
   ([ADR 0024](0024-slot-action-descriptor-and-menu.md)): инлайн — прежняя циклящая
   кнопка с бейджем приоритета (`adornment`); в кебаб-меню разворачивается в
-  отдельные пункты asc/desc/сброс (`menuItems`). `SortButton` остаётся публичным
-  примитивом.
+  отдельные пункты asc/desc/сброс (`menuItems`). Отдельная кнопка удалена по [ADR 0466](0466-header-action-buttons.md).
 - **Изменён:** 2026-10-08 — колонки с вариантами (`options`, `getOptionLabel`)
   сортируются по подписи, а не по значению, если у колонки нет своего `sortFn`
   ([ADR 0063](0063-option-label-sorting.md)).
@@ -88,7 +87,7 @@ affordance в шапке, иконку направления, тултип сл
 ### Форма плагина
 
 `columnSorting` (`src/lib/plugins/columnSorting/registry.ts`) — фабрика записи
-`TesseraFeatureEntry`, построенная на конвенциях фич + слоты
+`PluginEntry`, построенная на конвенциях фич + слоты
 ([plugins-and-slots.md](../architecture/plugins-and-slots.md)). Поведение даёт
 встроенная `rowSortingFeature` + слот-модель `createSortedRowModel()`; UI-affordance
 объявляется **дескриптором** `slotActions` (`sortHeaderAction`,
@@ -121,7 +120,7 @@ onSelect: ({ column, table }, event) => {
 }
 ```
 
-Инлайн-кнопка (и тот же вид у публичного примитива `SortButton` из `/ui`):
+Действие сортировки в заголовке:
 
 - **иконка направления** (16×16), переопределяема через
   `<DataGrid icons={{ sort, sortAsc, sortDesc }} />`:
@@ -129,7 +128,7 @@ onSelect: ({ column, table }, event) => {
   - `desc` → `sortDesc` (по умолчанию `ChevronDown`);
   - не отсортировано → `sort` (по умолчанию `ChevronsUpDown`);
 - в отсортированном состоянии кнопка красится в активный цвет
-  (`.sorted { color: var(--tsr-comp-control-active-color) }`), показывает точку
+  (`.sorted { color: var(--qrl-comp-control-active-color) }`), показывает точку
   индикатора или номер приоритета на её месте ([ADR 0062](0062-active-action-indicator.md))
   и несёт `data-button-active` = `true`;
 - **тултип описывает следующее действие** (из локализации):
@@ -202,7 +201,7 @@ onSelect: ({ column, table }, event) => {
     TanStack 8.20 `enableMultiRemove` в affordance-цикле не задействован.
 - **Индикатор приоритета** — `adornment` дескриптора читает
   `column.getSortIndex()` и длину среза `sorting`; при **двух и более**
-  отсортированных столбцах `SortButton` показывает порядковый номер (1-based,
+  отсортированных столбцах кнопка сортировки показывает порядковый номер (1-based,
   `data-sort-priority`, класс `column-sort__priority`). Номер рисуется
   переиспользуемым компонентом `ui/Bubble` (`size='sm'`) как **оверлей** в углу
   кнопки поверх relative-якоря, а не как её содержимое — так круглая геометрия

@@ -1,5 +1,7 @@
 # 0015 — Раскрытие строк: плагин rowExpanding
 
+[ADR 0468](0468-row-expansion-button.md) оставляет ExpandButton и ExpandButtonProps внутри плагина. Упоминания их экспорта ниже относятся к прежнему API.
+
 - **Статус:** Принято
 - **Дата:** 2026-09-01
 - **Изменён:** 2026-10-22 — RE74: выключенный тоггл (публичный `ExpandButton` с
@@ -17,7 +19,7 @@
   `aria-allowed-attr`); состояние раскрытия несёт кнопка-тоггл. Добавлен RE13: подпись
   тоггла постоянна (ключ `toggleRow` вместо `expand`/`collapse`) — иначе скринридер
   слышит «Collapse, развёрнуто», состояние дважды.
-  2026-10-07 — шаг отступа 32 → 16px и токен `--tsr-comp-row-nesting-indent`
+  2026-10-07 — шаг отступа 32 → 16px и токен `--qrl-comp-row-nesting-indent`
   ([ADR 0059](0059-row-nesting-indent.md)).
   2026-10-09 — RE13 пересмотрен: подпись тоггла — действие по состоянию
   (`expandRow` / `collapseRow`), `aria-expanded` остаётся. Постоянная подпись не
@@ -104,7 +106,7 @@ TanStack Table v9 несёт готовую модель раскрытия: с�
 ### Форма плагина
 
 `rowExpanding` (`src/lib/plugins/rowExpanding/registry.ts`) — фабрика записи
-`TesseraFeatureEntry`. Поведение даёт встроенная `rowExpandingFeature` + слот-модель
+`PluginEntry`. Поведение даёт встроенная `rowExpandingFeature` + слот-модель
 `createExpandedRowModel()`. Раскрываемость задаётся табличной опцией
 **`getRowCanExpand`** (в v9 она заменяет дефолт целиком, поэтому проверка
 `subRows.length > 0` воспроизведена явно): при активной группировке раскрытием
@@ -139,7 +141,7 @@ TanStack Table v9 несёт готовую модель раскрытия: с�
 
 `getCellExpandingStyles` (`grid/cellExpandingStyles.ts`) отступает содержимое
 **первого пользовательского** столбца (первый видимый не-служебный) на
-шаг × `row.depth` (шаг — токен `--tsr-comp-row-nesting-indent`, 16px, ADR 0059), задавая `paddingLeft`
+шаг × `row.depth` (шаг — токен `--qrl-comp-row-nesting-indent`, 16px, ADR 0059), задавая `paddingLeft`
 на ячейке в `BodyCell`. Служебные и прочие столбцы отступа не получают —
 визуальная лесенка дерева идёт по одному столбцу.
 
@@ -248,8 +250,8 @@ Chromium) и гоняют историю `RowExpanding` (детерминиро�
 | RE11 | Шеврон тоггла смотрит вниз у свёрнутой строки и вверх у раскрытой                                                                                                                    | ✔ `RE11: the toggle chevron points down …`          |
 | RE12 | Без `keyboardNavigation` (`role="table"`) раскрытие — `aria-expanded` тоггла, у строк его нет; раскрытое дерево проходит axe в обеих темах                                           | ✔ `RE12: without keyboard navigation …`             |
 | RE13 | Имя и тултип тоггла — действие по состоянию: `expandRow` у свёрнутой строки, `collapseRow` у раскрытой; состояние несёт `aria-expanded`                                              | ✔ `RE13: the toggle name and tooltip …`             |
-| RE41 | Поворот шеврона анимирован: переход `transform` длительностью `--tsr-comp-motion-duration`                                                                                           | ✔ `RE41: the chevron turn is animated …`            |
-| RE74 | Выключенный тоггл (`ExpandButton` с `disabled`) смотрит по своему состоянию, как включённый: вниз у свёрнутой строки и вверх у раскрытой; цвет — `--tsr-comp-control-disabled-color` | ✔ `RE74: a disabled toggle points like its state …` |
+| RE41 | Поворот шеврона анимирован: переход `transform` длительностью `--qrl-comp-motion-duration`                                                                                           | ✔ `RE41: the chevron turn is animated …`            |
+| RE74 | Выключенный тоггл (`ExpandButton` с `disabled`) смотрит по своему состоянию, как включённый: вниз у свёрнутой строки и вверх у раскрытой; цвет — `--qrl-comp-control-disabled-color` | ✔ `RE74: a disabled toggle points like its state …` |
 
 См. [plugins-and-slots.md](../architecture/plugins-and-slots.md) про механизм
 плагинов и `renderComponent` и [rendering.md](../architecture/rendering.md) про

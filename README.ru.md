@@ -1,22 +1,22 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="brand/readme/banner-color-dark.svg">
-  <img src="brand/readme/banner-color-light.svg" alt="Tessera" width="100%">
+  <img src="brand/readme/banner-color-light.svg" alt="Quarelle" width="100%">
 </picture>
 
-<h1>Tessera</h1>
+<h1>Quarelle</h1>
 
 **Ваша таблица, ваши компоненты, ваши правила.**
 
 Настройте внешний вид под себя, выберите, как показывать и править данные в ячейках, решите,
 насколько гибкими будут колонки и строки, подключите готовые плагины или напишите свои. Остальное
-Tessera берёт на себя.
+Quarelle берёт на себя.
 
 ## Обзор
 
-Tessera — библиотека таблиц для React поверх TanStack Table. Она даёт готовую таблицу со
+Quarelle — библиотека таблиц для React поверх TanStack Table. Она даёт готовую таблицу со
 встроенным интерфейсом и расширяемой моделью данных.
 
-- **Совместимость.** Tessera работает с React 18 и 19.
+- **Совместимость.** Quarelle работает с React 18 и 19.
 - **Виртуализация строк и колонок.** Через TanStack Virtual таблица рисует только видимую часть
   данных.
 - **Данные на клиенте или на сервере.** Работайте с локальными данными сразу или грузите их с
@@ -27,15 +27,17 @@ Tessera — библиотека таблиц для React поверх TanStack
 
 ## Установка
 
+Команда ниже рассчитана на будущую публикацию в npm. До неё используйте локально собранные пакеты.
+
 ```bash
-npm install @tessera-grid/tessera
+npm install @quarelle/core @quarelle/plugins
 ```
 
 ## Простое использование
 
 ```tsx
-import { DataGrid, useCreateTable } from '@tessera-grid/tessera'
-import { columnSizing, columnSorting } from '@tessera-grid/tessera/plugins'
+import { DataGrid, useCreateTable } from '@quarelle/core'
+import { columnSizing, columnSorting } from '@quarelle/plugins'
 
 const plugins = [columnSorting(), columnSizing()] as const
 
@@ -48,7 +50,7 @@ export const People = ({ columns, people }) => {
 
 ## Исследуйте
 
-Узнайте больше о Tessera в [разделе документации](https://tessera-grid.github.io/ru/).
+Узнайте больше о Quarelle в [разделе документации](https://quarelle.github.io/ru/).
 
 ## Попробуйте сами
 
@@ -82,6 +84,6 @@ export const People = ({ columns, people }) => {
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="brand/mark/mark-color-dark-bg.svg">
-    <img src="brand/mark/mark-color-light-bg.svg" alt="Tessera" width="48" height="48">
+    <img src="brand/mark/mark-color-light-bg.svg" alt="Quarelle" width="48" height="48">
   </picture>
 </p>

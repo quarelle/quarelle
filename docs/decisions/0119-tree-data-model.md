@@ -193,5 +193,5 @@
 | S1  | Приложение показывает иерархию развёрнутой, без переключателя: справочник, структура, где раскрытие не меняют   | TD1        | `TreeDataReadOnly`   |
 | S2  | Приложение включает линии у дерева с переключателем: пользователь раскрывает и сворачивает ветки, линии следуют | TD8        | `TreeDataWithToggle` |
 
-Истории — в `src/lib/stories/DataGrid.Rows.TreeData.stories.tsx`
+Истории — в `apps/storybook-grid/stories/DataGrid.Rows.TreeData.stories.tsx`
 (`Tessera/DataGrid/Rows/Tree data`).

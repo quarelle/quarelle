@@ -4,9 +4,9 @@
 - **Дата:** 2026-10-12
 - **Изменено:** [ADR 0099](0099-perf-gates-and-ab-compare.md) (2026-10-12) — перф-требование GL13: гейт против базы того же теста вместо абсолютного порога или только замер против цели RAIL.
 - **Изменено:** [ADR 0095](0095-pending-and-error-light.md) (2026-10-12) — сила
-  свечения `--tsr-comp-loader-glow-opacity` — 80 % `--tsr-sys-glow-strength`.
+  свечения `--qrl-comp-loader-glow-opacity` — 80 % `--qrl-sys-glow-strength`.
 - **Изменено:** [ADR 0096](0096-load-error.md) (2026-10-12) — свечение вырастает вниз
-  от края шапки и убывает к нему (`--tsr-comp-loader-grow-duration`, `-shrink-duration`), а не появляется
+  от края шапки и убывает к нему (`--qrl-comp-loader-grow-duration`, `-shrink-duration`), а не появляется
   скачком; отказ
   загрузки переводит его в красный свет.
 - **Изменён:** 2026-10-15 — «Границы»: индикатор у причины обновления сделан
@@ -115,13 +115,13 @@
 
 ### 6. Токены
 
-Цвет — `--tsr-comp-loader-bar`, свечение — `--tsr-comp-loader-glow-color` (смесь цвета
-с силой `--tsr-comp-loader-glow-opacity`), оттенки — `--tsr-comp-loader-glow-light` и
-`--tsr-comp-loader-glow-deep`, глубина света — `--tsr-comp-loader-glow-size`, проход
-цветов — `--tsr-comp-loader-duration`, пульсация — `--tsr-comp-loader-pulse-duration`,
-линия высокой контрастности — `--tsr-comp-loader-height`, приглушение —
-`--tsr-comp-loader-dim-opacity`. Токены `--tsr-comp-loader-track` и
-`--tsr-comp-loader-easing` удаляются: дорожки и бегунка больше нет.
+Цвет — `--qrl-comp-loader-bar`, свечение — `--qrl-comp-loader-glow-color` (смесь цвета
+с силой `--qrl-comp-loader-glow-opacity`), оттенки — `--qrl-comp-loader-glow-light` и
+`--qrl-comp-loader-glow-deep`, глубина света — `--qrl-comp-loader-glow-size`, проход
+цветов — `--qrl-comp-loader-duration`, пульсация — `--qrl-comp-loader-pulse-duration`,
+линия высокой контрастности — `--qrl-comp-loader-height`, приглушение —
+`--qrl-comp-loader-dim-opacity`. Токены `--qrl-comp-loader-track` и
+`--qrl-comp-loader-easing` удаляются: дорожки и бегунка больше нет.
 
 ## Границы
 
@@ -147,8 +147,8 @@
 - **+** Анимация на композиторе.
 - **−** Единый гаситель движения с исключением; MO3 уточняется.
 - **−** Порог контраста приглушённого тела — 3:1.
-- **−** Ломающее для тем: удалены токены `--tsr-comp-loader-track` и
-  `--tsr-comp-loader-easing`; появляется опция `loadingOptions`.
+- **−** Ломающее для тем: удалены токены `--qrl-comp-loader-track` и
+  `--qrl-comp-loader-easing`; появляется опция `loadingOptions`.
 
 ## Требования
 
@@ -177,7 +177,7 @@
 | S1  | Приложение обновляет данные: таблица в состоянии обновления остаётся рабочей | GL1, GL3, GL4 | `RefreshDataUpdate`           |
 | S2  | Обновление данных с продуктовым индикатором MUI под шапкой                   | GL15          | WidgetsProductRefreshProgress |
 
-Истории — в `src/lib/stories/DataGrid.DataLoading.Refresh.stories.tsx`
+Истории — в `apps/storybook-grid/stories/DataGrid.DataLoading.Refresh.stories.tsx`
 (`Tessera/DataGrid/Data loading/Refresh`): `Playground` — снимок состояния обновления
 во всех режимах осей, S1 — гайд.
 
@@ -193,10 +193,10 @@
 - **Вид подобран итерациями.** Линия с бегущим светом выглядела как прежняя полоса;
   пятна света, плывущие независимо, — как блики. Итог — механика Google AI: размытая
   полоса, цвета которой текут вдоль шапки, со встречным слоем и дыханием. Оттенки —
-  синий, голубой, индиго, фиолетовый (`--tsr-comp-loader-glow-1…4`); у тёмной темы —
-  светлее (опорные цвета 400) и плотнее (`--tsr-sys-glow-strength` 100 % против 70 %).
+  синий, голубой, индиго, фиолетовый (`--qrl-comp-loader-glow-1…4`); у тёмной темы —
+  светлее (опорные цвета 400) и плотнее (`--qrl-sys-glow-strength` 100 % против 70 %).
   Проход цветов — 2 с.
-- **Оттенки — на уровне sys** (`--tsr-sys-info-sky`, `-indigo`, `-violet`), как `info`:
+- **Оттенки — на уровне sys** (`--qrl-sys-info-sky`, `-indigo`, `-violet`), как `info`:
   тема переключает их вместе. Поворот оттенка от `--info` (`oklch(from …)`) не взят —
   относительные цвета Safari поддерживает с 18-й версии, порог — 17.1 (ADR 0084).
   Приложение, подающее свой `--info`, переопределяет и остальные оттенки.

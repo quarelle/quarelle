@@ -83,7 +83,7 @@
 
 ### Доступные имена — из локализации
 
-Имена берутся из подписей `TableLabels` ([localization](../../src/lib/core/localization/localization.tsx)),
+Имена берутся из подписей `GridLabels` ([localization](../../src/lib/core/localization/react/localization.tsx)),
 переопределяемых пропом `localization` у `DataGrid`:
 
 - **Таблица** — `aria-label` из ключа `table` (дефолт `Data table`).
@@ -97,7 +97,7 @@
   проброшенных пропом `label` в `SelectCheckbox` (Base UI `Checkbox.Root`
   прокидывает `aria-label` на корневой контрол).
 
-Новые ключи `TableLabels`: `table`, `selectRow`, `selectAll`, `editCell`.
+Новые ключи `GridLabels`: `table`, `selectRow`, `selectAll`, `editCell`.
 
 ### Enforcement — axe в реальном Chromium
 
@@ -167,8 +167,8 @@ contents` (семантика без бокса); опирается на то, 
 | A10 | В гриде (`keyboardNavigation`) с `rowSelection` выбираемая строка несёт `aria-selected`, отражающий выбор; без `keyboardNavigation` (`role="table"`) атрибута нет                     | ✔ `A10: aria-selected на строках отражает выбор …`                  |
 
 Базовые роли и позиционные индексы дополнительно закреплены тестами ядра:
-`R10`/`R11` ([core-roles](../../src/lib/stories/__tests__/visual/core-roles.test.tsx)),
-`R2`/`R3` ([core-structure](../../src/lib/stories/__tests__/visual/core-structure.test.tsx))
+`R10`/`R11` ([core-roles](../../apps/storybook-grid/stories/__tests__/visual/core-roles.test.tsx)),
+`R2`/`R3` ([core-structure](../../apps/storybook-grid/stories/__tests__/visual/core-structure.test.tsx))
 — последние обновлены под 1-based ARIA.
 
 См. [ADR 0004](0004-core-on-tanstack-table.md) про роли ядра,

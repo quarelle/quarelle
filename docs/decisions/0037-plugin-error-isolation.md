@@ -88,7 +88,7 @@
 | --- | --------------------------------------------------------------------------------------------------------- | ---------- | ---------------------- |
 | S1  | Компонент плагина падает на одной строке: таблица и остальные плагины работают, на месте упавшего — пусто | PE1        | `PluginApiPluginCrash` |
 
-История — в `src/lib/stories/DataGrid.PluginApi.stories.tsx` (`Tessera/DataGrid/Plugin API`).
+История — в `apps/storybook-grid/stories/DataGrid.PluginApi.stories.tsx` (`Tessera/DataGrid/Plugin API`).
 Падение пишет `console.error` — история перечисляет эти сообщения параметром с причиной
 ([ADR 0093](0093-visual-state-catalog.md), VR18). Падение ячейки служебной колонки (PE2)
 доказывает визуальный тест.

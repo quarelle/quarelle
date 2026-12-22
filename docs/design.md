@@ -460,7 +460,7 @@ Surfaces use a four-step ladder: `{colors.canvas}` (`#ffffff` pure white for car
 
 ## Colors
 
-> **Устарело для Tessera.** Цвета таблицы и Storybook больше не следуют этому разделу: палитра — роли
+> **Устарело для Quarelle.** Цвета таблицы и Storybook больше не следуют этому разделу: палитра — роли
 > стандартной темы shadcn и шкала Tailwind v4 ([ADR 0191](decisions/0191-palette-on-shadcn-and-tailwind.md)).
 > Раздел оставлен как описание исходного образца.
 

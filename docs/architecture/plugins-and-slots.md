@@ -1,13 +1,111 @@
 # Плагины и слоты
 
-**Плагин** Tessera — это v9 `TableFeature` плюс конвенция рендеринга на **слотах** и
+## Общие адаптеры полей
+
+Плагин получает подмену из контекста своей таблицы и передаёт её общему адаптеру. Контракты Select, Calendar и TimeField определены в [core/fieldRoles.ts](../../libs/grid/engine/src/values/fieldRoles.ts). Из shared запрещено импортировать реестр grid/controls/components даже ради типов. Встроенный контрол загружается только при отсутствии подмены.
+
+Для справочника ядро при создании колонки регистрирует загрузчики в [core/lookup.ts](../../libs/grid/engine/src/values/lookup.ts). Редактор передаёт контекст строки, фильтр запрашивает варианты независимо. Это внутренний API ядра для плагинов по [ADR 0166](../decisions/0166-shared-layer-utils-and-kit.md).
+
+## Раздельная поставка
+
+Все пять пакетов поставляются в ESM и требуют Node.js 22.12.0 или новее ([ADR 0417](../decisions/0417-esm-workspace-packages.md)). В Node можно использовать `require()` с именованными экспортами. В 22.12.0 при этом возможно экспериментальное предупреждение. Для CommonJS-потребителей TypeScript используйте `module: node20` или `nodenext`.
+
+В монорепозитории приложение подключает ядро и нужные фабрики одной версии ([ADR 0415](../decisions/0415-standalone-plugins.md)).
+
+```tsx
+import { DataGrid, useCreateTable } from '@quarelle/core'
+import { columnSorting } from '@quarelle/plugins'
+
+const table = useCreateTable({ data, columns, plugins: [columnSorting()] })
+```
+
+Для базовой таблицы достаточно первого импорта и вызова без `plugins`. Общие примитивы подключаются транзитивно. Перетаскивание поставляется в том же каталоге [по ADR 0421](../decisions/0421-unified-plugins.md). Используемые части dnd-kit встроены в архив. Сборки одной сортировки или закрепления исключают код перетаскивания.
+
+Внутренние связи с ядром перечислены в [extensions.ts](../../packages/core/src/extensions.ts). Для расширения типов данных и словарей используются отдельные модули ядра. При добавлении плагина проверяйте `pnpm run check:packages` на архивах.
+
+```tsx
+import { rowPinning, rowDragging, columnDragging } from '@quarelle/plugins'
+
+const plugins = [rowPinning(), rowDragging(), columnDragging()]
+```
+
+В приложениях с предварительной раздельной поставкой замените импорты из `@quarelle/drag` на `@quarelle/plugins` и удалите зависимость drag. Это касается обеих фабрик, параметров, хуков, подписей, `RowDragEnd` и `ROW_DRAGGING_COLUMN_ID`.
+
+## Устройство плагина
+
+**Плагин** Quarelle — это v9 `TableFeature` плюс конвенция рендеринга на **слотах** и
 переопределениях рендера на уровне ячейки/заголовка. Потребителю плагин доставляется
 записью `TablePlugin` (presence-based композиция,
-[features.ts](../../src/lib/core/features.ts), ADR 0010): фрагмент карты фич живёт в
-`entry.features`, а сервисная колонка, тонкие опции, декларативные слоты/действия и
+[pluginEntry.ts](../../libs/grid/engine/src/extensions/pluginEntry.ts), ADR 0010): фрагмент карты фич живёт в
+`entry.features`, а служебная колонка, тонкие опции, декларативные слоты/действия и
 императивный `setup` — в остальных полях записи. Поля, которые ставят ядро и
-`definePlugin` (`args`, `configure`, `stateSlices`…), — во внутренней `TesseraFeatureEntry`,
+`definePlugin` (`args`, `configure`, `stateSlices`…), — во внутренней `PluginEntry`,
 не в публичном типе ([ADR 0164](../decisions/0164-core-options-and-public-plugin-entry.md)).
+
+Хранилище [представлений плагинов](../../libs/grid/engine/src/extensions/pluginViews.ts) принимает
+записи по внутреннему контракту `ViewSource`. Для выбора активных представлений ему
+достаточно `id`, `enabled` и `views`. Тип этого входа объявлен рядом с хранилищем,
+чтобы в декларациях `CommonOptions` не возникала обратная зависимость от сборки фич.
+Таблица передаёт исходные записи без копирования. Роли разделены по идентификаторам
+плагинов, за исключением общего для одной таблицы загрузчика `ActionMenus`.
+
+### Параметры фабрики
+
+В `definePlugin<Options>()` объявляйте параметры своего плагина. Ядро добавляет
+`enabled?: boolean` к аргументам фабрики и её обработчиков. Прежние объявления
+`enabled?: boolean` можно оставить.
+
+```ts
+import { definePlugin } from '@quarelle/core'
+
+const favorites = definePlugin<{ onChange: (id: string) => void }>()({
+  id: 'favorites',
+  hooks: ({ onChange }) => ({ onChange }),
+})
+
+const badge = definePlugin<{ color?: string }>()({
+  id: 'badge',
+  options: ({ color }) => ({ badgeColor: color ?? 'blue' }),
+})
+
+const plugins = [favorites({ onChange: saveFavorite, enabled: false }), badge()]
+```
+
+Если хотя бы один параметр обязателен, передайте объект с этим параметром даже
+при `enabled: false`. Ядро собирает опции и для выключенного плагина. Его обработчики
+и слоты при этом не активируются. Для плагина без собственных параметров достаточно `definePlugin()`.
+
+Результат фабрики имеет тип `TablePlugin<TFeatures>`. Сохраняйте выведенный тип
+при передаче фабрики в `useCreateTable`, чтобы TypeScript видел методы её фич.
+Поля `args`, `configure`, `views` и `stateSlices` служат для внутренней сборки.
+См. [ADR 0448](../decisions/0448-plugin-factory-types.md).
+
+### Отдельная конфигурация
+
+Если конфигурацию нужно вынести из вызова, проверьте объект через `satisfies`.
+Так TypeScript проверит ключи и параметры обработчиков и сохранит точный тип результата.
+Без собственных параметров достаточно `satisfies DefinePluginConfig`.
+
+```ts
+import { definePlugin, type DefinePluginConfig } from '@quarelle/core'
+
+type FavoritesOptions = { onChange: (id: string) => void }
+
+const config = {
+  id: 'favorites',
+  hooks: ({ onChange }) => ({ onChange }),
+} satisfies DefinePluginConfig<FavoritesOptions>
+
+export const favorites = definePlugin<FavoritesOptions>()(config)
+```
+
+Когда компонент слота зависит от `hooks` или `state`, удобнее передать объект прямо
+в вызов фабрики. Тогда TypeScript выведет типы каналов из соседних полей.
+У отдельной конфигурации они задаются четвёртым и пятым параметрами типа.
+
+Импорт `PluginFactoryBuilder<Options>` замените на `ReturnType<typeof definePlugin<Options>>`.
+Если первый вызов уже сохранён в переменной, достаточно `typeof build` для
+`const build = definePlugin<Options>()`. См. [ADR 0449](../decisions/0449-plugin-config.md).
 
 ## Жизненный цикл фичи (v9 `TableFeature`)
 
@@ -92,12 +190,12 @@ flowchart TB
   Подробно — [ниже](#история-правок).
 - `table.getKeyboardActions()` → `table.options.keyboardActions` (клавиатурные
   действия ячеек: `Space`/`Enter`/`F2`, ADR 0021; упорядочены по `priority`). Поле
-  `shortcut` действия (`{ combo, section, label }`) и `shortcuts` у `NavigationKeys`
+  `shortcut` действия (`{ combo, section, label }`) и `shortcuts` у `PluginKeysBody` ([ADR 0461](../decisions/0461-core-button-and-plugin-types.md))
   одновременно описывают сочетание для сводки; `core/shortcuts.ts` собирает только
   включённые вклады и ядро. Подпись клавиши и её `aria-keyshortcuts` выводит
   `core/keyboardShortcut.ts` по `keyboardPlatform` (ADR 0232, KX14, KX18–KX19)
 - `table.reportPluginError(id, error)` → реестр ошибок плагинов: `logError` один раз
-  на плагин + `status: 'error'` в снимке (ADR 0037, PE5). Компоненты слотов и сервисных
+  на плагин + `status: 'error'` в снимке (ADR 0037, PE5). Компоненты слотов и служебных
   колонок ядро само рендерит в `PluginErrorBoundary` с `id` плагина (метку ставит
   `foldEntries`; PE1–PE2). Обёртка кэшируется по (шаблон, `id` плагина): новая ссылка
   `columns` не перемонтирует служебные ячейки (PE7–PE8). `setup` (PE3), `diagnose` (PE4) и `reconcile` (PE6) обёрнуты
@@ -123,9 +221,9 @@ flowchart TB
 `runServerAction` с итогом. Явный вызов нужен только жесту и своему контролу:
 
 ```ts
-import { reportAction, reportOutcome, sourceOf } from '@tessera-grid/tessera'
+import { reportOutcome, sourceOf } from '@quarelle/core'
 
-const id = reportAction(table, {
+const id = table.reportAction({
   plugin: 'starRows', // id своей записи
   action: 'starAll',
   detail: () => ({ rows: count }), // функция — только при слушателе
@@ -192,7 +290,7 @@ reportOutcome(table, { plugin: 'starRows', action: 'save', cause: id }, promise)
 
 - **Раскрытие.** `expandIncludedModels` (`core/pluginModels.ts`) ставит включённую модель
   своей записью перед интерфейсом с пометкой `includedBy`; `foldEntries`,
-  `buildTesseraFeatures` и `useCreateTable` видят уже раскрытый набор. Включённая явная модель в
+  `buildGridFeatures` и `useCreateTable` видят уже раскрытый набор. Включённая явная модель в
   наборе главнее: её аргументы действуют, расхождение с аргументами интерфейса — dev-
   предупреждение (MP5). Выключенная явная модель рядом с включённым интерфейсом уступает
   модели интерфейса: модель включена, если включена хоть одна несущая её запись.
@@ -219,6 +317,20 @@ reportOutcome(table, { plugin: 'starRows', action: 'save', cause: id }, promise)
 (`shared/rowModels/expandedRowModel.ts`), сохранённое значение не меняется. Общий код модели и
 интерфейса живёт вне их папок (IV3).
 
+## Ответственность за компоновку
+
+Библиотека предоставляет готовый интерфейс и независимые функциональные компоненты.
+В автоматическом режиме раскладкой управляет грид. При ручной композиции приложение
+задаёт структуру, расположение, отступы, видимость и адаптивность средствами JSX,
+CSS или своей дизайн-системы. Библиотека отвечает за поведение, доступность
+компонентов и их связь с таблицей. Приложение отвечает за доступность своей разметки
+и собственных контролов.
+
+Открывайте структурные компоненты для общего поведения, например управления
+фокусом в Toolbar. Для размещения и переноса достаточно инструментов приложения.
+Регистрация автоматического слота не определяет доступность готового компонента
+([ADR 0442](../decisions/0442-panel-controls.md)).
+
 ## Слоты
 
 **Слот** — это именованная точка вставки, рендерящаяся вокруг содержимого
@@ -229,8 +341,7 @@ reportOutcome(table, { plugin: 'starRows', action: 'save', cause: id }, promise)
 
 `toolbarSlot` — табличный слот верхнего тулбара (ADR 0035): компонент получает
 `{ table }` (контекста колонки нет), кнопки группируются полем `group`; группы идут
-по наименьшему `order`, между ними — разделитель. Кнопку рисует `ToolbarButton`
-(семейство F4); вне тулбара она не работает. Тулбар есть, пока есть хоть один активный
+по наименьшему `order`, между ними — разделитель. Команда приложения использует `Toolbar.Button` из core. Штатные команды используют внутренний адаптер роли `ToolbarButton` ([ADR 0467](../decisions/0467-toolbar-button-api.md)). Тулбар есть, пока есть хоть один активный
 `toolbarSlot`; `enableToolbar: true` / `false` это переопределяет (ADR 0046, PB1–PB2). Место кнопки
 встроенного плагина — аргумент `toolbar` его фабрики поверх `group`, `order`, `align` слота;
 `toolbar: false` снимает слот (помощник `placeToolbarSlot`, `shared/toolbarPlacement.ts`, ADR 0205).
@@ -275,7 +386,17 @@ DP16). Редактор `cellEditing` выбирается по колонке: 
 плагина, иначе встроенный по базовому типу; поле `editor` у типа объявляет сам плагин,
 дополняя `DataTypeFields`, — ядро о редакторах не знает (ADR 0175).
 
-Плагины объявляют слоты **декларативно** в записи (`TesseraFeatureEntry.slots`);
+Встроенные редакторы справочников получают состояние и команды из
+[внутренних хуков cellEditing](../../libs/plugins/features/cell-editing/src/useLookupEditor.ts).
+Они проверяют доступность вариантов для строки и преобразуют ключи в значения ячейки.
+Серверные запросы выполняет общий с фильтром [загрузчик](../../libs/plugins/options/src/useLoadedOptions.ts).
+Одиночный выбор сохраняется сразу. Выход без выбора отменяет правку.
+При множественном выборе черновик сохраняет порядок и исходные объекты даже при смене
+выдачи. Enter и выход подтверждают его, Escape отменяет. Явная очистка сразу записывает
+`null` или `[]`. За фокус, клавиатуру и отображение списка отвечает
+[представление](../../libs/plugins/features/cell-editing/src/OptionEditors.tsx).
+
+Плагины объявляют слоты **декларативно** в записи (`PluginEntry.slots`);
 `foldEntries` сворачивает слоты активных записей в `table.options.slots`. Императивный
 `table.setRenderSlot(...)` от `commonFeature` остаётся как escape-hatch для
 пользовательских плагинов.
@@ -318,6 +439,117 @@ flowchart LR
 При рендере `HeadCell` / `BodyCell` вытягивают релевантный массив слота из
 `table.getRenderSlots()` и передают его в `RenderSlot`, который рендерит каждый
 зарегистрированный `component`/`render` с контекстом ячейки/заголовка.
+
+### Собственная раскладка тулбара
+
+По умолчанию грид собирает тулбар из подключённых плагинов. Чтобы изменить
+состав и порядок, передайте свой компонент в `toolbar`. Он получает
+`table` и полностью заменяет автоматическую раскладку. В примере подключены
+`columnVisibility()`, `dataExport()` и `quickSearch()`. Настройки и экспорт идут
+перед поиском.
+
+```tsx
+import { DataGrid, Toolbar, ViewSettingsButton } from '@quarelle/core'
+import { ExportButton, QuickSearch } from '@quarelle/plugins'
+
+function DirectoryToolbar() {
+  return (
+    <Toolbar>
+      <Toolbar.Group>
+        <ViewSettingsButton />
+        <ExportButton />
+      </Toolbar.Group>
+      <Toolbar.Separator />
+      <QuickSearch />
+    </Toolbar>
+  )
+}
+
+const grid = <DataGrid table={table} toolbar={DirectoryToolbar} />
+```
+
+Готовые компоненты получают настройки от подключённых плагинов. Даже с
+`quickSearch({ toolbar: false })` можно разместить `<QuickSearch />` вручную.
+Если плагин выключен, отсутствует или подключена только модель, например
+`quickSearchModel()`, компонент ничего не выводит. `enableToolbar: false`
+скрывает всю панель. Внутри `Toolbar` действует общая навигация стрелками.
+В обычной разметке приложения действует стандартный порядок Tab.
+
+Свои команды добавляйте через `Toolbar.Button`, поля через `Toolbar.Input`,
+ссылки через `Toolbar.Link`. Если передаёте компонент через `render`, он должен
+направлять полученные свойства и `ref` на фокусируемый элемент. Не оборачивайте
+готовые кнопки плагинов ещё одной кнопкой.
+
+| Владелец               | Именованные экспорты                        |
+| ---------------------- | ------------------------------------------- |
+| core, разделы настроек | `ViewSettingsButton`                        |
+| `quickSearch()`        | `QuickSearch`                               |
+| `dataExport()`         | `ExportButton`                              |
+| `editHistory()`        | `UndoButton`, `RedoButton`, `HistoryButton` |
+| `unsavedChanges()`     | `UnsavedChangesButton`                      |
+| `failureLog()`         | `FailureLogButton`                          |
+
+У истории `historyPanel: false` убирает кнопку из автоматической раскладки. Порядок JSX определяет
+порядок навигации. Home и End в текстовом поле двигают каретку. Вне поля
+они переводят фокус на первый или последний элемент. Если активный поиск
+не выведен, добавьте `ViewSettingsButton`, чтобы запрос можно было сбросить.
+См. [ADR 0441](../decisions/0441-toolbar-composition.md).
+
+Параметр `viewSettingsToolbar: false` отключает автоматическую кнопку настроек.
+При наличии разделов `<ViewSettingsButton />` можно разместить вручную.
+Если вы отключили тулбар, команда «Скрыть колонку» останется в меню заголовка.
+Предусмотрите способ вернуть скрытые колонки, например кнопку «Показать все колонки».
+
+### Собственная нижняя панель
+
+Передайте в `statusBar` компонент, который получает `table` и возвращает
+любой JSX. Грид учитывает высоту панели, включая переносы. Ширину, расположение и
+видимость элементов задаёт приложение. Без замены действует стандартная адаптивная
+раскладка. `enableStatusBar: false` скрывает панель в обоих режимах.
+
+Добавьте `rowSelection()` и `pagination()` к плагинам примера выше.
+Первый счётчик обновляется при выборе строк. Второй появляется при активном поиске.
+Параметры `selectedCount`, `filteredCount` и `loadedCount` нужны только для
+автоматической сборки.
+
+```tsx
+import {
+  FilteredRowsCount,
+  Pagination,
+  SelectedRowsCount,
+} from '@quarelle/plugins'
+
+function DirectoryStatus() {
+  return (
+    <div className={styles.status}>
+      <SelectedRowsCount />
+      <FilteredRowsCount />
+      <Pagination />
+    </div>
+  )
+}
+
+const grid = (
+  <DataGrid
+    table={table}
+    toolbar={DirectoryToolbar}
+    statusBar={DirectoryStatus}
+  />
+)
+```
+
+| Плагин                                  | Экспорт из plugins                     |
+| --------------------------------------- | -------------------------------------- |
+| `rowSelection()`                        | `SelectedRowsCount`                    |
+| `quickSearch()` или `columnFiltering()` | `FilteredRowsCount`                    |
+| `infiniteScroll()`                      | `LoadedRowsCount`                      |
+| `pagination()`                          | `Pagination`                           |
+| `statusSummary()`                       | `StatusSummaryButton`                  |
+| `backToTop()`                           | `BackToStartButton`, `BackToTopButton` |
+
+При подключении обоих источников фильтрации достаточно одного `FilteredRowsCount`.
+Готовые компоненты читают `pluginViews` текущего экземпляра. Доступность не зависит
+от `getRenderSlots()`. Граница ошибки сохраняет идентификатор плагина-владельца.
 
 ## Вклад в тело грида
 
@@ -371,18 +603,44 @@ getScrollElement })` (компонент на вкладчика) и событ�
 состояние ячейки, `cellSelection` — мышь, копирование, автопрокрутка и клавиши),
 `aria-selected` строк `rowSelectionModel`, линии дерева `treeLines` и контекстное меню
 `contextMenu`. Меню действий плагин собирает так же, как грид: модель пунктов и разделов —
-`core/headerActions`, вид — `ui/Popup/MenuItems` и `ui/Popup/MenuSections`.
+`core/headerActions`, вид — `shared/actionMenu/controls/MenuItems` и `ui/Popup/MenuSections`.
+
+## Служебные колонки
+
+Для начального состояния импортируйте стабильные идентификаторы из `@quarelle/plugins`.
+При переходе с монолита и ранних версий раздельной поставки обновите имена
+([ADR 0444](../decisions/0444-service-column-exports.md)). Сохранённые строки ID остаются прежними.
+
+| Владелец     | Прежний экспорт       | Экспорт plugins         |
+| ------------ | --------------------- | ----------------------- |
+| rowSelection | COLUMN_SELECTION_ID   | ROW_SELECTION_COLUMN_ID |
+| rowExpanding | COLUMN_EXPANDING_ID   | ROW_EXPANDING_COLUMN_ID |
+| rowDragging  | COLUMN_DRAGGING_ID    | ROW_DRAGGING_COLUMN_ID  |
+| rowActions   | ROW_ACTIONS_COLUMN_ID | ROW_ACTIONS_COLUMN_ID   |
+
+Метод `getIsActionsColumn()` удалён ([ADR 0445](../decisions/0445-service-column-info.md)).
+Для обычной колонки `column.getServiceColumn()` возвращает `undefined`, для служебной —
+объект типа `ServiceColumnInfo` из `@quarelle/core`. Для булевой проверки используйте
+`column.getServiceColumn() !== undefined`. Для проверки владельца используйте `column.getServiceColumn()?.pluginId`.
+Совпадение префикса ID приложения не означает принадлежности плагину.
+
+Автор плагина задаёт собственный уникальный ID вместо вызова `getActionColumnId`.
+Для колонки с кнопкой укажите `controlSized: true` и опустите `size`.
+При стандартной теме ядро подставит 36 px вместо прежнего импорта `COLUMN_ACTIONS_SIZE`.
+Явный размер в этой теме сохраняется. При изменении размера кнопки в теме
+грид пересчитывает ширину по кнопке. Для постоянной ширины задайте `size`
+без `controlSized`.
 
 ## Свой рендер ячейки/заголовка колонки
 
 По умолчанию содержимое рендерится нативным `FlexRender` от `columnDef.cell` /
 `columnDef.header`. Чтобы владеть всей колонкой, задайте `cell` / `header`
-**компонентом напрямую** в определении (сервисной) колонки — так делают встроенные
-сервисные столбцы (чекбокс выбора, expander):
+**компонентом напрямую** в определении (служебной) колонки — так делают встроенные
+служебные колонки (чекбокс выбора, expander):
 
 ```ts
 const leafColumn = {
-  id: COLUMN_SELECTION_ID,
+  id: ROW_SELECTION_COLUMN_ID,
   header: HeadSelectionComponent,
   cell: RowSelectionComponent,
 }
@@ -400,6 +658,89 @@ const leafColumn = {
 `cell.renderComponent` (escape-hatch — если фиче нужно подменить рендерер на уровне
 инстанса ячейки через `assignCellPrototype` / `init*InstanceData`).
 
+## Действие рядом со значением ячейки
+
+Для кнопки перед значением используйте `leftCellSlot`, после значения — `rightCellSlot`.
+Порядок компонентов на одной стороне задаёт `order`. Обёртка `CellAction` управляет
+видимостью кнопки. По умолчанию она появляется при наведении на ячейку или
+клавиатурном фокусе внутри неё. С `revealOnHover={false}` кнопка видна постоянно.
+
+```tsx
+import { CellAction, definePlugin } from '@quarelle/core'
+
+declare function openDetails(id: string): void
+
+const details = definePlugin()({
+  id: 'details',
+  slots: [
+    {
+      id: 'openDetails',
+      slot: 'rightCellSlot',
+      component: ({ row }) => (
+        <CellAction>
+          <button type="button" onClick={() => openDetails(row.id)}>
+            Подробнее
+          </button>
+        </CellAction>
+      ),
+    },
+  ],
+})
+```
+
+При миграции перенесите боковые действия ячейки из `slotActions` в `slots`,
+сохранив `slot`, `id` и `order`. Перенесите обработчик и доступное имя на кнопку.
+Если действие неприменимо, верните `null` из `component`. Для индикации результата
+на ячейке используйте `table.runCellAction`. Команды заголовка и строки
+остаются в `slotActions` ([ADR 0440](../decisions/0440-cell-action-composition.md)).
+
+### Ожидание и ошибки действия ячейки
+
+Передавайте функцию запуска, чтобы грид мог выдать ей новый сигнал на каждую попытку.
+Вместо `trackCellAction(target, save(), options)` вызывайте `runCellAction(target, run, options)`.
+Для настроек импортируйте `RunCellActionOptions` из `@quarelle/core`.
+
+```ts
+const id = JSON.stringify([row.id, column.id])
+
+function save() {
+  return table.runCellAction(
+    { cell: [row.id, column.id] },
+    async ({ signal }) => {
+      const response = await fetch(url, { method: 'PUT', body, signal })
+      if (!response.ok) throw new Error(response.statusText)
+    },
+    { id, retry: true },
+  )
+}
+
+function cancel() {
+  table.cancelPending({ kind: 'cellAction', id })
+}
+```
+
+Без `id` в фильтре отменяются все пользовательские действия ячеек.
+При отмене и размонтировании таблицы грид снимает ожидание, прерывает сигнал
+и отклоняет промис запуска с `AbortError`. При использовании `await` обработайте
+это исключение отдельно от ошибки сохранения. Отмена не создаёт запись об ошибке
+и не откатывает уже выполненную запись на сервере.
+
+Включайте `retry: true` только для безопасного повтора всего обработчика.
+Для своего сценария передайте функцию `retry`. По умолчанию кнопки повтора нет.
+Новый запуск вытесняет результат предыдущего по каждой совпадающей цели,
+без автоматической отмены запроса. См. [ADR 0447](../decisions/0447-run-cell-action.md).
+
+Хук `useCellPending(table, rowId, columnId)` возвращает значение `indicator`.
+При `'cell'` индикатор рисует ячейка, при `'control'` его рисует контрол приложения.
+Без ожидания хук возвращает `undefined`. При миграции замените проверки `'wave'`
+на `'cell'`, а `'busy'` на `'control'`.
+
+Хук `useCellFailure(table, rowId, columnId)` находит ошибку по координатам.
+Ключ, который вернул `table.reportFailure(report)`, нужен для явного снятия через
+`table.resolveFailure(key)`. Следующая ошибка той же ячейки заменяет предыдущую.
+Успех снимает ошибку и для обычного значения, и для промиса.
+См. [ADR 0446](../decisions/0446-cell-action-results.md).
+
 ## Действия слота (дескриптор) и кебаб-меню
 
 Кнопки-действия (пиннинг, сортировка, группировка, действия строки) объявляются не
@@ -414,7 +755,7 @@ export const pinHeaderAction: HeaderAction = {
   slot: 'rightHeaderSlot',
   order: 0,
   visible: ({ column }) => column.getCanPin(), // применимость (и участие в пороге)
-  icon: () => <PinActionIcon />, // компонент — доступ к useIcons
+  icon: () => <PinActionIcon />, // компонент читает useIconOverrides().pin и по умолчанию рисует Pin
   label: labels => columnPinningLabels(labels).pin, // подпись своего действия в справочнике
   action: ctx => (isPinned(ctx) ? 'unpin' : 'pin'), // состояние — другое действие справочника
   active: isPinned, // подсветка инлайн + галочка в меню
@@ -422,9 +763,12 @@ export const pinHeaderAction: HeaderAction = {
 }
 ```
 
-> Поле `shown` держит кнопку видимой без наведения и в ряду, без отметки на ней, — когда цель
-> уже выделена своим видом (откат строки до сохранения, ADR 0178, §7); `draft` и `active` к
-> тому же рисуют точку и бабл.
+> `visible(ctx)` решает, есть ли действие. По умолчанию кнопка появляется при наведении
+> или клавиатурном фокусе в своей области. `revealOnHover: false` показывает её постоянно
+> без отметки активности. Активность, черновик, ожидание и открытая панель удерживают
+> кнопку видимой. Правила переноса в меню сохраняются. Вместо `shown: () => true`
+> используйте `revealOnHover: false`. Прежний предикат учитывается, пока новый параметр
+> не задан. См. [ADR 0439](../decisions/0439-action-reveal.md).
 >
 > Подпись пункта — действие справочника (ADR 0182, §4): `label(labels)` без контекста
 > объявляет действие `<владелец>/<id>`, `action(ctx)` выбирает действие по состоянию, его
@@ -440,6 +784,18 @@ export const pinHeaderAction: HeaderAction = {
 (`resolveActionLayout`) и рендереры (`ActionButton`, `ActionMenu`, `ActionsZone`)
 обслуживают оба; `ActionsZone` встроена в `HeadCell` (слоты шапки) и `BodyCell`
 (колонка действий строки).
+
+Типы слота ActionMenus определяет [контракт грида](../../libs/grid/engine/src/actions/headerActions/menuViewContract.ts). Плагин поставляет основное и встроенное меню через один ленивый вход. Форма уровня MenuSections принадлежит UI Kit ([ADR 0429](../decisions/0429-menu-import-direction.md)).
+
+По [ADR 0382](../decisions/0382-optional-action-menus.md) собственные команды с
+`submenu`, `inlineAsMenu` и собственная конфигурация `actionMenu` требуют
+представления меню. Добавьте `actionMenus()` из `@quarelle/plugins`
+в исходный массив плагинов той же таблицы. Это правило одинаково для объекта
+`TablePlugin` и результата `definePlugin`. Плагин не меняет расположение команд.
+У обычных кнопок, самостоятельных панелей и контекстного меню свои пути рендера.
+Встроенные плагины, которым нужно меню, подключают его автоматически.
+Для собственных команд лучше объявить зависимость явно, чтобы выключение
+закрепления колонок или группировки действий не отключало их меню.
 
 Схлопывание включает **плагин-меню** (`headerActionMenu` / `rowActionMenu`): он
 объявляет `RegistryEntry.actionMenu` (`{ slots, mode, threshold }`), ядро сворачивает
@@ -480,6 +836,8 @@ export const pinHeaderAction: HeaderAction = {
 - **`onSelect` может вернуть промис** — долгое действие. Ожидание и отказ живут в
   always-on срезе `actionStatus` (`actionStatusFeature`) по ключу «цель + действие»
   (`actionTarget`: колонка заголовка или ячейка строки) и переживают виртуализацию.
+  Методы таблицы регистрирует `actionStatusFeature`. Меню и ячейки читают и меняют
+  общий срез через `actionStatusSlice` без импорта модуля регистрации.
   Ни кебаб, ни инлайн-кнопка ожидания и отказа не показывают
   ([ADR 0177](../decisions/0177-pending-and-failure-on-the-object.md), §1): ожидание — волна
   на цели (`target`, без него — объект слота: строка или колонка), отказ — вспышка
@@ -643,9 +1001,10 @@ resolve?)`), `onFailure` зовётся на каждый. `discard` значи�
 - **Серверная модель.** Запись помнит место строки в списке; ушедшую из кэша строку шаг
   догружает `loadRange` по этому месту и проверяет id; ожидание — плашка серверного действия
   (виды `'undo'`, `'redo'`), отказ блока — плашка с повтором.
-- **Буфер.** Копирование кладёт показанный текст по типу (`shownText.ts`) и свой формат
-  `application/x-tessera` со значениями в типе колонки; вставка предпочитает свой формат. Хук
-  приложения `parseClipboard(clipboard, { signal, confirm })` главнее обоих: его ожидание —
+- **Буфер.** При синхронном копировании вместе с текстом и HTML грид записывает
+  `application/vnd.quarelle.grid+json`. Вставка проверяет этот формат, затем прежний
+  `application/x-tessera`, затем текст ([ADR 0436](../decisions/0436-grid-clipboard-type.md)).
+  Хук приложения `parseClipboard(clipboard, { signal, confirm })` имеет приоритет. Его ожидание —
   `serverAction.loadingRows` вида `paste` и плашка ожидания с отменой, `confirm()` ставит в эту
   запись вопрос (`confirm: { accept, value, count }`), и плашка ожидания становится вопросом.
 - **Пульт несохранённого и история** (ADR 0222, §14). Виды черновиков `cellEditing` при
@@ -688,9 +1047,8 @@ resolve?)`), `onFailure` зовётся на каждый. `discard` значи�
   ([ADR 0154](../decisions/0154-server-filter-apply-and-draft.md)); набранное хранит
   черновик колонки (`columnFiltering/filterDraft`) до применения, «Сбросить» или смены
   фильтра снаружи.
-- **Отмена** ([ADR 0153](../decisions/0153-cancel-long-operations.md)): кнопка-причина
-  показывает «стоп» (`serverCancelProps`), действие дольше
-  `--tsr-comp-cancel-hint-delay` — плашка `PendingActionBanner` с кнопкой «Отменить»;
+- **Отмена** ([ADR 0153](../decisions/0153-cancel-long-operations.md)): для серверного действия дольше
+  `--qrl-comp-cancel-hint-delay` — плашка `PendingActionBanner` с кнопкой «Отменить»;
   Escape в теле и в поле поиска. Отмена прерывает `signal` и откатывает срезы, как отказ,
   но тихо: без красного света и плашки отказа; живая область объявляет отмену
   (`markLoadCancelled`). Пункты меню, серверные действия, выгрузка, ленивые дети и
@@ -728,3 +1086,21 @@ resolve?)`), `onFailure` зовётся на каждый. `discard` значи�
 - **Реагировать на внешние значения внутри компонента плагина** → подписывайтесь на
   срез через `useSlice(table, key)` / `useTableState(table, selector)`
   ([reactivity.md](reactivity.md)); вызывайте бизнес-функции через `table.getHooks()`.
+
+## Переход между виджетами
+
+У каждой таблицы свой `table.navigation`. Штатная панель и замена приложения принимают одинаковые адреса. Для поиска используйте `{ widget: 'quickSearch' }`. Пример перехода к настройкам колонок из закрывающегося меню:
+
+```ts
+const target = { widget: 'settings', section: 'columns' } as const
+const result = await table.navigation.open(target, {
+  origin: menuItem,
+  returnFocus: menuButton,
+})
+```
+
+Для доступности команды вызовите `canOpen(target)`. При выполнении `open` проверит цель повторно. Результат `opened` означает, что владелец принял переход. При `unavailable` или `failed` верните фокус кнопке закрытого меню, если пользователь ещё не перешёл дальше. При `cancelled` оставьте фокус следующему владельцу.
+
+В своей панели возвращайте из эффекта функцию очистки, полученную от `table.navigation.register('settings', destination)`. Для каждого виджета действует последняя регистрация. После снятия прежняя панель не восстанавливается. Вместо `declareLazy` загружайте панель в `destination.open(target, source, signal)`. После ожидания проверьте `signal.aborted` и доступность раздела до открытия и переноса фокуса. При закрытии верните фокус на `source.returnFocus ?? source.origin`.
+
+См. [ADR 0247](../decisions/0247-widget-navigation.md) и [ADR 0464](../decisions/0464-widget-navigation-boundary.md).

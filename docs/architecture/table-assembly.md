@@ -2,23 +2,27 @@
 
 `useCreateTable<TData, const TEntries>` — единственная точка входа. Она превращает
 входы потребителя в сконфигурированный инстанс TanStack v9. Источник:
-`src/lib/core/useCreateTable.ts`.
+`libs/grid/engine/src/assembly/useCreateTable.ts`.
+
+## Типы ядра
+
+Базовые типы TanStack импортируются из `lib/types/index.ts`. Контракты Quarelle и расширения карт фич определены в `core/commonFeature.types.ts`. Публичный вход ядра экспортирует из него `CoreOptions`, поэтому методы ядра доступны и при пустом списке плагинов. Не добавляйте обратный реэкспорт расширений в базовые типы ([ADR 0431](../decisions/0431-tanstack-type-boundary.md)).
 
 ## Дженерики
 
 Сигнатура в v9 сжата до двух параметров:
 
-| Дженерик   | Значение                                                         | По умолчанию                     |
-| ---------- | ---------------------------------------------------------------- | -------------------------------- |
-| `TData`    | форма строки                                                     | —                                |
-| `TEntries` | кортеж записей `plugins` (`const`) — набор фич выводится из него | `readonly TesseraFeatureEntry[]` |
+| Дженерик   | Значение                                                         | По умолчанию             |
+| ---------- | ---------------------------------------------------------------- | ------------------------ |
+| `TData`    | форма строки                                                     | —                        |
+| `TEntries` | кортеж записей `plugins` (`const`) — набор фич выводится из него | `readonly PluginEntry[]` |
 
-Из `TEntries` выводится набор фич `TesseraFeatures<TEntries>` (см.
-[features.ts](../../src/lib/core/features.ts)), который в v9 идёт **ведущим**
+Из `TEntries` выводится набор фич `GridFeatures<TEntries>` (см.
+[features.ts](../../libs/grid/engine/src/assembly/features.ts)), который в v9 идёт **ведущим**
 дженериком `TFeatures` во все типы TanStack (`Table<TFeatures, TData>`,
 `ColumnDef<TFeatures, TData, TValue>`, …). `columns` и `state` потребителя типизируются
-через него: `ColumnDef<TesseraFeatures<TEntries>, TData, unknown>[]` и
-`Partial<TableState<TesseraFeatures<TEntries>>>`. Бизнес-`hooks` — опция always-on
+через него: `ColumnDef<GridFeatures<TEntries>, TData, unknown>[]` и
+`Partial<TableState<GridFeatures<TEntries>>>`. Бизнес-`hooks` — опция always-on
 `commonFeature` (тип `CommonHooks`). Presence-based композиция и её обоснование —
 [ADR 0010](../decisions/0010-invert-core-plugins-registry.md).
 
@@ -29,10 +33,10 @@ flowchart TB
     IN["useCreateTable(params)"]
 
     SIG["signature = id|enabled активных записей<br/>(стабилизирует набор по составу, не по идентичности массива)"]
-    FEAT["buildTesseraFeatures(plugins)<br/>commonFeature + always-on grid-фичи + слоты записей → tableFeatures()"]
+    FEAT["buildGridFeatures(plugins)<br/>commonFeature + always-on grid-фичи + слоты записей → tableFeatures()"]
     FOLD["foldEntries(plugins)<br/>{ options, slots, slotActions, actionMenu, serviceColumns, setups }"]
     COLS["injectServiceColumns(columns, folded.serviceColumns)<br/>selection · expanding · dragging · row-actions"]
-    CTRL["контролируемые срезы:<br/>columnPinning (пиннинг сервисных колонок)<br/>columnSizing (ресайз + авто-слайс)"]
+    CTRL["контролируемые срезы:<br/>columnPinning (пиннинг служебных колонок)<br/>columnSizing (ресайз + авто-слайс)"]
     HK["useCreateHooks(hooks)"]
 
     RT["useTable(options, без срезов)<br/>features, columns: injected, data<br/>...folded.options, state<br/>hooks, slots, slotActions, actionMenu"]
@@ -43,27 +47,27 @@ flowchart TB
     RT --> EFF["useEffect: folded.setups(table)<br/>reconcile каждой записи: после рендера<br/>и на смену table.store"]
 ```
 
-## Сервисные столбцы (`injectServiceColumns`)
+## Служебные колонки (`injectServiceColumns`)
 
-Tessera инъектирует не-data столбцы на основе **наличия плагина** в `plugins`
-(presence-based, ADR 0010): плагин приносит свою сервисную колонку в записи как
+Quarelle инъектирует не-data столбцы на основе **наличия плагина** в `plugins`
+(presence-based, ADR 0010): плагин приносит свою служебную колонку в записи как
 `TablePlugin.column` (`rowSelection`, `rowExpanding`, `rowDragging`,
 `rowActions`). `foldEntries` собирает их в `serviceColumns`, а `injectServiceColumns`
 раскладывает по `side`/`order`; ядро плагины не импортит. При вставке ядро метит колонку
-(символ в описании, ADR 0165): `column.getIsActionsColumn()` и `column.getServiceColumn()`
-читают метку, а не id. Скрытую подпись шапки (`label`), ширину по кнопке грида
+(символ в описании, ADR 0165). Метод `column.getServiceColumn()` читает метку
+и возвращает `ServiceColumnInfo | undefined` ([ADR 0445](../decisions/0445-service-column-info.md)). Скрытую подпись шапки (`label`), ширину по кнопке грида
 (`controlSized`) и зону действий строки (`fill` — свободное место и действия слота
-`actionRowSlot`) колонка объявляет полями записи `ServiceColumn`. Сервисная
+`actionRowSlot`) колонка объявляет полями записи `ServiceColumn`. Служебная
 колонка — всегда лист без групп-обёрток: под вложенной шапкой полную высоту ей даёт
 вертикальный спан TanStack v9 ([ADR 0049](../decisions/0049-native-header-spans.md)).
 
 ## Состояние: контролируемые срезы против pass-through
 
 В отличие от прочих срезов, которыми в v9 владеют сами фичи (uncontrolled), ядро
-перехватывает **два** среза, потому что они несут инъекцию сервисных колонок:
+перехватывает **два** среза, потому что они несут инъекцию служебных колонок:
 
-- **`columnPinning`** — контролируемый: пользовательский пиннинг + пиннинг сервисных
-  колонок как **display-transform**. `mergeServiceColumnPinning` вклеивает сервисные
+- **`columnPinning`** — контролируемый: пользовательский пиннинг + пиннинг служебных
+  колонок как **display-transform**. `mergeServiceColumnPinning` вклеивает служебные
   `start/end`, а `onColumnPinningChange` срезает их обратно, чтобы наружу уходил
   чистый пользовательский пиннинг.
 - **`columnSizing`** — контролируемый: пользовательский ресайз (`mergeColumnSizing`) +
@@ -91,7 +95,7 @@ flowchart LR
     subgraph args["аргументы фабрик"]
         S["sorting, expanded, rowSelection…"]
     end
-    P --> CTRL["перехват:<br/>сервисный пиннинг + авто-слайс"]
+    P --> CTRL["перехват:<br/>закрепление служебных колонок + авто-слайс"]
     R --> PASS["pass-through в useTable"]
     F --> DROP["вырезка + dev-warn (MP7)"]
     S --> SLICES["pluginSlicesOf → useEffectiveSlices / TanStack"]
@@ -102,7 +106,7 @@ flowchart LR
 
 ## Источник строк
 
-`table.getRowSource()` (`commonFeature`, [`core/rowSource.ts`](../../src/lib/core/rowSource.ts),
+`table.getRowSource()` (`commonFeature`, [`core/rowSource.ts`](../../libs/grid/engine/src/rows/rowSource.ts),
 [ADR 0138](../decisions/0138-server-side-row-model.md)) — строки тела по индексу (`count`,
 `at`, `indexOf`) и строка данных по id (`byId`, как `getRow(id, true)` TanStack, но без
 исключения). Клиентский источник читает `getRowModel()`; серверная модель строк подставит
@@ -153,7 +157,7 @@ flowchart LR
 
 ## Плагины
 
-Набор фич собирается presence-based (ADR 0010): `buildTesseraFeatures` вклеивает
+Набор фич собирается presence-based (ADR 0010): `buildGridFeatures` вклеивает
 always-on `commonFeature` + grid-инфраструктурные фичи (columnOrdering/Visibility/
 Pinning/Sizing/Grouping — их методы гриду нужны всегда) и модель ядра по умолчанию —
 `createIncrementalCoreRowModel` (новый `data` — из прежней модели, ADR 0194), затем
@@ -167,7 +171,7 @@ Pinning/Sizing/Grouping — их методы гриду нужны всегда
 Мемоизация идёт на двух уровнях (ADR 0039), а не по идентичности массива
 `plugins` — свежий inline-массив с теми же значениями ничего не пересобирает:
 
-- **по составу набора** (`id|enabled` активных записей) — `features` и сервисные
+- **по составу набора** (`id|enabled` активных записей) — `features` и служебные
   колонки. Смена аргумента фабрики не пересоздаёт колонки и не перестраивает модель
   (RX1, RX3);
 - **по значению аргументов фабрик** — `folded`: опции, слоты, `actionMenu` и

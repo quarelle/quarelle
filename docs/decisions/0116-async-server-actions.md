@@ -271,7 +271,7 @@ IV3). Подписаны на него причины, свечение и пл�
 | S1  | Сервер ждёт, отвечает и отказывает; пользователь повторяет запрос из плашки                                                                          | SA4–SA5, SA7–SA9, SA11, SA17 | `ServerActionsRefused`     |
 | S2  | Сервер отказал в фильтрации колонки: продуктовый StatusIcon показывает причину. Повтор того же условия обновляет строки, в панели больше нет ошибки. | SA21                         | WidgetsProductFilterStatus |
 
-Истории — в `src/lib/stories/DataGrid.DataLoading.ServerActions.stories.tsx`
+Истории — в `apps/storybook-grid/stories/DataGrid.DataLoading.ServerActions.stories.tsx`
 (`Tessera/DataGrid/Data loading/Server actions`): `Playground` — «сервер» с задержкой,
 отказ включает аргумент `serverRefuses`.
 

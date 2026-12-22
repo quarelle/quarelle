@@ -49,7 +49,7 @@
 
 Сейчас:
 
-- строка тела — `position: absolute` высотой `--tsr-comp-row-height` с `contain: layout paint`;
+- строка тела — `position: absolute` высотой `--qrl-comp-row-height` с `contain: layout paint`;
   центральные ячейки тоже стоят `absolute` по своему `left` — высоту строки содержимое ячеек не
   задаёт, замер строки целиком бесполезен;
 - виртуализатор строк уже меряет строки (`measureElement`, при прокрутке вверх — из кэша), оценка
@@ -197,7 +197,7 @@
   прокрутка высоту шапки не меняет.
 - Устройство: атрибут и пробу в ячейку заголовка плагин кладёт вкладом `head` канала вклада
   (ADR 0170); высоты уровней — в хранилище ядра (`core/headSizes.ts`), грид отдаёт их переменными
-  `--tsr-comp-head-level-<N>-height`. Обёртка подписи не ниже строки шапки, а не своего уровня: иначе
+  `--qrl-comp-head-level-<N>-height`. Обёртка подписи не ниже строки шапки, а не своего уровня: иначе
   уровень не опустился бы. Рост шапки от замера наблюдателем — в следующем кадре: синхронный менял
   бы ячейки заголовка, за которыми следят другие наблюдатели грида.
 - Во вложенной шапке у каждого уровня своя высота; растянутый лист занимает сумму высот своих
@@ -259,7 +259,7 @@
 | S10 | Записи добавлены в начало списка — на экране те же строки                                         | AH21       | `TextWrapInsertAbove`    |
 | S11 | Пользователь взял высокую строку — место броска той же высоты                                     | AH25       | `TextWrapDrag`           |
 
-Истории — в `src/lib/stories/DataGrid.Columns.TextWrap.stories.tsx`
+Истории — в `apps/storybook-grid/stories/DataGrid.Columns.TextWrap.stories.tsx`
 (`Tessera/DataGrid/Columns/Text wrap`), первая — `TextWrapPlayground`. Тумблер `enableTextWrap`,
 подопции `textWrapEstimatedRowHeight`, `textWrapMaxLines`, `textWrapHeaderMaxLines` (ADR 0106).
 

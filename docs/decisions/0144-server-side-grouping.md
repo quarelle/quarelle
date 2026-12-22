@@ -197,5 +197,5 @@ serverRowModel({
 | S3  | Итог списка в футере меняется вместе с фильтром                                      | GS8        | `ServerRowModelTotals`          |
 | S4  | Сервер отказал в группировке: таблица возвращается к прежнему виду                   | GS3        | `ServerRowModelGroupingRefused` |
 
-Истории — в `src/lib/stories/DataGrid.DataLoading.ServerRowModel.stories.tsx`; вторая колонка
+Истории — в `apps/storybook-grid/stories/DataGrid.DataLoading.ServerRowModel.stories.tsx`; вторая колонка
 группировки — аргумент истории S1.

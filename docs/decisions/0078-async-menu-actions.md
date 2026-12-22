@@ -20,7 +20,7 @@
   без дорожки.
 - **Изменено:** [ADR 0099](0099-perf-gates-and-ab-compare.md) (2026-10-12) — перф-требование MI23: гейт против базы того же теста вместо абсолютного порога или только замер против цели RAIL.
 - **Изменено:** [ADR 0095](0095-pending-and-error-light.md) (2026-10-12) — лоадер пункта
-  — спиннер из пятен света оттенков свечения загрузки (`--tsr-comp-pending-spinner-1…4`),
+  — спиннер из пятен света оттенков свечения загрузки (`--qrl-comp-pending-spinner-1…4`),
   а не дуга цвета блика; на прокрутке стоят анимации света (MI25). 2026-10-12 — спиннер —
   дуга в четверть круга по дорожке, цвет перетекает по тем же оттенкам (ADR 0095, LL4).
 - **Изменено:** [ADR 0136](0136-outcome-on-target-not-button.md) (2026-10-24) — MI12, MI19: вспышки на кебабе и инлайн-кнопке нет — отметка отказа сразу.
@@ -168,7 +168,7 @@ disabled?: (ctx, signal) => DisabledResult | Promise<DisabledResult>
   описании пункта (`aria-describedby`). Пункт доступен — можно повторить.
 - **Текст ошибки:** `errorMessage?.(ctx, error, labels)`, иначе `rejectionText`
   (`Error.message` или строка), иначе подпись `actionFailedFallback`.
-- Цвет — токен `--tsr-comp-action-error-color` (от `--tsr-sys-danger`).
+- Цвет — токен `--qrl-comp-action-error-color` (от `--qrl-sys-danger`).
 
 ### 6. Где действует
 
@@ -199,7 +199,7 @@ disabled?: (ctx, signal) => DisabledResult | Promise<DisabledResult>
 | S2  | Действие приложения в контекстном меню ячейки выполняет сервер: ожидание и отказ в пункте при следующем открытии | MI17                | `ContextMenuAsyncItems`  |
 | S3  | Действие приложения в меню строки выполняет сервер: ожидание и отказ на кнопке меню строки                       | MI8, MI12           | `RowActionsAsync`        |
 
-История — в `src/lib/stories/DataGrid.Columns.HeaderMenu.stories.tsx`
+История — в `apps/storybook-grid/stories/DataGrid.Columns.HeaderMenu.stories.tsx`
 (`Tessera/DataGrid/Columns/Header menu`); демо-действие колонки —
 `asyncHeaderActionsDemo` с «сервером», который гайд придерживает, пока шаг на виду.
 Контекстное меню — история «Cells/Context menu — Async items» (S2); меню строки —
@@ -234,7 +234,7 @@ disabled?: (ctx, signal) => DisabledResult | Promise<DisabledResult>
   может вернуть промис, `onSelect` —
   расширяют тип результата.
 - Новые подписи `localization`, иконки `actionFailed` и `actionBlocked`, токен
-  `--tsr-comp-action-error-color`, тон `error` у внутреннего `Bubble`.
+  `--qrl-comp-action-error-color`, тон `error` у внутреннего `Bubble`.
 - Пункты обоих меню рисует один компонент `ActionMenuItems`.
 
 ## Требования

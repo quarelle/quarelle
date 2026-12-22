@@ -11,8 +11,7 @@
 - **Изменён:** 2026-09-10 — кнопка группировки переведена с опакового слот-компонента
   (`RowGroupingComponent`→`GroupButton`) на единый дескриптор `slotActions`
   ([ADR 0024](0024-slot-action-descriptor-and-menu.md)): при `headerActionMenu`
-  уезжает в кебаб-меню. Инлайн-DOM (`column-group__button`) сохранён; `GroupButton`
-  остаётся публичным примитивом.
+  уезжает в кебаб-меню. Инлайн-DOM (`column-group__button`) сохранён. Отдельная кнопка удалена по [ADR 0466](0466-header-action-buttons.md).
 - **Изменено:** [ADR 0204](0204-hidden-column-transforms.md) (2026-11-09) — у плагина кнопка-сводка «Группировка» в тулбаре; группировка по скрытой колонке видна в меню «Колонки».
 - **Изменено:** [ADR 0184](0184-column-totals-and-group-row-count.md) (2026-11-05) — число строк группы в подписи, `aggregatedCell` грид не рисует (этап 2).
 - **Изменено:** [ADR 0174](0174-object-and-number-string-types.md) (2026-11-01) — колонка записи `object` группирует по ключу.
@@ -93,7 +92,7 @@ false` и контракт DOM, — плюс таблицу требований
 ### Форма плагина
 
 `rowGrouping` (`src/lib/plugins/rowGrouping/registry.ts`) — фабрика записи
-`TesseraFeatureEntry`. Поведение дают встроенные `columnGroupingFeature` +
+`PluginEntry`. Поведение дают встроенные `columnGroupingFeature` +
 `rowAggregationFeature` + слот-модель `createGroupedRowModel()`. В отличие от
 пиннинга / сортировки / выбора / раскрытия, плагин **не инъектирует служебный
 столбец** — афорданс группировки объявляется **дескриптором** `slotActions`
@@ -107,12 +106,12 @@ slotActions: [groupHeaderAction] // ядро подаёт инлайн-кноп�
 Дескриптор виден только на группируемой колонке (`visible: ({ column }) =>
 column.getCanGroup()`; на служебной, при `enableGrouping: false` или выключенной
 группировке `getCanGroup()` = `false` — кнопки нет). Инлайн ядро рендерит его
-кнопкой-тумблером `GroupButton`, `onSelect` зовёт `column.toggleGrouping()`;
+кнопкой группировки, `onSelect` зовёт `column.toggleGrouping()`;
 реактивность на срез `grouping` обеспечивает грид (`useSelector`, TanStack Store).
 
 ### Кнопка группировки
 
-`GroupButton` (`GroupButton.tsx`) — общий `IconButton` (иконка `group` через
+Действие `groupHeaderAction` использует общий `IconButton` (иконка `group` через
 `useIcons` — переопределяема) в `Tooltip` (`group` / `ungroup` из локализации).
 Видимость подчинена общему контракту hoverable-кнопок шапки
 (`grid/cellControls/buttonVisibility.css`, общий с сортировкой/пиннингом): кнопка
@@ -126,8 +125,7 @@ column.getCanGroup()`; на служебной, при `enableGrouping: false` �
 [ADR 0009](0009-test-coverage-visual-and-performance.md) про запрет хардкода
 мок-данных: состояние читается из атрибутов, а не из литералов мока):
 
-- **`.column-group__button`** — стабильный класс кнопки группировки (на
-  `GroupButton`), за который цепляются тесты и потребитель.
+- **`.column-group__button`** — стабильный класс кнопки группировки, за который цепляются тесты и потребитель.
 - **`data-button-active` на обёртке кнопки** (`.cell__button`) —
   `column.getIsGrouped()`: активна ли группировка по этой колонке (и, как
   следствие, видима ли кнопка без наведения).

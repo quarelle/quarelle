@@ -10,7 +10,7 @@
   - [ADR 0010](0010-invert-core-plugins-registry.md), IV3 — общий код плагинов переезжает в
     `shared/`.
   - [ADR 0018](0018-external-theming.md), [ADR 0019](0019-token-architecture.md),
-    [ADR 0090](0090-theme-source-and-switching.md) — тема живёт в `ui/theme`, а не в
+    [ADR 0090](0090-theme-source-and-switching.md) — тема разделена между `grid/theme` и `ui/theme` (ADR 0428) вместо
     `core/themeVariables`; публичные имена (`DATA_GRID_THEME_CLASS`, `ColorMode`,
     `ContrastMode`) прежние.
 - **Связано:**
@@ -66,19 +66,11 @@
 
 ### 3. Тема и компоненты — в `ui/`
 
-- **Тема.** `core/themeVariables` целиком — в `ui/theme`: `colorMode`, тема порталов,
-  `theme.css`. Ядро её не импортирует; кит импортирует только `util`.
-- **Компоненты, которые грид делит с плагинами**, — в `ui/`: `CellButton` (публичный в `/ui`,
-  как прежде), `CellInvalid`, `StatusBarCount`, `LoadMoreError`, линии дерева
-  (`TreeLinesLayer`), CSS видимости кнопок ячеек (`buttonVisibility.css`) и класс
-  `visually-hidden`. Новые компоненты — внутренние: из `src/ui.ts` не экспортируются,
-  публичность каждого — отдельным решением.
-- `RowButton` — рядом с `CellButton`: публичная производная кнопка семейства ADR 0128 тоже лежала в
-  `grid/Actions`.
-- Длительность движения строк из токенов темы (`rowMotionTiming`) — в `ui/theme`: её читают
-  движение строк и колонок грида и линии дерева кита.
+- **Тема.** По ADR 0428 тема таблицы находится в `grid/theme`, общая тема и порталы в `ui/theme`. Ядро её не импортирует; кит импортирует только `util`.
+- По ADR 0427 CellInvalid, LoadMoreError и стили видимости действий ячейки остаются в grid/controls. Счётчик плагинов находится в shared/statusIndicators/controls, линии дерева в shared/treeLines/controls.
+- Расчёт времени движения строк вынесен в core/rowMotionTiming (ADR 0428).
 - Иконка и иллюстрация заглушки (`StubEntry.media`, `StubAction.icon`) в `core/stubs.ts` —
-  строковый ключ словаря `icons`, а не `keyof TableIcons`: ядро не ссылается на кит, иконку
+  строковый ключ словаря `icons`, а не `keyof GridIcons`: ядро не ссылается на кит, иконку
   по ключу находит грид. Опечатку в ключе компилятор больше не ловит — иконки просто нет.
 
 ### 4. Перечень «API ядра для плагинов»
@@ -120,8 +112,8 @@
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
 | SH1 | `logger`, `useIsomorphicLayoutEffect`, `reactVersion`, `thenable`, `useLatest`, `oneCommit`, `timeSlice`, `useDebouncedCallback` и разбор CSS-времени живут в `util/`; разбор CSS-времени — одна функция, своих копий у грида и кита нет                                                                                                                                   | модульный |
 | SH2 | Модели строк `expandedRowModel`, `filteredRowModel`, `idleRowModel` — в `shared/rowModels/`; `failedAttempts`, `rowMoves`, `serverAggregations`, фильтрация и `FilteredRowsCount` — в `shared/`; в `core/` и `grid/` их нет ; передача словаря `rowsByIdHandover` — в `core/`: её берёт модель ядра ([ADR 0194](0194-incremental-data-changes-and-client-transactions.md)) | модульный |
-| SH3 | Тема (`colorMode`, тема порталов, `theme.css`) — в `ui/theme`; в базе LB1 нет рёбер `ui → core` и `core → ui`                                                                                                                                                                                                                                                              | модульный |
-| SH4 | `CellButton`, `RowButton`, `CellInvalid`, `StatusBarCount`, `LoadMoreError`, линии дерева, видимость кнопок ячеек и `visually-hidden` — в `ui/`; в базе LB1 рёбра «плагин → грид» — только перетаскивание, `HandleMenu` и `SkeletonBody`; экспорты `/ui` прежние                                                                                                           | модульный |
+| SH3 | Тема таблицы в `grid/theme`, порталы и `theme.css` в `ui/theme` (ADR 0428); в базе LB1 нет рёбер `ui → core` и `core → ui`                                                                                                                                                                                                                                                 | модульный |
+| SH4 | Контролы ядра размещены в grid/controls, счётчик и линии дерева в shared по владельцам. Экспорты UI соответствуют каталогу.                                                                                                                                                                                                                                                | модульный |
 
 ## Сценарии
 

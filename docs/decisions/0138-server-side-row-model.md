@@ -524,7 +524,7 @@ except }`); колбэк, объявленный как `OnChangeFn<RowSelection
 | S6  | Пользователь выбирает всё, кроме нескольких строк, и выгружает выбранное                       | SD28, SD30 | `ServerRowModelSelectAllExcept` |
 | S7  | Пользователь раскрывает строку, дети приходят с сервера                                        | SD35, SD40 | `ServerRowModelLazyChildren`    |
 
-Истории — в `src/lib/stories/DataGrid.DataLoading.ServerRowModel.stories.tsx`
+Истории — в `apps/storybook-grid/stories/DataGrid.DataLoading.ServerRowModel.stories.tsx`
 (`Tessera/DataGrid/Data loading/Server row model`); S6 — в подразделе «Selection», S7 — в
 «Lazy children» (ADR 0151); первая — `ServerRowModelPlayground`:
 мок-сервер с задержкой и аргументами итога, отказа и размера блока. Истории держат 300 000

@@ -34,7 +34,7 @@
 
 ### 1. Фабрика
 
-`createTesseraSortedRowModel` повторяет устройство модели TanStack на публичном API:
+`createSortedStage` повторяет устройство модели TanStack на публичном API:
 `tableMemo` с теми же зависимостями (срез `sorting`, модель до сортировки), сброс
 страницы `table.autoResetPageIndex()` после пересчёта (`skipFirstRun`), функция колонки
 — `column.getSortFn()`, доступность — `column.getCanSort()`, копирование строки с

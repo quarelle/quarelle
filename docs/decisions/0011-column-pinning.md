@@ -1,16 +1,16 @@
 # 0011 — Закрепление столбцов: плагин columnPinning
 
 - **Статус:** Принято
-- **Изменён:** 2026-11-04 — скругление края прилипшего блока `--tsr-comp-sticky-radius` —
-  роль `--tsr-sys-radius-outer` (мост к `--radius-lg` shadcn, по умолчанию 10px) вместо двух
+- **Изменён:** 2026-11-04 — скругление края прилипшего блока `--qrl-comp-sticky-radius` —
+  роль `--qrl-sys-radius-outer` (мост к `--radius-lg` shadcn, по умолчанию 10px) вместо двух
   радиусов рамки (ADR 0019, TK5; решение пользователя по аудиту скруглений).
 - **Дата:** 2026-08-07
-- **Изменён:** [ADR 0126](0126-cell-fill-precedence.md) (2026-10-19) — закреплённая ячейка следует состоянию строки и ячейки через токены фона `--tsr-comp-cell-*pinned*`, первенство заливок — там же (FP1–FP4); CP34 остаётся проверкой правого блока на своём стенде.
+- **Изменён:** [ADR 0126](0126-cell-fill-precedence.md) (2026-10-19) — закреплённая ячейка следует состоянию строки и ячейки через токены фона `--qrl-comp-cell-*pinned*`, первенство заливок — там же (FP1–FP4); CP34 остаётся проверкой правого блока на своём стенде.
 - **Изменён:** 2026-09-10 — кнопка закрепления переведена с опакового слот-компонента
   (`ColumnPinningComponent`→`PinButton`) на единый дескриптор `slotActions`
   ([ADR 0024](0024-slot-action-descriptor-and-menu.md)): при подключённом
   `headerActionMenu` уезжает в кебаб-меню. Инлайн-DOM (`column-pin__button`, иконка,
-  `data-button-active`) сохранён; `PinButton` остаётся публичным примитивом.
+  `data-button-active`) сохранён. Отдельная кнопка удалена по [ADR 0466](0466-header-action-buttons.md).
 - **Изменён:** 2026-09-11 — закрепление выведено в UI **и влево, и вправо** (было
   только влево). Стороны берутся из `columnDef.meta.pinSides` (`both` | `start` |
   `end`, по умолчанию `both`). При `both` инлайн-подача — мини-меню-поповер
@@ -70,7 +70,7 @@ affordance закрепления в шапке и приоритет серви
 ### Форма плагина
 
 `columnPinning` (`src/lib/plugins/columnPinning/registry.ts`) — фабрика записи
-`TesseraFeatureEntry`; поведение даёт встроенная `columnPinningFeature`
+`PluginEntry`; поведение даёт встроенная `columnPinningFeature`
 (состояние `{ start, end }`). Она делает что-либо только когда плагин подключён
 (опция **`enableColumnPinning`**, по умолчанию `false`). В v9 нет per-column
 `canPin`, а обёртка `createColumn` и `keepFeatureWhenDisabled` убраны —
@@ -194,8 +194,8 @@ slotActions: [pinHeaderAction]
 ### Паритет рендера правого края
 
 Правозакреплённый **пользовательский** столбец доведён до визуального паритета с
-левым: у него появился фон (`--tsr-comp-cell-pinned-right-bg`) и вариант нечётной
-строки (`data-cell-odd-right-pinned` / `--tsr-comp-cell-odd-pinned-right-bg`), а
+левым: у него появился фон (`--qrl-comp-cell-pinned-right-bg`) и вариант нечётной
+строки (`data-cell-odd-right-pinned` / `--qrl-comp-cell-odd-pinned-right-bg`), а
 **первый** (левый в правом блоке) закреплённый столбец несёт разделитель слева
 (`data-cell-first-right-pinned` → `border-left`) — зеркало `data-cell-last-left-pinned`.
 
@@ -273,12 +273,12 @@ onSelect: ctx => {
 }
 ```
 
-Инлайн-кнопка (и тот же вид у публичного примитива `PinButton` из `/ui`):
+Действие закрепления в заголовке:
 
 - иконка `pin` (по умолчанию lucide `Pin`, переопределяема через
   `<DataGrid icons={{ pin }} />`) — **16×16**;
 - в закреплённом состоянии иконка не поворачивается, кнопка красится в активный
-  цвет (`--tsr-comp-control-active-color`), показывает точку индикатора и берёт
+  цвет (`--qrl-comp-control-active-color`), показывает точку индикатора и берёт
   значок `pinned` (по умолчанию тот же `pin`, [ADR 0062](0062-active-action-indicator.md));
   `data-button-active` = `true`;
 - при двух разрешённых сторонах тултип кнопки меню — «Закрепление колонки»
@@ -298,13 +298,13 @@ onSelect: ctx => {
   `right = column.getAfter('end')` для правого — накопительное смещение с
   учётом ширин соседних закреплённых столбцов;
 - **sticky-слой:** CSS по `data-cell-pinned` даёт `position: sticky`,
-  `z-index: var(--tsr-comp-z-index-pinned)`, фон
-  (`--tsr-comp-cell-pinned-left-bg`, для нечётных строк —
-  `--tsr-comp-cell-odd-pinned-left-bg`), чтобы прокручиваемый контент не
+  `z-index: var(--qrl-comp-z-index-pinned)`, фон
+  (`--qrl-comp-cell-pinned-left-bg`, для нечётных строк —
+  `--qrl-comp-cell-odd-pinned-left-bg`), чтобы прокручиваемый контент не
   просвечивал сквозь закреплённую ячейку;
 - **разделитель:** последний закреплённый слева столбец
   (`data-cell-last-left-pinned`, `column.getIsLastColumn('start')`) получает
-  правую границу `--tsr-comp-cell-pinned-border-color`; правый край
+  правую границу `--qrl-comp-cell-pinned-border-color`; правый край
   зеркально (`isFirstRightPinnedColumn` / `isAloneRightPinnedColumn`
   выравнивают контент по правому краю).
 
@@ -327,9 +327,9 @@ onSelect: ctx => {
 
 При смене прилипания тон закреплённых ячеек, цвет разделителя, скругления и тень плавно меняются в обоих направлениях. Длительность задаёт токен движения; при `prefers-reduced-motion` оформление переключается сразу.
 
-Прилипший блок отбрасывает тень `--tsr-comp-shadow-pinned-left|right` на прокручиваемые
+Прилипший блок отбрасывает тень `--qrl-comp-shadow-pinned-left|right` на прокручиваемые
 колонки — только в их сторону (`clip-path` у крайней ячейки), а концы его внутреннего края
-скруглены токеном `--tsr-comp-sticky-radius`: сверху — заголовок первого ряда шапки,
+скруглены токеном `--qrl-comp-sticky-radius`: сверху — заголовок первого ряда шапки,
 снизу — футер, без футера — последняя строка. Тень огибает скругление, поэтому угол
 виден, хотя под ним фон того же тона. У выбранной ячейки тень добавлена к кромкам
 выделения.
@@ -404,7 +404,7 @@ expander (`rowExpanding`), selection (`rowSelection`), drag-ручка
 | S1  | Пользователь закрепляет колонки слева и справа (у колонки с двумя сторонами — меню выбора) и прокручивает таблицу            | CP7, CP10, CP20, CP21, CP22 | `PinningColumns` |
 | S2  | Под вложенной шапкой пользователь закрепляет группу верхнего уровня, а с разрешения приложения — отдельную колонку из группы | CP17, CP18, LP1, LP2        | `PinningNested`  |
 
-Истории — в `src/lib/stories/DataGrid.Columns.Pinning.stories.tsx`
+Истории — в `apps/storybook-grid/stories/DataGrid.Columns.Pinning.stories.tsx`
 (`Tessera/DataGrid/Columns/Pinning`): `Playground` — закрепление в покое, S1–S2 — гайды.
 
 ## Требования и покрытие тестами

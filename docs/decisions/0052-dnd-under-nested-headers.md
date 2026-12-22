@@ -131,7 +131,7 @@
 | --- | ------------------------------------------------------------------------------------------ | ---------- | ---------------- |
 | S1  | Под вложенной шапкой пользователь переставляет колонку внутри группы, затем группу целиком | ND1, ND2   | `DraggingNested` |
 
-Истории — в `src/lib/stories/DataGrid.Columns.Dragging.stories.tsx` (`Tessera/DataGrid/Columns/Dragging`).
+Истории — в `apps/storybook-grid/stories/DataGrid.Columns.Dragging.stories.tsx` (`Tessera/DataGrid/Columns/Dragging`).
 
 ## Требования
 

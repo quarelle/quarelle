@@ -244,8 +244,8 @@ hooks })`: ядро зовёт его после каждого рендера �
 | S4  | Пользователь перетаскивает строку и отменяет перетаскивание: приложение получает колбэк успеха и колбэк отмены с причиной                                 | DS3            | `SessionCallbacks`         |
 | S5  | Пользователь меняет ширину колонки и отменяет протяжку: приложение получает колбэк успеха с новой шириной и колбэк отмены с причиной, ширина возвращается | SS12           | `PluginApiResizeCallbacks` |
 
-Истории S1–S3 — в `src/lib/stories/DataGrid.Cells.Editing.stories.tsx`
-(`Tessera/DataGrid/Cells/Editing`), S4–S5 — в `src/lib/stories/DataGrid.PluginApi.stories.tsx`
+Истории S1–S3 — в `apps/storybook-grid/stories/DataGrid.Cells.Editing.stories.tsx`
+(`Tessera/DataGrid/Cells/Editing`), S4–S5 — в `apps/storybook-grid/stories/DataGrid.PluginApi.stories.tsx`
 (`Tessera/DataGrid/Plugin API`).
 
 ## Требования

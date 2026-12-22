@@ -1,5 +1,7 @@
 # 0176 — Ожидание и итог действия на ячейке
 
+> В части ожидания на флажках и переключателях действует [ADR 0313](0313-synchronous-selection.md). Индикацией запроса управляет владелец операции.
+
 - **Статус:** Принято (решения автора 2026-11-01)
 - **Дата:** 2026-11-01
 - **Изменено:** [ADR 0177](0177-pending-and-failure-on-the-object.md) (2026-11-02) — отказ пишет запись реестра отказов — на ячейке цели треугольник; опция `retry` даёт «Повторить» в его поповере (OB15).
@@ -42,16 +44,16 @@
 ### 2. Вызов
 
 ```ts
-table.trackCellAction(target, promise, { indicator?, label?, flashOnSuccess? })
+table.runCellAction(target, run, { indicator?, label?, flashOnSuccess? })
 ```
 
 - `target` — ячейка, строка, колонка или диапазон (`FlashTarget` ADR 0134, 0152).
 - Пока промис ждёт — ожидание по выбранному подходу; итог снимает его.
 - Отказ — вспышка `reverted` на цели и объявление скринридеру с причиной (`label` — имя действия).
   Успех — без вспышки, `flashOnSuccess: true` — вспышка `accepted`.
-- Вызов возвращает тот же промис.
+- Вызов возвращает промис результата. При отмене он отклоняется с `AbortError` ([ADR 0447](0447-run-cell-action.md)).
 - Контрол узнаёт ожидание своей ячейки хуком `useCellPending(table, rowId, columnId)`:
-  `'wave' | 'busy' | undefined`.
+  `'cell' | 'control' | undefined` ([ADR 0446](0446-cell-action-results.md)).
 
 ### 3. Кит
 
@@ -81,7 +83,7 @@ table.trackCellAction(target, promise, { indicator?, label?, flashOnSuccess? })
 
 | ID  | Требование                                                                                                                                                                                                    | Вид        |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| AC1 | `table.trackCellAction(target, promise, options)`: пока промис ждёт, ячейки цели несут `aria-busy`; итог снимает ожидание; вызов возвращает тот же промис                                                     | модульный  |
+| AC1 | `table.runCellAction(target, run, options)`: пока промис ждёт, ячейки цели несут `aria-busy`; итог снимает ожидание; вызов возвращает промис результата                                                       | модульный  |
 | AC2 | `indicator: 'cell'` (по умолчанию) — подложка и блик на ячейках цели, как у действия из контекстного меню (ADR 0152 §3); `indicator: 'control'` — без подложки и блика                                        | визуальный |
 | AC3 | Отказ — вспышка `reverted` на цели и объявление с именем `label` и причиной; успех без вспышки, `flashOnSuccess` — вспышка `accepted`                                                                         | модульный  |
 | AC4 | `useCellPending(table, rowId, columnId)` отдаёт ожидание ячейки и перерисовывает только её                                                                                                                    | модульный  |
@@ -101,10 +103,10 @@ table.trackCellAction(target, promise, { indicator?, label?, flashOnSuccess? })
 ## Внедрение
 
 - **Этап 1** (AC1–AC6; S1–S3). Внедрён 2026-11-01: `core/headerActions/cellActions.ts` —
-  `trackCellAction` пишет запись `actionStatus` с целью и признаком волны, тело рисует её через
+  `runCellAction` пишет запись `actionStatus` с целью и признаком волны, тело рисует её через
   `cellPendingOf` (`data-pending-wave`, `aria-busy`), итог — `flashOutcome` и объявление;
   `useCellPending` — проекция среза. Кит: проп `pending` у `SelectCheckbox` и `Switch` рисует
-  `PendingArc`, у флажка дуга идёт по рамке (`--tsr-ring-border`). Встроенный флажок булевой
+  `PendingArc`, у флажка дуга идёт по рамке (`--qrl-ring-border`). Встроенный флажок булевой
   ячейки (ADR 0175, ED5) — подход «контрол сам» на ожидании правки ячеек. Тесты: модульный
   `cellActions.dom` (AC1, AC3, AC4), визуальный `cell-action-status` (AC2, AC5), AC6 — каталог
   историй; истории `DataGrid.Cells.ActionStatus.stories.tsx`, данные в них пишет обвязка

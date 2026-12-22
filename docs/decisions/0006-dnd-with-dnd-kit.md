@@ -57,7 +57,7 @@ drag & drop как колонок, так и строк, включая пере
 
 ### Общая механика (единая для строк и столбцов)
 
-Оба плагина — v9-фичи (записи `TesseraFeatureEntry`), построенные на конвенциях фич и
+Оба плагина — v9-фичи (записи `PluginEntry`), построенные на конвенциях фич и
 слотов ([plugins-and-slots.md](../architecture/plugins-and-slots.md)) поверх слоя
 перетаскивания dnd-kit ([dnd.md](../architecture/dnd.md)). Они делят одну и ту же
 механику; отличия — следствие того, что перетаскивается строка против столбца.
@@ -66,8 +66,7 @@ drag & drop как колонок, так и строк, включая пере
   узел-**активатор** dnd-kit: он читает `setActivatorNodeRef` / `attributes` /
   `listeners` из `ItemSortableContext` и распространяет pointer-listeners на свой
   `<span>`. Иконка `drag` (по умолчанию lucide `GripVertical`, переопределяема через
-  `<DataGrid icons={{ drag }} />`) — **16×16** (`DragHandler.module.css`:
-  `.button svg { width:16px; height:16px }`).
+  `<DataGrid icons={{ drag }} />`) — **14×14** (ADR 0254).
 - **Единый источник истины `getCanDrag()`.** Плагин определяет предикат
   (`row.getCanDrag()` / `column.getCanDrag()`), который UI читает, чтобы решить,
   рендерить ли ручку. Оба предиката жёстко гейтят **многоуровневые (вложенные)
@@ -81,7 +80,7 @@ drag & drop как колонок, так и строк, включая пере
   wrapper'ом, поднимающим единый `DndContext` + `SortableContext` и подключающим
   handlers из `getRowDraggingEvents` / `getColumnDraggingEvents`. Активное
   перетаскивание рендерит плавающий `DragOverlay`, следующий за курсором.
-- **Автоскролл заперт по одной оси** (`src/lib/grid/dnd/parameters.ts`):
+- **Автоскролл заперт по одной оси** (`src/lib/shared/dnd/parameters.ts`):
   `autoScrollOnlyY` для строк, `autoScrollOnlyX` для столбцов — зеркала друг друга
   (порог 0.2 по рабочей оси, 0 по другой).
 
@@ -183,7 +182,7 @@ const RowDraggingComponent = ({ row, table }) => {
 }
 ```
 
-`DragHandler` (`src/lib/grid/dnd/DragHandler.tsx`) — общий активатор (см.
+`DragHandler` (`src/lib/shared/dnd/DragHandler.tsx`) — общий активатор (см.
 [Общая механика](#общая-механика-единая-для-строк-и-столбцов)); контекст на строку
 предоставляет `ItemDraggableWrapper` в `BodyRow`. Он распространяет
 pointer-listeners на свой `<span class="drag__handler--column">`.
@@ -256,13 +255,13 @@ sequenceDiagram
 
 `--draggable-row-background-color` устанавливается на каждое перетаскивание через
 `getRowDraggableStyles` (из `rowDragging.acceptable`):
-`--tsr-comp-row-accept-draggable-bg`, когда текущая глубина разрешена,
-`--tsr-comp-row-not-accept-draggable-bg`, когда нет.
+`--qrl-comp-row-accept-draggable-bg`, когда текущая глубина разрешена,
+`--qrl-comp-row-not-accept-draggable-bg`, когда нет.
 
 #### «Облако» перетаскивания (overlay)
 
 `DndBodyWrapper` рендерит dnd-kit `DragOverlay`, содержащий `OverlayBodyRow`
-(`src/lib/grid/OverlayBodyRow.tsx`), который следует за курсором. Он строится
+(`src/lib/shared/dnd/OverlayBodyRow.tsx`), который следует за курсором. Он строится
 только из **первой не-action (текстовой) ячейки** перетаскиваемой строки —
 
 ```ts
@@ -291,7 +290,7 @@ drop-индикатор, и порядок строк меняется. Зате
 #### Автоскролл во время перетаскивания
 
 `DndBodyWrapper` передаёт `autoScroll={autoScrollOnlyY}`
-(`src/lib/grid/dnd/parameters.ts`) в `DndContext`. Это ограничивает edge-автоскролл
+(`src/lib/shared/dnd/parameters.ts`) в `DndContext`. Это ограничивает edge-автоскролл
 **только вертикальной осью**:
 
 - `threshold.y = 0.2` — во время перетаскивания удержание указателя в пределах 20%
@@ -470,7 +469,7 @@ export const ColumnDraggingComponent = ({ column, table }) => {
 }
 ```
 
-`DragHandler` (`src/lib/grid/dnd/DragHandler.tsx`) — тот же общий активатор, что и
+`DragHandler` (`src/lib/shared/dnd/DragHandler.tsx`) — тот же общий активатор, что и
 в `rowDragging`. Для столбцов `ItemSortableContext` предоставляет **сам `HeadCell`**:
 он вызывает `useSortable({ id: column.id })` и раздаёт активатор-реф/listeners в
 `ItemDraggableWrapper` вокруг контента ячейки. (В `rowDragging` контекст даёт
@@ -492,7 +491,7 @@ export const ColumnDraggingComponent = ({ column, table }) => {
 
 `.head__cell` даёт контейнер (`overflow: hidden`, `padding: 0`), а
 `CellWrapperContent` внутри держит `position: relative` и горизонтальный отступ
-`--tsr-comp-cell-content-padding` = `0px COLUMN_CONTENT_PADDING(16)px`. Ручка
+`--qrl-comp-cell-content-padding` = `0px COLUMN_CONTENT_PADDING(16)px`. Ручка
 `16×16` прижата к `left: 0` и **умещается ровно в этот 16px левый отступ-жёлоб**:
 она садится в паддинг, не занимает layout-ширину и не наезжает на текст заголовка
 (который начинается за отступом).
@@ -580,7 +579,7 @@ translateX(${transform?.x || 0}px)` (для перетаскиваемых, не
 #### Overlay-клон заголовка
 
 `DndHeadWrapper` рендерит dnd-kit `DragOverlay`, содержащий `OverlayHeadCell`
-(`src/lib/grid/OverlayHeadCell.tsx`), который следует за курсором. В
+(`src/lib/shared/dnd/OverlayHeadCell.tsx`), который следует за курсором. В
 отличие от `rowDragging` (облако из **первой текстовой ячейки** строки), overlay
 столбца — **полный клон ячейки заголовка**: та же ширина
 (`var(--header-size-…)`), тот же контент заголовка, те же left/right-слоты. Так
@@ -612,7 +611,7 @@ overlay визуально совпадает с перетаскиваемым 
 #### Автоскролл во время перетаскивания
 
 `DndHeadWrapper` передаёт `autoScroll={autoScrollOnlyX}`
-(`src/lib/grid/dnd/parameters.ts`) в `DndContext` — зеркало `autoScrollOnlyY` у
+(`src/lib/shared/dnd/parameters.ts`) в `DndContext` — зеркало `autoScrollOnlyY` у
 строк:
 
 - `threshold.x = 0.2` — удержание указателя в пределах 20% от левого или правого
@@ -686,7 +685,7 @@ smoke-тестом ради паритета.
 | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
 | D1  | Плагин активируется через `enableRowDragging`                                                                                                                                            | `D1: the plugin activates …`                     |
 | D2  | Drag-ручка живёт в выделенном первом (сервисном) столбце                                                                                                                                 | `D2: … dedicated first … column`                 |
-| D3  | Иконка ручки — 16×16                                                                                                                                                                     | `D3: … icon is 16×16`                            |
+| D3  | Иконка ручки — 14×14 (ADR 0254)                                                                                                                                                          | `D3: … icon is 14×14`                            |
 | D4  | Ширина сервисного столбца = 24 + 4 + 4 = 32: ручка — компактная квадратная кнопка кита ([ADR 0112](0112-lazy-tree-row-moves.md), [ADR 0114](0114-async-column-moves.md))                 | `D4: … service column width …`                   |
 | D5  | Ручка рендерится на каждый `row.getCanDrag()` (одна на перетаскиваемую строку)                                                                                                           | `D5: one drag handle per … row`                  |
 | D6  | Ручка скрыта (`opacity: 0`), пока на строку не наведён курсор                                                                                                                            | `D6: … hidden … until … hovered`                 |
@@ -715,7 +714,7 @@ smoke-тестом ради паритета.
 | D15 | Плагин активируется совпадением `enableColumnDragging` + `columnDef.enableDragging`                                                                                                                                                            | `D15: the plugin activates …`              |
 | D16 | Только столбцы с `enableDragging` получают ручку (opt-in на столбец)                                                                                                                                                                           | `D16: only columns with … handle`          |
 | D17 | Drag-ручка живёт в самой ячейке заголовка (слот `leftHeaderSlot`), без сервисного столбца                                                                                                                                                      | `D17: … in the header cell …`              |
-| D18 | Иконка ручки — 16×16                                                                                                                                                                                                                           | `D18: … icon is 16×16`                     |
+| D18 | Иконка ручки — 14×14 (ADR 0254)                                                                                                                                                                                                                | `D18: … icon is 14×14`                     |
 | D20 | Ручка скрыта (`opacity: 0`), пока на заголовок не наведён курсор                                                                                                                                                                               | `D20: … hidden … until … hovered`          |
 | D21 | Ручка проявляется при наведении на заголовок                                                                                                                                                                                                   | `D21: … revealed on header hover`          |
 | D22 | Перетаскивание показывает overlay-клон ячейки заголовка (та же ширина/контент)                                                                                                                                                                 | `D22: … overlay clone …`                   |
@@ -728,7 +727,7 @@ smoke-тестом ради паритета.
 | D29 | Закреплённый столбец нельзя перетащить: ручки у него нет, `useSortable` disabled ([ADR 0114](0114-async-column-moves.md))                                                                                                                      | `D29: … pinned column cannot be dragged`   |
 | D30 | Сброс над закреплённой/сервисной колонкой зажимается к крайней перетаскиваемой колонке                                                                                                                                                         | `D30: … never lands in the pinned zone`    |
 | D32 | Фон зоны грипа ширины в overlay-клоне совпадает с фоном самого клона                                                                                                                                                                           | `D32: … resize zone background …`          |
-| D38 | После броска мышью брошенная колонка и сдвинутый сосед стоят на новых местах с первого кадра — без обратного переезда (выборка по кадрам); сдвиг `translateX` плавный только во время перетаскивания (`--tsr-comp-head-cell-shift-transition`) | `D38: after a mouse drop … frame by frame` |
+| D38 | После броска мышью брошенная колонка и сдвинутый сосед стоят на новых местах с первого кадра — без обратного переезда (выборка по кадрам); сдвиг `translateX` плавный только во время перетаскивания (`--qrl-comp-head-cell-shift-transition`) | `D38: after a mouse drop … frame by frame` |
 
 Не покрыто тестом (см. [Известные ограничения](#известные-ограничения), список
 случаев `getRowDraggingEvents` и `TODO` в `getColumnDraggingEvents.ts`): вложенное /

@@ -2,6 +2,7 @@
 
 - **Статус:** Принято
 - **Дата:** 2026-09-22
+- **Изменён:** [ADR 0436](0436-grid-clipboard-type.md) заменяет тип при записи и сохраняет чтение старого буфера.
 - **Изменён:** 2026-11-12 — [ADR 0219](0219-paste-fill-and-bulk-edit.md): копирование кладёт в
   `text/plain` и `text/html` показанный текст по типу колонки, а не `String(value)`, и третьим
   форматом `application/x-tessera` — значения в типе колонки (CRS6–CRS7, WR4); вставка из буфера,
@@ -47,7 +48,7 @@
   - [ADR 0022](0022-plugin-compatibility-contract.md) — контракт совместимости:
     плагин инертен без импорта и при `enabled: false`.
   - [ADR 0019](0019-token-architecture.md) — цвета выделения заведены как
-    `--tsr-comp-*` поверх `--tsr-sys-*` (info-акцент), light/dark — автоматически.
+    `--qrl-comp-*` поверх `--qrl-sys-*` (info-акцент), light/dark — автоматически.
   - [ADR 0009](0009-test-coverage-visual-and-performance.md) — три вида покрытия
     (visual + perf + unit-logic), одно требование — один тест `CR<n>`.
 
@@ -131,7 +132,7 @@ cellSelection({
    `shallowEqual` → ноль ре-рендеров). Возвращает и мышиные обработчики
    (`getSelectionStartHandler`/`getSelectionExtendHandler`).
 2. **`BodyCell` применяет результат.** При наличии — `data-cell-selected` /
-   `data-cell-focused`, CSS-переменные кромок (`--tsr-sel-edge-*`), `onMouseDown`
+   `data-cell-focused`, CSS-переменные кромок (`--qrl-sel-edge-*`), `onMouseDown`
    (+ фокус ячейки для нативного `copy`-события) / `onMouseEnter`, roving
    `tabindex`. Без плагина — ничего из этого (атрибуты/обработчики отсутствуют).
    Нативный focus-контур ячеек гасится (свой индикатор несёт `data-cell-focused`);
@@ -166,10 +167,10 @@ cellSelection({
 
 ### Цвета (токены) и anchor
 
-`--tsr-comp-cell-selected-bg` (полупрозрачный info-тинт — **накладывается**
+`--qrl-comp-cell-selected-bg` (полупрозрачный info-тинт — **накладывается**
 `background-image`-градиентом поверх фона, не затирая подложку закреплённых
-ячеек) и `--tsr-comp-cell-selected-border-color` (кромка диапазона, рисуется
-`box-shadow: inset` — не влияет на модель бокса). Оба — поверх `--tsr-sys-info`,
+ячеек) и `--qrl-comp-cell-selected-border-color` (кромка диапазона, рисуется
+`box-shadow: inset` — не влияет на модель бокса). Оба — поверх `--qrl-sys-info`,
 dark пересчитывается сам ([ADR 0019](0019-token-architecture.md)).
 
 **Активная (anchor) ячейка — как в Excel/Google Sheets:** отдельного индикатора
@@ -214,7 +215,7 @@ dark пересчитывается сам ([ADR 0019](0019-token-architecture.m
 | S1  | Пользователь выделяет ячейку, диапазон с Shift, второй диапазон с Ctrl и копирует выделение | CRS1, CRS2, CRS4, CRS6, CRS7 | `CellSelectionRange`     |
 | S2  | Приложение запрещает выделять колонку: диапазон с Shift её пропускает                       | CRS22                        | `CellSelectionPredicate` |
 
-Истории — в `src/lib/stories/DataGrid.Cells.Selection.stories.tsx` (`Tessera/DataGrid/Cells/Selection`).
+Истории — в `apps/storybook-grid/stories/DataGrid.Cells.Selection.stories.tsx` (`Tessera/DataGrid/Cells/Selection`).
 
 ## Требования
 

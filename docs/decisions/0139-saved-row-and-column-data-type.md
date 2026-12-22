@@ -125,4 +125,4 @@
 | --- | ---------------------------------------------------------------------------------- | ---------- | ------------------------ |
 | S1  | Пользователь правит число в серверной модели, сервер возвращает сохранённую строку | EW1, EW7   | `ServerRowModelEditCell` |
 
-История — в `src/lib/stories/DataGrid.DataLoading.ServerRowModel.stories.tsx`.
+История — в `apps/storybook-grid/stories/DataGrid.DataLoading.ServerRowModel.stories.tsx`.

@@ -96,7 +96,7 @@ TanStack Table v9 несёт готовую модель выбора: срез 
 ### Форма плагина
 
 `rowSelection` (`src/lib/plugins/rowSelection/registry.ts`) — фабрика записи
-`TesseraFeatureEntry`. Поведение даёт встроенная `rowSelectionFeature`; гейт
+`PluginEntry`. Поведение даёт встроенная `rowSelectionFeature`; гейт
 группировки (ADR 0022) — функциональный `enableRowSelection`. UI **не** вешается
 хуками жизненного цикла: `renderComponent` (`HeadSelectionComponent` для шапки,
 `RowSelectionComponent` для ячейки) **запечён в дефиниции служебного столбца**
@@ -146,8 +146,8 @@ Hook `isAllRowsSelected` — флаг режима «выбрано всё по�
 
 - **`data-selected` на `role="row"`** (`BodyRow.tsx`) — `row.getIsSelected()`;
   реактивен (`useSelector`). На нём `BodyRow.module.css` кладёт поверх фона строки
-  слой выбора (`--tsr-comp-row-selected-bg`, при наведении —
-  `--tsr-comp-row-selected-hovered-bg`; [ADR 0126](0126-cell-fill-precedence.md)).
+  слой выбора (`--qrl-comp-row-selected-bg`, при наведении —
+  `--qrl-comp-row-selected-hovered-bg`; [ADR 0126](0126-cell-fill-precedence.md)).
 - **`data-checked` / `data-indeterminate` / `data-unchecked` на чекбоксе**
   (`.row-select-checkbox`) — состояние, которое проставляет Base UI Checkbox;
   блокировка — нативным `disabled` / `data-disabled`.

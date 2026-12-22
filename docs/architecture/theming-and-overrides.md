@@ -1,31 +1,51 @@
 # Темизация и контракты переопределения
 
+Все CSS-переменные библиотеки используют префикс `--qrl-`.
+При обновлении [перенесите переопределения темы](../decisions/0434-css-token-prefix.md#миграция).
+Обновите также [селекторы и обращения к dataset](../decisions/0435-dom-prefix.md#миграция).
+Префикс токенов не переносится в имена типов TypeScript.
+
 Три поверхности, через которые потребитель настраивает внешний вид грида, не
 трогая его внутренности: **тема** (`colorMode` → CSS-переменные), **иконки** и
-**подписи** (локализация). Все три — контракты переопределения: Tessera задаёт
+**подписи** (локализация). Все три — контракты переопределения: Quarelle задаёт
 дефолты и позволяет их перекрыть, ничего не хардкодя. Питаются из провайдеров в
 стеке `<DataGrid/>` (см. [rendering.md](rendering.md)).
+
+## Типы токенов
+
+[ADR 0454](../decisions/0454-theme-token-types.md) закрепляет общий [каталог](../../tools/build/themeTokens.ts) для сайта и типов. Сначала объявите базовое значение в CSS темы, затем переопределения для режимов. Для новой безразмерной роли проверьте правило unitless. Выполните `pnpm run generate:theme-tokens` и включите оба изменённых файла типов в ревью. Задача `pnpm run check:theme-tokens` проверяет актуальность без записи.
+
+```tsx
+import type { GridThemeTokens } from '@quarelle/core'
+
+const compact = {
+  '--qrl-comp-row-height': '40px',
+  '--qrl-comp-disabled-opacity': 0.5,
+} satisfies GridThemeTokens
+
+<DataGrid table={table} style={{ ...compact, width: '100%' }} />
+```
 
 ## Тема — CSS-переменные (трёхуровневая система токенов)
 
 Интерактивные контролы — это примитивы Base UI (фундамент shadcn); их стили, layout
-грида и темизация используют CSS Modules, читающие CSS custom properties `--tsr-*`. Токены разложены на **три уровня**
+грида и темизация используют CSS Modules, читающие CSS custom properties `--qrl-*`. Токены разложены на **три уровня**
 (ADR [0019](../decisions/0019-token-architecture.md)); слой и шиппинг — ADR
 [0018](../decisions/0018-external-theming.md).
 
 | Уровень   | Префикс        | Что                                                        | Тема-зависим      |
 | --------- | -------------- | ---------------------------------------------------------- | ----------------- |
-| Primitive | `--tsr-ref-*`  | сырые шкалы (`neutral-50…950`, `blue-500`, `radius-md`)    | нет               |
-| Semantic  | `--tsr-sys-*`  | роли (`fg`/`surface`/`accent`/`overlay-*`) + мост к shadcn | **да**            |
-| Component | `--tsr-comp-*` | токены части грида (`head-bg`/`row-*`/`checkbox-*`)        | нет (из semantic) |
+| Primitive | `--qrl-ref-*`  | сырые шкалы (`neutral-50…950`, `blue-500`, `radius-md`)    | нет               |
+| Semantic  | `--qrl-sys-*`  | роли (`fg`/`surface`/`accent`/`overlay-*`) + мост к shadcn | **да**            |
+| Component | `--qrl-comp-*` | токены части грида (`head-bg`/`row-*`/`checkbox-*`)        | нет (из semantic) |
 
 - **Ссылки строго вниз:** `comp → sys → ref`. Component упоминает только
-  `--tsr-sys-*`; primitive и shadcn там не встречаются.
-- **Мост к shadcn — только в Semantic:** `--tsr-sys-x: var(--<shadcn>, <ref>)`. Скругления —
-  три роли: `--tsr-sys-radius` (контрол и поверхность, `--radius-md`), `-inner` (пункт
+  `--qrl-sys-*`; primitive и shadcn там не встречаются.
+- **Мост к shadcn — только в Semantic:** `--qrl-sys-x: var(--<shadcn>, <ref>)`. Скругления —
+  три роли: `--qrl-sys-radius` (контрол и поверхность, `--radius-md`), `-inner` (пункт
   поповера, `--radius-sm`) и `-outer` (край липкого блока, `--radius-lg`); литерал длины в
   `border-radius` запрещён стражем (ADR 0019, T-R11). Шрифт грида и порталов — `--font-sans` приложения
-  (`--tsr-sys-font-family`, без него — системный набор); кегли — только токенами (TI-10).
+  (`--qrl-sys-font-family`, без него — системный набор); кегли — только токенами (TI-10).
   Не мостятся осознанно `--popover`, `--accent`, `--input` и `--muted-foreground` — причины в
   ADR 0019, T-R4.
   Если потребитель задал апстрим-палитру (`--foreground`/`--card`/…), она
@@ -34,225 +54,215 @@
 - **Тема-зависимость — только в Semantic:** light/dark переключают, какой primitive
   играет роль. Дефолты — на `.data-grid-theme` через `:where()`; dark —
   `.data-grid-theme.dark` или `.dark .data-grid-theme`, кроме обёртки с
-  `data-tsr-color-mode="light"` и её потомков. Обёртка несёт стабильный
-  `DATA_GRID_THEME_CLASS = 'data-grid-theme'`.
-- **Шиппинг:** `theme.css` — ГЛОБАЛЬНЫЙ (не-модульный) CSS side-effect, импортится
-  из `DataGrid.tsx`. Через `@import` в `.module.css` его нельзя — CSS Modules
+  `data-qrl-color-mode="light"` и её потомков. Обёртка несёт стабильный
+  CSS-класс `.data-grid-theme`. Имя класса остаётся внутренним для TypeScript. Для локальной темы используйте `themeClassName` ([ADR 0456](../decisions/0456-ui-theme-names.md)).
+- **Граница темы.** [Таблица](../../libs/grid/rendering/src/theme/index.ts) определяет цветовой режим и контраст. [Контекст порталов](../../libs/ui/theme/src/portalTheme.ts) передаёт готовые классы и атрибуты. Tooltip и PopupSurface читают его напрямую ([ADR 0428](../decisions/0428-grid-theme-boundary.md)).
+- **Поставка темы.** Визуальные компоненты импортируют единый [theme.css](../../libs/ui/theme/src/theme.css).
+  Значения по умолчанию для компонента хранятся рядом с ним в `tokens.css`. Добавьте файл в список импортов темы. Общие роли и режимы остаются в теме.
+  В браузерной ESM-сборке с tree-shaking первый визуальный импорт подключает все токены. Хуки и провайдеры сами по себе CSS не требуют ([ADR 0410](../decisions/0410-component-theme-sources.md)).
+  DataGrid подключает его и [gridTheme.css](../../libs/grid/rendering/src/gridTheme.css) для таблицы.
+  Общие токены могут использоваться в обоих слоях. Обратная зависимость запрещена.
+  Тема подключается автоматически по [ADR 0474](../decisions/0474-automatic-css-only.md). При импорте темы через `@import` в `.module.css` CSS Modules
   захешировали бы классы `data-grid-theme`/`dark` (инвариант сборки:
-  `grep -c '_data-grid-theme_' dist/style.css` = 0).
+  `grep -rh '_data-grid-theme_' dist --include='*.css' | wc -l` = 0).
 - **Три публичные поверхности переопределения** (все без `!important`, бьют
   `:where(...)` нулевой специфичности): broad — shadcn (`--foreground`…);
-  mid — `--tsr-sys-*`; narrow — `--tsr-comp-*`. Ось режима — `.dark`; ось
-  инстанса — проп `style`/`className` на `<DataGrid/>`. Primitive НЕ является
+  mid — `--qrl-sys-*`; narrow — `--qrl-comp-*`. Ось режима — `.dark`; ось
+  инстанса — проп `style`/`themeClassName` на `<DataGrid/>`. Primitive НЕ является
   поверхностью переопределения.
-- Цвет текста грид задаёт сам на обёртке (`--tsr-comp-fg`, ADR 0018, TH10) и не
+- Цвет текста грид задаёт сам на обёртке (`--qrl-comp-fg`, ADR 0018, TH10) и не
   наследует его от страницы: без этого в тёмной теме на странице без shadcn текст
   оставался тёмным на тёмном фоне.
-- Фон грид тоже красит сам (`--tsr-comp-bg` = `--tsr-sys-bg`, TH11): под строками до
+- Фон грид тоже красит сам (`--qrl-comp-bg` = `--qrl-sys-bg`, TH11): под строками до
   страницы — фон грида, а не страница. Прозрачный грид на своём фоне —
-  `--tsr-comp-bg: transparent`, но тогда фон страницы должен быть в тон темы. Наведение и
+  `--qrl-comp-bg: transparent`, но тогда фон страницы должен быть в тон темы. Наведение и
   выбор строки — слой поверх фона самой строки (см. «Состояния строки»).
 - Инлайн на обёртке остаются только РАНТАЙМ-переменные
-  (`--tsr-comp-head-height`, `--tsr-comp-body-height`, drag-офсеты) и токены высоты,
+  (`--qrl-comp-head-height`, `--qrl-comp-body-height`, drag-офсеты) и токены высоты,
   когда их задали пропы `rowHeight`/`headerHeight`.
 - **Высота строк и шапки** ([ADR 0077](../decisions/0077-row-height-and-default-column-width.md)):
-  `--tsr-comp-row-height` (50px) и `--tsr-comp-head-row-height` (по умолчанию — как
-  строки). Шапка переопределяет у себя `--tsr-comp-row-height` значением высоты шапки.
+  `--qrl-comp-row-height` (50px) и `--qrl-comp-head-row-height` (по умолчанию — как
+  строки). Шапка переопределяет у себя `--qrl-comp-row-height` значением высоты шапки.
   Тема может задать оба токена в CSS — грид прочтёт их для виртуализации.
-- **Рамка и тулбар** (ADR 0035): рамка грида — `--tsr-comp-frame-border-color` /
+- **Рамка и тулбар** (ADR 0035): рамка грида — `--qrl-comp-frame-border-color` /
   `-border-width` / `-radius` (ширина `0` убирает рамку); тулбар —
-  `--tsr-comp-toolbar-height` / `-padding-x` / `-gap` / `-bg` / `-divider-color`,
-  высота контролов панелей — `--tsr-comp-toolbar-button-size` (размер кнопок кита).
-  `--tsr-comp-toolbar-offset` выставляет сам грид при `enableToolbar` — его не
+  `--qrl-comp-toolbar-height` / `-padding-x` / `-gap` / `-bg` / `-divider-color`,
+  высота кнопок панели — `--qrl-comp-toolbar-button-size`. Для высоты ряда используйте `--qrl-comp-control-height`, для отдельного поля или триггера — `--qrl-comp-field-height` и `--qrl-comp-select-trigger-height`. См. [миграцию геометрии](../ui-kit/reference/geometry.md#миграция-настроек-ряда).
+  `--qrl-comp-toolbar-offset` выставляет сам грид при `enableToolbar` — его не
   переопределяют.
 - **Кнопки кита** (ADR [0098](../decisions/0098-button-system.md)): `Button` и
-  `IconButton` делят `--tsr-comp-button-size` (32px; `-size-compact` — 24px для ручек
+  `IconButton` делят `--qrl-comp-button-size` (32px; `-size-compact` — 24px для ручек
   перетаскивания, ADR [0114](../decisions/0114-async-column-moves.md)), `-icon-size` (16px), формы
-  `-radius-circle` (50%) и `-radius-square` (`--tsr-comp-control-radius`) и цвет
+  `-radius-circle` (50%) и `-radius-square` (`--qrl-comp-control-radius`) и цвет
   покоя `-color`; у `Button` ещё `-padding-x` / `-gap` / `-border` (ADR
   [0097](../decisions/0097-text-button.md)). Все кнопки грида и плагинов собраны из
   этих двух баз — тема меняет их разом.
-- **Нижняя панель** (ADR 0038): `--tsr-comp-status-bar-height` / `-padding-x` /
-  `-gap` / `-bg` / `-divider-color`. `--tsr-comp-status-bar-offset` выставляет сам
+- **Нижняя панель** (ADR 0038): `--qrl-comp-status-bar-height` / `-padding-x` /
+  `-gap` / `-bg` / `-divider-color`. `--qrl-comp-status-bar-offset` выставляет сам
   грид, когда есть `statusBarSlot`, — его не переопределяют.
-- **Ожидание и отказ кнопок** (ADR [0055](../decisions/0055-button-pending-and-error-flash.md),
-  [0127](../decisions/0127-initiator-pending-and-failure.md)): по контуру кнопки лежит
-  бледная дорожка (оттенок дуги силой `--tsr-comp-pending-track-strength`) и бежит дуга с
-  хвостом толщиной `--tsr-comp-pending-ring-width` и длиной `--tsr-comp-pending-arc`
-  процентов периметра; круг — 0,5 `--tsr-comp-pending-glow-duration`, цвет перетекает
-  `--tsr-comp-pending-spinner-1…4`. Отказ (`failure`, ADR
-  [0136](../decisions/0136-outcome-on-target-not-button.md)) — дуга встаёт и вместе с
-  дорожкой гаснет за `--tsr-comp-pending-stop-duration`, контур не краснеет; точка
-  отказа появляется сразу на месте бабла (`--tsr-comp-indicator-inset`), в высокой
-  контрастности — `Mark`. Токены `--tsr-comp-error-flash-*` — только у красного света
-  под шапкой (`LinearProgress`). Дуга — SVG-слой
-  `PendingArc` последним ребёнком кнопки (дорожка — первый `rect`, хвост — `g` из восьми
-  отрезков), радиус — из её `border-radius`; `--tsr-ring-border` — рамка кнопки, от
-  которой отсчитан внешний край. У спиннера пункта меню — та же дорожка и дуга
-  `--tsr-comp-pending-spinner-arc` с хвостом. Пока грид прокручивается (`data-scrolling`), дуга стоит
-  (ADR [0078](../decisions/0078-async-menu-actions.md), MI25).
+- **Ожидание кнопок** ([ADR 0315](../decisions/0315-busy-content.md)). При `pending` спиннер заменяет содержимое, при фоновой работе через `aria-busy` наведение и клавиатурный фокус возвращают содержимое. У SelectTrigger меняется только стрелка.
+  Спиннер использует толщину `--qrl-comp-pending-ring-width`, длину `--qrl-comp-pending-spinner-arc`, силу дорожки `--qrl-comp-pending-track-strength` и оттенки `--qrl-comp-pending-spinner-1…4`. Оборот занимает половину `--qrl-comp-pending-glow-duration`. При прокрутке грида вращение приостанавливается. После ответа индикатор гаснет по `--qrl-comp-reveal-transition`.
 - **Подсветка** (ADR [0080](../decisions/0080-highlight-api.md)): заливка тона —
-  `--tsr-comp-highlight-<tone>-bg` для `danger`/`warning`/`success` (роли
-  `--tsr-sys-danger`, новые `--tsr-sys-warning` и `--tsr-sys-success` с мостом к
+  `--qrl-comp-highlight-<tone>-bg` для `danger`/`warning`/`success` (роли
+  `--qrl-sys-danger`, новые `--qrl-sys-warning` и `--qrl-sys-success` с мостом к
   `--warning`/`--success` потребителя); появление и затухание —
-  `--tsr-comp-highlight-fade-duration`. Заливка статична, без бегущих слоёв (ADR [0101](../decisions/0101-static-highlight.md)).
-  Свой тон — токен `--tsr-comp-highlight-<имя>-bg` в теме
+  `--qrl-comp-highlight-fade-duration`. Заливка статична, без бегущих слоёв (ADR [0101](../decisions/0101-static-highlight.md)).
+  Свой тон — токен `--qrl-comp-highlight-<имя>-bg` в теме
   приложения; синий и нейтральный не берите — их занимают выделение ячеек, приход и
   состояния строк. Заливка — слой `background-image` под текстом и индикаторами:
   строка рисует его своим фоном, ячейки с непрозрачной подложкой закрепления повторяют
-  его по `--tsr-highlight-row`; слои — зарегистрированные цветовые свойства, поэтому
+  его по `--qrl-highlight-row`; слои — зарегистрированные цветовые свойства, поэтому
   снятие гаснет переходом. Блик всех элементов цели идёт в одной фазе (`startTime` с момента постановки); пока грид прокручивается (`data-scrolling`), полосы нет.
 - **Вспышка итога** (ADR [0134](../decisions/0134-outcome-flash.md), ADR
-  [0221](../decisions/0221-value-change-flash.md)): тоны `--tsr-comp-flash-arrived-bg` (синий, как
-  приход), `--tsr-comp-flash-accepted-bg` и `--tsr-comp-flash-reverted-bg` (зелёный и красный итога
-  записи), `--tsr-comp-flash-changed-bg` (смена значения извне, роль `--tsr-sys-changed`),
-  `--tsr-comp-flash-up-bg` и `--tsr-comp-flash-down-bg` (рост и падение); стрелка роста и падения —
-  `--tsr-comp-flash-up-color`, `--tsr-comp-flash-down-color`, `--tsr-comp-flash-direction-size`
-  (75 % `--tsr-sys-success-strong` и `--tsr-sys-danger` к цвету текста смесью в sRGB: в `oklch`
-  ахроматичный текст уводит оттенок зелёного к оливковому); удержание и угасание любого итога — `--tsr-comp-flash-duration` и `--tsr-comp-flash-fade-duration`.
-  Тоны непрозрачны — оттенок поверх `--tsr-sys-surface`: слои `--tsr-flash-cell`/`-column`/`-row` —
+  [0221](../decisions/0221-value-change-flash.md)): тоны `--qrl-comp-flash-arrived-bg` (синий, как
+  приход), `--qrl-comp-flash-accepted-bg` и `--qrl-comp-flash-reverted-bg` (зелёный и красный итога
+  записи), `--qrl-comp-flash-changed-bg` (смена значения извне, роль `--qrl-sys-changed`),
+  `--qrl-comp-flash-up-bg` и `--qrl-comp-flash-down-bg` (рост и падение); стрелка роста и падения —
+  `--qrl-comp-flash-up-color`, `--qrl-comp-flash-down-color`, `--qrl-comp-flash-direction-size`
+  (75 % `--qrl-sys-success-strong` и `--qrl-sys-danger` к цвету текста смесью в sRGB: в `oklch`
+  ахроматичный текст уводит оттенок зелёного к оливковому); удержание и угасание любого итога — `--qrl-comp-flash-duration` и `--qrl-comp-flash-fade-duration`.
+  Тоны непрозрачны — оттенок поверх `--qrl-sys-surface`: слои `--qrl-flash-cell`/`-column`/`-row` —
   верхние слои фона, над тинтом выделения, подсветкой, выбором и наведением, и с ними не смешиваются
   (ADR 0221, §6); вспышка строки повторена слоем ячеек с подсветкой или тинтом. Тема с полупрозрачным
   тоном снова смешает его с заливкой под ним; атрибуты — `data-flash` у строки и ячейки,
   `data-column-flash` у ячеек колонки, заголовка и футера, `-out` — пока гаснет. Время
-  перехода слоя — `--tsr-flash-time`/`--tsr-column-flash-time`: появление сразу, уход — угасанием. В
+  перехода слоя — `--qrl-flash-time`/`--qrl-column-flash-time`: появление сразу, уход — угасанием. В
   `forced-colors` рисуется только `reverted` — `Mark`; стрелка `up` и `down` — `CanvasText`.
 - **Общая волна скелетов** (ADR [0121](../decisions/0121-shared-skeleton-wave.md)):
-  проход рамки `--tsr-comp-skeleton-frame-wave-duration` (из базовой длительности),
-  пауза до первого прохода `--tsr-comp-skeleton-wave-delay`, ширина полосы
-  `--tsr-comp-skeleton-wave-width`, наклон `--tsr-comp-skeleton-wave-tilt` (сдвиг на
-  пиксель высоты), цвет пика `--tsr-comp-skeleton-frame-wave`. Скелет вне рамки грида —
-  прежняя волна своей полоски: `--tsr-comp-skeleton-wave-duration` и
-  `--tsr-comp-skeleton-wave`.
+  проход рамки `--qrl-comp-skeleton-frame-wave-duration` (из базовой длительности),
+  пауза до первого прохода `--qrl-comp-skeleton-wave-delay`, ширина полосы
+  `--qrl-comp-skeleton-wave-width`, наклон `--qrl-comp-skeleton-wave-tilt` (сдвиг на
+  пиксель высоты), цвет пика `--qrl-comp-skeleton-frame-wave`. Скелет вне рамки грида —
+  прежняя волна своей полоски: `--qrl-comp-skeleton-wave-duration` и
+  `--qrl-comp-skeleton-wave`.
 - **Лента** (ADR [0081](../decisions/0081-infinite-scroll.md)): блок ошибки догрузки в
-  конце списка — высота `--tsr-comp-load-more-height`, иконка
-  `--tsr-comp-load-more-icon-color` (из `--tsr-sys-danger`), заголовок
-  `--tsr-comp-load-more-title-color`, причина `--tsr-comp-load-more-reason-color`
-  (приглушённый текст); иконки — `icons.loadMoreFailed` и `icons.retry`; хвост
-  ожидания — те же статичные полоски `--tsr-comp-skeleton-bg`, что у скелет-ячеек
+  конце списка — компактный Stub без иллюстрации и значка ошибки.
+  Высота `--qrl-comp-load-more-height`, заголовок
+  `--qrl-comp-load-more-title-color`, причина `--qrl-comp-load-more-reason-color`
+  (приглушённый текст). Иконка повтора — `icons.retry`. Токен `--qrl-comp-load-more-icon-color` сохранён для совместимости и больше не используется встроенной заглушкой. Хвост
+  ожидания — те же статичные полоски `--qrl-comp-skeleton-bg`, что у скелет-ячеек
   быстрой прокрутки.
 - **Отказ действия меню** (ADR [0078](../decisions/0078-async-menu-actions.md)):
-  `--tsr-comp-action-error-color` — иконка `actionFailed` упавшего пункта и
+  `--qrl-comp-action-error-color` — иконка `actionFailed` упавшего пункта и
   отметка ошибки на кебабе (тон `error` у `Bubble`).
 - **Шаг отступа вложенности** (ADR [0059](../decisions/0059-row-nesting-indent.md)):
-  `--tsr-comp-row-nesting-indent` (16px) — отступ первой колонки, шаг линий дерева и
+  `--qrl-comp-row-nesting-indent` (16px) — отступ первой колонки, шаг линий дерева и
   шаг перетаскивания строки по уровням (JS читает его из темы грида).
 - **Грип ширины и кнопки заголовка** (ADR
   [0111](../decisions/0111-resize-grip-on-column-border.md)):
-  `--tsr-comp-resize-handler-width` (24px) — зона грипа на границе колонок, по половине в
-  каждую; `--tsr-comp-head-title-min-width` (72px, ADR 0135) — наименьшая подпись заголовка: кнопки,
+  `--qrl-comp-resize-handler-width` (24px) — зона грипа на границе колонок, по половине в
+  каждую; `--qrl-comp-head-title-min-width` (72px, ADR 0135) — наименьшая подпись заголовка: кнопки,
   которым не хватает места, уходят в кебаб.
 - **Протяжка ширины** (ADR [0197](../decisions/0197-column-resize-line.md)):
-  `--tsr-comp-resize-handler-stroke-width` (2px) — ширина черты грипа;
-  `--tsr-comp-resize-line-color` (`--tsr-sys-info`, в `forced-colors` — `Highlight`) и
-  `--tsr-comp-resize-line-width` (2px) — линия границы колонки во всю высоту при протяжке;
-  `--tsr-comp-z-index-resize-line` — её слой над шапкой, телом и липкими строками.
+  `--qrl-comp-resize-handler-stroke-width` (2px) — ширина черты грипа;
+  `--qrl-comp-resize-line-color` (`--qrl-sys-info`, в `forced-colors` — `Highlight`) и
+  `--qrl-comp-resize-line-width` (2px) — линия границы колонки во всю высоту при протяжке;
+  `--qrl-comp-z-index-resize-line` — её слой над шапкой, телом и липкими строками.
 - **Маркер угла выделения** (ADR [0198](../decisions/0198-cell-range-handle.md)):
-  `--tsr-comp-range-handle-color` (`--tsr-sys-info`, в `forced-colors` — `Highlight`) — метка;
-  `--tsr-comp-range-handle-outline` (`--tsr-sys-bg`, в `forced-colors` — `Canvas`) и
-  `--tsr-comp-range-handle-outline-width` (1px) — обводка метки; `--tsr-comp-range-handle-size`
-  (8px) — квадрат мыши, `--tsr-comp-range-handle-touch-size` (12px) — круг пальца;
-  `--tsr-comp-range-handle-zone` (24px) — зона нажатия (TS1); `--tsr-comp-z-index-range-handle` —
+  `--qrl-comp-range-handle-color` (`--qrl-sys-info`, в `forced-colors` — `Highlight`) — метка;
+  `--qrl-comp-range-handle-outline` (`--qrl-sys-bg`, в `forced-colors` — `Canvas`) и
+  `--qrl-comp-range-handle-outline-width` (1px) — обводка метки; `--qrl-comp-range-handle-size`
+  (8px) — квадрат мыши, `--qrl-comp-range-handle-touch-size` (12px) — круг пальца;
+  `--qrl-comp-range-handle-zone` (24px) — зона нажатия (TS1); `--qrl-comp-z-index-range-handle` —
   слой маркера над телом.
 - **Рамка цели протяжки значения** (ADR [0219](../decisions/0219-paste-fill-and-bulk-edit.md), WR40):
-  `--tsr-comp-fill-frame-color` (`--tsr-sys-info`, в `forced-colors` — `Highlight`) и
-  `--tsr-comp-fill-frame-width` (2px) — пунктир рамки; слой — тот же, что у маркера.
+  `--qrl-comp-fill-frame-color` (`--qrl-sys-info`, в `forced-colors` — `Highlight`) и
+  `--qrl-comp-fill-frame-width` (2px) — пунктир рамки; слой — тот же, что у маркера.
 - **Будущий родитель при перетаскивании строки** (ADR
   [0109](../decisions/0109-drop-into-collapsed-groups.md)):
-  `--tsr-comp-row-drop-parent-bg` (10 % `--tsr-sys-accent`) — заливка строки слоем
+  `--qrl-comp-row-drop-parent-bg` (10 % `--qrl-sys-accent`) — заливка строки слоем
   подсветки строки; в высокой контрастности — контур `Highlight`.
 - **Недопустимое место броска строки** (ADR
   [0137](../decisions/0137-invalid-drop-on-row-cloud.md)):
-  `--tsr-comp-row-drop-invalid-overlay-bg` (15 % `--tsr-sys-danger` в фон облака) —
+  `--qrl-comp-row-drop-invalid-overlay-bg` (15 % `--qrl-sys-danger` в фон облака) —
   заливка облака строки; в высокой контрастности — `Mark` с текстом `MarkText`.
 - **Линии дерева** (ADR [0058](../decisions/0058-tree-lines.md),
   [0102](../decisions/0102-curved-tree-lines.md)): ветки со скруглёнными поворотами —
   декоративные элементы-рамки в ячейке отступа с `data-tree-depth`.
-  `--tsr-comp-tree-line-color` (12 % цвета текста, рычаг `--tsr-sys-tint-guide`; в
-  повышенном контрасте 55 %), `--tsr-comp-tree-line-width` (1.5px),
-  `--tsr-comp-tree-line-radius` (9px), `--tsr-comp-tree-line-inset` (вертикаль под
-  началом текста), `--tsr-comp-tree-line-gap` (12px — зазор от поворота до текста) и
-  `--tsr-comp-tree-line-indent` (10px + зазор, 22px) — шаг отступа, пока корень
+  `--qrl-comp-tree-line-color` (12 % цвета текста, рычаг `--qrl-sys-tint-guide`; в
+  повышенном контрасте 55 %), `--qrl-comp-tree-line-width` (1.5px),
+  `--qrl-comp-tree-line-radius` (9px), `--qrl-comp-tree-line-inset` (вертикаль под
+  началом текста), `--qrl-comp-tree-line-gap` (12px — зазор от поворота до текста) и
+  `--qrl-comp-tree-line-indent` (10px + зазор, 22px) — шаг отступа, пока корень
   несёт `data-tree-lines`. Рамки, а не прямоугольник, тень или стоп градиента: те в 1px
   при дробном масштабе схлопываются в ноль (ADR 0084).
 - **Обновление данных** (ADR [0094](../decisions/0094-loading-glow.md)): свечение под
-  шапкой — оттенки `--tsr-comp-loader-glow-1…4` (по умолчанию синий `--tsr-comp-loader-bar`,
-  `--tsr-sys-info-sky`, `-indigo`, `-violet` с силой `--tsr-comp-loader-glow-opacity` —
-  80 % `--tsr-sys-glow-strength`, у тёмной темы она 100 %), глубина `--tsr-comp-loader-glow-size`,
-  проход цветов `--tsr-comp-loader-duration`, рост и убывание по высоте
-  `--tsr-comp-loader-grow-duration` и `--tsr-comp-loader-shrink-duration`, пульсация при уменьшенном движении
-  `--tsr-comp-loader-pulse-duration`; линия высокой контрастности —
-  `--tsr-comp-loader-height`; приглушение тела и футера — `--tsr-comp-loader-dim-opacity`.
+  шапкой — оттенки `--qrl-comp-loader-glow-1…4` (по умолчанию синий `--qrl-comp-loader-bar`,
+  `--qrl-sys-info-sky`, `-indigo`, `-violet` с силой `--qrl-comp-loader-glow-opacity` —
+  80 % `--qrl-sys-glow-strength`, у тёмной темы она 100 %), глубина `--qrl-comp-loader-glow-size`,
+  проход цветов `--qrl-comp-loader-duration`, рост и убывание по высоте
+  `--qrl-comp-loader-grow-duration` и `--qrl-comp-loader-shrink-duration`, пульсация при уменьшенном движении
+  `--qrl-comp-loader-pulse-duration`; линия высокой контрастности —
+  `--qrl-comp-loader-height`; приглушение тела и футера — `--qrl-comp-loader-dim-opacity`.
 - **Ошибка загрузки данных** (ADR [0096](../decisions/0096-load-error.md)): красный свет
-  под шапкой — `--tsr-comp-load-error-glow` (цвет ошибки с силой свечения, в высокой
+  под шапкой — `--qrl-comp-load-error-glow` (цвет ошибки с силой свечения, в высокой
   контрастности — линия `Mark`), плашка —
-  `--tsr-comp-load-error-banner-bg` / `-shadow` / `-radius` / `-max-width` (по умолчанию
+  `--qrl-comp-load-error-banner-bg` / `-shadow` / `-radius` / `-max-width` (по умолчанию
   поверхность поповера, 36rem); подписи — `loadErrorTitle`, `loadFailedTitle`, `loadRetry`,
   `loadErrorDismiss`, `announceLoadError`, `announceLoadFailed`; иконка плашки —
-  `icons.loadFailed`, у заглушки — общая иллюстрация `icons.emptyState` (ADR 0123).
+  `icons.loadFailed`, у заглушки — иллюстрация ошибки `icons.loadErrorState` (ADR 0269). Если задана только `icons.emptyState`, она заменяет обе иллюстрации.
+- **Публичный Alert** ([ADR 0332](../decisions/0332-public-alert.md)) по умолчанию использует нейтральную иконку. Для предупреждения заданы `icons.alertWarning` и `--qrl-comp-alert-warning-color`, для ошибки — `icons.loadFailed` и `--qrl-comp-alert-icon-color`. Проп `icon` заменяет иконку, `false` скрывает её. Внутренние плашки без тона не получают автоматическую иконку.
 - **Плашка итога успехом** (ADR [0227](../decisions/0227-apply-outcome.md), §8): `Alert` с
   `tone="success"` — тон несёт только иконка `icons.alertSuccess` цветом
-  `--tsr-comp-alert-success-color` (роль `--tsr-sys-success-strong`: `green-600` в светлой теме,
+  `--qrl-comp-alert-success-color` (роль `--qrl-sys-success-strong`: `green-600` в светлой теме,
   `green-400` в тёмной, без моста к `--success`, не ниже 3:1 на поверхности плашки); рамки нет,
   в `forced-colors` — обычный контур плашки. Ловушка: смесь роли с цветом текста `in oklch`
   желтит — ахроматический текст с оттенком 0° тянет оттенок смеси к ~90°.
 - **Плашка итога в нейтральном тоне** (ADR [0227](../decisions/0227-apply-outcome.md), §8):
   `Alert` с `tone="neutral"` (сохранена часть правок) — тон несёт только иконка
-  `icons.alertNeutral` цветом `--tsr-comp-alert-neutral-color` (по умолчанию
-  `--tsr-comp-control-color`, приглушённый цвет значков кнопок кита: 12:1 на поверхности плашки
+  `icons.alertNeutral` цветом `--qrl-comp-alert-neutral-color` (по умолчанию
+  `--qrl-comp-control-color`, приглушённый цвет значков кнопок кита: 12:1 на поверхности плашки
   светлой темы, 8:1 — тёмной); рамки нет, в `forced-colors` — обычный контур плашки.
 - **Индикатор включённого действия** (ADR [0062](../decisions/0062-active-action-indicator.md)):
   точка на кнопке заголовка и кебабе, номер приоритета сортировки, счётчики тулбара —
-  `--tsr-comp-active-indicator` (по умолчанию `--tsr-comp-loader-bar`), цифры —
-  `--tsr-comp-active-indicator-fg` (`--tsr-sys-surface`: белые цифры на синем тёмной
+  `--qrl-comp-active-indicator` (по умолчанию `--qrl-sys-info`), цифры —
+  `--qrl-comp-active-indicator-fg` (`--qrl-sys-surface`: белые цифры на синем тёмной
   темы не держат 4.5:1). `Bubble` с `tone="active"`; тон по умолчанию — акцент
   (счётчик перетаскиваемых строк). Счётчик отказов журнала — `Bubble` с `tone="error"`:
-  тон `--tsr-comp-action-error-color`, цифры — `--tsr-sys-surface`. В повышенном контрасте
+  тон `--qrl-comp-action-error-color`, цифры — `--qrl-sys-surface`. В повышенном контрасте
   (ADR [0088](../decisions/0088-increased-contrast.md), MC5) тоны индикаторов — включённого,
   несохранённого и ошибки — подмешиваются к цвету текста, и цифры на них держат 7:1.
 - **Пришедшие строки** (ADR [0056](../decisions/0056-lazy-children-arrival-highlight.md)):
   новые дети асинхронного ответа и брошенная строка вспыхивают итогом `arrived` — токены
   вспышки итога выше.
 - **Асинхронная правка ячейки** (ADR [0057](../decisions/0057-async-cell-edit-feedback.md),
-  [0127](../decisions/0127-initiator-pending-and-failure.md)): ожидание и отказ сохранения
-  показывает кнопка правки — дуга, красное заполнение и отметка; ячейка показывает только
-  значение. Итог сохранения на ячейке — вспышка `accepted` или `reverted` (ADR 0134).
+  [0127](../decisions/0127-initiator-pending-and-failure.md)): при сохранении булевого значения флажок показывает новое значение, грид помечает обёртку через `aria-busy`. Итог сохранения на ячейке — вспышка `accepted` или `reverted` (ADR 0134).
   Токена приглушения ожидания больше нет. Текст
-  причины отказа и ошибки проверки у поля правки — `--tsr-comp-error-text-color`
+  причины отказа и ошибки проверки у поля правки — `--qrl-comp-error-text-color`
   (тон ошибки с текстом: 4.5:1, в повышенном контрасте 7:1).
 - **Длинный текст** (ADR [0083](../decisions/0083-text-overflow.md)): меню действий и
-  панель экспорта не шире `--tsr-comp-popup-max-width` (320px), подпись пункта
+  панель экспорта не шире `--qrl-comp-popup-max-width` (320px), подпись пункта
   переносится. Где высота задана — `…` и тултип только у обрезанного текста
   (`Tooltip` с `overflowOnly`); где свободна — перенос; числа не обрезаются.
 - **Ширина поповеров** (ADR [0133](../decisions/0133-hide-all-columns.md), HA11): у
-  поповеров один предел — `--tsr-comp-popup-max-width` (320px). Меню действий и панель
+  поповеров один предел — `--qrl-comp-popup-max-width` (320px). Меню действий и панель
   экспорта — по содержимому до предела (от 180px и 240px), панели со списком — «Колонки»,
-  сводка «Фильтры», варианты фильтра — ровно по пределу: `--tsr-comp-column-menu-width`
+  сводка «Фильтры», варианты фильтра — ровно по пределу: `--qrl-comp-column-menu-width`
   по умолчанию равен ему.
 - **Дерево меню колонок** (ADR [0133](../decisions/0133-hide-all-columns.md), HA12):
   галочки соединены линиями дерева таблицы — тот же `TreeLines` и токены
-  `--tsr-comp-tree-line-*`: поворот той же длины, то же скругление и тот же зазор до
+  `--qrl-comp-tree-line-*`: поворот той же длины, то же скругление и тот же зазор до
   содержимого, что у дерева строк. Вертикаль уровня — под центром галочки родителя, шаг
   длиннее шага строк на полгалочки. Шаг, отступ и длину поворота дерева вне таблицы задают
-  локальные `--tsr-tree-indent`, `--tsr-tree-inset` и `--tsr-tree-elbow-width`.
+  локальные `--qrl-tree-indent`, `--qrl-tree-inset` и `--qrl-tree-elbow-width`.
 
 ```mermaid
 flowchart LR
     SHADCN["shadcn потребителя (опц.)"] -.-> SYS
-    REF["--tsr-ref-* (primitive)"] --> SYS["--tsr-sys-* (semantic, light/dark)"]
-    SYS --> COMP["--tsr-comp-* (component)"]
+    REF["--qrl-ref-* (primitive)"] --> SYS["--qrl-sys-* (semantic, light/dark)"]
+    SYS --> COMP["--qrl-comp-* (component)"]
     COMP --> CSSM["CSS Modules (компоненты грида)"]
     OVERCSS["CSS-правило на .data-grid-theme"] -.-> COMP
-    OVERINLINE["проп style/className на DataGrid"] -.-> COMP
+    OVERINLINE["проп style/themeClassName на DataGrid"] -.-> COMP
 ```
 
 ### Состояния строки и закреплённые ячейки
 
-`background-color` строки — всегда её фон (`--tsr-comp-row-bg` или `-row-odd-bg`).
-Наведение и выбор — слой `--tsr-row-state` (зарегистрированный цвет, наследуется, идёт
-переходом движения) со значением `--tsr-comp-row-hovered-bg`, `-selected-bg` или
+`background-color` строки — всегда её фон (`--qrl-comp-row-bg` или `-row-odd-bg`).
+Наведение и выбор — слой `--qrl-row-state` (зарегистрированный цвет, наследуется, идёт
+переходом движения) со значением `--qrl-comp-row-hovered-bg`, `-selected-bg` или
 `-selected-hovered-bg`; строка рисует его `background-image` под слоем подсветки.
-Закреплённая ячейка с непрозрачной подложкой (`--tsr-comp-cell-pinned-left-bg`,
+Закреплённая ячейка с непрозрачной подложкой (`--qrl-comp-cell-pinned-left-bg`,
 `-right-bg`, нечётные — `-odd-pinned-*`) несёт стопку слоёв поверх своего фона: тинт
 диапазона, подсветка ячейки, колонки, строки и состояние строки. Обычная и закреплённая
 ячейки получают один и тот же слой — состояние сдвигает их одинаково, ступень закрепления
@@ -268,8 +278,8 @@ flowchart LR
 
 ### Линии между колонками
 
-Вертикальные линии между колонками задаёт токен `--tsr-comp-column-divider-width` (0 по
-умолчанию — линий нет) цветом `--tsr-comp-cell-divider-color`: одна и та же линия в шапке, теле и
+Вертикальные линии между колонками задаёт токен `--qrl-comp-column-divider-width` (0 по
+умолчанию — линий нет) цветом `--qrl-comp-cell-divider-color`: одна и та же линия в шапке, теле и
 футере, с группами колонок и без ([ADR 0207](../decisions/0207-one-head-layout.md)). Линия —
 `border-right` ячейки внутри её ширины (`box-sizing: border-box`): ширины колонок от токена не
 меняются. Граница группы в шапке (`data-group-end` у заголовка группы и последнего листа группы)
@@ -277,15 +287,15 @@ flowchart LR
 
 ```css
 .data-grid-theme {
-  --tsr-comp-column-divider-width: 1px;
+  --qrl-comp-column-divider-width: 1px;
 }
 ```
 
 ### Высокая контрастность
 
 В контрастных темах Windows (`@media (forced-colors: active)`) браузер заменяет цвета
-палитрой пользователя и снимает фоны, кроме заданных системным цветом. Блок в
-`theme.css` переопределяет токены состояний системными цветами: выбор и выделение —
+палитрой пользователя и снимает фоны, кроме заданных системным цветом. Оба слоя темы
+переопределяют токены состояний системными цветами: выбор и выделение —
 `Highlight`, подсветка — `Mark`, линии дерева и скелет — `GrayText`, свет ожидания —
 `Highlight`, ошибка — `Mark`. Цвет текста на заливке, выделение ячеек и подсветка на градиентах —
 правила режима в модулях; свет ожидания (`::after` и спиннер) не перекрашивается
@@ -297,7 +307,7 @@ ADR [0087](../decisions/0087-forced-colors.md)). Переопределённы�
 заливку дают правила режима — `background-color` системным цветом (выбранная строка
 `Highlight`, подсвеченная `Mark`, диапазон `Highlight`, подсветка ячейки и колонки
 `Mark`). Такое правило задаёт тем же цветом и четыре токена фона закреплённой ячейки
-(`--tsr-comp-cell-pinned-left-bg`, `-right-bg`, `-odd-pinned-left-bg`,
+(`--qrl-comp-cell-pinned-left-bg`, `-right-bg`, `-odd-pinned-left-bg`,
 `-odd-pinned-right-bg`): первенство тогда задаёт уровень элемента, а не специфичность
 (ADR 0126, FP4 — страж `cellFillTokens`). Под текстом элемента с фоновой картинкой Chromium
 кладёт подложку `Canvas` — текст на заливках стоит с `forced-color-adjust: none` (HC14).
@@ -305,14 +315,14 @@ ADR [0087](../decisions/0087-forced-colors.md)). Переопределённы�
 ### Повышенный контраст
 
 Тона, которые грид смешивает сам, выводятся из пяти рычагов — долей цвета текста:
-`--tsr-sys-tint-hover` (наведение), `-selected` (выбор), `-pinned` (подложка
+`--qrl-sys-tint-hover` (наведение), `-selected` (выбор), `-pinned` (подложка
 закреплённых), `-line` (линии дерева; в режиме — разделители и контуры через
-`--tsr-sys-line`), `-fill` (скелет, выключенный `Switch`, ползунок прокрутки). По
-`prefers-contrast: more` или `contrast="more"` надстройка в `theme.css` поднимает рычаги,
+`--qrl-sys-line`), `-fill` (скелет, выключенный `Switch`, ползунок прокрутки). По
+`prefers-contrast: more` или `contrast="more"` надстройка обоих слоёв темы поднимает рычаги,
 запасную рамку, приглушённые тексты грида и включает контуры там, где заливка за
 текстом не даёт 3:1 ([ADR 0088](../decisions/0088-increased-contrast.md)). Роли из
 палитры shadcn приложения надстройка не трогает. `contrast="standard"` её выключает,
-атрибут `data-tsr-contrast` на предке (например, `<html>`) переключает все гриды.
+атрибут `data-qrl-contrast` на предке (например, `<html>`) переключает все гриды.
 
 Рецепт приложения — свои рычаги и своя палитра в том же режиме:
 
@@ -322,8 +332,8 @@ ADR [0087](../decisions/0087-forced-colors.md)). Переопределённы�
     --border: #737373; /* палитра shadcn приложения */
   }
   .my-grid.data-grid-theme {
-    --tsr-sys-tint-hover: 10%;
-    --tsr-sys-tint-selected: 14%;
+    --qrl-sys-tint-hover: 10%;
+    --qrl-sys-tint-selected: 14%;
   }
 }
 ```
@@ -339,46 +349,60 @@ ADR [0087](../decisions/0087-forced-colors.md)). Переопределённы�
 - `'auto'` (по умолчанию) — класса нет, грид следует `.dark` у предка;
 - `'dark'` — класс `.dark` на обёртке; правило `.dark {…}` палитры приложения
   совпадает и с ней, поэтому мост к shadcn даёт тёмные значения;
-- `'light'` — атрибут `data-tsr-color-mode="light"`: тёмный блок темы его исключает.
+- `'light'` — атрибут `data-qrl-color-mode="light"`: тёмный блок темы его исключает.
   Под тёмным предком палитра приложения унаследована тёмной, светлой там нет — роли
   берут запасные значения грида (мост отключён).
 
-Роль `--tsr-sys-scheme` (`light` | `dark`) задаёт `color-scheme` обёртки и порталов:
+Роль `--qrl-sys-scheme` (`light` | `dark`) задаёт `color-scheme` обёртки и порталов:
 нативные полосы прокрутки и поля следуют теме грида.
 
 Смена темы перекрашивает грид в одном кадре. Переходы фона и цвета нужны для наведения
 и выбора, но сработали бы и при смене темы — строки медленно темнели бы под уже светлым
-текстом. Поэтому `ThemeScope` (`ui/theme/themeSource.tsx`) узнаёт о смене до
-кадра — проп в эффекте раскладки, `.dark` и `data-tsr-contrast` у предков через
-`MutationObserver` — и на кадр ставит на `<html>` атрибут `data-tsr-theme-switching`:
+текстом. Поэтому `ThemeScope` (`grid/theme/themeSource.tsx`) узнаёт о смене до
+кадра — проп в эффекте раскладки, `.dark` и `data-qrl-contrast` у предков через
+`MutationObserver` — и на кадр ставит на `<html>` атрибут `data-qrl-theme-switching`:
 правило темы выключает с ним переходы грида и порталов. Ещё раз атрибут ставит
 коммит, сменивший фактическую тему порталов: светлую тему портал получает только снятием
 класса `dark`, а этот коммит под нагрузкой приходит позже кадров гашения наблюдателя
 (TM13). Новый переход с цветом отдельной защиты не требует.
 
-В разработке грид сверяет яркость вычисленных `--tsr-sys-bg` и `--tsr-sys-fg` со своей
+В разработке грид сверяет яркость вычисленных `--qrl-sys-bg` и `--qrl-sys-fg` со своей
 темой и один раз предупреждает о смеси: например, палитра приложения объявлена только на
 `html.dark`, а грид тёмный пропом.
 
 ### Порталы и тёмная тема
 
+[ADR 0399](../decisions/0399-portal-theme-scope.md). Позиционер и поверхность получают общий класс `.qrl-theme`.
+Позиционеру нужны токены слоя, поверхности — палитра и размеры. Внутренние контролы наследуют настройки области.
+В порталах DataGrid дополнительно сохраняется `.data-grid-theme`. Для самостоятельных порталов замените этот селектор на `.qrl-theme`.
+Если переопределение относится к корню таблицы и всем порталам, используйте `:is(.qrl-theme, .data-grid-theme)`.
+
 Меню, поповеры и тултипы рендерятся в портал вне корня грида, поэтому не наследуют его
 класс `dark`. Грид передаёт класс фактической темы через контекст
 (`usePortalThemeClass`, [ADR 0017](../decisions/0017-ui-components.md), PP5) — проп или
 `.dark` у предка, в том числе на контейнере, а не на `<html>`. Атрибуты контраста и
-светлой темы (`data-tsr-contrast`, `data-tsr-color-mode`) позиционер получает из
+светлой темы (`data-qrl-contrast`, `data-qrl-color-mode`) позиционер получает из
 `usePortalThemeData` (ADR 0088, ADR 0090); новый всплывающий компонент обязан брать оба
 оттуда, а не ставить `data-grid-theme` сам.
-Пользовательский `className` и инлайн-`style` грида в порталы не попадают:
-переопределения токенов для поповеров объявляются на `.data-grid-theme`.
+По [ADR 0455](../decisions/0455-grid-portal-theme.md) передавайте `themeClassName` и токены приложения из `style` и позиционеру, и самой поверхности. На обоих уровнях объявлены дефолты. Сохраняйте собственные стили примитива. Класс раскладки `className` и обычные свойства `style` остаются на корне таблицы.
 
-Для собственной палитры отдельного экземпляра поместите грид и соседний пустой `div` в один контейнер темы приложения. Передайте ссылку на `div` через `DataGrid.portalContainer`. Задавайте токены на `.класс-продукта .data-grid-theme`. Так меню, вложенные панели и подсказки получают тот же CSS-каскад, даже если рядом открыт другой грид. Выбирайте контейнер вне области с обрезкой или прокруткой. Без пропа действует стандартное размещение портала. Для своего портального виджета тот же контейнер доступен через `useGridPortalContainer()` из `/ui`.
+В браузерной сборке каждый модуль подключает свои стили. Тема общая для всех
+компонентов одного комплекта пакетов ([ADR 0411](../decisions/0411-component-css-imports.md)).
+При сборке библиотеки Vite связывает готовый CSS с модулем. Внутренние импорты
+`#qrl-css/*` разрешаются через поле `imports` пакета. В браузере они ведут к CSS,
+в Node — к пустому модулю. Сборщик приложения должен поддерживать условие
+`browser` и импорт CSS. Удалите прежние импорты `style.css`. При SSR включайте CSS клиентской сборки в HTML до гидратации. Для отдельной обработки CSS настройте сборщик на извлечение стилей из графа JS-модулей. Отдельным контролам достаточно маркера data-qrl-ui
+на корне. Для локальных порталов вне грида передайте контейнер через
+`<UiPortalProvider value={ref}>` из /ui. Каждый ShadowRoot требует своего CSS
+и локального контейнера ([ADR 0256](../decisions/0256-automatic-ui-styles.md)).
+
+Если палитра зависит от селекторов предка или его переменных в `var()`, поместите грид и соседний пустой `div` в один контейнер темы приложения. Передайте ссылку на `div` через `DataGrid.portalContainer`. Задавайте токены на `.класс-продукта .data-grid-theme`. Так меню, вложенные панели и подсказки получают тот же CSS-каскад, даже если рядом открыт другой грид. Выбирайте контейнер вне области с обрезкой или прокруткой. Без пропа действует стандартное размещение портала. Для своего портального виджета тот же контейнер доступен через `useUiPortalContainer()` из `/ui`.
 
 ### Ловушка: `composes` и dev-сервер
 
 Поверхность поповеров и пункт списка подключаются из
-[`ui/Popup/Popup.module.css`](../../src/lib/ui/Popup/Popup.module.css) через
-`composes … from`. Vite в dev-режиме (Storybook, `npm run dev`) не отслеживает эту
+[`ui/Popup/Popup.module.css`](../../libs/ui/popup/src/surface/Popup.module.css) через
+`composes … from`. Vite в dev-режиме (Storybook, `pnpm run dev`) не отслеживает эту
 зависимость: модули, которые подключают общий файл (`ActionMenu`, меню колонок, панель
 экспорта, пагинация), держат его старую копию, и правка `Popup.module.css` не видна даже
 после перезагрузки страницы. Сборка `dist` и тесты собирают всё заново и этой ловушке не
@@ -394,46 +418,112 @@ ADR [0087](../decisions/0087-forced-colors.md)). Переопределённы�
 ### Ловушка: `:has()` строки
 
 Вставка ячейки в строку при горизонтальной прокрутке инвалидирует `:has()` строки и вместе с
-ним — все элементы строки под правым селектором. Дороже всего это кнопкам в ожидании: дуга —
-анимации зарегистрированных свойств ([ADR 0127](../decisions/0127-initiator-pending-and-failure.md)),
-и пересчёт её стиля — главная доплата при прокрутке (MI23). Поэтому правило, зависящее от
+ним — все элементы строки под правым селектором. Поэтому правило, зависящее от
 `:has()` строки или ячейки, не заканчивается тегом (`… > button`): токены вида кнопок строки
 стоят на обёртке `.row__button--hidden`, кнопка их наследует.
 
 ### Размеры штатных поповеров
 
-В классе темы портала можно задать `--tsr-comp-popup-surface-min-width`, `--tsr-comp-popup-surface-max-width`, `--tsr-comp-popup-surface-min-height` и `--tsr-comp-popup-surface-max-height`. Например, `--tsr-comp-popup-surface-max-height: min(24rem, 80dvh)` ограничивает всю поверхность вместе с поиском и подвалом. В панелях со списком прокручиваются пункты. Значение минимальной высоты по умолчанию — ноль, поэтому короткий список занимает ровно своё место. Максимум должен оставлять место для неподвижных контролов панели.
+[ADR 0323](../decisions/0323-popup-viewport.md) ограничивает размер поповера доступным местом у якоря. Тема может задать более низкий предел. В обычном окне прокручивается выдача. Если поиск, одна строка и действия вместе не помещаются, можно прокрутить и саму поверхность. Положение и фокус определяет вызывающий компонент.
+
+В классе темы портала можно задать `--qrl-comp-popup-surface-min-width`, `--qrl-comp-popup-surface-max-width`, `--qrl-comp-popup-surface-min-height` и `--qrl-comp-popup-surface-max-height`. Например, `--qrl-comp-popup-surface-max-height: min(24rem, 80dvh)` ограничивает всю поверхность вместе с поиском и подвалом. В панелях со списком прокручиваются пункты. Значение минимальной высоты по умолчанию — ноль, поэтому короткий список занимает ровно своё место. Максимум должен оставлять место для неподвижных контролов панели.
+
+### Миграция токенов таблицы
+
+С [ADR 0401](../decisions/0401-grid-and-ui-tokens.md) настройки колонок, меток ячеек и свечения принадлежат таблице. Для стандартной темы правки не нужны. Если приложение переопределяло только таблицу, проверьте, где требуется сохранить прежнюю связь. Добавьте нужные строки на том же носителе темы, что и исходные настройки.
+
+```css
+.data-grid-theme {
+  --qrl-comp-popup-results-max-height: var(--qrl-comp-column-menu-max-height);
+  --qrl-comp-control-error-color: var(--qrl-comp-cell-error-color);
+  --qrl-comp-pending-spinner-1: var(--qrl-comp-loader-bar);
+  --qrl-comp-active-indicator: var(--qrl-comp-loader-bar);
+  --qrl-comp-pending-glow-duration: var(--qrl-comp-loader-duration);
+}
+```
+
+Для самостоятельного UI Kit задавайте переменные слева непосредственно на .qrl-theme. Если тема общая, используйте собственные переменные приложения для обеих областей. Сохраняйте отдельные переопределения для повышенного контраста и системных цветов.
+
+Предел выдачи применяется к результатам поиска, ListBox и спискам Calendar и TimeField. В настройках колонок и фильтрах вариантов действует предел меню таблицы. Оба равны 320 px до ограничений доступного пространства. Цвет ошибки контрола задаёт рамку Field и Checkbox. Период спиннера и период свечения по умолчанию равны 2 с.
 
 ## Иконки
 
-Дефолтные inline-SVG живут в `ui/icons`; `IconsProvider` сливает проп потребителя
-`icons` поверх `DEFAULT_ICONS`; кнопки-плагины читают их через `useIcons()`. Галочка вопроса
+[Общий набор](../../libs/ui/icons/src/uiIcons.ts) содержит иконки универсальных контролов. Компоненты кита получают их через `useUiIcons()`. Иллюстрации по умолчанию подключает семейство Stub.
+
+[Набор таблицы](../../libs/grid/rendering/src/icons/IconsContext.tsx) дополняет общий набор командами грида. `IconsProvider` объединяет внутренний набор `DEFAULT_ICONS` и `DataGrid.icons` один раз и передаёт результат обоим контекстам. В приложении передавайте только нужные замены через `icons`. Для собственных кнопок импортируйте значки напрямую ([ADR 0457](../decisions/0457-private-default-icons.md)). Плагин читает пользовательские замены через `useIconOverrides()` и импортирует собственный стандартный компонент. Для настроек, сводки и заглушек передавайте `{ key, fallback }`. Хук `useIconElement` выбирает подмену приложения по ключу, затем компонент владельца. Строка без компонента работает для подмен и встроенных ролей UI Kit и ядра ([ADR 0459](../decisions/0459-plugin-icon-ownership.md)). Подмены действуют и в порталах этой таблицы. Соседние контролы сохраняют свои иконки. Если задана только `emptyState`, она заменяет и `loadErrorState` ([ADR 0387](../decisions/0387-ui-kit-icons.md)).
+
+Галочка вопроса
 перед вставкой — `pasteConfirm`, крестик отказа рядом — общий `clear`
 ([ADR 0219](../decisions/0219-paste-fill-and-bulk-edit.md), WR42); те же значки у блока вопроса
 кита `Question` (ADR 0227, §6). Иконка плашки в тоне успеха без своей — `alertSuccess`, в нейтральном тоне — `alertNeutral`
 ([ADR 0227](../decisions/0227-apply-outcome.md), §8).
 
+У каждого публичного ключа `GridIcons` должен быть встроенный потребитель. При добавлении ключа или смене потребителя обязателен браузерный тест в месте использования. Передайте отличимую подмену через DataGrid.icons, вызовите нужное состояние и проверьте маркер внутри целевого контрола. Проверьте также стандартный вид без подмены и независимость соседних ролей с учётом документированных резервных значений. Проверки словаря и контекстов сами по себе недостаточны. См. [ADR 0460](../decisions/0460-icon-override-coverage.md).
+
 ## Компоненты дизайн-системы
 
+По [ADR 0476](../decisions/0476-grid-panel-props.md) раскладка панелей задаётся напрямую через `toolbar` и `statusBar`. При миграции вынесите `Toolbar` и `StatusBar` из карты адаптеров. Роли `ToolbarButton` и `StatusBarCount` в ней остаются.
+
 Проп `components` у `DataGrid` подставляет адаптеры общих ролей кита: `Checkbox`,
-`IconButton`, `Button`, `Switch`, `MenuItemContent`
+`IconButton`, `Button`, `Switch`, `NavigationItem`, `ListItem`, `EmptyState`, `MenuItemContent`, `MenuSurface`, `MenuGroupLabel`, `Field`, `Select`, `TextArea`, `PopoverSurface`
 ([ADR 0243](../decisions/0243-design-system-components.md)). `UiComponentsProvider` держит
 по контексту на роль, поэтому смена одной роли не будит потребителей других; равнозначная
 карта гасится компаратором `memo` у `DataGrid`. Потребитель роли — грид, плагин или плагин
-автора — вызывает `useUiComponent(роль, штатныйКомпонент)` из `/ui`: штатный компонент
+автора — вызывает `useUiComponent(роль, штатныйКомпонент)` из `@quarelle/core` ([ADR 0465](../decisions/0465-grid-component-adapters.md)). Запасной компонент
 импортирует сам потребитель, и резолвер не тянет в сборку чужие примитивы. Локальная роль
 плагина (`rowSelection({ components: { HeaderCheckbox } })`) приходит через `views` записи и
 меняется без повторного `setup`.
 
+**Контекст Skeleton.** [Модуль роли](../../libs/ui/skeleton/src/SkeletonContext.ts) создаёт единственный объект для Skeleton, провайдера и резолвера плагинов. Реестр импортирует этот объект из UI Kit. Обратная зависимость запрещена [ADR 0390](../decisions/0390-skeleton-role-context.md).
+
+**Счётчики и подсказки.** Bubble читает BubbleContext при рендере и передаёт ref текущему узлу. TooltipImpl читает TooltipContext при загрузке поверхности. Провайдер таблицы использует те же объекты. Подсказка внутри адаптера Bubble сохраняет подмену в портале ([ADR 0392](../decisions/0392-bubble-tooltip-contexts.md)).
+
+**Флажки.** В CheckboxGroup.Item контекст группы задаёт выбор, ограничения и обработчик изменения. CheckboxContext поставляет только представление флажка. Подмена через DataGrid.components.Checkbox и резолвер плагинов используют один объект. Внутри адаптера можно вызвать публичный Checkbox без повторного входа ([ADR 0393](../decisions/0393-checkbox-role-context.md)).
+
+**Однострочное поле.** [ADR 0477](../decisions/0477-grid-field-role.md) задаёт роль Field для поиска грида, текстового и числового фильтра и номера страницы. RoleField получает адаптер из FieldContext. В тулбаре и редакторе списка Base UI передаёт ему объединённые обработчики и ref. Адаптер выводит start и end и передаёт нативные свойства и ref одному input. Без адаптера сохраняется исходная композиция Field. Самостоятельные поля UI Kit не выбирают роль автоматически.
+
+**Короткий список.** [ADR 0478](../decisions/0478-grid-select-role.md) задаёт роль Select для размера страницы и оператора фильтра. Грид размещает контейнер стороннего списка в области темы таблицы и регистрирует его через useNestedPopupRef. Настройки, панель действия и меню используют общую проверку useNestedPopups. События зарегистрированного слоя сохраняют родительскую панель. При подмене пагинация отключает предзагрузку PageSizeSelect и сообщает события открытия и закрытия без запроса модуля.
+
+**Дата и время.** [ADR 0480](../decisions/0480-grid-calendar-time-roles.md) разделяет Calendar и TimeField. Редактор и фильтр проверяют каждую роль до загрузки соответствующего модуля. Календарь сообщает один день, фильтр собирает границы периода. Поле времени регистрирует вложенный список через useOptionPortal. Черновик, часовой пояс и подтверждение остаются у плагинов.
+
+**Справочники.** [ADR 0479](../decisions/0479-grid-combobox-role.md) задаёт роль Combobox для встроенных редакторов вариантов. После проверки приоритета editor компонент LookupEditor выбирает один из двух ленивых модулей. ComboboxEditor передаёт адаптеру выдачу и выбранные подписи раздельно, преобразует ключи и использует общие хуки правки. Select и Combobox регистрируют контейнеры списка через useOptionPortal. При отсутствии подмены сохраняется OptionEditors.
+
+**Редактор в панели.** TextAreaPopover выбирает поле через TextAreaContext. Popover.Content читает PopoverSurfaceContext и передаёт адаптеру свойства поверхности и ref на div. Роли независимы. За подтверждение и откат отвечает редактор, за закрытие и возврат фокуса отвечает Popover. Строка возврата на вложенном уровне получает свою подмену через NavigationItemContext ([ADR 0394](../decisions/0394-text-area-popover-contexts.md)).
+
+**Меню.** MenuParts читает три независимых контекста. Адаптер MenuSurface передаёт свойства, children и ref одному div. MenuGroupLabel оформляет текст внутри доступной подписи группы. MenuItemContent получает содержимое и состояние пункта. Корень пункта, его роль, обработчики и фокус сохраняет меню. Вложенные разделы используют те же контексты ([ADR 0395](../decisions/0395-menu-role-contexts.md)).
+
+**Граница UI Kit.** Вход uiKit получает подмены через локальные контексты. Карту ролей собирает грид. Внутри адаптера Alert провайдер сбрасывает только AlertContext, поэтому подмена кнопки закрытия сохраняется. Проверки исходников и сборки запрещают зависимость uiKit от реестра, включая типы и ленивые модули ([ADR 0397](../decisions/0397-alert-registry-boundary.md)).
+
+**Пустой поиск и ошибка дозагрузки.** В поиске стран, колонок и сочетаний клавиш PopupEmptyState получает представление из EmptyStateContext. Владелец поиска сохраняет доступное объявление. Списки и строка таблицы читают LoadMoreErrorContentContext. Адаптер передаёт кнопке повтора обработчики и атрибуты навигации. Если повтор недоступен, список оставляет штатное сообщение без кнопки ([ADR 0396](../decisions/0396-collection-status-contexts.md)).
+
+**Кнопки внутри контролов.** Владелец действия выбирает кнопку через `useRoleComponent(ButtonContext, BuiltinButton)` или `useRoleComponent(IconButtonContext, BuiltinIconButton)`. Вызов публичной кнопки напрямую даёт штатный вид, поэтому адаптер может делегировать ей отрисовку. Контексты не зависят друг от друга. Провайдер таблицы связывает их с картой и отдельно выбирает ToolbarButton с запасным IconButton. Авторы плагинов импортируют `useUiComponent` из @quarelle/core ([ADR 0391](../decisions/0391-button-role-contexts.md)).
+
+**Штатный вид внутри адаптера.** Адаптеры Skeleton, Bubble и Alert могут рендерить одноимённый компонент из `/ui` ([ADR 0389](../decisions/0389-role-delegation.md)). В поддереве адаптера отключается только его собственная подмена. Другие роли продолжают работать, вложенный DataGrid задаёт собственную карту. Для Skeleton передайте размеры, форму и animation. Для Bubble передайте ref, атрибуты размещения и готовые children без повторного форматирования. Точное число выше 99 может прийти строкой, если владелец выбрал больший предел. Для Alert передайте все свойства роли вместе с titleId в штатный Alert. Если рисуете собственный заголовок, назначьте ему id из titleId. Показом и таймером управляет внешняя плашка.
+
 Скелет колонок выбора и раскрытия до прихода строк берёт размер и скругление из статического
-свойства `skeleton` адаптера (`UiSkeletonGeometry`); без него — штатный квадрат
-`--tsr-comp-skeleton-control-size`. Места, где кит ещё выводится мимо резолвера, перечислены
+свойства `skeleton` у адаптеров Checkbox и IconButton соответственно. По [ADR 0473](../decisions/0473-skeleton-roles-and-pinned-rows.md) только эти две роли объявляют геометрию. Она применяется и при серверной загрузке закреплённых строк. Для типизации используйте [карту ролей из core](../research/adapter-helper-types.md). Без настройки применяется штатный квадрат
+`--qrl-comp-skeleton-control-size`. Места, где кит ещё выводится мимо резолвера, перечислены
 в базе стража `uiRoleBaseline.txt` с этапом миграции.
 
 ## Локализация
 
+В `core/localization` модуль `labels.ts` определяет подписи ядра и их параметры,
+а `pluginLabels.ts` — типы словарей владельцев. Оба используют общие правила
+подстановки и форм числа из `labelTemplates.ts`. Словарь приложения объединяет
+ключи ядра и плагинов в `resolveLabels.ts`. Для дополнения интерфейса `PluginLabels`
+встроенными плагинами внутренний вход типов должен указывать на файл
+с объявлением интерфейса. Проверка архивов компилирует словари с плагинами и без них.
+
+Общие подписи плагинов регистрирует каждый потребитель. Например, выделение строк подключает `statusIndicators` независимо от сводки. AN12 учитывает обращения к свойствам `GridLabels` в ядре и рендерере. См. [миграцию словарей](../research/localization-key-ownership.md).
+
+В `useCreateTable` задайте `locale` для регионального формата данных. Фильтр дат, его сводка и редактор используют тот же регион. Если для них нужен другой, передайте `dateLocale` строкой BCP 47, например `fr-FR`. Без обеих настроек используется `en-US`. Часовой пояс задаёт `timeZone`. Переводы команд и состояний календаря передавайте через ключи `calendar.*` в `localization`.
+
+При миграции удалите импорт локали DayPicker. Вместо `dateLocale: ru` укажите `locale: 'ru-RU'` для всей таблицы или `dateLocale: 'ru-RU'` только для фильтра и редактора. Объекты локалей больше не принимаются. См. [ADR 0450](../decisions/0450-calendar-intl.md).
+
+Встроенные команды UI Kit получают язык и регион таблицы через `GridLocaleProvider`. Явные подписи из словаря таблицы имеют приоритет. Отдельные контролы используют [UiLocaleProvider](../ui-kit/components/UiLocaleProvider.md). Зависимости от ядра в UI Kit не требуется.
+
 `DataGrid` разрешает словарь потребителя `localization` поверх английского словаря-шаблона
-`DEFAULT_LABELS` (`core/localization/labels.ts`; готовые английские подписи — `ENGLISH_LABELS`)
+`DEFAULT_LABELS` (`core/localization/model/labels.ts`; готовые английские подписи — `ENGLISH_LABELS`)
 (`resolveLabels`, [ADR 0132](../decisions/0132-key-value-localization.md)): значение —
 строка-шаблон с `{имя}` или функция, формы слова — ключами `<ключ>_<форма>` по
 `Intl.PluralRules`, числа и списки — по опции таблицы `locale` (`useCreateTable`,
@@ -450,8 +540,20 @@ ADR [0087](../decisions/0087-forced-colors.md)). Переопределённы�
 чужого действия берут по id — `table.getActionLabel({ plugin, action })` из справочника действий.
 Сторонний плагин переводится тем же словарём приложения.
 
-Ключ, которого нет в типе словаря, — ошибка компиляции на пропе `localization`
-(`ExactLabelDictionary`), в том числе у словаря из JSON. Словарь из рантайма тип не видит. Он один на
+В `defineLabels` задайте базовые строки для всех ключей. В третьем аргументе перечислите
+имена параметров каждой функции по порядку. Например, для `summary(author, count)`
+укажите `{ summary: ['author', 'count'] }`. Для отдельной переменной сохраните кортежи
+через `as const`. Имена в шаблонах проверяйте тестами. TypeScript проверяет ключи
+и число аргументов, но не разбирает текст строк. Только параметр `count` разрешает
+формы числа, например `summary_one`. См. [ADR 0451](../decisions/0451-label-set-types.md).
+
+Для раздельной поставки импортируйте `defineLabels` из `@quarelle/core` и расширяйте
+`PluginLabels` в этом же модуле. Для словаря приложения используйте `satisfies LabelDictionary`.
+[Пример с переводом и формами числа](../../apps/docs/snippets/plugin-labels.ts) показывает
+аналогичную регистрацию через совместимый вход.
+
+Ключ, которого нет в типе словаря, — ошибка компиляции на пропе `localization`,
+в том числе у словаря из JSON. Для типа готовых подписей используйте `ReturnType<typeof notesLabels>`, для словаря приложения — `LabelDictionary` ([ADR 0452](../decisions/0452-localization-type-exports.md)). Словарь из рантайма тип не видит. Он один на
 все таблицы, поэтому `DataGrid` предупреждает только о ключах, о которых может судить: о ключе без
 точки, который не ключ ядра, и о ключе своего владельца, которого нет в его наборе. Остальное
 проверяет приложение в своём тесте: `unknownLabelKeys(dictionary, allLabelSets)`
@@ -460,3 +562,15 @@ ADR [0087](../decisions/0087-forced-colors.md)). Переопределённы�
 У счётчиков нижней панели две формы:
 полная и короткая (`*Short`) для компактного вида
 ([ADR 0083](../decisions/0083-text-overflow.md), TX6).
+
+### Роли меню
+
+По [ADR 0331](../decisions/0331-popup-empty-search.md) `components.EmptyState` заменяет содержимое пустой выдачи в поиске колонок, сочетаний клавиш и страны. Адаптер получает локализованный `title` и `size="compact"`. Выведите текст без дополнительных интерактивных элементов и live region. За размеры, объявление результата и фокус отвечает поиск. На заглушки таблицы и остальных списков эта роль пока не влияет.
+
+По [ADR 0328](../decisions/0328-navigation-item.md) адаптер `UiRoleProps['NavigationItem']` заменяет всю строку. Передайте className, aria- и data-атрибуты корневому элементу и сохраните скрытое описание children. Для onAction используйте нативную кнопку с передачей события. При disabled оставьте её в порядке Tab с aria-disabled, подавите нажатие и скройте стрелку. Без onAction выведите статичный текст. Учитывайте направление возврата, перенос wrap и место reserveArrow для выравнивания значений.
+
+По [ADR 0327](../decisions/0327-list-item.md) `components.ListItem` заменяет всю запись журнала ошибок, черновика или уровня группировки. Адаптер принимает `UiRoleProps['ListItem']`. При наличии `onAction` первой поставьте кнопку с именем из `title`, передайте ей исходное событие и свяжите описание и ошибку `error` через aria-describedby. Выведите `actions` отдельно, сохраняя порядок и обработчики кнопок. Обеспечьте видимый фокус, доступность подсказки `startHint` с клавиатуры и при наведении. При `fit` высота зависит от содержимого. Внешний ListItem из /ui можно использовать в адаптере без рекурсии.
+
+По [ADR 0335](../decisions/0335-text-area-popover.md) роль `TextArea` в компактном редакторе получает `TextAreaProps` и ref на textarea. Передавайте обработчики поля, в том числе `onKeyDown` для отмены. Роль `PopoverSurface` в `Popover.Content` передаёт все свойства, дочерние элементы и ref одному div. Адаптеры можно применять независимо. Управление открытием, подтверждением и отменой остаётся у `TextAreaPopover`. Вне провайдера работают встроенные компоненты.
+
+По [ADR 0326](../decisions/0326-menu-presentation.md) в меню действий колонки и встроенном меню действий строки `MenuSurface` передаёт ref и все DOM-свойства одному div. Сохраняйте className, style и children. В общих пунктах `MenuGroupLabel` оформляет children внутри подписи, а `MenuItemContent` получает также kind, checked и disabled. Оба возвращают неинтерактивное содержимое. Внешний адаптер не назначает роль пункта и не обрабатывает выбор. По [ADR 0330](../decisions/0330-menu-sections.md) эти же роли действуют в меню ручки и строках возврата и повтора. Якорь и конечный фокус задаёт грид. Контекстное меню сохраняет свою поверхность.

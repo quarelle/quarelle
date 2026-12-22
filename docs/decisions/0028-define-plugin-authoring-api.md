@@ -23,7 +23,7 @@
   - [ADR 0009](0009-test-coverage-visual-and-performance.md) — большинство `DP<n>` —
     чистая логика/типы → модульные (headless) и type-level тесты.
   - [ADR 0010](0010-invert-core-plugins-registry.md) — presence-based композиция:
-    плагин = `TesseraFeatureEntry`. `definePlugin` — **сахар над этой записью**,
+    плагин = `PluginEntry`. `definePlugin` — **сахар над этой записью**,
     рантайм-композиция не меняется.
   - [ADR 0026](0026-migrate-to-tanstack-v9.md) — v9: набор фич фиксируется на маунте,
     состояние в Store, контролируемое/неконтролируемое состояние.
@@ -33,7 +33,7 @@
 ## Контекст
 
 После [ADR 0027](0027-plugin-hooks-in-factory-args.md) плагин — это запись
-`TesseraFeatureEntry`, а фабрика вручную раскладывает плоские опции по полям. Авторская
+`PluginEntry`, а фабрика вручную раскладывает плоские опции по полям. Авторская
 поверхность оказалась низкоуровневой и «протекающей». Конкретные проблемы (из ревью API):
 
 1. Слайс хуков собирается руками (`hookSlice = {}` + присваивания), иначе тип не сходится.
@@ -53,7 +53,7 @@ RowSelectionPlugin).rowSelection`, `table.atoms.rowSelection as never`). Тип 
 ## Решение
 
 Ввести хелпер-конструктор `definePlugin`, который принимает **декларации по именованным
-полям**, а возвращает обычную фабрику `(opts?) => TesseraFeatureEntry`. Он прячет
+полям**, а возвращает обычную фабрику с результатом `TablePlugin<TFeatures>` ([ADR 0448](0448-plugin-factory-types.md)). Он прячет
 раскладку, делает контракт «мемо/живо» явным и — ключевое для типобезопасности —
 **связывает типы состояния/опций/хуков плагина с типами пропсов его слот-компонентов**.
 
@@ -71,7 +71,6 @@ type Favorites = Record<string, boolean>
 type ToggleFavorite = (rowId: string, favorite: boolean) => void
 
 interface FavoriteOptions {
-  enabled?: boolean
   maxFavorites?: number
   favorites?: Favorites // ВНЕШНИЙ источник локального слайса (конвенция: favorites ↔ favorites)
   onFavoritesChange?: (next: Favorites) => void // запись назад (опц.)
@@ -134,7 +133,7 @@ export const rowFavorite = definePlugin<FavoriteOptions>()({
 > (`rowSortingFeature` → `column.getToggleSortingHandler()`, `table.getSortedRowModel()`).
 > `features` — это **фрагмент стоковых фич TanStack, который плагин вносит в набор**; ядро
 > сливает `features` всех активных плагинов и прогоняет через `tableFeatures()`
-> (`buildTesseraFeatures`). Пример у сортировки:
+> (`buildGridFeatures`). Пример у сортировки:
 > `features: { rowSortingFeature, sortedRowModel, sortFns }`.
 >
 > Поле нужно только плагину, который **оборачивает встроенную фичу** (сортировка, пиннинг,
@@ -183,7 +182,9 @@ export function definePlugin<TOptions>(): <TResolved, THooks, TState>(config: {
   // компонент констрейнится ВЫВЕДЕННЫМИ типами плагина (hooks-first):
   slots: SlotDecl<PluginCellProps<THooks, TState, TResolved>>[]
   // ...features/column/setup
-}) => (opts?: TOptions) => TesseraFeatureEntry
+}) => Record<never, never> extends TOptions
+  ? (opts?: TOptions & { enabled?: boolean }) => TablePlugin
+  : (opts: TOptions & { enabled?: boolean }) => TablePlugin
 ```
 
 Что это гарантирует:
@@ -278,7 +279,7 @@ export const rowSelection = (opts: RowSelectionOptions = {}) => {
       enableSubRowSelection: opts.subRows ?? false,
       enableRowRangeSelection: false,
     },
-  } satisfies TesseraFeatureEntry<{
+  } satisfies PluginEntry<{
     rowSelectionFeature: typeof rowSelectionFeature
   }>
 }
@@ -308,7 +309,7 @@ export const rowSelection = definePlugin<RowSelectionOptions>()({
 ```text
 rowFavorite(opts)                 // opts — то, что потребитель передал фабрике
       │
-definePlugin склеивает TesseraFeatureEntry из деклараций:
+definePlugin склеивает PluginEntry из деклараций:
    options(opts) → резолвнутые опции
    hooks(opts)   → hook-слайс (undefined-ключи отброшены)
    state()       → seed (дефолт)
@@ -458,13 +459,13 @@ collision-prone ключ.
 | S2  | Приложение хранит состояние плагина у себя: задаёт отметки снаружи и получает каждое изменение                     | DP8, DP17, DP18 | `PluginApiControlledState` |
 | S3  | Автор плагина добавляет свою служебную колонку: её заголовок и ячейки зовут колбэки плагина                        | DP19, DP20      | `PluginApiServiceColumn`   |
 
-Истории — в `src/lib/stories/DataGrid.PluginApi.stories.tsx` (`Tessera/DataGrid/Plugin API`).
+Истории — в `apps/storybook-grid/stories/DataGrid.PluginApi.stories.tsx` (`Tessera/DataGrid/Plugin API`).
 
 ## Требования
 
 | ID     | Требование                                                                                                                                                                                                                                                                                                                                                                                                                                | Тест                            |
 | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| `DP1`  | `definePlugin<TOptions>()(def)` возвращает фабрику `(opts?) => TesseraFeatureEntry`; произведённая запись по форме идентична ручной (сахар, без нового рантайм-пути)                                                                                                                                                                                                                                                                      | headless                        |
+| `DP1`  | `definePlugin<TOptions>()(def)` возвращает фабрику с результатом `TablePlugin<TFeatures>`; произведённая запись по форме идентична ручной (сахар, без нового рантайм-пути)                                                                                                                                                                                                                                                                | headless                        |
 | `DP2`  | Граница «мемо/живо»: `features`/`column`/`state` — по составу набора; `options`/`slots`/`actionMenu`/`setup` — по значению аргументов, функции — стабильные обёртки (ADR 0039); `hooks` — каждый рендер                                                                                                                                                                                                                                   | → RX1, RX2, RX3                 |
 | `DP3`  | `hooks`-слайс: `undefined`-ключи отбрасываются; namespace = токен проставляется автоматически                                                                                                                                                                                                                                                                                                                                             | headless                        |
 | `DP4`  | Локальные каналы адресуются по `id` плагина: хуки — scope `id`, состояние — ключ `plugin:<id>`; общие аксессоры таблицы публичны — изоляции хуков и приватности состояния нет (Symbol-ключ состояния в v9 невозможен, см. «Symbol-токен вместо `id`-скоупа — отклонён»)                                                                                                                                                                   | → DP3, DP13                     |
@@ -499,7 +500,7 @@ collision-prone ключ.
 
 ## Совместимость и миграция
 
-- `definePlugin` **аддитивен**: цель компиляции — та же `TesseraFeatureEntry`, ручная
+- `definePlugin` **аддитивен**: цель компиляции — та же `PluginEntry`, ручная
   форма записи остаётся валидной. Публичного слома для потребителя нет — сигнатуры
   плагинов те же.
 - **Раскатано на все 11 плагинов (сделано).** `definePlugin`
@@ -599,7 +600,7 @@ collision-prone ключ.
 
 ## Рассмотренные альтернативы
 
-- **Оставить ручную `TesseraFeatureEntry`.** Отклонено: 8 проблем выше (бойлерплейт,
+- **Оставить ручную `PluginEntry`.** Отклонено: 8 проблем выше (бойлерплейт,
   непрозрачность «мемо/живо», риск коллизий, нет первоклассного state, касты в компоненте).
 - **Token-хелперы `rowFavorite.useState()/useHooks()/useOptions()` в компоненте.**
   Отклонено: раздвоение identity (`rowFavorite` — и фабрика, и неймспейс), обязательный

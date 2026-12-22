@@ -55,7 +55,7 @@
   принести свой state-слайс, сервисную колонку и типизированные hooks.
 
 **Что уже даёт жизненный цикл.** В интерфейсе v9 `TableFeature`
-([`core/features.ts`](../../src/lib/core/features.ts), запись `TesseraFeatureEntry`)
+([`core/features.ts`](../../src/lib/core/features.ts), запись `PluginEntry`)
 **уже объявлены** `getDefaultTableOptions`, `getInitialState`, `getDefaultColumnDef` —
 но плагины ими не пользуются, а ядро делает эту работу за них руками. Механизм для
 инверсии есть;
@@ -258,7 +258,7 @@ export const useCreateColumns = ({ initialColumns, pluginColumns }) =>
   реактивно, так что появление/исчезновение кнопки точно следует за наличием
   плагина. `setRenderSlot` оставлен как императивный escape для пользовательских
   плагинов (нереактивен по своей природе). Покрыто `CS15` в
-  [column-sorting.test.tsx](../../src/lib/stories/__tests__/visual/column-sorting.test.tsx).
+  [column-sorting.test.tsx](../../apps/storybook-grid/stories/__tests__/visual/column-sorting.test.tsx).
 - **− Фичи фиксируются на маунте (v8-ограничение; в v9 снято).** **В v9**
   `keepFeatureWhenDisabled` не нужен: набор фич собирается через `tableFeatures()`,
   а рантайм-гейт даёт функциональная опция (`enableRowSelection`, `getRowCanExpand`…).

@@ -158,7 +158,7 @@ interface ContextMenuContext extends CellComponentProps {
 | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ----------------- |
 | S1  | Пользователь открывает меню таблицы правым кликом по ячейке, копирует её, затем открывает меню внутри выделенного диапазона и копирует его целиком — строки таблицы, значения через табуляцию | CM2, CM4, CM7, CM9 | `ContextMenuCell` |
 
-Истории — в `src/lib/stories/DataGrid.Cells.ContextMenu.stories.tsx` (`Tessera/DataGrid/Cells/Context menu`).
+Истории — в `apps/storybook-grid/stories/DataGrid.Cells.ContextMenu.stories.tsx` (`Tessera/DataGrid/Cells/Context menu`).
 
 ## Требования
 

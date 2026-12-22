@@ -101,7 +101,7 @@
 - **Мышь → клавиатура:** фокус любой ячейки (клик, программный `focus()`) делает
   её активной — навигация продолжается с того места, куда кликнули.
 - **Индикатор фокуса:** активная ячейка в `:focus-visible` рисует контур
-  токенами `--tsr-comp-focus-ring` / `--tsr-comp-focus-ring-width`
+  токенами `--qrl-comp-focus-ring` / `--qrl-comp-focus-ring-width`
   ([ADR 0019](0019-token-architecture.md)); по клику мышью контура нет.
 - Отвергнуто: `aria-activedescendant` как основной механизм — под виртуализацией
   референс всё равно требует существования узла в DOM, т.е. пиновку; roving +
@@ -266,7 +266,7 @@ interface KeyboardAction {
    (это же чинит запись локального слайса `cellEditing`).
 5. **Трекинг фокуса ключуется по общему `table.store`**: React-адаптер v9 отдаёт
    гриду другой объект таблицы, чем `cell.getContext().table`, общий у них — store.
-6. **Канал `keyboardActions`** — поле `TesseraFeatureEntry`/`definePlugin`,
+6. **Канал `keyboardActions`** — поле `PluginEntry`/`definePlugin`,
    свёртка в `foldEntries` (как `contextMenuActions`), `table.getKeyboardActions()`
    в `commonFeature`.
 7. **Стражи фокуса** — два невидимых `tabindex=-1` элемента вокруг контейнера
@@ -302,7 +302,7 @@ interface KeyboardAction {
   (при сильно переменной высоте строк возможен сдвиг на один кадр).
 - **+** Действия плагинов с клавиатуры идут через те же функции, что и клики
   (с бизнес-хуками), — без дублирования логики в ядре и без «кликов по DOM».
-- **−** Новый канал `keyboardActions` расширяет контракт `TesseraFeatureEntry`
+- **−** Новый канал `keyboardActions` расширяет контракт `PluginEntry`
   (аддитивно, пре-1.0).
 - **−** Один tab-stop держится перехватом `Tab` и перенаправлением входа: виджеты
   ячеек формально остаются в Tab-порядке документа (`tabindex` их не трогаем).
@@ -323,7 +323,7 @@ interface KeyboardAction {
 | S1  | Пользователь ходит по таблице с клавиатуры: входит Tab в хедер колонок и прыгает в конец таблицы за окно прокрутки | KN5, KN8, KN20   | `KeyboardMoving`  |
 | S2  | Пользователь без мыши сортирует колонку с заголовка, выбирает строку пробелом и открывает контекстное меню         | KN12, KN13, KN26 | `KeyboardActions` |
 
-Истории — в `src/lib/stories/DataGrid.Cells.Keyboard.stories.tsx` (`Tessera/DataGrid/Cells/Keyboard`).
+Истории — в `apps/storybook-grid/stories/DataGrid.Cells.Keyboard.stories.tsx` (`Tessera/DataGrid/Cells/Keyboard`).
 Требования сценариев доказывают свои тесты в `keyboard-navigation`; `play` историй —
 дымовой проход гайда.
 

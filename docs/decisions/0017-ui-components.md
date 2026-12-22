@@ -1,7 +1,9 @@
 # 0017 — UI-компоненты: контракт и покрытие тестами
 
 - **Статус:** Принято
+- **Уточнено.** [ADR 0339](0339-independent-state-opacity.md) закрепляет общие значения непрозрачности и независимые настройки семейств (TC-4).
 - **Дата:** 2026-09-01
+- **Дополнено.** [ADR 0333](0333-skeleton-shapes.md) определяет размеры по умолчанию и формы Skeleton. SK3 описывает форму rounded.
 - **Изменён:** 2026-10-01 — требования LinearProgress переименованы LP1–LP2 → PR1–PR2:
   префикс LP занят пиннингом листьев [ADR 0011](0011-column-pinning.md); ID совпадали с требованиями другого ADR; сверка «требование ↔ тест»
   ([ADR 0043](0043-honest-test-coverage.md), TQ10) требует уникальных ID.
@@ -12,13 +14,13 @@
   2026-10-12 — семейство F5: кнопка с подписью `Button`
   ([ADR 0097](0097-text-button.md)). 2026-10-12 — единая система кнопок
   ([ADR 0098](0098-button-system.md)): кнопки F1/F2/F4/F5 — одного размера
-  `--tsr-comp-button-size` с иконкой `--tsr-comp-button-icon-size` и общей палитрой;
-  формы — `circle` (F1/F2, `--tsr-comp-button-radius-circle`) и `square` (F4, F5,
-  `--tsr-comp-button-radius-square`); `--tsr-comp-radius-round` заменён на
-  `--tsr-comp-button-radius-circle`. 2026-10-13 — у движения строк своя длительность
-  `--tsr-comp-row-motion-duration`, выведенная из базовой (MO1,
+  `--qrl-comp-button-size` с иконкой `--qrl-comp-button-icon-size` и общей палитрой;
+  формы — `circle` (F1/F2, `--qrl-comp-button-radius-circle`) и `square` (F4, F5,
+  `--qrl-comp-button-radius-square`); `--qrl-comp-radius-round` заменён на
+  `--qrl-comp-button-radius-circle`. 2026-10-13 — у движения строк своя длительность
+  `--qrl-comp-row-motion-duration`, выведенная из базовой (MO1,
   [ADR 0107](0107-row-motion.md)). 2026-10-14 — цифры `Bubble` тона `accent` — токен
-  `--tsr-comp-accent-fg` вместо белого: в тёмной теме акцент светлый, и белые цифры
+  `--qrl-comp-accent-fg` вместо белого: в тёмной теме акцент светлый, и белые цифры
   счётчика строк в облаке перетаскивания не читались (BU5). 2026-10-14 — у счётчиков
   `Bubble` один размер `sm`: размер `md` (25px) облака перетаскивания убран, счётчик
   облака и номер мультисортировки одинаковы (BU3). 2026-10-14 — MO6 снят: у грипа
@@ -27,19 +29,19 @@
   ([ADR 0060](0060-initial-loading-skeleton.md), SL20). 2026-10-16 — `Skeleton` с волной
   внутри рамки грида со скелетом встаёт в общую наклонную волну рамки; вне рамки волна
   прежняя, SK2 не меняется ([ADR 0121](0121-shared-skeleton-wave.md)).
-  2026-10-22 — псевдоним `--tsr-comp-action-button-color` удалён: его не читал ни один
+  2026-10-22 — псевдоним `--qrl-comp-action-button-color` удалён: его не читал ни один
   компонент, и переопределение во внешней теме ничего не меняло; цвет значка кнопок
-  F2 и F4 — `--tsr-comp-control-color`.
+  F2 и F4 — `--qrl-comp-control-color`.
   2026-11-04 — единая раскладка поповера-панели по образцу журнала отказов и пульта черновиков
   (PP11–PP13): заголовок, поля и кнопки внизу — на двойном поле от краёв, над кнопками
   разделителя нет; тесты — после того как автор примет вид.
-  2026-11-11 — переход строки `--tsr-comp-row-transition` — только `outline-color`: фон строк и
-  ячеек меняется без перехода, наведение и выбор — слоем `--tsr-row-state`
+  2026-11-11 — переход строки `--qrl-comp-row-transition` — только `outline-color`: фон строк и
+  ячеек меняется без перехода, наведение и выбор — слоем `--qrl-row-state`
   ([ADR 0214](0214-row-background-without-transition.md)).
 - **Связано:**
   - [ADR 0003](0003-formalize-tech-stack.md) — стек контролов: примитивы Base UI
     (фундамент shadcn), стилизация Tailwind v4 + cva и CSS Modules поверх
-    кастомных свойств `--tsr-comp-*`. Этот ADR не выбирает стек заново, а
+    кастомных свойств `--qrl-comp-*`. Этот ADR не выбирает стек заново, а
     фиксирует спецификацию собственных обёрток над ним.
   - [ADR 0007](0007-reactivity-pubsub.md) — UI-компоненты — «глупые»
     презентеры: они не подписаны на состояние таблицы и не рендерят
@@ -74,7 +76,7 @@ Tessera рендерит служебные контролы (тоггл рас�
 - **`Bubble`** — пузырёк-оверлей: счётчик/бейдж поверх якоря (число строк в drag-
   оверлее, порядковый номер мультисортировки), два размера.
 - **Иконки** — `SvgIcon` (базовая обёртка inline-SVG 24×24 на `currentColor`),
-  in-house `CheckboxOutlineIcon` и набор `TableIcons` (`DEFAULT_ICONS` +
+  набор `GridIcons` (`DEFAULT_ICONS` +
   `IconsProvider`/`useIcons`), переопределяемый пропом `icons` у `DataGrid`.
 
 Эти компоненты — не плагины: у них нет фичи TanStack, среза состояния или
@@ -93,7 +95,7 @@ Tessera рендерит служебные контролы (тоггл рас�
 
 Компоненты остаются тонкими обёртками над примитивами Base UI
 ([ADR 0003](0003-formalize-tech-stack.md)) — они добавляют только стили
-(CSS Modules на токенах `--tsr-comp-*`) и узкий, стабильный проп-контракт. Своя
+(CSS Modules на токенах `--qrl-comp-*`) и узкий, стабильный проп-контракт. Своя
 логика доступности, фокуса и порталов не пишется — она делегируется Base UI.
 Компоненты **презентационны**: они не знают о таблице, её состоянии или плагинах
 и потому переиспользуемы и тестируемы в изоляции.
@@ -136,18 +138,18 @@ Base UI переводит фокус по пунктам меню именно 
 `defaultChecked`). Трек фиксированного размера (32×18px, локальные переменные
 `--_track-w/-h`), не растягивается (`flex: 0 0 auto`); бегунок съезжает в
 включённом состоянии. `disabled` выражен style-hook’ом `data-disabled` (Base UI)
-и приглушает контрол; фокус даёт кольцо `--tsr-comp-focus-ring`.
+и приглушает контрол; фокус даёт кольцо `--qrl-comp-focus-ring`.
 
 ### `Skeleton`
 
 Плейсхолдер загрузки: `<span>` с заданными `width`/`height` (инлайн-стилем,
-число трактуется как px), скруглением 4px и фоном `--tsr-comp-skeleton-bg`. При
+число трактуется как px), скруглением 4px и фоном `--qrl-comp-skeleton-bg`. При
 `animation='wave'` (дефолт) добавляется бегущий блик через псевдоэлемент —
 элемент становится `position: relative; overflow: hidden`; при `animation={false}`
 блика нет (статичный плейсхолдер). `className`/`style` прокидываются и
 домешиваются к инлайн-размерам. Экспортируется из `/ui`: им же компоненты слотов
 сторонних плагинов показывают скелет первой загрузки (ADR 0060, SL21); скругление —
-`--tsr-comp-skeleton-radius` (SL20).
+`--qrl-comp-skeleton-radius` (SL20).
 
 ### `LinearProgress`
 
@@ -159,13 +161,13 @@ Base UI переводит фокус по пунктам меню именно 
 
 ### `Bubble`
 
-Презентационный пузырёк-оверлей: `<span>` с фоном `--tsr-comp-accent`, текстом
-`--tsr-comp-accent-fg` и тенью `--tsr-comp-shadow-drop-bubble`. **Только внешний вид** —
+Презентационный пузырёк-оверлей: `<span>` с фоном `--qrl-comp-accent`, текстом
+`--qrl-comp-accent-fg` и тенью `--qrl-comp-shadow-drop-bubble`. **Только внешний вид** —
 позиционирование отдаётся потребителю через `className`, поэтому пузырёк можно
 наложить на любой якорь, не меняя его геометрию. Не перехватывает указатель
 (`pointer-events: none`), чтобы не воровать клики у якоря под ним. Размер счётчика
 один — `sm` (дефолт, 15px, круг для одной цифры): счётчик перетаскиваемых строк в
-`OverlayBodyRow` и порядковый бейдж мультисортировки в `SortButton` (наложен на
+`OverlayBodyRow` и порядковый бейдж мультисортировки на кнопке сортировки (наложен на
 relative-якорь кнопки, круглая геометрия кнопки-иконки сохраняется); `dot` — точка
 без содержимого. `className`
 и произвольные атрибуты (`data-*`, `aria-hidden`) проходят насквозь.
@@ -176,10 +178,7 @@ relative-якорь кнопки, круглая геометрия кнопки
   дефолтные `width/height=24`), `fill='currentColor'` (цвет наследуется от
   родителя) и `aria-hidden` (декоративная). Пропсы прокидываются, размер
   переопределяется через `width/height`.
-- **`TableIcons` / `DEFAULT_ICONS`** — полный набор иконок таблицы (drag, sort/
-  sortAsc/sortDesc, pin/pinned, group/grouped, expand/expanded, filter/filterActive,
-  checkbox outline/checked/indeterminate и др.). Дефолты — из `lucide-react` плюс
-  in-house `CheckboxOutlineIcon`. Ключ включённого состояния (`pinned`, `grouped`,
+- **GridIcons** — набор ролей таблицы. DEFAULT_ICONS содержит стандартные значки ядра и UI Kit. Плагины поставляют свои значки по [ADR 0459](0459-plugin-icon-ownership.md). Ключ включённого состояния (`pinned`, `grouped`,
   `expanded`, `filterActive`) по умолчанию равен базовому — включённое показывает
   точка или поворот, а не смена значка ([ADR 0062](0062-active-action-indicator.md)).
 - **`IconsProvider` / `useIcons`** — точка переопределения: проп `icons` у
@@ -203,7 +202,7 @@ relative-якорь кнопки, круглая геометрия кнопки
 - **`Bubble`** — `<span>` c `pointer-events: none`; позиционирование — на
   потребителе, `className`/`data-*` проходят насквозь.
 - **Иконки** — `<svg viewBox='0 0 24 24' aria-hidden>`; `DEFAULT_ICONS`
-  покрывает весь контракт `TableIcons`.
+  содержит только стандартные значки ядра и UI Kit.
 
 ### Контракт стилевых признаков по семействам (ADR 0019)
 
@@ -212,13 +211,13 @@ relative-якорь кнопки, круглая геометрия кнопки
 `theming-contracts.test.tsx` (TC-1…TC-10) и `theming-popups.test.tsx` (PP1–PP8) и `theming-motion.test.tsx` (MO1–MO6): новый член добавляется в список семейства
 и обязан пройти контракт.
 
-| Семейство                | Члены                                                              | Признак → канонический токен                                                                                                                                                                                                                                                     |
-| ------------------------ | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **F1 icon-контролы**     | IconButton (база), SortButton, PinButton, GroupButton, DragHandler | rest `control-color` · active `control-active-color` · hover-bg `control-hover-bg`/`-active-hover-bg` · **disabled `control-disabled-color`** · focus `focus-ring`+`-width` · transition (единая, `action-button-transition`) · radius `radius-round`                            |
-| **F2 action-кнопки**     | RowButton, CellButton                                              | rest `control-color` · непрозрачный фон «чипа» `action-button-bg` · hover — слой `control-hover-bg` поверх фона · **без тени** · **disabled `control-disabled-color`** · focus `focus-ring` (из базы IconButton) · transition `action-button-transition` · radius `radius-round` |
-| **F3 форм-контролы**     | Checkbox, Switch                                                   | accent `checkbox-checked-bg`/`switch-track-on` · focus `focus-ring`+`-width` · **disabled `disabled-opacity`** · transition `button-cell-transition` · radius `checkbox-radius`/`radius-pill`                                                                                    |
-| **F4 кнопки тулбара**    | ToolbarButton ([ADR 0035](0035-toolbar-and-column-visibility.md))  | rest `control-color` · hover-bg `control-hover-bg` · active `control-active-color`+`-active-hover-bg` · **disabled `control-disabled-color`** · focus `focus-ring`+`-width` · transition `action-button-transition` · radius `toolbar-button-radius` (квадратная)                |
-| **F5 кнопки с подписью** | Button ([ADR 0097](0097-text-button.md))                           | подпись `button-color` (`control-color`) · hover-bg `control-hover-bg` · **disabled `control-disabled-color`** · focus `focus-ring`+`-width` снаружи · transition `action-button-transition` · рамка `button-border` у `outline`, без рамки у `ghost` · radius `button-radius`   |
+| Семейство                | Члены                                                             | Признак → канонический токен                                                                                                                                                                                                                                                     |
+| ------------------------ | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **F1 icon-контролы**     | IconButton (база), действия заголовка, DragHandler                | rest `control-color` · active `control-active-color` · hover-bg `control-hover-bg`/`-active-hover-bg` · **disabled `control-disabled-color`** · focus `focus-ring`+`-width` · transition (единая, `action-button-transition`) · radius `radius-round`                            |
+| **F2 action-кнопки**     | RowButton, CellButton                                             | rest `control-color` · непрозрачный фон «чипа» `action-button-bg` · hover — слой `control-hover-bg` поверх фона · **без тени** · **disabled `control-disabled-color`** · focus `focus-ring` (из базы IconButton) · transition `action-button-transition` · radius `radius-round` |
+| **F3 форм-контролы**     | Checkbox, Switch                                                  | accent `checkbox-checked-bg`/`switch-track-on` · focus `focus-ring`+`-width` · **disabled `disabled-opacity`** · transition `button-cell-transition` · radius `checkbox-radius`/`radius-pill`                                                                                    |
+| **F4 кнопки тулбара**    | ToolbarButton ([ADR 0035](0035-toolbar-and-column-visibility.md)) | rest `control-color` · hover-bg `control-hover-bg` · active `control-active-color`+`-active-hover-bg` · **disabled `control-disabled-color`** · focus `focus-ring`+`-width` · transition `action-button-transition` · radius `toolbar-button-radius` (квадратная)                |
+| **F5 кнопки с подписью** | Button ([ADR 0097](0097-text-button.md))                          | подпись `button-color` (`control-color`) · hover-bg `control-hover-bg` · **disabled `control-disabled-color`** · focus `focus-ring`+`-width` снаружи · transition `action-button-transition` · рамка `button-border` у `outline`, без рамки у `ghost` · radius `button-radius`   |
 
 F5 проходит TC-1, TC-2, TC-7 и TC-8 вместе с F1/F2/F4; цвет покоя (TC-6) и радиус
 (TC-3) у неё свои — подпись цветом текста, скругление контролов.
@@ -237,7 +236,7 @@ F4 проходит TC-1, TC-2 и TC-6…TC-8 вместе с F1/F2 (едины�
 (и их кнопки). Такая кнопка — непрозрачный «чип» `action-button-bg` с тенью
 `shadow-action` и без обводки; hover — светлый **непрозрачный** слой
 `action-button-hover-bg` (`sys-muted`) над фоном, проявляется плавно
-(`--tsr-comp-overlay-hover-transition`). Полупрозрачный hover плоских кнопок здесь не
+(`--qrl-comp-overlay-hover-transition`). Полупрозрачный hover плоских кнопок здесь не
 годится: фон чипа почти равен фону строки, а hover плоской кнопки (5 %) почти равен
 hover-тинту строки (4 %), и кнопка сливалась бы со строкой. Радиус
 различаться может (у F4 свой). Кнопки внутри панелей (`columnVisibility`,
@@ -247,12 +246,12 @@ hover-тинту строки (4 %), и кнопка сливалась бы с�
 ручки, меню колонок, панель экспорта, панель фильтра колонки и её список условий,
 список размера страницы — берут вид из одного
 источника, [`ui/Popup/Popup.module.css`](../../src/lib/ui/Popup/Popup.module.css)
-(через `composes`), и токенов `--tsr-comp-popup-*`: отступ `popup-padding` (4px),
+(через `composes`), и токенов `--qrl-comp-popup-*`: отступ `popup-padding` (4px),
 кегль `popup-font-size` (0.8125rem), цвет текста `popup-color` (= `control-color`),
 высота пункта `popup-item-min-height` (32px), радиус пункта `popup-item-radius`,
 разделитель `popup-divider-color`. Поверхность — **приподнятая** `popup-bg`
-(= `--tsr-sys-elevated`) **без рамки**: её отделяет только тень `shadow-action`
-(PP6). Анимация появления и скрытия (fade + scale), слой `z-index-tooltip`.
+(= `--qrl-sys-elevated`) **без рамки**: её отделяет только тень `shadow-action`
+(PP6). Анимация появления и скрытия (fade + scale), слой `z-index-popup` ([ADR 0340](0340-independent-popup-layers.md)).
 
 **Тёмная тема в порталах (PP5).** Поповеры рендерятся в портал вне корня грида и
 не наследуют его класс `dark`. Грид передаёт класс своей цветовой схемы
@@ -261,7 +260,7 @@ hover-тинту строки (4 %), и кнопка сливалась бы с�
 нести раскладку), как и инлайн-переменные из `style`: переопределения темы для
 поповеров задаются на `.data-grid-theme`, а не на конкретном экземпляре.
 
-**Приподнятая поверхность** (`--tsr-sys-elevated`, `--tsr-sys-shadow-elevated`) —
+**Приподнятая поверхность** (`--qrl-sys-elevated`, `--qrl-sys-shadow-elevated`) —
 общая у поповеров и кнопок «поверх контента». В светлой теме совпадает с `surface`
 и отделяется тенью; в тёмной — светлее `surface` (смесь с `fg` 8 %) и с более плотной
 тенью: на тёмном фоне тень почти не видна, и без этого кнопки и поповеры сливались
@@ -273,24 +272,30 @@ hover-тинту строки (4 %), и кнопка сливалась бы с�
 (`useTriggerWidth`), а не из `var(--anchor-width)`: Base UI задаёт переменную после
 замера позиционера, попап меняет размер внутри `ResizeObserver`, и окно получает ошибку
 «ResizeObserver loop» — у приложений с трекером ошибок она попадает в отчёты (PP8).
+Вложенный Combobox измеряет ширину поля по раскладке. Масштаб открывающейся
+родительской панели не меняет ширину списка.
+При смене уровня в настройках вида и журнале ошибок Base UI может изменить сторону
+панели и доступную высоту во время замера. После первого размещения эти панели
+применяют новый предел высоты в следующем кадре. При обходе гайдов SN73
+фиксирует ошибку ResizeObserver как сбой соответствующего сценария.
 
 **Движение (MO1–MO5).** Подход к анимациям един для всего грида:
 
-- **Два базовых токена** — `--tsr-comp-motion-duration` (150 мс) и
-  `--tsr-comp-motion-easing` (`cubic-bezier(0.4, 0, 0.2, 1)`); для появления есть
-  `--tsr-comp-motion-easing-out` (быстрый старт). Все `*-transition` (`row`, `head-cell`,
+- **Два базовых токена** — `--qrl-comp-motion-duration` (150 мс) и
+  `--qrl-comp-motion-easing` (`cubic-bezier(0.4, 0, 0.2, 1)`); для появления есть
+  `--qrl-comp-motion-easing-out` (быстрый старт). Все `*-transition` (`row`, `head-cell`,
   `button-cell`, `action-button`, `reveal`, `resize-handler`, `tooltip`) собираются из них;
   литералы `ms` и `cubic-bezier` в компонентах не пишутся.
 - **Проявление скрытых кнопок** ячейки и строки — один темп: длительность
   `motion-duration` и кривая появления `motion-easing-out`. Кнопка ячейки проявляется
-  прозрачностью (`--tsr-comp-reveal-transition`). «Чип» кнопки действий строки лежит
+  прозрачностью (`--qrl-comp-reveal-transition`). «Чип» кнопки действий строки лежит
   поверх контента ячеек — и поверх их кнопок (колонка действий прозрачна): проявлять его
   прозрачностью нельзя, иначе полупрозрачный чип пропускает кнопку ячейки под собой и
   она видна раньше чипа. Поэтому непрозрачный фон чипа закрывает то, что под ним, с
   первого кадра, а проявляются только значок и тень
-  (`--tsr-comp-reveal-chip-transition`); скрытый чип прозрачен целиком и ничего не
+  (`--qrl-comp-reveal-chip-transition`); скрытый чип прозрачен целиком и ничего не
   закрывает. Ширина кнопки ячейки и отступ под грип раскрываются тем же темпом
-  (`--tsr-comp-reveal-size-transition`, [ADR 0076](0076-smooth-cell-button-reveal.md)).
+  (`--qrl-comp-reveal-size-transition`, [ADR 0076](0076-smooth-cell-button-reveal.md)).
 - **Обратная связь при наведении проявляется тем же движением.** Обводка наведённой
   ячейки (`outline-color`) идёт переходом `row-transition` (кривая появления), а не
   включается мгновенно: мгновенная обводка в ячейке с кнопкой опережала плавное
@@ -308,14 +313,14 @@ hover-тинту строки (4 %), и кнопка сливалась бы с�
   (скелетон, линейный прогресс) в этом режиме выключаются тем же правилом.
 
 **Правила единого disabled (по семейству):** иконки/кнопки (F1/F2/F4) гаснут **цветом**
-(`--tsr-comp-control-disabled-color`); наполненные форм-контролы (F3) — общей
-**прозрачностью** (`--tsr-comp-disabled-opacity`). Оба — канонические токены; больше
+(`--qrl-comp-control-disabled-color`); наполненные форм-контролы (F3) — общей
+**прозрачностью** (`--qrl-comp-disabled-opacity`). Оба — канонические токены; больше
 никаких `cursor`-only или хардкод-`opacity:0.5`. Disabled base-ui-контролов ловится
 и `:disabled`, и `[data-disabled]` (base-ui выставляет data-атрибут).
 
-**Формы радиуса токенизированы:** `--tsr-comp-button-radius-circle` и `-square` (кнопки, ADR 0098),
-`--tsr-comp-radius-pill` (switch, `Bubble`, полоса прокрутки), `--tsr-comp-checkbox-radius`,
-`--tsr-comp-skeleton-radius`, `--tsr-comp-resize-handler-radius`, `--tsr-comp-radio-radius`. У формы — литерал-фолбэк (`var(--…, 50%)`), т.к.
+**Формы радиуса токенизированы:** `--qrl-comp-button-radius-circle` и `-square` (кнопки, ADR 0098),
+`--qrl-comp-radius-pill` (switch, `Bubble`, полоса прокрутки), `--qrl-comp-checkbox-radius`,
+`--qrl-comp-skeleton-radius`, `--qrl-comp-resize-handler-radius`, `--qrl-comp-radio-radius`. У формы — литерал-фолбэк (`var(--…, 50%)`), т.к.
 форма не тема-зависима и примитив должен быть круглым и вне слоя темы. Литерала длины в
 `border-radius` нет нигде, постоянный радиус — только у форм и геометрии из списка стража
 (ADR 0019, T-R11, TI-08–TI-09).
@@ -349,7 +354,7 @@ hover-тинту строки (4 %), и кнопка сливалась бы с�
 ([ADR 0178](0178-drafts.md), DR42); раскладку дают классы `cardsTitle` и `cardsFooter` из
 `ui/Popup/Popup.module.css`, своих отступов поповер не подбирает.
 
-- **Заголовок** — кеглем `--tsr-comp-popup-title-font-size`, полужирный; текст на двойном поле
+- **Заголовок** — кеглем `--qrl-comp-popup-title-font-size`, полужирный; текст на двойном поле
   поповера от верхнего и боковых краёв, до содержимого — тоже двойное поле.
 - **Кнопки внизу** — у правого края, без разделителя над ними; от кнопок до правого и нижнего
   края и от содержимого до кнопок — двойное поле. Подпись в ряду кнопок (счётчик «Колонок») —
@@ -358,7 +363,7 @@ hover-тинту строки (4 %), и кнопка сливалась бы с�
   в меню: подсветка пункта шире его текста на поле пункта.
 
 Разделители между группами пунктов меню и выгрузки остаются: они делят разделы списка, а не
-отделяют кнопки. Ширины — токенами `--tsr-comp-popup-min-width` и `--tsr-comp-popup-max-width`.
+отделяют кнопки. Ширины — токенами `--qrl-comp-popup-min-width` и `--qrl-comp-popup-max-width`.
 
 ## Последствия
 
@@ -384,7 +389,7 @@ hover-тинту строки (4 %), и кнопка сливалась бы с�
 | --- | ------------------------------------------ | ---------- | -------------------- |
 | S1  | Приложение подменяет иконки таблицы своими | IC3        | `ComponentsMuiIcons` |
 
-Истории — в `src/lib/stories/Customization.Components.stories.tsx` (`Tessera/Customization/Components → MUI icons`).
+Истории — в `apps/storybook-grid/stories/Customization.Components.stories.tsx` (`Tessera/Customization/Components → MUI icons`).
 
 ## Требования и покрытие тестами
 
@@ -416,7 +421,7 @@ Chromium) и рендерят компоненты напрямую, читая 
 | TT5 | Фокус открывает подсказку только после ввода с клавиатуры; фокус после взаимодействия мышью — нет     | ✔ `TT5`                                          |
 | TT6 | Нажатие на триггер прячет подсказку; пока указатель на нём, она не открывается снова                  | ✔ `TT6`                                          |
 | TT7 | Подсказка — шрифтом темы, а не страницы: её портал вне грида и шрифт страницы не наследует            | ✔ `TT7`                                          |
-| TT8 | Текст подсказки — 12px, поля 6×12px, как у shadcn: токены `--tsr-comp-tooltip-font-size` и `-padding` | ✔ `TT8`                                          |
+| TT8 | Текст подсказки — 12px, поля 6×12px, как у shadcn: токены `--qrl-comp-tooltip-font-size` и `-padding` | ✔ `TT8`                                          |
 
 **`Switch`**
 
@@ -426,7 +431,7 @@ Chromium) и рендерят компоненты напрямую, читая 
 | SW2 | Клик переключает `aria-checked` (неуправляемо, самовосстановление)                                                                   | ✔ `SW2: clicking toggles the state`        |
 | SW3 | `disabled` выражен `data-disabled` и не переключается                                                                                | ✔ `SW3: disabled state`                    |
 | SW4 | Трек фиксированного размера (32×18) и не растягивается                                                                               | ✔ `SW4: fixed-size track`                  |
-| SW5 | Бегунок 16px, зазор до края дорожки 1px в обоих положениях, как у shadcn: токены `--tsr-comp-switch-width`, `-height`, `-thumb-size` | ✔ `SW5`                                    |
+| SW5 | Бегунок 16px, зазор до края дорожки 1px в обоих положениях, как у shadcn: токены `--qrl-comp-switch-width`, `-height`, `-thumb-size` | ✔ `SW5`                                    |
 
 **`Skeleton`**
 
@@ -451,16 +456,17 @@ Chromium) и рендерят компоненты напрямую, читая 
 | BU2 | Неинтерактивный оверлей (`pointer-events: none`) — не ворует клики у якоря                                          | ✔ `BU2: is a non-interactive overlay …`         |
 | BU3 | Счётчик одного размера: `Bubble` без `size` — `sm`, высота и кегль как у номера мультисортировки                    | visual                                          |
 | BU4 | Прокидывает `className` и произвольные атрибуты (`data-*`, `aria-hidden`)                                           | ✔ `BU4: forwards className and arbitrary props` |
-| BU5 | Тон `accent`: цифры цвета `--tsr-comp-accent-fg`, контраст с фоном пузырька не меньше 4,5:1 в светлой и тёмной теме | visual                                          |
+| BU5 | Тон `accent`: цифры цвета `--qrl-comp-accent-fg`, контраст с фоном пузырька не меньше 4,5:1 в светлой и тёмной теме | visual                                          |
 | AB1 | `RowButton` и `CellButton`: доступное имя кнопки — `label` (`aria-label`, ADR 0128), тултип его не заменяет         | visual                                          |
 
 **Иконки**
 
-| ID  | Требование                                                                      | Тест                                            |
-| --- | ------------------------------------------------------------------------------- | ----------------------------------------------- |
-| IC1 | `SvgIcon` рисует 24×24 `<svg>` на `currentColor`, `aria-hidden` (декоративная)  | ✔ `IC1: SvgIcon draws a 24×24 currentColor svg` |
-| IC2 | `DEFAULT_ICONS` покрывает весь контракт `TableIcons`                            | ✔ `IC2: default icons cover the contract`       |
-| IC3 | `IconsProvider` переопределяет иконку через `icons`, прочие остаются дефолтными | ✔ `IC3: IconsProvider overrides selectively`    |
+| ID  | Требование                                                                                                    | Тест                                                                    |
+| --- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| IC1 | `SvgIcon` рисует 24×24 `<svg>` на `currentColor`, `aria-hidden` (декоративная)                                | ✔ `IC1: SvgIcon draws a 24×24 currentColor svg`                         |
+| IC2 | Стандартные значки ядра и UI Kit рисуют SVG                                                                   | ✔ `IC2: core and UI defaults render SVG`                                |
+| IC3 | `IconsProvider` переопределяет иконку через `icons`, прочие остаются дефолтными                               | ✔ `IC3: IconsProvider overrides selectively`                            |
+| IC4 | Каждая публичная роль получает свою подмену через DataGrid.icons ([ADR 0460](0460-icon-override-coverage.md)) | ✔ `IC4: DataGrid forwards every public icon override under its own key` |
 
 **Контракт стилевых признаков по семействам** (`theming-contracts.test.tsx`)
 
@@ -489,7 +495,7 @@ Chromium) и рендерят компоненты напрямую, читая 
 | PP6  | Поверхность поповера без рамки: её отделяет только `shadow-action`                                                                                                                                                                                                        | ✔ `PP6 popover surfaces have no border …`                                       |
 | PP7  | Пункты поповеров показывают курсор-указатель; недоступный пункт — обычный курсор                                                                                                                                                                                          | ✔ `PP7 popover items show the pointer cursor …`                                 |
 | PP8  | Открытие поповера не вызывает ошибку окна «ResizeObserver loop»; список Select не уже своего триггера                                                                                                                                                                     | ✔ `PP8 popovers open without a ResizeObserver loop error …`                     |
-| PP9  | Подсветка пункта поповера меняет фон переходом в темпе подсветки строки таблицы (длительность и кривая — как у перехода слоя наведения строки `--tsr-row-state`, ADR 0214)                                                                                                | ✔ `PP9 popover item highlight transitions …`                                    |
+| PP9  | Подсветка пункта поповера меняет фон переходом в темпе подсветки строки таблицы (длительность и кривая — как у перехода слоя наведения строки `--qrl-row-state`, ADR 0214)                                                                                                | ✔ `PP9 popover item highlight transitions …`                                    |
 | PP10 | Вид пункта и поверхности поповера не зависит от порядка CSS-модулей в сборке: класс, наследующий базовый через `composes`, не переобъявляет его свойства — базовый класс открывает их приватными переменными (`--_item-align`, `--_item-padding-block`, `--_item-cursor`) | ✔ `PP10: класс, наследующий базовый через composes …` (модульный `cssComposes`) |
 | PP11 | Заголовок поповера-панели — кеглем `popup-title-font-size`, полужирный; от верхнего и боковых краёв до текста и от заголовка до содержимого — двойное поле поповера: журнал отказов, пульт черновиков, отметка ячейки                                                     | → PK33                                                                          |
 | PP12 | Кнопки внизу поповера-панели — у правого края, без разделителя над ними; от кнопок до правого и нижнего края и от содержимого до кнопок — двойное поле поповера: журнал, пульт, отметка ячейки, сводка фильтров, «Колонки», выгрузка, панель фильтра, поповер правки      | → PK33                                                                          |
@@ -508,4 +514,4 @@ Chromium) и рендерят компоненты напрямую, читая 
 См. [ADR 0003](0003-formalize-tech-stack.md) про стек контролов,
 [ADR 0019](0019-token-architecture.md) про уровни токенов и
 [theming-and-overrides.md](../architecture/theming-and-overrides.md) про токены
-`--tsr-comp-*` и переопределение иконок.
+`--qrl-comp-*` и переопределение иконок.

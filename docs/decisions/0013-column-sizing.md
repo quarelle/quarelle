@@ -1,5 +1,7 @@
 # 0013 — Изменение ширины столбцов: плагин columnSizing
 
+[ADR 0469](0469-column-resize-handle.md) оставляет ResizeHandler и ResizeSplitterProps внутри плагина columnSizing.
+
 - **Статус:** Принято
 - **Дата:** 2026-09-01
 - **Изменён:** 2026-11-08 — [ADR 0197](0197-column-resize-line.md): во время протяжки и открытого
@@ -77,7 +79,7 @@ maxSize]` применяет сам TanStack в `column.getSize()`.
 ### Форма плагина
 
 `columnSizing` (`src/lib/plugins/columnSizing/registry.ts`) — фабрика записи
-`TesseraFeatureEntry`, построенная на конвенциях фич + слоты
+`PluginEntry`, построенная на конвенциях фич + слоты
 ([plugins-and-slots.md](../architecture/plugins-and-slots.md)). Поведение дают две
 встроенные фичи v9 (`columnSizingFeature` + `columnResizingFeature`); UI-affordance —
 декларативный слот записи
@@ -256,7 +258,7 @@ hover-состояния и не давало случайных кликов/с
 | --- | ----------------------------------------------------------------------------------------------------------------------------- | -------------- | ----------------- |
 | S1  | Пользователь меняет ширину колонки протяжкой ручки: колонки правее сдвигаются, в узкой колонке кнопки заголовка уходят в меню | CR18, GB6, GB9 | `ResizingColumns` |
 
-Истории — в `src/lib/stories/DataGrid.Columns.Resizing.stories.tsx` (`Tessera/DataGrid/Columns/Resizing`).
+Истории — в `apps/storybook-grid/stories/DataGrid.Columns.Resizing.stories.tsx` (`Tessera/DataGrid/Columns/Resizing`).
 
 ## Требования и покрытие тестами
 
