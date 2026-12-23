@@ -905,7 +905,6 @@ export const sourceProjects = {
       'values/dataTypeFormat',
       'values/dataTypes',
       'values/fieldRoles',
-      'values/isoTime',
       'values/lookup',
       'viewport/fastScroll',
       'viewport/rowHeights',

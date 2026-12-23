@@ -5,12 +5,12 @@
  * момент (`Date`, миллисекунды, ISO со смещением) переводится в часы пояса.
  */
 
-import {
-  DATE_ONLY,
-  WALL_TIME,
-  WITH_OFFSET,
-} from '../../../grid/engine/src/values/isoTime'
-export { DATE_ONLY, WALL_TIME }
+import { WALL_TIME } from '../../../grid/engine/src/values/dataTypeFormat'
+export { WALL_TIME }
+
+export const DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/
+export const WITH_OFFSET =
+  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})$/
 
 /** Стенное время из полей; `null` — несуществующая дата (2026-02-30) или время. */
 export const wallMsOf = (

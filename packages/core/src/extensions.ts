@@ -134,11 +134,7 @@ export {
   totalRowCountOf,
 } from '../../../libs/grid/engine/src/rows/dataMode'
 export {
-  DATE_ONLY,
   WALL_TIME,
-  WITH_OFFSET,
-} from '../../../libs/grid/engine/src/values/isoTime'
-export {
   alignOf,
   dateText,
   dateTypeInstant,

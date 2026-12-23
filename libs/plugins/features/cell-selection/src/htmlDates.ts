@@ -7,7 +7,7 @@ import {
   DATE_ONLY,
   WALL_TIME,
   WITH_OFFSET,
-} from '../../../../grid/engine/src/values/isoTime'
+} from '../../../value-format/src/wallTime'
 
 type DateKind = 'date' | 'dateTime' | 'dateString' | 'dateTimeString'
 export interface DateFormat {

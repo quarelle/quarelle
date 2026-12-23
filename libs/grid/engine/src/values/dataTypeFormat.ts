@@ -9,7 +9,6 @@ import {
   optionTextOf,
   type ColumnOptionsDef,
 } from '../columns/columnOptions'
-import { WALL_TIME } from './isoTime'
 import { DEFAULT_LOCALE } from '../localization'
 import { parseDecimal } from '../../../../runtime/numbers/src/decimal'
 import { logWarn } from '../../../../runtime/diagnostics/src/logger'
@@ -90,6 +89,9 @@ const neutralDate = (
 }
 
 const DATE_ONLY = /^(\d{4}-\d{2}-\d{2})/
+/** ISO local date and time without an offset. Captures are shared with grid editors. */
+export const WALL_TIME =
+  /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?$/
 
 /** Момент значения даты; `undefined` — значение не дата этого типа. */
 const instantOf = (value: unknown, base: string): Date | undefined => {
