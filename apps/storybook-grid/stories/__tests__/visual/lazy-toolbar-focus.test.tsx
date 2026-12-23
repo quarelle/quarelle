@@ -76,7 +76,22 @@ describe('Ленивые поповеры — фокус', () => {
       document.querySelector<HTMLElement>(
         `.data-grid__head-cell[data-column-id] [aria-label="${tableLabels.headerMenu}"]`,
       )!
-    await keepsFocus(MODULE.menus, kebab, async () => kebab().focus())
+    // Enter can arrive as soon as the replacement is visible, before the next frame.
+    const placeholder = kebab()
+    let activeAtReplacement: Element | null = null
+    const observer = new MutationObserver(() => {
+      if (kebab() && kebab() !== placeholder) {
+        activeAtReplacement = document.activeElement
+        observer.disconnect()
+      }
+    })
+    observer.observe(document.body, { childList: true, subtree: true })
+    try {
+      await keepsFocus(MODULE.menus, kebab, async () => kebab().focus())
+      expect(activeAtReplacement).toBe(kebab())
+    } finally {
+      observer.disconnect()
+    }
     await (await grid).unmount()
   })
 })

@@ -239,9 +239,7 @@ const openMenu = async (scope: ParentNode = document) => {
     )
   await expect.poll(kebab).not.toBeNull()
   kebab()!.focus()
-  // LZ25. При загрузке меню фокус переходит с заглушки на новую кнопку в следующем кадре.
-  await frame()
-  await frame()
+  // LZ25. Enter должен работать и на заглушке, и сразу после её замены.
   await expect.poll(() => kebab() === document.activeElement).toBe(true)
   await userEvent.keyboard('{Enter}')
   await expect

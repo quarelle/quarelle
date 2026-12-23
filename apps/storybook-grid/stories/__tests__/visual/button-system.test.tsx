@@ -49,6 +49,7 @@ const icon = <SvgIcon width={20} height={20} />
 test('Tab и Shift+Tab сразу переносят индикатор фокуса между кнопками и ссылками', async () => {
   const view = await render(
     <Theme>
+      <span tabIndex={-1} data-tab-start />
       <Button>Save</Button>
       <IconButton label="Edit">{icon}</IconButton>
       <TextLink href="#terms">Terms</TextLink>
@@ -59,6 +60,8 @@ test('Tab и Shift+Tab сразу переносят индикатор фоку
   )
   const controls = [...view.container.querySelectorAll('button, a')]
   expect(controls).toHaveLength(4)
+  // Start inside the test document, even when Firefox left focus on the runner.
+  view.container.querySelector<HTMLElement>('[data-tab-start]')!.focus()
   for (const index of [0, 1, 2, 3, 2, 1, 0]) {
     await userEvent.tab({
       shift: document.activeElement === controls[index + 1],

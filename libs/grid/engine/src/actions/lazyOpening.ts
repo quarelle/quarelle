@@ -12,6 +12,7 @@ import {
 } from 'react'
 
 import { announceLabel } from '../accessibility/announcer'
+import { useIsomorphicLayoutEffect } from '../../../../runtime/react/src/useIsomorphicLayoutEffect'
 import {
   failureKeyOf,
   reportFailure,
@@ -151,6 +152,7 @@ const FOCUSABLE = 'button, [href], input, [tabindex]'
 
 /** Место заглушки: её предки снизу вверх и номер ребёнка на каждом шаге. */
 interface Place {
+  inToolbar: boolean
   ancestors: Element[]
   indexes: number[]
 }
@@ -169,7 +171,11 @@ const PLACE_DEPTH = 4
 const arriveWithFocus = (handover: FocusHandover) => {
   const el = handover.placeholder
   if (!el?.isConnected || !el.contains(document.activeElement)) return
-  const place: Place = { ancestors: [], indexes: [] }
+  const place: Place = {
+    inToolbar: !!el.closest('[role="toolbar"]'),
+    ancestors: [],
+    indexes: [],
+  }
   let node: Element = el
   while (node.parentElement && place.ancestors.length < PLACE_DEPTH) {
     const parent: Element = node.parentElement
@@ -220,16 +226,18 @@ export const useLazyPopover = (
   const ready = usePreloaded(module, enabled, () =>
     arriveWithFocus(handover.current),
   )
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const { place } = handover.current
     if (!ready || !place) return
-    // Кадр спустя: тулбар Base UI учитывает новую кнопку после коммита, и фокус до этого
-    // оставляет стрелки без хода.
-    const frame = requestAnimationFrame(() => {
+    const restore = () => {
       handover.current.place = undefined
       // С приходом модуля открылся поповер: фокус ведёт он, возврат на кнопку закрыл бы его.
       if (!opened.current) focusSuccessor(place)
-    })
+    }
+    // Outside the toolbar, a frame on body can swallow Enter during replacement.
+    if (!place.inToolbar) return restore()
+    // Base UI registers the toolbar item after commit for arrow navigation.
+    const frame = requestAnimationFrame(restore)
     return () => cancelAnimationFrame(frame)
   }, [ready])
   const opening = useLazyOpening(table)
