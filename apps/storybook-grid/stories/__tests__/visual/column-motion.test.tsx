@@ -364,12 +364,36 @@ describe('Движение колонок (ADR 0115)', () => {
   })
 
   test('CN4: под вложенной шапкой группа едет блоком — у ячейки группы и её листьев один сдвиг', async () => {
+    // Sample the group and both leaves across several frames even on a busy runner.
+    slowMotion(GLIDE_MS)
     const screen = await mount({ nested: true })
     try {
-      const read = () => ['g0', 'c0', 'c1'].map(id => leftOf(headOf(id)))
+      // WebKit can advance the compositor clock between two DOM reads in one
+      // animation frame. Bracket the leaves with the group's actual positions.
+      const read = () => {
+        const group = headOf('g0')!
+        const first = headOf('c0')!
+        const second = headOf('c1')!
+        const origin = gridRoot().getBoundingClientRect().left
+        return [group, first, second, group].map(
+          cell => cell.getBoundingClientRect().left - origin,
+        )
+      }
       const before = read()
-      const frames = await sampleFrames(read, () =>
-        table.setColumnOrder(['c2', 'c3', 'c0', 'c1', 'c4', 'c5', 'c6', 'c7']),
+      const frames = await sampleFrames(
+        read,
+        () =>
+          table.setColumnOrder([
+            'c2',
+            'c3',
+            'c0',
+            'c1',
+            'c4',
+            'c5',
+            'c6',
+            'c7',
+          ]),
+        GLIDE_MS + SETTLE_MS,
       )
       const after = read()
       expect(after[0] - before[0]).toBeCloseTo(2 * WIDTH, 0)
@@ -383,9 +407,11 @@ describe('Движение колонок (ADR 0115)', () => {
           after[0],
         ),
       ).toBe(true)
-      for (const [group, ...leaves] of offsets) {
-        for (const offset of leaves)
-          expect(Math.abs(offset - group)).toBeLessThan(1)
+      for (const [start, first, second, end] of offsets) {
+        for (const offset of [first, second]) {
+          expect(offset).toBeGreaterThan(Math.min(start, end) - 1)
+          expect(offset).toBeLessThan(Math.max(start, end) + 1)
+        }
       }
     } finally {
       await screen.unmount()
