@@ -74,12 +74,6 @@ import { rowExpandingLabels } from '../../../../../libs/plugins/features/row-exp
 
 const browser = commands as unknown as {
   reducedMotion: (reduce: boolean) => Promise<void>
-  realWheel: (
-    at: { x: number; y: number },
-    deltaY: number,
-    ticks: number,
-    intervalMs: number,
-  ) => Promise<void>
 }
 
 // Окно шире грида: наведение не докручивает ячейку, а переходы не добавляют кадров
@@ -192,6 +186,22 @@ const menuItem = (label: string) =>
     el.textContent?.includes(label),
   )
 
+// PF4, WB2, PS11 и PS12 измеряют работу после сдвига окна. Доставку событий колеса проверяет FS7.
+const rowStep = (grid: HTMLElement) => {
+  const rowHeight = grid
+    .querySelector('.data-grid__body-row')!
+    .getBoundingClientRect().height
+  return async () => {
+    const target = grid.scrollTop + rowHeight
+    const moved = new Promise<void>(resolve => {
+      grid.addEventListener('scroll', () => resolve(), { once: true })
+    })
+    grid.scrollTop = target
+    await moved
+    expect(grid.scrollTop).toBe(target)
+  }
+}
+
 describe('Счётчики работы', () => {
   test('PF2: measureWork считает коммиты, компоненты, узлы, раскладки и пересчёты стилей; два одинаковых действия дают равные счётчики', async () => {
     const { measure } = await mountGrid({ enableRowSelection: true })
@@ -241,25 +251,13 @@ describe('Счётчики работы', () => {
 
   test('PF4: сдвиг полосы окна строк монтирует только пришедшие строки ячеек видимых колонок; остальные строки окна не перерисовываются', async () => {
     const { grid, measure } = await mountGrid({})
-    const rowHeight = document
-      .querySelector('.data-grid__body-row')!
-      .getBoundingClientRect().height
+    const advanceRow = rowStep(grid)
     const indexes = () =>
       new Set(
         [...document.querySelectorAll<HTMLElement>('.data-grid__body-row')].map(
           row => row.dataset.index,
         ),
       )
-    // PF4 измеряет работу после сдвига окна. Доставку событий колеса проверяет FS7.
-    const advanceRow = async () => {
-      const target = grid.scrollTop + rowHeight
-      const moved = new Promise<void>(resolve => {
-        grid.addEventListener('scroll', () => resolve(), { once: true })
-      })
-      grid.scrollTop = target
-      await moved
-      expect(grid.scrollTop).toBe(target)
-    }
     // Полоса окна (ADR 0202) держит запас: тики до её сдвига, по одному — спокойная прокрутка.
     const shift = async () => {
       const before = indexes()
@@ -1053,24 +1051,11 @@ describe('сдвиг окна при прокрутке (ADR 0149)', () => {
     const columns = await measure(() => stepColumns(grid))
     within(columns, renders(columns, BodyRowCells), 0, 'списки ячеек')
     within(columns, rowRenders(columns), 0, 'строки при сдвиге колонок')
-    const box = grid.getBoundingClientRect()
-    const rowHeight = document
-      .querySelector('.data-grid__body-row')!
-      .getBoundingClientRect().height
-    const wheelRow = async () => {
-      const before = grid.scrollTop
-      await browser.realWheel(
-        { x: box.left + 200, y: box.top + 200 },
-        rowHeight,
-        1,
-        0,
-      )
-      await expect.poll(() => grid.scrollTop).toBe(before + rowHeight)
-    }
+    const advanceRow = rowStep(grid)
     // Первый сдвиг по оси снимает покой и наращивает полосу строк впереди (ADR 0202, WB10).
-    await wheelRow()
+    await advanceRow()
     await waitForQuietDocument(500)
-    const rows = await measure(wheelRow)
+    const rows = await measure(advanceRow)
     within(rows, rowRenders(rows), 0, 'строки при сдвиге строк')
     within(
       rows,
@@ -1177,19 +1162,11 @@ describe('сдвиг окна при прокрутке (ADR 0149)', () => {
 
   test('PS11: обёртки перетаскивания строки перерисовываются только при смене своей строки, а не при сдвиге окна строк или колонок — по счётчикам работы', async () => {
     const { grid, measure } = await mountGrid({ enableRowDragging: true })
-    const box = grid.getBoundingClientRect()
-    const at = { x: box.left + 200, y: box.top + 200 }
-    const rowHeight = document
-      .querySelector('.data-grid__body-row')!
-      .getBoundingClientRect().height
-    const wheel = async (rows: number) => {
-      await browser.realWheel(at, rowHeight, 1, 0)
-      await expect.poll(() => grid.scrollTop).toBe(rowHeight * rows)
-    }
-    await wheel(1)
+    const advanceRow = rowStep(grid)
+    await advanceRow()
     await waitForQuietDocument(500)
     // Окно строк сдвинулось на одну: перерисована только пришедшая строка.
-    const work = await measure(() => wheel(2))
+    const work = await measure(advanceRow)
     within(work, renders(work, SortableRow), 1, 'строки')
     within(
       work,
@@ -1206,20 +1183,7 @@ describe('сдвиг окна при прокрутке (ADR 0149)', () => {
     ).not.toBeNull()
     const columns = await measure(() => shiftColumns(grid))
     within(columns, renders(columns, Toolbar), 0, 'тулбар при сдвиге колонок')
-    const box = grid.getBoundingClientRect()
-    const rowHeight = document
-      .querySelector('.data-grid__body-row')!
-      .getBoundingClientRect().height
-    const before = grid.scrollTop
-    const rows = await measure(async () => {
-      await browser.realWheel(
-        { x: box.left + 200, y: box.top + 200 },
-        rowHeight,
-        1,
-        0,
-      )
-      await expect.poll(() => grid.scrollTop).toBe(before + rowHeight)
-    })
+    const rows = await measure(rowStep(grid))
     within(rows, renders(rows, Toolbar), 0, 'тулбар при сдвиге строк')
   })
 

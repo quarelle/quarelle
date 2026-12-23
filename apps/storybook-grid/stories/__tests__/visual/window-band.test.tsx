@@ -329,7 +329,15 @@ describe('Покой и рост полосы (ADR 0202, §1а)', () => {
           .closest('[data-qrl-grid]')
           ?.querySelector('[aria-rowcount]')
           ?.getAttribute('aria-rowcount')
-      await expect.poll(() => size().rows).toBeGreaterThan(5)
+      // Wait for the first measured viewport and its forward reserve. Otherwise
+      // the transaction can race the switch from the initial estimated height.
+      await expect.poll(uncoveredY).toBe(0)
+      const rowHeight = parseFloat(
+        getComputedStyle(grid()).getPropertyValue('--qrl-comp-row-height'),
+      )
+      await expect
+        .poll(() => size().rows)
+        .toBeGreaterThanOrEqual(Math.ceil(grid().clientHeight / rowHeight) + 5)
       // Окно в кадре коммита смены списка — до кадра, в котором полоса дорастает.
       const before = rowCount()
       let atChange: { rows: number; cells: number } | undefined
