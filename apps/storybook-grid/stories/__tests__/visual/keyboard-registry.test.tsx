@@ -6,6 +6,7 @@ import { describe, expect, test } from 'vitest'
 
 import { composed, plainGroupingArgs } from '../stories'
 import { waitForGrid } from './core-helpers'
+import { holdModule, heldRequests, releaseModule } from './lazy-helpers'
 import {
   AXE_OPTIONS,
   inBothThemes,
@@ -18,19 +19,28 @@ import { tableLabels } from '../labels'
 import { StatusSummaryTable } from '../../demos/StatusSummaryTable'
 
 test('VW27: keyboard opens the summary and the active source returns focus on Escape', async () => {
-  await render(<StatusSummaryTable preview={['selection']} maxPreview={1} />)
-  await waitForGrid()
-  const trigger = document.querySelector<HTMLButtonElement>(
-    '[data-testid="data-grid-status-bar"] button',
-  )!
-  trigger.focus()
-  await userEvent.keyboard('{Enter}')
-  const source = () =>
-    document.querySelector<HTMLElement>('[role="dialog"] button')
-  await expect
-    .poll(() => source() !== null && source() === document.activeElement)
-    .toBe(true)
-  await userEvent.keyboard('{Enter}')
+  // Keep the destination unmounted until the summary has requested it.
+  const toolbar = '/toolbar/Toolbar.tsx'
+  let trigger: HTMLButtonElement
+  await holdModule(toolbar)
+  try {
+    await render(<StatusSummaryTable preview={['selection']} maxPreview={1} />)
+    await waitForGrid()
+    trigger = document.querySelector<HTMLButtonElement>(
+      '[data-testid="data-grid-status-bar"] button',
+    )!
+    await expect.poll(() => heldRequests(toolbar)).toBeGreaterThan(0)
+    trigger.focus()
+    await userEvent.keyboard('{Enter}')
+    const source = () =>
+      document.querySelector<HTMLElement>('[role="dialog"] button')
+    await expect
+      .poll(() => source() !== null && source() === document.activeElement)
+      .toBe(true)
+    await userEvent.keyboard('{Enter}')
+  } finally {
+    await releaseModule(toolbar)
+  }
   await expect
     .poll(() => document.querySelector('[data-view-settings-level="code"]'), {
       timeout: 5000,

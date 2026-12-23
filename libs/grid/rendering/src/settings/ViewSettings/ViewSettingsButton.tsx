@@ -54,26 +54,37 @@ export const ViewSettingsButton = ({ table }: ToolbarComponentProps) => {
     if (skeleton || disabled) return
     const sectionOf = (id: string) =>
       openableSettingsSection(table, id, mounted.current)
-    return table.navigation.register('settings', {
-      canOpen: target =>
-        target.widget === 'settings' && !!sectionOf(target.section),
-      async open(target, source, signal) {
-        if (target.widget !== 'settings') return 'unavailable'
-        const section = sectionOf(target.section)
-        if (!section) return 'unavailable'
-        await Promise.all([
-          ViewSettingsPopover.reload(),
-          section.panel?.reload(),
-        ])
-        if (signal.aborted) return 'cancelled'
-        if (!sectionOf(target.section)) return 'unavailable'
-        setOpeningOrigin(source.returnFocus ?? source.origin)
-        setSourceSection(target.section)
-        setNavigationKey(key => key + 1)
-        changeOpen.current(true)
-        return 'opened'
-      },
+    // StrictMode replays the first effect on lazy mount. Only the surviving
+    // effect may claim a pending navigation request from the toolbar.
+    let disposed = false
+    let unregister: (() => void) | undefined
+    queueMicrotask(() => {
+      if (disposed) return
+      unregister = table.navigation.register('settings', {
+        canOpen: target =>
+          target.widget === 'settings' && !!sectionOf(target.section),
+        async open(target, source, signal) {
+          if (target.widget !== 'settings') return 'unavailable'
+          const section = sectionOf(target.section)
+          if (!section) return 'unavailable'
+          await Promise.all([
+            ViewSettingsPopover.reload(),
+            section.panel?.reload(),
+          ])
+          if (signal.aborted) return 'cancelled'
+          if (!sectionOf(target.section)) return 'unavailable'
+          setOpeningOrigin(source.returnFocus ?? source.origin)
+          setSourceSection(target.section)
+          setNavigationKey(key => key + 1)
+          changeOpen.current(true)
+          return 'opened'
+        },
+      })
     })
+    return () => {
+      disposed = true
+      unregister?.()
+    }
   }, [table, skeleton, disabled, changeOpen, mounted])
   useEffect(() => {
     if (skeleton || disabled) return
