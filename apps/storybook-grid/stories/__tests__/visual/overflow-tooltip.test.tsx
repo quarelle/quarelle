@@ -347,11 +347,27 @@ test('FTP2: явный запрос открывает полный текст, 
   const source = await longGrid()
   source.dispatchEvent(new Event(SHOW_FULL_TEXT_EVENT, { bubbles: true }))
   await expect.poll(fullPanel, { timeout: 3500 }).toBeTruthy()
-  scroller().dispatchEvent(new Event('scroll'))
-  await new Promise(resolve => requestAnimationFrame(resolve))
-  expect(fullPanel()).toBeTruthy()
-  scroller().scrollTop = 450
-  await expect.poll(fullPanel).toBeNull()
+  const viewport = scroller()
+  const errors: string[] = []
+  const onError = (event: ErrorEvent) => {
+    if (event.message.includes('ResizeObserver loop'))
+      errors.push(event.message)
+  }
+  window.addEventListener('error', onError)
+  try {
+    viewport.dispatchEvent(new Event('scroll'))
+    // Let the positioner finish its first ResizeObserver cycle before moving the anchor.
+    await new Promise<void>(resolve => {
+      requestAnimationFrame(() => setTimeout(resolve, 0))
+    })
+    expect(fullPanel()).toBeTruthy()
+    viewport.scrollTop = 450
+    await expect.poll(fullPanel).toBeNull()
+    await new Promise(resolve => requestAnimationFrame(resolve))
+    expect(errors).toEqual([])
+  } finally {
+    window.removeEventListener('error', onError)
+  }
 })
 test('FTP3: клавиатура открывает полный текст без меню', async () => {
   await longGrid(true)
