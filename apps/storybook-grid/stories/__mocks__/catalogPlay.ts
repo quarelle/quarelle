@@ -678,7 +678,11 @@ export const guideNext = async (canvas: HTMLElement) => {
   const from = currentGuideStep(panel)
   // Проход со свежей таблицей (SN73): пометка перед переходом — шаг откроет таблицу заново.
   if (restoringGuide()) {
+    const heldDrag = shield.holders > 0
     panel.closest('[data-guide-root]')!.dispatchEvent(new Event(GUIDE_FRESH))
+    // markChanged cancels the drag and removes passClick synchronously, but
+    // dnd-kit still intercepts document clicks until its delayed cleanup.
+    if (heldDrag) await sleep(DRAG_CLICK_RELEASE)
     await until(() =>
       expect(
         panel.querySelector('[data-testid="guide-restore"]'),

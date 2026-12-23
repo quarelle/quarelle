@@ -440,7 +440,7 @@ export const PluginApiRevokeEditing: StoryObj<SessionsArgs> = {
 
 const DRAGGED = 'item-id-0'
 const movedAway = (root: HTMLElement) =>
-  rowIdOrder(root)[0] !== DRAGGED && !root.querySelector(OVERLAY)
+  rowIdOrder(root).indexOf(DRAGGED) > 0 && !root.querySelector(OVERLAY)
 
 /** После конца перетаскивания dnd-kit ещё 50 мс глотает клики: шаг ждёт, чтобы кнопки гайда нажимались. */
 const clicksBack = async (signal: AbortSignal) => {
@@ -450,9 +450,16 @@ const clicksBack = async (signal: AbortSignal) => {
 
 /** Пользователь перетаскивает первую строку на место четвёртой. */
 const moveFirstRow = async (root: HTMLElement, signal: AbortSignal) => {
-  await pollUntil(() => !!rowAt(root, 3), signal)
-  if (rowIdOrder(root)[0] === DRAGGED)
-    await dragRowOnto(rowAt(root, 0), rowAt(root, 3))
+  await pollUntil(
+    () => !!rowAt(root, 3) && !!rowAt(root, 0)?.querySelector(HANDLE),
+    signal,
+  )
+  if (rowIdOrder(root)[0] === DRAGGED) {
+    // As in the cancellation step, wait for the drag overlay before continuing.
+    await dragRowOnto(rowAt(root, 0), rowAt(root, 3), () =>
+      pollUntil(() => !!root.querySelector(OVERLAY), signal),
+    )
+  }
   await pollUntil(() => movedAway(root), signal)
   await clicksBack(signal)
 }
