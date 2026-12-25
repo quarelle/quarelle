@@ -30,7 +30,7 @@ import { rowSelectionModelLabels } from '../../../../../libs/plugins/features/ro
 import { cellSelectionLabels } from '../../../../../libs/plugins/features/cell-selection/src/labels'
 
 // W1–W17: остаток WCAG 2.1 AA (ADR 0032). Каждое требование — отдельный
-// именованный тест `W<n>` (docs/decisions/0009-test-coverage-visual-and-performance.md).
+// именованный тест `W<n>` (docs/handbook/how-we-test.md).
 
 describe('Доступность: остаток WCAG 2.1 AA', () => {
   test('W1: поле редактора cellEditing называется по колонке из localization.editCellValue', async () => {

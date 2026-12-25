@@ -14,7 +14,7 @@
   плагин `rowSelectionModel` (`subRows`, запрет при группировке, срез `rowSelection` аргументами;
   вид выбранной строки и `aria-selected` — у модели); `rowSelection` её включает и добавляет
   колонку флажков, Space, счётчик и колбэки.
-- **Изменено:** [ADR 0099](0099-perf-gates-and-ab-compare.md) (2026-10-12) — перф-требования I1, I2: гейт против базы того же теста вместо абсолютного порога или только замер против цели RAIL.
+- **Изменено:** [ADR 0099](../handbook/how-we-measure-speed.md) (2026-10-12) — перф-требования I1, I2: гейт против базы того же теста вместо абсолютного порога или только замер против цели RAIL.
 - **Связано:**
   - [ADR 0004](0004-core-on-tanstack-table.md) — плагин построен на штатной
     модели выбора TanStack (`enableRowSelection` / `enableSubRowSelection`, срез
@@ -24,7 +24,7 @@
     `table.resetRowSelection`).
   - [ADR 0026](0026-migrate-to-tanstack-v9.md) — чекбоксы шапки и строк подписаны на
     срез выбора через `useSelector` (TanStack Store), а не на глобальный ре-рендер.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md) — покрытие
+  - [ADR 0009](../handbook/how-we-test.md) — покрытие
     визуальными + перформанс-тестами; требования (`RS<n>`) кодируются тестами, а
     состояние читается из контракта DOM (запрет хардкода мок-данных).
   - [ADR 0038](0038-pagination-and-status-bar.md) — счётчик выбранных строк в
@@ -141,7 +141,7 @@ Hook `isAllRowsSelected` — флаг режима «выбрано всё по�
 ### Контракт DOM
 
 Состояние выбора выражено в разметке — seam, за который цепляются и доступность,
-и тесты (см. [ADR 0009](0009-test-coverage-visual-and-performance.md) про запрет
+и тесты (см. [ADR 0009](../handbook/how-we-test.md) про запрет
 хардкода мок-данных: состояние читается из атрибутов, а не из литералов мока):
 
 - **`data-selected` на `role="row"`** (`BodyRow.tsx`) — `row.getIsSelected()`;
@@ -194,14 +194,14 @@ Hook `isAllRowsSelected` — флаг режима «выбрано всё по�
 ## Требования и покрытие тестами
 
 Критерии приёмки, которые кодируют тесты. По конвенции проекта
-([ADR 0001](0001-spec-driven-development.md),
-[ADR 0009](0009-test-coverage-visual-and-performance.md)) каждое требование —
+([ADR 0001](../handbook/how-we-decide.md),
+[ADR 0009](../handbook/how-we-test.md)) каждое требование —
 **отдельный именованный тест** с ID-префиксом `RS<n>:`, совпадающим с ID из
 таблиц ниже. Визуальные тесты живут в
 `stories/__tests__/visual/row-selection.test.tsx` (vitest-browser, реальный
 Chromium), перформанс — кейсы выбора I1–I2 в перф-матрице
 (`stories/__tests__/performance/`, см.
-[ADR 0009](0009-test-coverage-visual-and-performance.md)).
+[ADR 0009](../handbook/how-we-test.md)).
 
 **Активация и служебный столбец**
 

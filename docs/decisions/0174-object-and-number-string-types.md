@@ -24,9 +24,9 @@
     строку; запись — только своим `parseValue`.
 - **Связано:**
   - [ADR 0063](0063-option-label-sorting.md) — сортировка по подписи.
-  - [ADR 0084](0084-cross-browser-support.md) — `Intl.NumberFormat` со строкой есть с Safari 15.4,
+  - [ADR 0084](../handbook/how-we-test.md) — `Intl.NumberFormat` со строкой есть с Safari 15.4,
     порог — 17.1.
-  - [ADR 0099](0099-perf-gates-and-ab-compare.md) — перф-гейты против базы.
+  - [ADR 0099](../handbook/how-we-measure-speed.md) — перф-гейты против базы.
 
 ## Контекст
 

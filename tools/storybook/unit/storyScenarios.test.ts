@@ -9,7 +9,10 @@ import { join, matchesGlob } from 'node:path'
 
 import { describe, expect, it, vi } from 'vitest'
 
-const DECISIONS = join(__dirname, '..', '..', '..', 'docs', 'decisions')
+import { readMigrated } from '../../testing/requirementSources'
+
+const ROOT = join(__dirname, '..', '..', '..')
+const DECISIONS = join(ROOT, 'docs', 'decisions')
 
 interface Scenario {
   adr: string
@@ -19,9 +22,17 @@ interface Scenario {
 
 const PLANNED = 'этап'
 
-/** Строки таблиц `| № | Сценарий | … | История |` принятых ADR, вне блоков кода. */
-const scenarios = (): Scenario[] =>
-  readdirSync(DECISIONS)
+/**
+ * Строки таблиц `| № | Сценарий | … | История |` принятых ADR, вне блоков кода, и
+ * сценарии записей, перенесённых в handbook.
+ */
+const scenarios = (): Scenario[] => [
+  ...readMigrated(ROOT).scenarios.map(({ record, id, story }) => ({
+    adr: record,
+    id,
+    story,
+  })),
+  ...readdirSync(DECISIONS)
     .filter(file => /^\d{4}-.*\.md$/.test(file))
     .flatMap(file => {
       const text = readFileSync(join(DECISIONS, file), 'utf8')
@@ -54,7 +65,8 @@ const scenarios = (): Scenario[] =>
         })
       }
       return rows
-    })
+    }),
+]
 
 const storyModules = import.meta.glob<
   Record<string, { parameters?: { scenario?: string } }>

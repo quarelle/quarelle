@@ -25,7 +25,7 @@
   - [ADR 0098](0098-button-system.md) — система кнопок кита.
   - [ADR 0128](0128-derived-button-contract.md) — производные кнопки передают состояния
     базе.
-  - [ADR 0117](0117-story-controls.md) — истории по сценариям.
+  - [ADR 0117](../handbook/how-we-test.md) — истории по сценариям.
 
 ## Контекст
 

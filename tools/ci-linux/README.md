@@ -33,7 +33,7 @@ docker compose -f tools/ci-linux/compose.yaml run --build --rm release verify-co
 
 Для просмотра графа без запуска проверок используйте
 `pnpm exec nx run @quarelle/workspace:verify-release --graph=tmp/verify.json`.
-Полный граф и распределение между исполнителями описаны в [ADR 0482](../../docs/decisions/0482-ci-docker-nx.md).
+Полный граф и распределение между исполнителями описаны в [плане графа](../../docs/research/quarelle-ci-nx-plan.md), причины — в [главе о выпуске](../../docs/handbook/how-we-release.md).
 
 ## Тесты приложений
 

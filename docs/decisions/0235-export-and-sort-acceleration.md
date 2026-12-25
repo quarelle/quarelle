@@ -3,7 +3,7 @@
 - **Статус:** Принято частично. Кэш ключей согласован. Последующее решение по XLSX — [ADR 0236](0236-opt-in-xlsx-worker.md).
 - **Дата:** 2026-11-25
 - **Слой:** плагины `dataExportModel` и `columnSortingModel` — вычисления экспорта и кэш ключей сортировки.
-- **Связано:** [ADR 0044](0044-export.md), [ADR 0063](0063-option-label-sorting.md), [ADR 0073](0073-xlsx-export.md), [ADR 0099](0099-perf-gates-and-ab-compare.md), [ADR 0234](0234-filter-tree-and-optional-acceleration.md).
+- **Связано:** [ADR 0044](0044-export.md), [ADR 0063](0063-option-label-sorting.md), [ADR 0073](0073-xlsx-export.md), [ADR 0099](../handbook/how-we-measure-speed.md), [ADR 0234](0234-filter-tree-and-optional-acceleration.md).
 
 ## Контекст
 

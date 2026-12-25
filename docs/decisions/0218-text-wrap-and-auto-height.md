@@ -34,7 +34,7 @@
   - [ADR 0157](0157-ssrm-row-transactions.md), [ADR 0194](0194-incremental-data-changes-and-client-transactions.md)
     — удержание первой строки экрана при вставках и удалениях.
   - [ADR 0160](0160-expand-all-and-sticky-rows.md) — липкие строки групп.
-  - [ADR 0187](0187-model-parity-guard.md) — паритет моделей строк.
+  - [ADR 0187](../handbook/how-we-test.md) — паритет моделей строк.
 
 ## Контекст
 

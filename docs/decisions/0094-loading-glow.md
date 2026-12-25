@@ -2,7 +2,7 @@
 
 - **Статус:** Принято (решения — по итогам прожарки 2026-10-12)
 - **Дата:** 2026-10-12
-- **Изменено:** [ADR 0099](0099-perf-gates-and-ab-compare.md) (2026-10-12) — перф-требование GL13: гейт против базы того же теста вместо абсолютного порога или только замер против цели RAIL.
+- **Изменено:** [ADR 0099](../handbook/how-we-measure-speed.md) (2026-10-12) — перф-требование GL13: гейт против базы того же теста вместо абсолютного порога или только замер против цели RAIL.
 - **Изменено:** [ADR 0095](0095-pending-and-error-light.md) (2026-10-12) — сила
   свечения `--qrl-comp-loader-glow-opacity` — 80 % `--qrl-sys-glow-strength`.
 - **Изменено:** [ADR 0096](0096-load-error.md) (2026-10-12) — свечение вырастает вниз
@@ -24,9 +24,9 @@
   - [ADR 0040](0040-action-sessions.md) — черновик правки переживает смену данных.
   - [ADR 0055](0055-button-pending-and-error-flash.md),
     [ADR 0057](0057-async-cell-edit-feedback.md) — блик кнопок и ячеек в ожидании.
-  - [ADR 0093](0093-visual-state-catalog.md) — каталог состояний.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md),
-    [ADR 0043](0043-honest-test-coverage.md) — покрытие тестами.
+  - [ADR 0093](../handbook/how-we-test.md) — каталог состояний.
+  - [ADR 0009](../handbook/how-we-test.md),
+    [ADR 0043](../handbook/how-we-test.md) — покрытие тестами.
 
 ## Контекст
 

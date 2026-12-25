@@ -13,7 +13,7 @@
   - [ADR 0017](0017-ui-components.md) — UI-компоненты делегируют фокус/порталы
     Base UI, но **доступное имя** icon-кнопок и чекбоксов задаёт потребитель:
     тултип Base UI имя не проставляет. Этот ADR фиксирует, откуда имена берутся.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md) — доступность
+  - [ADR 0009](../handbook/how-we-test.md) — доступность
     проверяется визуальными тестами в реальном Chromium; каждое требование —
     отдельный именованный тест `A<n>`, состояние читается из контракта DOM/ARIA.
   - [ADR 0005](0005-virtualization-tanstack-virtual.md) — виртуализация держит в
@@ -102,7 +102,7 @@
 ### Enforcement — axe в реальном Chromium
 
 Доступность закреплена прогоном `axe-core` в vitest-browser
-([ADR 0009](0009-test-coverage-visual-and-performance.md)),
+([ADR 0009](../handbook/how-we-test.md)),
 `stories/__tests__/visual/a11y.test.tsx`. Часть правил отключена как вне зоны
 структурной доступности этого набора:
 
@@ -147,8 +147,8 @@ contents` (семантика без бокса); опирается на то, 
 
 ## Требования и покрытие тестами
 
-По конвенции проекта ([ADR 0001](0001-spec-driven-development.md),
-[ADR 0009](0009-test-coverage-visual-and-performance.md)) каждое требование —
+По конвенции проекта ([ADR 0001](../handbook/how-we-decide.md),
+[ADR 0009](../handbook/how-we-test.md)) каждое требование —
 **отдельный именованный тест** `A<n>:` в
 `stories/__tests__/visual/a11y.test.tsx` (vitest-browser, реальный Chromium,
 `axe-core`).

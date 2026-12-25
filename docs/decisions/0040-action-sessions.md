@@ -250,8 +250,8 @@ hooks })`: ядро зовёт его после каждого рендера �
 
 ## Требования
 
-По конвенции ([ADR 0001](0001-spec-driven-development.md),
-[ADR 0009](0009-test-coverage-visual-and-performance.md)) каждое требование — один
+По конвенции ([ADR 0001](../handbook/how-we-decide.md),
+[ADR 0009](../handbook/how-we-test.md)) каждое требование — один
 тест с префиксом ID. Визуальный набор `action-sessions` идёт и в Firefox и WebKit
 (`npm run test:browsers`): `blur` у удаляемого из DOM редактора движки шлют
 по-разному, а размонтирование прокруткой не должно сохранять правку.

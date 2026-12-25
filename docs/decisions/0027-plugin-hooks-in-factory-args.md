@@ -3,9 +3,9 @@
 - **Статус:** Принято — реализовано для всех встроенных плагинов с hook-слайсами.
 - **Дата:** 2026-09-20
 - **Связано:**
-  - [ADR 0001](0001-spec-driven-development.md) — spec-driven: требования (`H<n>`)
+  - [ADR 0001](../handbook/how-we-decide.md) — spec-driven: требования (`H<n>`)
     живут здесь, а тесты их кодируют.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md) — свёртка/разрешение
+  - [ADR 0009](../handbook/how-we-test.md) — свёртка/разрешение
     хуков это **чистая логика**, поэтому закрывается **модульными** (headless)
     тестами (`src/lib/__tests__/rowSelection.test.ts`).
   - [ADR 0010](0010-invert-core-plugins-registry.md) — presence-based композиция:

@@ -67,4 +67,4 @@ The [speed test cases](../../apps/storybook-grid/stories/__tests__/performance/p
 
 ---
 
-_Replaces [0092](../decisions/0092-memory-leaks.md), [0099](../decisions/0099-perf-gates-and-ab-compare.md), [0149](../decisions/0149-plugin-cost-on-scroll.md) and the performance section of [0009](../decisions/0009-test-coverage-visual-and-performance.md). Their requirement tables stay in use until the ID check is replaced._
+_Replaces 0092, 0099, 0149 and the performance section of 0009._

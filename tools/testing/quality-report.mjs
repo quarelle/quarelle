@@ -8,7 +8,7 @@ import {
 } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import { createHash } from 'node:crypto'
-import { parseRequirements } from './requirements.ts'
+import { readRequirements } from './requirementSources.ts'
 import { functionalCoverage } from './functionalCoverage.ts'
 import { codeMetrics, groups, readE2E } from './code-metrics.mjs'
 import { expectedAttempt, inspect, manifest } from './quality-manifest.mjs'
@@ -377,12 +377,10 @@ const requirements = safe(
       if (states.every(s => ['skipped', 'todo'].includes(s))) return 'skipped'
       return 'incomplete'
     }
-    return readdirSync('docs/decisions')
-      .filter(p => /^0.*\.md$/.test(p))
-      .flatMap(p =>
-        parseRequirements(readFileSync(join('docs/decisions', p), 'utf8'), p),
-      )
-      .map(r => ({ ...r, status: status(r) }))
+    return readRequirements(process.cwd()).map(r => ({
+      ...r,
+      status: status(r),
+    }))
   },
   [],
 )

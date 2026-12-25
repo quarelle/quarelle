@@ -25,7 +25,7 @@
     областью закреплённых, а не под шапкой.
   - [ADR 0138](0138-server-side-row-model.md), [ADR 0158](0158-ssrm-pagination.md) — серверная
     модель зовёт `getPinnedRows` плагина на новую выборку и `refreshRows`.
-  - [ADR 0151](0151-scenario-completeness.md) — реестр исходов: `onRowPin` и `getPinnedRows`.
+  - [ADR 0151](../handbook/how-we-test.md) — реестр исходов: `onRowPin` и `getPinnedRows`.
   - [ADR 0182](0182-action-catalog.md) — действия `rowPinning.pinTop`, `pinBottom`, `unpin`, `move`.
 - **Связано:**
   - [ADR 0011](0011-column-pinning.md) — закрепление колонок: та же модель «уходит к краю».

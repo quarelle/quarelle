@@ -31,7 +31,7 @@
   - [ADR 0041](0041-async-business-callbacks.md), [ADR 0127](0127-initiator-pending-and-failure.md)
     — ожидание и отказ сохранения.
   - [ADR 0061](0061-lazy-popover-loading.md) — ленивые модули поповеров.
-  - [ADR 0151](0151-scenario-completeness.md) — ответ и отказ асинхронного `loadOptions`.
+  - [ADR 0151](../handbook/how-we-test.md) — ответ и отказ асинхронного `loadOptions`.
   - [ADR 0132](0132-key-value-localization.md) — подписи из словаря.
 
 ## Контекст

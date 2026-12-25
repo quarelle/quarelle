@@ -14,7 +14,7 @@
   - [ADR 0006](0006-dnd-with-dnd-kit.md) — перестановка строк и колонок
     перетаскиванием; [ADR 0013](0013-column-sizing.md) — изменение ширины;
     [ADR 0029](0029-cell-range-selection.md) — выделение диапазона ячеек.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md) — один тест на
+  - [ADR 0009](../handbook/how-we-test.md) — один тест на
     требование; префикс требований этого ADR — `KB<n>`.
 
 ## Контекст

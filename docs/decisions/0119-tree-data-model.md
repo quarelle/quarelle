@@ -28,7 +28,7 @@
   - [ADR 0070](0070-incremental-expanded-row-model.md) — инкрементальная модель раскрытия.
   - [ADR 0106](0106-flag-and-predicate-naming.md) — имена фабрик, `enabled`, аргументы
     историй.
-  - [ADR 0117](0117-story-controls.md) — истории по сценариям.
+  - [ADR 0117](../handbook/how-we-test.md) — истории по сценариям.
 
 ## Контекст
 

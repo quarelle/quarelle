@@ -64,4 +64,4 @@ The weekly run means a problem in another browser is found within days, not on r
 
 ---
 
-_Replaces [0103](../decisions/0103-ci-and-releases.md), [0482](../decisions/0482-ci-docker-nx.md) and the publishing part of [0113](../decisions/0113-documentation-site.md). The rest of 0113, about the site's structure, remains in force. Requirement tables stay in use until the ID check is replaced._
+_Replaces 0103, 0482 and the publishing part of [0113](../decisions/0113-documentation-site.md). The rest of 0113, about the site's structure, remains in force._

@@ -24,7 +24,7 @@
   - [ADR 0231](0231-touch-for-every-feature.md) — тот же реестр для касаний.
   - [ADR 0220](0220-shortcuts-by-key-code.md) — буквы сочетаний по коду клавиши.
   - [ADR 0033](0033-a11y-tree-and-virtual-screen-reader.md) — скринридер: вне объёма.
-  - [ADR 0117](0117-story-controls.md) — истории сценариев.
+  - [ADR 0117](../handbook/how-we-test.md) — истории сценариев.
 
 ## Контекст
 

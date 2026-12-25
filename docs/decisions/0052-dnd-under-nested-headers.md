@@ -2,7 +2,7 @@
 
 - **Статус:** Принято (реализовано 2026-10-04; решения — по итогам прожарки 2026-10-04)
 - **Дата:** 2026-10-04
-- **Изменено:** [ADR 0099](0099-perf-gates-and-ab-compare.md) (2026-10-12) — перф-требование ND14: гейт против базы того же теста вместо абсолютного порога или только замер против цели RAIL.
+- **Изменено:** [ADR 0099](../handbook/how-we-measure-speed.md) (2026-10-12) — перф-требование ND14: гейт против базы того же теста вместо абсолютного порога или только замер против цели RAIL.
 - **Связано:**
   - [ADR 0006](0006-dnd-with-dnd-kit.md) — `columnDragging` и `rowDragging` на dnd-kit
     (D1–D30); здесь снимается ограничение «многоуровневые заголовки + перетаскивание».
@@ -15,8 +15,8 @@
   - [ADR 0031](0031-wcag-keyboard.md), [ADR 0034](0034-wcag-22-dragging-and-target-size.md)
     — `Alt+Shift+←/→` (KB3) и меню ручки «Move left / Move right» (DA1–DA2).
   - [ADR 0040](0040-action-sessions.md) — `onColumnDragCancel` с причиной.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md),
-    [ADR 0043](0043-honest-test-coverage.md) — покрытие тестами.
+  - [ADR 0009](../handbook/how-we-test.md),
+    [ADR 0043](../handbook/how-we-test.md) — покрытие тестами.
 
 ## Контекст
 

@@ -26,7 +26,7 @@
 - **Связано:** [ADR 0094](0094-loading-glow.md) (свечение под шапкой),
   [ADR 0134](0134-outcome-flash.md) (вспышка итога), [ADR 0152](0152-menu-action-outcome-on-target.md)
   (волна на цели), [ADR 0100](0100-pass-through-tooltips.md) (подсказки насквозь),
-  [ADR 0129](0129-button-active-state.md) (бабл-счётчик), [ADR 0151](0151-scenario-completeness.md)
+  [ADR 0129](0129-button-active-state.md) (бабл-счётчик), [ADR 0151](../handbook/how-we-test.md)
   (реестр исходов).
 
 ## Контекст

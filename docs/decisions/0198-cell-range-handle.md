@@ -25,8 +25,8 @@
   - [ADR 0125](0125-debug-actions.md), [ADR 0182](0182-action-catalog.md) — канал действий и
     справочник действий.
   - [ADR 0106](0106-flag-and-predicate-naming.md) — имена аргументов.
-  - [ADR 0187](0187-model-parity-guard.md) — паритет моделей строк.
-  - [ADR 0130](0130-dnd-catalog-and-step-twins.md) — область `drag` каталога и близнецы шагов.
+  - [ADR 0187](../handbook/how-we-test.md) — паритет моделей строк.
+  - [ADR 0130](../handbook/how-we-test.md) — область `drag` каталога и близнецы шагов.
   - Протяжка значения (fill handle) — пункт roadmap; этот ADR закладывает под неё маркер.
 
 ## Контекст

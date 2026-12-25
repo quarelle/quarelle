@@ -26,7 +26,7 @@
     ячейке» (см. Открытые вопросы).
   - [ADR 0020](0020-accessibility.md) — `role="menu"`, клавиатура/фокус меню (Base
     UI из коробки); контекстное меню наследует этот контракт.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md) — три вида покрытия.
+  - [ADR 0009](../handbook/how-we-test.md) — три вида покрытия.
 
 ## Контекст
 
@@ -162,8 +162,8 @@ interface ContextMenuContext extends CellComponentProps {
 
 ## Требования
 
-По конвенции ([ADR 0001](0001-spec-driven-development.md),
-[ADR 0009](0009-test-coverage-visual-and-performance.md)) каждое требование —
+По конвенции ([ADR 0001](../handbook/how-we-decide.md),
+[ADR 0009](../handbook/how-we-test.md)) каждое требование —
 именованный тест `CM<n>` в `visual/context-menu.test.tsx` (vitest-browser) и
 unit-логика в `__tests__/contextMenu.test.ts`.
 

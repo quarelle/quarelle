@@ -14,7 +14,7 @@
 - **Изменено:** [ADR 0138](0138-server-side-row-model.md) (2026-10-25) — в режиме
   `serverRowModel` активная ячейка может стоять на незагруженной строке; `Ctrl+End` и
   `PageDown` двигают по всему итогу.
-- **Изменено:** [ADR 0099](0099-perf-gates-and-ab-compare.md) (2026-10-12) — перф-требование I3: гейт против базы того же теста вместо абсолютного порога или только замер против цели RAIL.
+- **Изменено:** [ADR 0099](../handbook/how-we-measure-speed.md) (2026-10-12) — перф-требование I3: гейт против базы того же теста вместо абсолютного порога или только замер против цели RAIL.
 - **Связано:**
   - [ADR 0020](0020-accessibility.md) — доступность: экран-ридер-семантика и имена
     сделаны, но **WCAG 2.1.1 (Keyboard)** явно отложен; правило axe
@@ -329,8 +329,8 @@ interface KeyboardAction {
 
 ## Требования
 
-По конвенции проекта ([ADR 0001](0001-spec-driven-development.md),
-[ADR 0009](0009-test-coverage-visual-and-performance.md)) каждое требование —
+По конвенции проекта ([ADR 0001](../handbook/how-we-decide.md),
+[ADR 0009](../handbook/how-we-test.md)) каждое требование —
 **отдельный именованный тест** `KN<n>:` в
 `stories/__tests__/visual/keyboard-navigation.test.tsx` (vitest-browser, реальный
 Chromium); перф — кейс `I3` в `performance/interaction.test.tsx`. «✅» — тест

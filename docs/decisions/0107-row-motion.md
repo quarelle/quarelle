@@ -40,7 +40,7 @@
   - [ADR 0038](0038-pagination-and-status-bar.md), [ADR 0060](0060-initial-loading-skeleton.md),
     [ADR 0081](0081-infinite-scroll.md) — смена страницы, скелет, лента.
   - [ADR 0091](0091-environment-compatibility.md) — React 18.
-  - [ADR 0099](0099-perf-gates-and-ab-compare.md) — счётчики работы.
+  - [ADR 0099](../handbook/how-we-measure-speed.md) — счётчики работы.
   - [ADR 0106](0106-flag-and-predicate-naming.md) — имя флага.
 
 ## Контекст

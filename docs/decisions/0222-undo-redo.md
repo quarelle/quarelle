@@ -32,7 +32,7 @@
   - [ADR 0220](0220-shortcuts-by-key-code.md) — сочетания по коду клавиши.
   - [ADR 0221](0221-value-change-flash.md) — своя запись не вспыхивает.
   - [ADR 0061](0061-lazy-popover-loading.md) — ленивые поповеры.
-  - [ADR 0151](0151-scenario-completeness.md) — ответ и отказ асинхронных колбэков.
+  - [ADR 0151](../handbook/how-we-test.md) — ответ и отказ асинхронных колбэков.
 
 ## Контекст
 

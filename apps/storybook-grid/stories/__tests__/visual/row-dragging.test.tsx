@@ -40,7 +40,7 @@ import * as drop from './row-drop-helpers'
 // docs/decisions/0006-dnd-with-dnd-kit.md; columns are D15–D30).
 // So `npm test` reports — and fails — each requirement individually, and the test
 // name points straight at the requirement it guards (see the naming rule in
-// docs/decisions/0009-test-coverage-visual-and-performance.md). All tests drive the canonical `RowDraggingPlayground`
+// docs/handbook/how-we-test.md). All tests drive the canonical `RowDraggingPlayground`
 // story, sized to overflow on both axes so the auto-scroll requirements (D12–D14)
 // have real scroll distance. The thin Storybook `play` in dataGridMeta.tsx is
 // only a demo scenario now; the assertions live here. Synthetic pointer events

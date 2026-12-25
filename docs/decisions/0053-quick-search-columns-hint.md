@@ -12,8 +12,8 @@
   - [ADR 0039](0039-reactive-plugin-arguments.md) — эффективное состояние: сохранённый
     поиск не стирается, когда искать временно не по чему.
   - [ADR 0017](0017-ui-components.md) — `Tooltip`, `IconButton`, иконки через `icons`.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md),
-    [ADR 0043](0043-honest-test-coverage.md) — покрытие тестами.
+  - [ADR 0009](../handbook/how-we-test.md),
+    [ADR 0043](../handbook/how-we-test.md) — покрытие тестами.
 
 ## Контекст
 

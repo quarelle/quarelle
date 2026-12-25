@@ -10,7 +10,7 @@
     моделей фильтрации и поиска.
   - [ADR 0096](0096-load-error.md) — заглушка ошибки первой загрузки (LE8); **изменяется**
     здесь: `errorStub` заменяет `stubs.loadError`.
-  - [ADR 0093](0093-visual-state-catalog.md) — каталог состояний: `body.empty` переезжает
+  - [ADR 0093](../handbook/how-we-test.md) — каталог состояний: `body.empty` переезжает
     в `Core/Stubs — Playground` (тогда `Default`).
   - [ADR 0035](0035-toolbar-and-column-visibility.md) — CV9 (последнюю видимую колонку
     скрыть нельзя) не меняется; «Показать все» (CV11).
@@ -24,7 +24,7 @@
   - [ADR 0010](0010-invert-core-plugins-registry.md), [ADR 0028](0028-define-plugin-authoring-api.md)
     — запись плагина и `definePlugin`: новое поле `stubs`.
   - [ADR 0017](0017-ui-components.md) — UI-кит: новый примитив `Stub`.
-  - [ADR 0117](0117-story-controls.md) — истории по сценариям, `Default` — песочница фичи.
+  - [ADR 0117](../handbook/how-we-test.md) — истории по сценариям, `Default` — песочница фичи.
 
 ## Контекст
 

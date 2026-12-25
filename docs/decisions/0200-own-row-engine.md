@@ -26,9 +26,9 @@
   - [ADR 0120](0120-model-and-interface-plugins.md) — плагины модели и интерфейса: стадии приносят
     плагины моделей.
   - [ADR 0145](0145-first-changed-row-hint.md) — подсказка виртуализатору о первом изменении.
-  - [ADR 0187](0187-model-parity-guard.md) — паритет клиентской и серверной моделей: общий движок
+  - [ADR 0187](../handbook/how-we-test.md) — паритет клиентской и серверной моделей: общий движок
     снимает большую часть различий устройством.
-  - [ADR 0099](0099-perf-gates-and-ab-compare.md) — гейт против ревизии через `perf:compare`.
+  - [ADR 0099](../handbook/how-we-measure-speed.md) — гейт против ревизии через `perf:compare`.
   - [ADR 0163](0163-layer-boundaries-and-guards.md) — границы слоёв и стражи.
 
 ## Контекст

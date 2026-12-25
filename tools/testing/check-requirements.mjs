@@ -1,6 +1,7 @@
 // Сверка «требование ↔ тест» (ADR 0043, TQ10): у каждого требования принятого ADR
 // ровно один тест с его ID, у каждого ID в имени теста есть требование. Расхождения
 // на момент принятия — в requirements-baseline.json; список только сокращается.
+// Требования записей, перенесённых в handbook, лежат в migrated-records.json.
 // Запуск: `pnpm run check:requirements`.
 
 import { readFileSync } from 'node:fs'
@@ -9,19 +10,16 @@ import { resolve } from 'node:path'
 import {
   compareWithBaseline,
   findProblems,
-  parseRequirements,
   parseStoryRequirements,
   parseTestNames,
 } from './requirements.ts'
-import { listSources } from './requirementSources.ts'
+import { listSources, readRequirements } from './requirementSources.ts'
 
 const root = process.cwd()
 const tracked = (...patterns) => listSources(root, patterns)
 const read = file => readFileSync(resolve(root, file), 'utf8')
 
-const requirements = tracked('docs/decisions/0*.md').flatMap(file =>
-  parseRequirements(read(file), file),
-)
+const requirements = readRequirements(root)
 const tests = [
   ...tracked(
     'libs/*.test.ts',

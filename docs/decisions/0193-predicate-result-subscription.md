@@ -16,7 +16,7 @@
 - **Связано:**
   - [ADR 0170](0170-body-contribution-channel.md), [ADR 0173](0173-body-channel-for-plugin-authors.md) —
     узел подписки ячейки и строки, вклад авторов в тело.
-  - [ADR 0099](0099-perf-gates-and-ab-compare.md) — перф-гейт против базы, счётчики работы.
+  - [ADR 0099](../handbook/how-we-measure-speed.md) — перф-гейт против базы, счётчики работы.
 
 ## Контекст
 

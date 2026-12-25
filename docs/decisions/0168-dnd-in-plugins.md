@@ -28,11 +28,11 @@
   - [ADR 0052](0052-dnd-under-nested-headers.md) — серии соседей под вложенной шапкой.
   - [ADR 0108](0108-row-drop-preview.md)–[ADR 0112](0112-lazy-tree-row-moves.md),
     [ADR 0114](0114-async-column-moves.md), [ADR 0115](0115-column-motion.md),
-    [ADR 0130](0130-dnd-catalog-and-step-twins.md) — превью, бросок и движение, которые остаются
+    [ADR 0130](../handbook/how-we-test.md) — превью, бросок и движение, которые остаются
     прежними.
   - [ADR 0166](0166-shared-layer-utils-and-kit.md) — компоненты кита внутренние, публичность —
     отдельным решением.
-  - [ADR 0099](0099-perf-gates-and-ab-compare.md) — регрессия между ревизиями через
+  - [ADR 0099](../handbook/how-we-measure-speed.md) — регрессия между ревизиями через
     `perf:compare`.
 
 ## Контекст

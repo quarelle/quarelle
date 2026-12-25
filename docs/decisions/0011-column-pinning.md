@@ -27,7 +27,7 @@
     перетаскивать (`columnDragging`, требование D29). Перетаскивание столбцов под
     вложенной шапкой выключено; закрепление же под вложенной шапкой поддержано на
     уровне группы верхнего уровня (см. ниже).
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md) — покрытие
+  - [ADR 0009](../handbook/how-we-test.md) — покрытие
     визуальными + перформанс-тестами; требования (`CP<n>`) кодируются тестами.
   - [ADR 0010](0010-invert-core-plugins-registry.md) — merge-логика пиннинга и
     сев видимости сервисных колонок — один из «неоднородных» слайсов state,
@@ -410,13 +410,13 @@ expander (`rowExpanding`), selection (`rowSelection`), drag-ручка
 ## Требования и покрытие тестами
 
 Критерии приёмки, которые кодируют тесты. По конвенции проекта
-([ADR 0001](0001-spec-driven-development.md),
-[ADR 0009](0009-test-coverage-visual-and-performance.md)) каждое требование —
+([ADR 0001](../handbook/how-we-decide.md),
+[ADR 0009](../handbook/how-we-test.md)) каждое требование —
 **отдельный именованный тест** с ID-префиксом `CP<n>:`, совпадающим с ID из
 таблиц ниже. Визуальные тесты живут в
 `stories/__tests__/visual/column-pinning*.test.tsx` (vitest-browser, реальный
 Chromium), перформанс-покрытие даёт кейс `enableColumnPinning` в общей перф-матрице
-(`stories/__tests__/performance/`, см. [ADR 0009](0009-test-coverage-visual-and-performance.md)).
+(`stories/__tests__/performance/`, см. [ADR 0009](../handbook/how-we-test.md)).
 
 **Активация и affordance**
 
@@ -453,7 +453,7 @@ Chromium), перформанс-покрытие даёт кейс `enableColumn
 Тело грида держит `contain: layout paint style`, без `size`: Firefox у потомков
 элемента с `size` и `layout` вместе не применяет `sticky` к строкам, смонтированным
 после прокрутки, и после перекладки внутри ячейки отдаёт её незакреплённое положение
-(CP36, CP37; разбор — [ADR 0084](0084-cross-browser-support.md)). Высота тела задана
+(CP36, CP37; разбор — [ADR 0084](../handbook/how-we-test.md)). Высота тела задана
 явно, ширина — по потоку: сдерживание размера телу не нужно.
 
 **Ограничения и системное поведение**

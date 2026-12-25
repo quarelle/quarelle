@@ -31,7 +31,7 @@
   - [ADR 0032](0032-wcag-aa-remainder.md) — live-область грида.
   - [ADR 0087](0087-forced-colors.md), [ADR 0088](0088-increased-contrast.md) —
     режимы контраста.
-  - [ADR 0093](0093-visual-state-catalog.md), [ADR 0089](0089-contrast-matrix.md) —
+  - [ADR 0093](../handbook/how-we-test.md), [ADR 0089](0089-contrast-matrix.md) —
     каталог состояний и матрица контраста.
 
 ## Контекст

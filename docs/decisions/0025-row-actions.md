@@ -16,7 +16,7 @@
   - [ADR 0024](0024-slot-action-descriptor-and-menu.md) — сами ДЕЙСТВИЯ подаются
     как дескрипторы `RowAction` в слоте `actionRowSlot` и при `rowActionMenu`
     схлопываются в per-row кебаб; оттуда же — `collapsedWidth` (AM15–AM19).
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md) — покрытие визуальными
+  - [ADR 0009](../handbook/how-we-test.md) — покрытие визуальными
     тестами; собственные требования кодируются префиксом `RA<n>`, состояние
     читается из контракта DOM.
 
@@ -129,7 +129,7 @@ Presence-based ([ADR 0010](0010-invert-core-plugins-registry.md)): включа�
 
 ## Сценарии
 
-Истории по клиентским сценариям ([ADR 0117](0117-story-controls.md), §5). Колонку
+Истории по клиентским сценариям ([ADR 0117](../handbook/how-we-test.md), §5). Колонку
 действий и набор действий строки (обычные, асинхронные, с разделами, без действий)
 показывает `Playground` раздела контролами.
 
@@ -139,8 +139,8 @@ Presence-based ([ADR 0010](0010-invert-core-plugins-registry.md)): включа�
 
 ## Требования и покрытие тестами
 
-По конвенции ([ADR 0001](0001-spec-driven-development.md),
-[ADR 0009](0009-test-coverage-visual-and-performance.md)) каждое требование —
+По конвенции ([ADR 0001](../handbook/how-we-decide.md),
+[ADR 0009](../handbook/how-we-test.md)) каждое требование —
 **отдельный именованный тест**. Собственные требования колонки действий несут
 префикс **`RA<n>`** (`stories/__tests__/visual/row-actions.test.tsx`); остальное
 поведение уже кодируют соседние наборы — даём **перекрёстные ссылки**.

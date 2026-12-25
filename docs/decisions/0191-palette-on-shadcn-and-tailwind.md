@@ -11,7 +11,7 @@
 - **Изменяет:**
   - [ADR 0019](0019-token-architecture.md) — T-R4: `--ring` переходит в список осознанно не
     мостящихся имён.
-  - [ADR 0084](0084-cross-browser-support.md) — порог Opera 98: значения токенов записаны `oklch()`.
+  - [ADR 0084](../handbook/how-we-test.md) — порог Opera 98: значения токенов записаны `oklch()`.
   - [ADR 0089](0089-contrast-matrix.md) — CX6: вторая палитра матрицы — стандартная тема shadcn, а
     не «Vercel Inspired».
 - **Связано:**

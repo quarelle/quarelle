@@ -19,7 +19,7 @@
   - [ADR 0059](0059-row-nesting-indent.md) — шаг отступа, он же шаг линий.
   - [ADR 0065](0065-tree-aria-without-row-objects.md) — `aria-setsize`/`aria-posinset`
     по индексу строки в модели; ветки считаются тем же способом.
-  - [ADR 0084](0084-cross-browser-support.md) — линия в 1px схлопывается при дробном
+  - [ADR 0084](../handbook/how-we-test.md) — линия в 1px схлопывается при дробном
     масштабе.
   - [ADR 0088](0088-increased-contrast.md), [ADR 0087](0087-forced-colors.md) —
     повышенный контраст и `GrayText`.

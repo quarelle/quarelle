@@ -13,7 +13,7 @@
   интерфейса — плагин `dataExportModel` (`table.exportData`, форматы, оси `allow`, наборы
   `presets`, имя файла, значения, сервер, `onExport`/`onExported`); `dataExport` её включает и
   добавляет кнопку с панелью. Оси выгрузки открываются по активной модели (MP12).
-- **Изменено:** [ADR 0099](0099-perf-gates-and-ab-compare.md) (2026-10-12) — перф-требование EX33: гейт против базы того же теста вместо абсолютного порога или только замер против цели RAIL.
+- **Изменено:** [ADR 0099](../handbook/how-we-measure-speed.md) (2026-10-12) — перф-требование EX33: гейт против базы того же теста вместо абсолютного порога или только замер против цели RAIL.
 - **Связано:**
   - [ADR 0035](0035-toolbar-and-column-visibility.md) — `toolbarSlot`, кнопка F4 и
     поповер: экспорт — кнопка тулбара с поповером, как «Колонки».
@@ -31,9 +31,9 @@
     [ADR 0036](0036-plugin-contract-diagnostics-and-a11y.md) — совместимость,
     `diagnose`, axe.
   - [ADR 0003](0003-formalize-tech-stack.md) — новых зависимостей нет.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md),
-    [ADR 0043](0043-honest-test-coverage.md),
-    [ADR 0042](0042-demo-story-smoke-tests.md) — покрытие тестами и историй.
+  - [ADR 0009](../handbook/how-we-test.md),
+    [ADR 0043](../handbook/how-we-test.md),
+    [ADR 0042](../handbook/how-we-test.md) — покрытие тестами и историй.
 
 ## Контекст
 

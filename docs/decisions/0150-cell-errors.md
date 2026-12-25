@@ -12,7 +12,7 @@
     итог на цели.
   - [ADR 0057](0057-async-cell-edit-feedback.md),
     [ADR 0041](0041-async-business-callbacks.md) — отказ сохранения правки ячейки.
-  - [ADR 0149](0149-plugin-cost-on-scroll.md) — значок скрытой кнопки со своим состоянием
+  - [ADR 0149](../handbook/how-we-measure-speed.md) — значок скрытой кнопки со своим состоянием
     виден всегда.
   - [ADR 0039](0039-reactive-plugin-arguments.md) — живые аргументы фабрик.
   - [ADR 0028](0028-define-plugin-authoring-api.md),

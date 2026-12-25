@@ -27,7 +27,7 @@
     фактом ядра; грид не читает опций `stickyGroupRows` и `stickyBranchRows`.
   - [ADR 0081](0081-infinite-scroll.md) — хвост ленты рисует скелет-строки функцией из
     контекста слота конца тела, а не компонентом грида.
-  - [ADR 0149](0149-plugin-cost-on-scroll.md), этап 1 — подписки ячейки собраны в один узел
+  - [ADR 0149](../handbook/how-we-measure-speed.md), этап 1 — подписки ячейки собраны в один узел
     (CH5); одна подписка на строку (PS1) остаётся отложенной.
   - [ADR 0168](0168-dnd-in-plugins.md), §4 — факт «иерархия строк» читает и навигация.
   - [ADR 0163](0163-layer-boundaries-and-guards.md), LB4 — бюджет `DataGrid` без плагинов
@@ -41,7 +41,7 @@
   - [ADR 0024](0024-slot-action-descriptor-and-menu.md) — слоты ячейки остаются для её
     содержимого.
   - [ADR 0031](0031-wcag-keyboard.md) — канал клавиатурных действий, который расширяет §4.
-  - [ADR 0099](0099-perf-gates-and-ab-compare.md) — счётчики работы и `perf:compare`.
+  - [ADR 0099](../handbook/how-we-measure-speed.md) — счётчики работы и `perf:compare`.
 
 ## Контекст
 

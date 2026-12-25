@@ -76,9 +76,9 @@ Every record gets one outcome: **told** in a chapter, **merged** as a detail, or
 2. Compare each requirement with the code and the tests.
 3. Show the maintainer the scenarios and every contradiction.
 4. Add the missing tests and write the chapter.
-5. Note each record's outcome, update references to it, then delete it.
+5. Move the lists that checks still read, update links, then delete the record.
 
-Git history keeps the deleted records. A table will map old numbers to chapters.
+Git history keeps the deleted records. The [old index](../decisions/README.md) maps their numbers to chapters. Comments in the code may still mention an old number.
 
 ### Until the move is finished
 
@@ -90,4 +90,4 @@ Git history keeps the deleted records. A table will map old numbers to chapters.
 
 ---
 
-_Replaces [0001](../decisions/0001-spec-driven-development.md) and the "one requirement, one ID, one test" rule in [0009](../decisions/0009-test-coverage-visual-and-performance.md). The ID check in [0043](../decisions/0043-honest-test-coverage.md) stays until the comparison of test runs replaces it. The other rules in 0009 and 0043 remain in force._
+_Replaces 0001 and the "one requirement, one ID, one test" rule in 0009._

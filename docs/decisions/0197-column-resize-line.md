@@ -19,8 +19,8 @@
   - [ADR 0029](0029-cell-range-selection.md) — синий кромки выделения ячеек (`--qrl-sys-info`).
   - [ADR 0086](0086-touch-support.md) — грип без наведения при касании.
   - [ADR 0087](0087-forced-colors.md), [ADR 0088](0088-increased-contrast.md) — режимы контраста.
-  - [ADR 0099](0099-perf-gates-and-ab-compare.md) — счётчики работы и гейт против базы.
-  - [ADR 0117](0117-story-controls.md), [ADR 0130](0130-dnd-catalog-and-step-twins.md) — шаги гайда,
+  - [ADR 0099](../handbook/how-we-measure-speed.md) — счётчики работы и гейт против базы.
+  - [ADR 0117](../handbook/how-we-test.md), [ADR 0130](../handbook/how-we-test.md) — шаги гайда,
     близнецы шагов.
 
 ## Контекст

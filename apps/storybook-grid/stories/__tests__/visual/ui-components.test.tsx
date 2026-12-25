@@ -33,7 +33,7 @@ import {
 // docs/decisions/0017-ui-components.md). So `npm test` reports — and fails —
 // each requirement individually, and the test name points straight at the
 // requirement it guards (see the naming rule in
-// docs/decisions/0009-test-coverage-visual-and-performance.md).
+// docs/handbook/how-we-test.md).
 //
 // Components are rendered directly (no DataGrid story) and read from the
 // DOM/ARIA contract — role, aria-*, form, inline styles, style hooks — never

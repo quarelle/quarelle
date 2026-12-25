@@ -14,7 +14,7 @@
 - **Связано:**
   - [ADR 0193](0193-predicate-result-subscription.md) — узел подписан и на версию отрисовки
     предикатов, она остаётся.
-  - [ADR 0149](0149-plugin-cost-on-scroll.md), [ADR 0099](0099-perf-gates-and-ab-compare.md) —
+  - [ADR 0149](../handbook/how-we-measure-speed.md), [ADR 0099](../handbook/how-we-measure-speed.md) —
     счётчики работы и сравнение ревизий.
   - [ADR 0185](0185-selection-with-client-grouping.md) — выбор строки-группы выводится из строк
     группы.

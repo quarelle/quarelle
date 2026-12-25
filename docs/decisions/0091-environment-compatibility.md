@@ -4,9 +4,9 @@
 - **Дата:** 2026-10-11
 - **Связано:**
   - [ADR 0003](0003-formalize-tech-stack.md) — стек, peer-зависимости, сборка `dist`.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md),
-    [ADR 0043](0043-honest-test-coverage.md) — виды тестов и честное покрытие.
-  - [ADR 0084](0084-cross-browser-support.md) — образец шага «перед публикацией»
+  - [ADR 0009](../handbook/how-we-test.md),
+    [ADR 0043](../handbook/how-we-test.md) — виды тестов и честное покрытие.
+  - [ADR 0084](../handbook/how-we-test.md) — образец шага «перед публикацией»
     (`test:engines`) и списка исключений с причиной.
   - [ADR 0010](0010-invert-core-plugins-registry.md) — `check:tree-shaking`, единственная
     сейчас проверка поверх `dist`.

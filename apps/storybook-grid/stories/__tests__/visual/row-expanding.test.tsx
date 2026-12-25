@@ -38,7 +38,7 @@ import { rowExpandingLabels } from '../../../../../libs/plugins/features/row-exp
 // (RE1–RE11, RE41, RE74 from the requirements table in docs/decisions/0015-row-expanding.md).
 // So `npm test` reports — and fails — each requirement individually, and the test
 // name points straight at the requirement it guards (see the naming rule in
-// docs/decisions/0009-test-coverage-visual-and-performance.md).
+// docs/handbook/how-we-test.md).
 // Tests drive the `RowExpandingPlayground` story: a deterministic generated tree (group
 // roots with nested groups one level down) plus a couple of flat leaf roots,
 // started collapsed. State is read from the DOM/ARIA contract (row

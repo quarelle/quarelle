@@ -16,12 +16,12 @@
   - [ADR 0127](0127-initiator-pending-and-failure.md) — IR15 (`CellButton` с `pending`,
     `errorFlash`, `failure`, видна без наведения) выполняется здесь, а не на этапе 2, и для
     всех производных кнопок.
-- **Изменено:** [ADR 0117](0117-story-controls.md) (2026-10-22) — первая история `UI/<Кнопка>` —
+- **Изменено:** [ADR 0117](../handbook/how-we-test.md) (2026-10-22) — первая история `UI/<Кнопка>` —
   `Playground` вместо `Default` (DB4, SN31).
 - **Изменено:** [ADR 0136](0136-outcome-on-target-not-button.md) (2026-10-24) — DB1: пропа `errorFlash` нет.
 - **Связано:** [ADR 0017](0017-ui-components.md) — UI-примитивы; [ADR 0106](0106-flag-and-predicate-naming.md)
   — правило имён; [ADR 0076](0076-smooth-cell-button-reveal.md) — раскрытие кнопок ячейки;
-  [ADR 0117](0117-story-controls.md) — истории.
+  [ADR 0117](../handbook/how-we-test.md) — истории.
 
 ## Контекст
 

@@ -12,7 +12,7 @@
   - [ADR 0116](0116-async-server-actions.md) — откат страницы при отказе.
   - [ADR 0153](0153-cancel-long-operations.md) — отмена перехода.
   - [ADR 0106](0106-flag-and-predicate-naming.md) — имена опций.
-  - [ADR 0187](0187-model-parity-guard.md) — паритет моделей строк.
+  - [ADR 0187](../handbook/how-we-test.md) — паритет моделей строк.
   - [ADR 0098](0098-button-system.md), [ADR 0074](0074-segments-and-export-panel-sections.md) — кнопка и вид
     выбранного сегмента.
 

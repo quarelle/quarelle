@@ -15,7 +15,7 @@
   - [ADR 0145](0145-first-changed-row-hint.md) — подсказка виртуализатору.
   - [ADR 0006](0006-dnd-with-dnd-kit.md), [ADR 0186](0186-row-move-between-client-groups.md) —
     перетаскивание строк в клиентском режиме: бросок — перенос в `data`.
-  - [ADR 0099](0099-perf-gates-and-ab-compare.md) — гейт против базы того же теста.
+  - [ADR 0099](../handbook/how-we-measure-speed.md) — гейт против базы того же теста.
   - [ADR 0157](0157-ssrm-row-transactions.md) — вид транзакции у серверной модели (RT9–RT10): клиент
     повторяет вспышку добавленных, уход удалённых и объявление (§7).
 

@@ -14,7 +14,7 @@ import { cellEditingLabels } from '../../../../../libs/plugins/features/cell-edi
 
 // A1–A10: доступность (a11y, ADR 0020). axe-core прогоняется в реальном Chromium
 // (см. vitest.config.ts). Каждое требование — отдельный именованный тест `A<n>`
-// (docs/decisions/0009-test-coverage-visual-and-performance.md).
+// (docs/handbook/how-we-test.md).
 
 describe('Доступность (a11y)', () => {
   test('A1: у таблицы есть доступное имя, aria-rowcount и aria-colcount', async () => {

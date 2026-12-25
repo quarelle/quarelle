@@ -10,7 +10,7 @@
 - **Изменено:** [ADR 0172](0172-column-data-type.md) (2026-11-01) — варианты (`options`, `getOptionLabel`, `loadOptions`) — параметры типов `select` и `multiSelect`; поля `filter` нет.
 - **Изменён:** 2026-10-31 — SF19: фильтры на сервере — `dataMode.filtering` таблицы ([ADR 0169](0169-data-mode.md)).
 - **Изменён:** 2026-10-25 — сценарии с гайдами (ADR 0117); требования демо-историй проверяет `play` гайдов (решение пользователя).
-- **Изменено:** [ADR 0099](0099-perf-gates-and-ab-compare.md) (2026-10-12) — перф-требования SF25, SF26: гейт против базы того же теста вместо абсолютного порога или только замер против цели RAIL.
+- **Изменено:** [ADR 0099](../handbook/how-we-measure-speed.md) (2026-10-12) — перф-требования SF25, SF26: гейт против базы того же теста вместо абсолютного порога или только замер против цели RAIL.
 - **Связано:**
   - [ADR 0045](0045-filtering.md) — первый срез фильтрации: `columnFiltering`, поле
     `filter`, поповер, сводка, серверный режим. Этот ADR — третий срез, тем же плагином.
@@ -25,9 +25,9 @@
     [ADR 0034](0034-wcag-22-dragging-and-target-size.md) — клавиатура, зона нажатия.
   - [ADR 0003](0003-formalize-tech-stack.md) — новых зависимостей нет: Base UI,
     TanStack Virtual, стоковый faceting TanStack Table.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md),
-    [ADR 0043](0043-honest-test-coverage.md),
-    [ADR 0042](0042-demo-story-smoke-tests.md) — покрытие тестами и историй.
+  - [ADR 0009](../handbook/how-we-test.md),
+    [ADR 0043](../handbook/how-we-test.md),
+    [ADR 0042](../handbook/how-we-test.md) — покрытие тестами и историй.
 
 ## Контекст
 

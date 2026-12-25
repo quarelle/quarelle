@@ -18,7 +18,7 @@
   `filterStub` заменяет `stubs.filtered` (§9, FL27–FL28).
 - **Изменено:** [ADR 0154](0154-server-filter-apply-and-draft.md) (2026-10-29) — §4: в серверном
   режиме условие колонки уходит кнопкой «Применить», набранное хранится по колонке.
-- **Изменено:** [ADR 0099](0099-perf-gates-and-ab-compare.md) (2026-10-12) — перф-требования FL35, FL36: гейт против базы того же теста вместо абсолютного порога или только замер против цели RAIL.
+- **Изменено:** [ADR 0099](../handbook/how-we-measure-speed.md) (2026-10-12) — перф-требования FL35, FL36: гейт против базы того же теста вместо абсолютного порога или только замер против цели RAIL.
 - **Изменён:** 2026-10-15 — §10: в серверном режиме `onFilterChange` и `onSearchChange`
   получают `{ signal }` и могут вернуть промис — серверное действие
   ([ADR 0116](0116-async-server-actions.md)).
@@ -44,9 +44,9 @@
   - [ADR 0021](0021-keyboard-navigation.md), [ADR 0031](0031-wcag-keyboard.md) —
     фокус и клавиатура в поповере.
   - [ADR 0003](0003-formalize-tech-stack.md) — новых зависимостей нет.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md),
-    [ADR 0043](0043-honest-test-coverage.md),
-    [ADR 0042](0042-demo-story-smoke-tests.md) — покрытие тестами и историй.
+  - [ADR 0009](../handbook/how-we-test.md),
+    [ADR 0043](../handbook/how-we-test.md),
+    [ADR 0042](../handbook/how-we-test.md) — покрытие тестами и историй.
 
 ## Контекст
 

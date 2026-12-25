@@ -22,7 +22,7 @@ import { storyById, storyFiles } from '../../../tests/integration/storyFiles'
 
 const TYPES_TIMEOUT = 120_000
 const ROOT = join(__dirname, '..', '..', '..')
-const ADR = join(ROOT, 'docs', 'decisions', '0151-scenario-completeness.md')
+const REGISTRY = join(ROOT, 'docs', 'testing', 'async-outcomes.md')
 
 /** Типы с асинхронными колбэками, которых нет в реестре, — с причиной. */
 const NOT_APP_CALLBACKS: Record<string, string> = {
@@ -55,7 +55,7 @@ const parseCell = (text: string): Cell | undefined => {
 
 /** Строки таблицы раздела «Реестр исходов». */
 const registry = (): Row[] => {
-  const text = readFileSync(ADR, 'utf8')
+  const text = readFileSync(REGISTRY, 'utf8')
   const section = text.split('## Реестр исходов')[1]?.split('\n## ')[0] ?? ''
   return section
     .split('\n')
@@ -188,10 +188,12 @@ describe('реестр исходов (ADR 0151)', () => {
   })
 })
 
-/** Подразделы серверной модели строк и их истории — таблица §5 ADR 0151. */
+/** Подразделы серверной модели строк и их истории — таблица того же документа. */
 const subsections = () => {
-  const text = readFileSync(ADR, 'utf8')
-  const section = text.split('### 5.')[1]?.split('\n## ')[0] ?? ''
+  const text = readFileSync(REGISTRY, 'utf8')
+  const section =
+    text.split('## Подразделы серверной модели строк')[1]?.split('\n## ')[0] ??
+    ''
   return section
     .split('\n')
     .filter(line => line.startsWith('| Data loading/'))

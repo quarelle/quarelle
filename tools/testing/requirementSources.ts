@@ -2,8 +2,10 @@
 // Ввод-вывод вынесен сюда из check-requirements.mjs, чтобы его можно было проверить.
 
 import { execFileSync } from 'node:child_process'
-import { existsSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+
+import { parseRequirements, type Requirement } from './requirements.ts'
 
 /**
  * Файлы рабочего дерева по шаблонам git: отслеживаемые и новые неигнорируемые. Индекс
@@ -19,3 +21,36 @@ export const listSources = (root: string, patterns: string[]): string[] =>
     .split('\n')
     .filter(Boolean)
     .filter(file => existsSync(resolve(root, file)))
+
+/** Требования и сценарии записей, которые перенесены в handbook и удалены. */
+const MIGRATED = 'tools/testing/migrated-records.json'
+
+interface MigratedRecords {
+  requirements: { id: string; record: string; coveredBy?: string[] }[]
+  scenarios: { record: string; id: string; story: string }[]
+}
+
+export const readMigrated = (root: string): MigratedRecords => {
+  const file = join(root, MIGRATED)
+  return existsSync(file)
+    ? (JSON.parse(readFileSync(file, 'utf8')) as MigratedRecords)
+    : { requirements: [], scenarios: [] }
+}
+
+/** Требования принятых ADR и перенесённых записей: их тесты терять нельзя. */
+export const readRequirements = (root: string): Requirement[] => {
+  const decisions = join(root, 'docs', 'decisions')
+  return [
+    ...readdirSync(decisions)
+      .filter(name => /^0\d{3}-.*\.md$/.test(name))
+      .flatMap(name =>
+        parseRequirements(readFileSync(join(decisions, name), 'utf8'), name),
+      ),
+    ...readMigrated(root).requirements.map(({ id, record, coveredBy }) => ({
+      id,
+      adr: record,
+      tested: !coveredBy,
+      ...(coveredBy && { coveredBy }),
+    })),
+  ]
+}

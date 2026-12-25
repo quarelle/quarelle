@@ -12,7 +12,7 @@
   - [ADR 0049](0049-native-header-spans.md) — §1: растянутый лист стоит не в `gridRow` сетки, а
     ячейкой высотой в свои строки шапки; спаны по-прежнему из `header.rowSpan` TanStack v9.
   - [ADR 0004](0004-core-on-tanstack-table.md) — раскладки `grid` и атрибута `data-layout` нет.
-  - [ADR 0084](0084-cross-browser-support.md) — строки шапки — свои боксы, а не
+  - [ADR 0084](../handbook/how-we-test.md) — строки шапки — свои боксы, а не
     `display: contents`; порог Safari 17.1 не меняется здесь (§6).
 - **Связано:**
   - [ADR 0011](0011-column-pinning.md) — закрепление групп и листьев (CP13–CP19, LP1–LP10).

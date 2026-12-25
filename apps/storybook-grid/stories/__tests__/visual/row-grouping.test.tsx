@@ -9,7 +9,7 @@ import { composed, plainGroupingArgs } from '../stories'
 // (RG1–RG11 from the requirements table in docs/decisions/0016-row-grouping.md).
 // So `npm test` reports — and fails — each requirement individually, and the test
 // name points straight at the requirement it guards (see the naming rule in
-// docs/decisions/0009-test-coverage-visual-and-performance.md).
+// docs/handbook/how-we-test.md).
 // Tests drive the `RowGroupingPlayground` story: a flat deterministic generated set, started
 // ungrouped. Grouping is toggled by clicking a column header's group button and
 // state is read from the DOM contract (the `.column-group__button` + its

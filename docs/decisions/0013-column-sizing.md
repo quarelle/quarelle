@@ -21,7 +21,7 @@
     `header.getResizeHandler`, срез `columnSizing` / `columnResizing`).
   - [ADR 0026](0026-migrate-to-tanstack-v9.md) — affordance подписан на срез ресайза
     столбца через `useSelector` (TanStack Store), а не на глобальный ре-рендер.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md) — покрытие
+  - [ADR 0009](../handbook/how-we-test.md) — покрытие
     визуальными + перформанс-тестами; требования (`CR<n>`) кодируются тестами, а
     состояние читается из контракта DOM (запрет хардкода мок-данных).
   - [ADR 0011](0011-column-pinning.md), [ADR 0012](0012-column-sorting.md) —
@@ -150,7 +150,7 @@ const onResetSize = () => {
 
 Состояние ресайза выражено в разметке ячейки заголовка — это seam, за который
 цепляются и доступность, и тесты (см.
-[ADR 0009](0009-test-coverage-visual-and-performance.md) про запрет хардкода
+[ADR 0009](../handbook/how-we-test.md) про запрет хардкода
 мок-данных: ширина и ресайзабельность читаются из атрибутов и вычисленного
 стиля, а не из литералов мока):
 
@@ -263,13 +263,13 @@ hover-состояния и не давало случайных кликов/с
 ## Требования и покрытие тестами
 
 Критерии приёмки, которые кодируют тесты. По конвенции проекта
-([ADR 0001](0001-spec-driven-development.md),
-[ADR 0009](0009-test-coverage-visual-and-performance.md)) каждое требование —
+([ADR 0001](../handbook/how-we-decide.md),
+[ADR 0009](../handbook/how-we-test.md)) каждое требование —
 **отдельный именованный тест** с ID-префиксом `CR<n>:`, совпадающим с ID из
 таблиц ниже. Визуальные тесты живут в
 `stories/__tests__/visual/column-resizing.test.tsx` (vitest-browser, реальный
 Chromium), перформанс-покрытие даёт кейс ресайза в общей перф-матрице
-(`stories/__tests__/performance/`, см. [ADR 0009](0009-test-coverage-visual-and-performance.md)).
+(`stories/__tests__/performance/`, см. [ADR 0009](../handbook/how-we-test.md)).
 
 **Активация и affordance**
 

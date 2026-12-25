@@ -29,9 +29,9 @@
   - [ADR 0040](0040-action-sessions.md) — «Отмена» у поля правки на сенсорном экране — отмена сессии с
     причиной `cancel`, как Escape.
 - **Связано:**
-  - [ADR 0084](0084-cross-browser-support.md) — признак ввода `data-qrl-input` (CB5).
-  - [ADR 0151](0151-scenario-completeness.md) — страж полноты по реестру.
-  - [ADR 0117](0117-story-controls.md) — истории сценариев.
+  - [ADR 0084](../handbook/how-we-test.md) — признак ввода `data-qrl-input` (CB5).
+  - [ADR 0151](../handbook/how-we-test.md) — страж полноты по реестру.
+  - [ADR 0117](../handbook/how-we-test.md) — истории сценариев.
 
 ## Контекст
 

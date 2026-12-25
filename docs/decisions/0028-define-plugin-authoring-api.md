@@ -10,7 +10,7 @@
   `on<Срез>Change`, `initial<Срез>`; с `<срез>` срезом владеет приложение (DP8, DP17, DP18).
 - **Изменён:** 2026-10-30 — таблица «Сценарии» (S1–S3): кнопка плагина со своим состоянием,
   состояние плагина у приложения, служебная колонка плагина — гайды раздела «Plugin API»
-  ([ADR 0117](0117-story-controls.md)).
+  ([ADR 0117](../handbook/how-we-test.md)).
 - **Изменено:** [ADR 0120](0120-model-and-interface-plugins.md) (2026-10-16) — поля `slices`
   (срезы TanStack аргументами `<срез>`/`on<Срез>Change`/`initial<Срез>`) и `model`
   (интерфейс включает запись своей модели).
@@ -19,8 +19,8 @@
   сервисной колонки (DP20) подмешивает `definePlugin`, ручной путь со строкой scope
   обходил сверку типов (DP7, DP19).
 - **Связано:**
-  - [ADR 0001](0001-spec-driven-development.md) — spec-driven: требования (`DP<n>`) живут здесь.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md) — большинство `DP<n>` —
+  - [ADR 0001](../handbook/how-we-decide.md) — spec-driven: требования (`DP<n>`) живут здесь.
+  - [ADR 0009](../handbook/how-we-test.md) — большинство `DP<n>` —
     чистая логика/типы → модульные (headless) и type-level тесты.
   - [ADR 0010](0010-invert-core-plugins-registry.md) — presence-based композиция:
     плагин = `PluginEntry`. `definePlugin` — **сахар над этой записью**,

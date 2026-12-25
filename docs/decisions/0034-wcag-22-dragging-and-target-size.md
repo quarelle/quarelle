@@ -15,7 +15,7 @@
     заменён пунктом меню (CR11).
   - [ADR 0024](0024-slot-action-descriptor-and-menu.md) — пункты меню
     (`HeaderMenuItem`) и стили меню действий.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md) — один тест на
+  - [ADR 0009](../handbook/how-we-test.md) — один тест на
     требование; префиксы `DA<n>` (альтернатива перетаскиванию), `TS<n>` (размер
     целей) и `FO<n>` (видимость фокуса).
 

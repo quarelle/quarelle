@@ -17,8 +17,8 @@
     плагин приносит свой UI.
   - [ADR 0036](0036-plugin-contract-diagnostics-and-a11y.md) — `diagnose` и причины
     инертности.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md),
-    [ADR 0043](0043-honest-test-coverage.md) — покрытие тестами.
+  - [ADR 0009](../handbook/how-we-test.md),
+    [ADR 0043](../handbook/how-we-test.md) — покрытие тестами.
 
 ## Контекст
 

@@ -85,8 +85,8 @@ axe-прогона роняет сборку.**
 
 ## Требования
 
-По конвенции ([ADR 0001](0001-spec-driven-development.md),
-[ADR 0009](0009-test-coverage-visual-and-performance.md)) каждое требование — один
+По конвенции ([ADR 0001](../handbook/how-we-decide.md),
+[ADR 0009](../handbook/how-we-test.md)) каждое требование — один
 тест с префиксом `PQ<n>:`.
 
 | ID  | Требование                                                                                                                                                                                      | Тест                                           |

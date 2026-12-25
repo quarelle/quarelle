@@ -13,7 +13,7 @@
     откатывается (опция `revertOnReject`, по умолчанию `true`).
   - [ADR 0080](0080-highlight-api.md) — HL22: тон `arrival` — ровно цвет прихода строк,
     единственный встроенный тон на синем: это тот же приход.
-- **Изменено:** [ADR 0130](0130-dnd-catalog-and-step-twins.md) (2026-10-22) — истории «Dragging — Server» и «Lazy tree
+- **Изменено:** [ADR 0130](../handbook/how-we-test.md) (2026-10-22) — истории «Dragging — Server» и «Lazy tree
   (server)» — сценарии с гайдом: `revertOnReject` меняет шаг гайда, а не аргумент
   истории (CO17, CO19).
 - **Изменено:** [ADR 0134](0134-outcome-flash.md) (2026-10-24) — вспышки переноса — вспышкой итога, а не подсветкой `table.highlight`: приземление — `arrived`, успех промиса — `accepted`, отказ — `reverted` в одном кадре с заполнением ручки; CO13, CO16, CO18 — по механизму вспышки. §4 описывает прежний вид.
@@ -180,9 +180,9 @@
 | CO14    | Отказ при `revertOnReject` по умолчанию откатывает и обычную строку внутри `data`: обратная перестановка через `onRowOrderChange` по id — к прежним сёстрам у прежнего родителя                                                                                                                                                                                     | визуальный       |
 | CO15    | `revertOnReject: false` — колонка и обычная строка остаются на новом месте, ленивый перенос записывается как при успехе; аргумент живой                                                                                                                                                                                                                             | модульный        |
 | CO16    | При отказе строка вспыхивает `reverted` там, где оказалась: после отката — на прежнем месте, без отката — на новом                                                                                                                                                                                                                                                  | визуальный       |
-| CO17    | Гайд «Columns/Dragging — Dragging — Server» — шаг гайда со `revertOnReject: false` ([ADR 0130](0130-dnd-catalog-and-step-twins.md)); `play` проверяет откат и отказ без отката                                                                                                                                                                                      | история и `play` |
+| CO17    | Гайд «Columns/Dragging — Dragging — Server» — шаг гайда со `revertOnReject: false` ([ADR 0130](../handbook/how-we-test.md)); `play` проверяет откат и отказ без отката                                                                                                                                                                                              | история и `play` |
 | CO18    | При отказе колонка вспыхивает `reverted` там, где оказалась: после отката — на прежнем месте, без отката — на новом; группа — целиком                                                                                                                                                                                                                               | визуальный       |
-| CO19    | История «Rows/Dragging — Lazy tree (server)» — шаг гайда со `revertOnReject: false` ([ADR 0130](0130-dnd-catalog-and-step-twins.md)); `play` проверяет откат и отказ без отката                                                                                                                                                                                     | история и `play` |
+| CO19    | История «Rows/Dragging — Lazy tree (server)» — шаг гайда со `revertOnReject: false` ([ADR 0130](../handbook/how-we-test.md)); `play` проверяет откат и отказ без отката                                                                                                                                                                                             | история и `play` |
 
 ## План внедрения
 

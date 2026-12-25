@@ -17,7 +17,7 @@
     — свой пейджер больше не требует `enableStatusBar: false` (PB12): достаточно
     `paginationModel()` (§2).
 - **Связано:**
-  - [ADR 0001](0001-spec-driven-development.md) — требования ниже внедряются этапами
+  - [ADR 0001](../handbook/how-we-decide.md) — требования ниже внедряются этапами
     (вид `этап N`), сценарии — тоже (история `этап N · …`, SN7).
   - [ADR 0012](0012-column-sorting.md), [ADR 0014](0014-row-selection.md),
     [ADR 0016](0016-row-grouping.md), [ADR 0029](0029-cell-range-selection.md),
@@ -27,7 +27,7 @@
   - [ADR 0050](0050-service-column-presence.md) — служебные колонки остаются у интерфейса.
   - [ADR 0068](0068-idle-filter-and-group-passes.md) — холостые проходы моделей: плоский
     грид не платит.
-  - [ADR 0043](0043-honest-test-coverage.md), [ADR 0117](0117-story-controls.md) — тесты и
+  - [ADR 0043](../handbook/how-we-test.md), [ADR 0117](../handbook/how-we-test.md) — тесты и
     истории по сценариям.
 
 ## Контекст

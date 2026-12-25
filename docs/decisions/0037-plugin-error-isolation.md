@@ -3,7 +3,7 @@
 - **Статус:** Принято
 - **Дата:** 2026-09-30
 - **Изменён:** 2026-10-30 — таблица «Сценарии» (S1): падение компонента плагина — гайд
-  «Plugin API — Plugin crash» ([ADR 0117](0117-story-controls.md)).
+  «Plugin API — Plugin crash» ([ADR 0117](../handbook/how-we-test.md)).
 - **Связано:**
   - [ADR 0022](0022-plugin-compatibility-contract.md) — логгер и снимок
     `getPluginDiagnostics()`; там статус `error` отложен до появления источника
@@ -90,13 +90,13 @@
 
 История — в `apps/storybook-grid/stories/DataGrid.PluginApi.stories.tsx` (`Tessera/DataGrid/Plugin API`).
 Падение пишет `console.error` — история перечисляет эти сообщения параметром с причиной
-([ADR 0093](0093-visual-state-catalog.md), VR18). Падение ячейки служебной колонки (PE2)
+([ADR 0093](../handbook/how-we-test.md), VR18). Падение ячейки служебной колонки (PE2)
 доказывает визуальный тест.
 
 ## Требования
 
-По конвенции ([ADR 0001](0001-spec-driven-development.md),
-[ADR 0009](0009-test-coverage-visual-and-performance.md)) каждое требование — один
+По конвенции ([ADR 0001](../handbook/how-we-decide.md),
+[ADR 0009](../handbook/how-we-test.md)) каждое требование — один
 тест с префиксом `PE<n>:`.
 
 | ID  | Требование                                                                                                                                                                                                 | Тест                                         |

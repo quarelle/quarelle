@@ -23,7 +23,7 @@
   - [ADR 0013](0013-column-sizing.md) — `columnSizing` **остаётся опаковым**
     (resize-грип — аффорданс) и помечен `countsAsHeaderAction: false`.
   - [ADR 0017](0017-ui-components.md) — меню строится на Base UI `Menu`.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md) — три вида покрытия.
+  - [ADR 0009](../handbook/how-we-test.md) — три вида покрытия.
 
 ## Контекст
 
@@ -129,8 +129,8 @@ threshold }`); ядро сворачивает декларации в карт�
 
 ## Требования и покрытие тестами
 
-По конвенции ([ADR 0001](0001-spec-driven-development.md),
-[ADR 0009](0009-test-coverage-visual-and-performance.md)) каждое требование — один
+По конвенции ([ADR 0001](../handbook/how-we-decide.md),
+[ADR 0009](../handbook/how-we-test.md)) каждое требование — один
 именованный тест с ID-префиксом `AM<n>:`. Модульные (`__tests__/slots.test.ts`, где тестируется `resolveActionLayout`)
 и визуальные (`visual/action-menu.test.tsx`); межплагинные — `X<n>` в
 `cross-plugin.test.tsx` ([ADR 0023](0023-cross-plugin-interactions.md)).

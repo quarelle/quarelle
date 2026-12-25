@@ -170,8 +170,8 @@ Suspense-границы; с 2026-11-09 Suspense-границ в гриде не�
 
 ## Требования
 
-По конвенции ([ADR 0001](0001-spec-driven-development.md),
-[ADR 0009](0009-test-coverage-visual-and-performance.md)) каждое требование — один
+По конвенции ([ADR 0001](../handbook/how-we-decide.md),
+[ADR 0009](../handbook/how-we-test.md)) каждое требование — один
 тест, названный по ID. Модуль замедляется или роняется командой перехвата сети (§7).
 
 | ID   | Требование                                                                                                                                                                                                 | Тест   |

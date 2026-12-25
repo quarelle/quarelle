@@ -4,7 +4,7 @@
 - **Дата:** 2026-09-01
 - **Изменён:** 2026-11-15 — [ADR 0231](0231-touch-for-every-feature.md): пункт меню колонки «Добавить к сортировке» — уровень
   мультисортировки без клавиши-модификатора (TV8).
-- **Изменён:** 2026-10-25 — таблица «Сценарии» (S1): сортировка по нескольким колонкам — гайд ([ADR 0117](0117-story-controls.md)).
+- **Изменён:** 2026-10-25 — таблица «Сценарии» (S1): сортировка по нескольким колонкам — гайд ([ADR 0117](../handbook/how-we-test.md)).
 - **Изменён:** 2026-10-16 — [ADR 0120](0120-model-and-interface-plugins.md): модель сортировки —
   отдельный плагин `columnSortingModel` (фичи, `server`, предел `multiSort`, срез `sorting`
   аргументами `sorting`/`onSortingChange`/`initialSorting`); `columnSorting` её включает и
@@ -29,7 +29,7 @@
     `column.getToggleSortingHandler`).
   - [ADR 0026](0026-migrate-to-tanstack-v9.md) — affordance подписан на срез сортировки
     столбца через `useSelector` (TanStack Store), а не на глобальный ре-рендер.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md) — покрытие
+  - [ADR 0009](../handbook/how-we-test.md) — покрытие
     визуальными + перформанс-тестами; требования (`CS<n>`) кодируются тестами.
   - [ADR 0011](0011-column-pinning.md) — общий с пиннингом контракт affordance в
     шапке: слот `rightHeaderSlot`, кнопка-иконка, видимость по наведению через
@@ -147,7 +147,7 @@ onSelect: ({ column, table }, event) => {
 
 Состояние сортировки выражено в разметке ячейки заголовка — это seam, за который
 цепляются и доступность, и тесты (см.
-[ADR 0009](0009-test-coverage-visual-and-performance.md) про запрет хардкода
+[ADR 0009](../handbook/how-we-test.md) про запрет хардкода
 мок-данных: направление читается из атрибута, а не из класса иконки или текста
 мока):
 
@@ -261,13 +261,13 @@ no-op). Позволяет потребителю среагировать на 
 ## Требования и покрытие тестами
 
 Критерии приёмки, которые кодируют тесты. По конвенции проекта
-([ADR 0001](0001-spec-driven-development.md),
-[ADR 0009](0009-test-coverage-visual-and-performance.md)) каждое требование —
+([ADR 0001](../handbook/how-we-decide.md),
+[ADR 0009](../handbook/how-we-test.md)) каждое требование —
 **отдельный именованный тест** с ID-префиксом `CS<n>:`, совпадающим с ID из
 таблиц ниже. Визуальные тесты живут в
 `stories/__tests__/visual/column-sorting.test.tsx` (vitest-browser, реальный
 Chromium), перформанс-покрытие даёт кейс сортировки в общей перф-матрице
-(`stories/__tests__/performance/`, см. [ADR 0009](0009-test-coverage-visual-and-performance.md)).
+(`stories/__tests__/performance/`, см. [ADR 0009](../handbook/how-we-test.md)).
 
 **Активация и affordance**
 

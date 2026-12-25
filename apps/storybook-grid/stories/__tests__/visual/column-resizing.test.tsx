@@ -18,7 +18,7 @@ import { columnSizingLabels } from '../../../../../libs/plugins/features/column-
 // ID (CR1–CR16 from the requirements table in docs/decisions/0013-column-sizing.md).
 // So `npm test` reports — and fails — each requirement individually, and the test
 // name points straight at the requirement it guards (see the naming rule in
-// docs/decisions/0009-test-coverage-visual-and-performance.md).
+// docs/handbook/how-we-test.md).
 // Tests drive the canonical `ColumnResizing` story. The leftmost data column is
 // resized so there is always room to the right to drag into. Synthetic mouse
 // events drive the TanStack resize handler (mousedown on the grip → mousemove on

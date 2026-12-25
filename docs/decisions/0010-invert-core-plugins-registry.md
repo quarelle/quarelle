@@ -18,7 +18,7 @@
   тестами `pluginComposition.dom.test.tsx`.
 - **Изменён:** 2026-10-01 — требования переименованы R1–R11 → IV1–IV11: префикс R
   занят требованиями ядра [ADR 0004](0004-core-on-tanstack-table.md); ID совпадали с требованиями другого ADR; сверка «требование ↔ тест»
-  ([ADR 0043](0043-honest-test-coverage.md), TQ10) требует уникальных ID.
+  ([ADR 0043](../handbook/how-we-test.md), TQ10) требует уникальных ID.
 
 > **Актуальность (v9).** Решение действует: v9 переоформил presence-based композицию
 > на штатный `tableFeatures()` ([ADR 0026](0026-migrate-to-tanstack-v9.md), Q2), а
@@ -185,7 +185,7 @@ export const useCreateColumns = ({ initialColumns, pluginColumns }) =>
 
 > **Охват.** Инверсия ядра и форма композиции. Паритет рендера проверяется
 > существующими визуальными тестами плагинов
-> ([ADR 0009](0009-test-coverage-visual-and-performance.md)).
+> ([ADR 0009](../handbook/how-we-test.md)).
 
 **Инверсия и композиция**
 
@@ -351,7 +351,7 @@ BuiltinPluginsHooks & MyHooks, …>({ … })`.
 Оракул написан до реализации на старом `enable*`-API и покрывает merge state,
 порядок/видимость/пиннинг сервисных колонок и создание колонок (IV6/IV7/IV8/IV10);
 в фазе миграции меняется только строка сборки, не ожидаемые значения. Уважает
-[ADR 0009](0009-test-coverage-visual-and-performance.md).
+[ADR 0009](../handbook/how-we-test.md).
 
 **Фаза 1 — контракт `RegistryEntry` (аддитивно).** Ввести `ServiceColumn` и
 `RegistryEntry` в [`plugins/types.ts`](../../src/lib/plugins/types.ts); каждый

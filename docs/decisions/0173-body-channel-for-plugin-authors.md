@@ -11,7 +11,7 @@
   - [ADR 0028](0028-define-plugin-authoring-api.md) — у `definePlugin` поле `body`.
 - **Связано:**
   - [ADR 0037](0037-plugin-error-isolation.md) — падение вклада не роняет грид.
-  - [ADR 0149](0149-plugin-cost-on-scroll.md), [ADR 0099](0099-perf-gates-and-ab-compare.md) —
+  - [ADR 0149](../handbook/how-we-measure-speed.md), [ADR 0099](../handbook/how-we-measure-speed.md) —
     цена вклада при прокрутке и гейт против базы.
   - [ADR 0018](0018-external-theming.md) — токены `--qrl-*` принадлежат теме.
 

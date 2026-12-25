@@ -97,7 +97,7 @@ v9-`TFeatures`. Наиболее вероятно `TFeatures` становитс
 ### Фаза E — Плагины по одному (11 шт.)
 
 Каждый: фича (`TableFeature` v9) + стейт-слайс + опции + **свои тесты зелёными**
-([ADR 0009](../decisions/0009-test-coverage-visual-and-performance.md)). Порядок — от
+([ADR 0009](../handbook/how-we-test.md)). Порядок — от
 простого к сложному:
 
 1. `columnSorting` — переименования `sortingFn→sortFn`, `getSortingFn→getSortFn`; UI мульти-сорта поверх (ломается мало). [ADR 0012](../decisions/0012-column-sorting.md)
@@ -150,7 +150,7 @@ v9-`TFeatures`. Наиболее вероятно `TFeatures` становитс
 - **Визуальные** (`__tests__/visual/*`) — читают DOM-контракт; большинство должно
   пережить миграцию без правок, кроме `column-pinning`/`column-leaf-pinning`
   (start/end), `column-resizing`, `row-selection` (семантика), `cross-plugin`
-  (X1/X4/X6). [ADR 0009](../decisions/0009-test-coverage-visual-and-performance.md)/[0023](../decisions/0023-cross-plugin-interactions.md).
+  (X1/X4/X6). [ADR 0009](../handbook/how-we-test.md)/[0023](../decisions/0023-cross-plugin-interactions.md).
 - **Перф** (`__tests__/performance/{first-render,scroll}`) — **главный арбитр**
   миграции: снять v8-базлайн ДО работ, сравнить после. [ADR 0010](../decisions/0010-invert-core-plugins-registry.md) safety-net parity держать зелёным как можно дольше.
 

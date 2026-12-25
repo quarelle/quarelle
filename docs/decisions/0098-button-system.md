@@ -29,7 +29,7 @@
 - **Связано:** [ADR 0055](0055-button-pending-and-error-flash.md),
   [ADR 0095](0095-pending-and-error-light.md) — ожидание и вспышка ошибки;
   [ADR 0059](0059-row-nesting-indent.md) — шеврон раскрытия в отступе дерева;
-  [ADR 0093](0093-visual-state-catalog.md) — каталог историй.
+  [ADR 0093](../handbook/how-we-test.md) — каталог историй.
 
 ## Контекст
 

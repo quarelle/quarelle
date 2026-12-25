@@ -18,7 +18,7 @@
   - [ADR 0045](0045-filtering.md), §6 — что и как ищет быстрый поиск; здесь не меняется.
   - [ADR 0200](0200-own-row-engine.md) — стадия фильтра движка и её паритет с
     `createFilteredRowModel` (EN11).
-  - [ADR 0099](0099-perf-gates-and-ab-compare.md) — гейт против базы того же теста и
+  - [ADR 0099](../handbook/how-we-measure-speed.md) — гейт против базы того же теста и
     `perf:compare`.
   - Замер `docs/research/tessera-vs-ag-grid-2026-11-09.md`, пункт 2.
 

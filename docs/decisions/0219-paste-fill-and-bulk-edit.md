@@ -38,8 +38,8 @@
     справочник.
   - [ADR 0194](0194-incremental-data-changes-and-client-transactions.md) — `applyRowTransaction`.
   - [ADR 0034](0034-wcag-22-dragging-and-target-size.md) — альтернатива перетаскиванию (WCAG 2.5.7).
-  - [ADR 0151](0151-scenario-completeness.md) — ответ и отказ асинхронных колбэков.
-  - [ADR 0187](0187-model-parity-guard.md) — паритет моделей строк.
+  - [ADR 0151](../handbook/how-we-test.md) — ответ и отказ асинхронных колбэков.
+  - [ADR 0187](../handbook/how-we-test.md) — паритет моделей строк.
   - Undo/redo — пункт roadmap «Журнал изменений и undo/redo»: пакет этого ADR — его запись (§9).
 
 ## Контекст

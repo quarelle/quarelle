@@ -39,7 +39,7 @@
   - [ADR 0026](0026-migrate-to-tanstack-v9.md) — кнопка-тоггл и атрибуты раскрытия
     строки подписаны на срез `expanded` через `useSelector` (TanStack Store), а не
     на глобальный ре-рендер.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md) — покрытие
+  - [ADR 0009](../handbook/how-we-test.md) — покрытие
     визуальными + перформанс-тестами; требования (`RE<n>`) кодируются тестами, а
     состояние читается из контракта DOM (запрет хардкода мок-данных).
   - [ADR 0011](0011-column-pinning.md), [ADR 0012](0012-column-sorting.md),
@@ -148,7 +148,7 @@ TanStack Table v9 несёт готовую модель раскрытия: с�
 ### Контракт DOM
 
 Состояние раскрытия выражено в разметке — seam, за который цепляются и
-доступность, и тесты (см. [ADR 0009](0009-test-coverage-visual-and-performance.md)
+доступность, и тесты (см. [ADR 0009](../handbook/how-we-test.md)
 про запрет хардкода мок-данных: состояние читается из атрибутов, а не из
 литералов мока):
 
@@ -203,15 +203,15 @@ value`). Имя читается как «максимальная глубин�
 ## Требования и покрытие тестами
 
 Критерии приёмки, которые кодируют тесты. По конвенции проекта
-([ADR 0001](0001-spec-driven-development.md),
-[ADR 0009](0009-test-coverage-visual-and-performance.md)) каждое требование —
+([ADR 0001](../handbook/how-we-decide.md),
+[ADR 0009](../handbook/how-we-test.md)) каждое требование —
 **отдельный именованный тест** с ID-префиксом `RE<n>:`, совпадающим с ID из
 таблиц ниже. Визуальные тесты живут в
 `stories/__tests__/visual/row-expanding.test.tsx` (vitest-browser, реальный
 Chromium) и гоняют историю `RowExpanding` (детерминированное дерево из
 генератора, стартует свёрнутым). Перформанс-покрытие даёт кейс раскрытия в общей
 перф-матрице (`stories/__tests__/performance/`, см.
-[ADR 0009](0009-test-coverage-visual-and-performance.md)).
+[ADR 0009](../handbook/how-we-test.md)).
 
 **Активация и служебный столбец**
 

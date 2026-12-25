@@ -13,8 +13,8 @@
     (FL12–FL13).
   - [ADR 0044](0044-export.md) — кнопка экспорта.
   - [ADR 0046](0046-toolbar-and-status-bar-visibility.md) — включение тулбара по слотам.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md),
-    [ADR 0043](0043-honest-test-coverage.md) — покрытие тестами.
+  - [ADR 0009](../handbook/how-we-test.md),
+    [ADR 0043](../handbook/how-we-test.md) — покрытие тестами.
 
 ## Контекст
 

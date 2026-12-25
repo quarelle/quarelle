@@ -3,29 +3,19 @@
  * из принятого ADR с тестом на настоящих клавишах или причина без интерфейса.
  * Запуск: npx vitest run --config vitest.node.config.ts keyboardRegistry
  */
-import { readFileSync, readdirSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-import {
-  parseRequirements,
-  parseTestNames,
-} from '../../tools/testing/requirements'
+import { parseTestNames } from '../../tools/testing/requirements'
+import { readRequirements } from '../../tools/testing/requirementSources'
 import { builtinPluginEntries } from './builtinPlugins'
 import { KEYBOARD_REGISTRY, KEYBOARD_TEST_FILES } from './keyboardRegistry'
 
 const ROOT = join(__dirname, '..', '..')
-const DECISIONS = join(ROOT, 'docs', 'decisions')
 
 const requirementIds = () =>
-  new Set(
-    readdirSync(DECISIONS)
-      .filter(name => /^\d{4}-.*\.md$/.test(name))
-      .flatMap(name =>
-        parseRequirements(readFileSync(join(DECISIONS, name), 'utf8'), name),
-      )
-      .map(requirement => requirement.id),
-  )
+  new Set(readRequirements(ROOT).map(requirement => requirement.id))
 
 const keyboardTestIds = () =>
   new Set(

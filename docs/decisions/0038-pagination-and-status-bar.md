@@ -8,8 +8,8 @@
 - **Изменено:** [ADR 0158](0158-ssrm-pagination.md) (2026-10-29) — второй серверный режим:
   пагинация в серверной модели строк, данные страниц запрашивает грид.
 - **Изменён:** 2026-10-31 — PG7–PG8: итог страниц с сервера — `rowCount` таблицы, аргумента `rowCount` у `pagination` нет ([ADR 0169](0169-data-mode.md)).
-- **Изменён:** 2026-10-25 — таблица «Сценарии» (S1–S3): истории сценариев проигрывают гайд ([ADR 0117](0117-story-controls.md)).
-- **Изменено:** [ADR 0099](0099-perf-gates-and-ab-compare.md) (2026-10-12) — перф-требования I7, I8: гейт против базы того же теста вместо абсолютного порога или только замер против цели RAIL.
+- **Изменён:** 2026-10-25 — таблица «Сценарии» (S1–S3): истории сценариев проигрывают гайд ([ADR 0117](../handbook/how-we-test.md)).
+- **Изменено:** [ADR 0099](../handbook/how-we-measure-speed.md) (2026-10-12) — перф-требования I7, I8: гейт против базы того же теста вместо абсолютного порога или только замер против цели RAIL.
 - **Изменён:** 2026-10-15 — в серверном режиме `onPageChange` получает `{ signal }` и
   может вернуть промис: отказ возвращает прежнюю страницу и её размер, опция
   `revertOnReject` ([ADR 0116](0116-async-server-actions.md)).
@@ -39,7 +39,7 @@
     `diagnose` и a11y каждого плагина.
   - [ADR 0020](0020-accessibility.md), [ADR 0021](0021-keyboard-navigation.md),
     [ADR 0034](0034-wcag-22-dragging-and-target-size.md) — роли, фокус, зона нажатия.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md) — визуальные,
+  - [ADR 0009](../handbook/how-we-test.md) — визуальные,
     перформанс и модульные тесты.
 
 ## Контекст
@@ -300,8 +300,8 @@ rowSelection({
 
 ## Требования
 
-По конвенции ([ADR 0001](0001-spec-driven-development.md),
-[ADR 0009](0009-test-coverage-visual-and-performance.md)) каждое требование — один
+По конвенции ([ADR 0001](../handbook/how-we-decide.md),
+[ADR 0009](../handbook/how-we-test.md)) каждое требование — один
 тест с префиксом ID: визуальные — `visual/status-bar.test.tsx`,
 `visual/pagination.test.tsx` и `visual/row-selection.test.tsx`, модульные —
 `__tests__/statusBar.test.ts`, `__tests__/pagination.test.ts` (PG7 — в

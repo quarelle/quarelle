@@ -82,4 +82,4 @@ Line coverage would not have helped. Those tests ran the right lines.
 
 ---
 
-_Replaces [0009](../decisions/0009-test-coverage-visual-and-performance.md) except its performance section, [0042](../decisions/0042-demo-story-smoke-tests.md), [0043](../decisions/0043-honest-test-coverage.md), [0084](../decisions/0084-cross-browser-support.md), [0093](../decisions/0093-visual-state-catalog.md), [0117](../decisions/0117-story-controls.md), [0124](../decisions/0124-story-console.md), [0130](../decisions/0130-dnd-catalog-and-step-twins.md), [0151](../decisions/0151-scenario-completeness.md), [0187](../decisions/0187-model-parity-guard.md), [0225](../decisions/0225-story-guides-and-console-language.md) and [0233](../decisions/0233-guide-playback-input.md). Their requirement tables stay in use until the ID check is replaced._
+_Replaces 0009 except its performance section, 0042, 0043, 0084, 0093, 0117, 0124, 0130, 0151, 0187, 0225 and 0233._

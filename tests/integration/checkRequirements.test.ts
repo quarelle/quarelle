@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import {
+  mkdirSync,
   mkdtempSync,
   readFileSync,
   rmSync,
@@ -18,7 +19,10 @@ import {
   parseStoryRequirements,
   parseTestNames,
 } from '../../tools/testing/requirements'
-import { listSources } from '../../tools/testing/requirementSources'
+import {
+  listSources,
+  readRequirements,
+} from '../../tools/testing/requirementSources'
 
 // Сверка «требование ↔ тест» (ADR 0043, TQ10).
 
@@ -227,6 +231,37 @@ describe('Сверка требований и тестов', () => {
       expect(listSources(root, ['*.md']).sort()).toEqual([
         'fresh.md',
         'kept.md',
+      ])
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
+
+  it('потерянный тест требования удалённого ADR роняет сверку', () => {
+    const root = mkdtempSync(join(tmpdir(), 'qrl-migrated-'))
+    try {
+      mkdirSync(join(root, 'docs/decisions'), { recursive: true })
+      mkdirSync(join(root, 'tools/testing'), { recursive: true })
+      writeFileSync(
+        join(root, 'docs/decisions/0002-live.md'),
+        adr('Принято', '| QQ1 | действует | unit |'),
+      )
+      writeFileSync(
+        join(root, 'tools/testing/migrated-records.json'),
+        JSON.stringify({
+          requirements: [
+            { id: 'QQ2', record: '0001' },
+            { id: 'QQ3', record: '0001', coveredBy: ['QQ1'] },
+          ],
+          scenarios: [],
+        }),
+      )
+      const tests = parseTestNames(
+        `te` + `st('QQ1: есть', () => {})`,
+        't.test.ts',
+      )
+      expect(findProblems(readRequirements(root), tests)).toEqual([
+        { kind: 'missing', id: 'QQ2', detail: '0001' },
       ])
     } finally {
       rmSync(root, { recursive: true, force: true })

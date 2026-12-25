@@ -23,7 +23,7 @@
   пункт «Копировать». Жесты ядро включает опцией `cellSelectionInteraction`.
 - **Изменён:** 2026-10-01 — требования переименованы CR1–CR16 → CRS1–CRS16: префикс CR
   занят шириной колонок [ADR 0013](0013-column-sizing.md); ID совпадали с требованиями другого ADR; сверка «требование ↔ тест»
-  ([ADR 0043](0043-honest-test-coverage.md), TQ10) требует уникальных ID.
+  ([ADR 0043](../handbook/how-we-test.md), TQ10) требует уникальных ID.
 - **Связано:**
   - [ADR 0010](0010-invert-core-plugins-registry.md) — форма плагина
     (`definePlugin`, presence-based). Как и `keyboardNavigation`, плагин
@@ -49,7 +49,7 @@
     плагин инертен без импорта и при `enabled: false`.
   - [ADR 0019](0019-token-architecture.md) — цвета выделения заведены как
     `--qrl-comp-*` поверх `--qrl-sys-*` (info-акцент), light/dark — автоматически.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md) — три вида покрытия
+  - [ADR 0009](../handbook/how-we-test.md) — три вида покрытия
     (visual + perf + unit-logic), одно требование — один тест `CR<n>`.
 
 ## Контекст
@@ -219,11 +219,11 @@ dark пересчитывается сам ([ADR 0019](0019-token-architecture.m
 
 ## Требования
 
-По конвенции ([ADR 0001](0001-spec-driven-development.md),
-[ADR 0009](0009-test-coverage-visual-and-performance.md)) каждое требование —
+По конвенции ([ADR 0001](../handbook/how-we-decide.md),
+[ADR 0009](../handbook/how-we-test.md)) каждое требование —
 отдельный именованный тест `CR<n>:`. Visual — `stories/__tests__/visual/cell-selection.test.tsx`
 (vitest-browser, реальный Chromium); unit-logic — `__tests__/cellSelection.test.ts`;
-perf — общая матрица ([ADR 0009](0009-test-coverage-visual-and-performance.md)).
+perf — общая матрица ([ADR 0009](../handbook/how-we-test.md)).
 
 **Мышь и выделение**
 

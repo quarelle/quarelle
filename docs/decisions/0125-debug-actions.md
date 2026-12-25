@@ -10,7 +10,7 @@
 - **Изменено:** [ADR 0133](0133-hide-all-columns.md) (2026-10-23) — AL15: кнопку «Показать все» меню колонок заменил флажок «Все колонки» (действие `toggleAll`).
 - **Изменено:** [ADR 0170](0170-body-contribution-channel.md) (2026-10-31) — клавиатурная навигация —
   возможность ядра: её действия идут от имени `core`, строки `keyboardNavigation` в перечне нет.
-- **Связано:** [ADR 0124](0124-story-console.md) (консоль историй — первый потребитель),
+- **Связано:** [ADR 0124](../handbook/how-we-test.md) (консоль историй — первый потребитель),
   [ADR 0028](0028-define-plugin-authoring-api.md) (автор плагина),
   [ADR 0024](0024-slot-action-descriptor-and-menu.md), [ADR 0078](0078-async-menu-actions.md)
   (слот-действия и их итог), [ADR 0116](0116-async-server-actions.md) (серверные действия),

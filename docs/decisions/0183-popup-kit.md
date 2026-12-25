@@ -39,8 +39,8 @@
   (этап 3 этого ADR).
 - **Связано:**
   - [ADR 0017](0017-ui-components.md) — контракт вида поповеров (PP1–PP13).
-  - [ADR 0117](0117-story-controls.md) — истории кита (SN30–SN32), гайды (§6, §6а).
-  - [ADR 0093](0093-visual-state-catalog.md), [ADR 0089](0089-contrast-matrix.md) — каталог
+  - [ADR 0117](../handbook/how-we-test.md) — истории кита (SN30–SN32), гайды (§6, §6а).
+  - [ADR 0093](../handbook/how-we-test.md), [ADR 0089](0089-contrast-matrix.md) — каталог
     историй и матрица контраста.
   - [ADR 0047](0047-date-filtering.md), [ADR 0048](0048-option-filtering.md),
     [ADR 0175](0175-data-type-editors.md) — потребители календаря, поля и списка вариантов.

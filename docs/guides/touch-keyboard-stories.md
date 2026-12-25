@@ -3,7 +3,7 @@
 Гайд для сценарных историй Quarelle: как писать шаги, которые сами выполняют действия
 пользователя в режимах touch и keyboard, сохраняют состояние при переходах и не меняют
 вид таблицы визуализацией. Спецификации — ADR
-[0117](../decisions/0117-story-controls.md),
+[0117](../handbook/how-we-test.md),
 [0086](../decisions/0086-touch-support.md),
 [0231](../decisions/0231-touch-for-every-feature.md),
 [0232](../decisions/0232-keyboard-for-every-feature.md).

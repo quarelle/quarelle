@@ -8,8 +8,8 @@
     `Core/Sizing`.
   - [ADR 0118](0118-column-footer.md) — S9: короткая таблица без высоты, футер под строками.
   - [ADR 0060](0060-initial-loading-skeleton.md) — строк скелета — по высоте области.
-  - [ADR 0117](0117-story-controls.md) — истории по сценариям с гайдом.
-  - [ADR 0124](0124-story-console.md) — консоль под гридом истории.
+  - [ADR 0117](../handbook/how-we-test.md) — истории по сценариям с гайдом.
+  - [ADR 0124](../handbook/how-we-test.md) — консоль под гридом истории.
 
 ## Контекст
 

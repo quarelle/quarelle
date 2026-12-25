@@ -38,7 +38,7 @@
 - **Связано:** [ADR 0040](0040-action-sessions.md) (сессия правки и её черновик),
   [ADR 0028](0028-define-plugin-authoring-api.md) (CE6 — срез `editing` у приложения),
   [ADR 0139](0139-saved-row-and-column-data-type.md) (запись сохранённой строки),
-  [ADR 0120](0120-model-and-interface-plugins.md) (срезы аргументами), [ADR 0151](0151-scenario-completeness.md)
+  [ADR 0120](0120-model-and-interface-plugins.md) (срезы аргументами), [ADR 0151](../handbook/how-we-test.md)
   (реестр исходов), [ADR 0155](0155-pending-on-data.md) (ожидание на данных).
 
 ## Контекст

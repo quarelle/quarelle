@@ -21,7 +21,7 @@
   - [ADR 0109](0109-drop-into-collapsed-groups.md) — раскрытие паузой и подсветка родителя
     идут только на допустимом месте.
   - [ADR 0087](0087-forced-colors.md) — высокая контрастность: тон ошибки — `Mark`.
-  - [ADR 0130](0130-dnd-catalog-and-step-twins.md) — состояние каталога `drag.rowInvalid` и
+  - [ADR 0130](../handbook/how-we-test.md) — состояние каталога `drag.rowInvalid` и
     гайд «Перенос строки мышью».
 
 ## Контекст

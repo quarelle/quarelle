@@ -30,7 +30,7 @@
 | Как воспроизвести взаимодействие?        | Исполняемая история в [Grid](../apps/storybook-grid/stories) или [UI Kit](../apps/storybook-ui/stories)         | [Правила историй](guides/storybook.md), [шаги ввода](guides/touch-keyboard-stories.md), ссылки и снимки. В документации подключайте готовый пример                                                                                                       |
 | Как использовать фирменный стиль?        | [Брендбук и ассеты](../brand/README.md)                                                                         | Отдельно проверяйте потребителей на сайте, в README и Storybook                                                                                                                                                                                          |
 
-Для авторов историй используйте [общие правила Storybook](guides/storybook.md) и [жесты и клавиатуру](guides/touch-keyboard-stories.md).
+Для авторов историй используйте [общие правила Storybook](guides/storybook.md), [правила гайдов](guides/writing-guides.md) и [жесты и клавиатуру](guides/touch-keyboard-stories.md).
 
 ## Проверки и сопровождение
 

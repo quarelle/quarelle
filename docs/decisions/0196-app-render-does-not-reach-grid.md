@@ -20,7 +20,7 @@
     живут атомами.
   - [ADR 0195](0195-node-subscriptions-by-declared-slices.md) — узлы тела уже подписаны только на
     свои срезы; этот ADR закрывает остаток клика выбора строки.
-  - [ADR 0149](0149-plugin-cost-on-scroll.md), [ADR 0099](0099-perf-gates-and-ab-compare.md) —
+  - [ADR 0149](../handbook/how-we-measure-speed.md), [ADR 0099](../handbook/how-we-measure-speed.md) —
     счётчики работы и сравнение ревизий.
 
 ## Контекст

@@ -35,7 +35,7 @@
     (§9); `isAllRowsSelected` в режиме SSRM не нужен.
   - [ADR 0044](0044-export.md) — в режиме SSRM выгрузка только серверная (§10).
 - **Связано:**
-  - [ADR 0001](0001-spec-driven-development.md) — требования и сценарии внедряются
+  - [ADR 0001](../handbook/how-we-decide.md) — требования и сценарии внедряются
     этапами (вид `этап N`, история `этап N · …`).
   - [ADR 0120](0120-model-and-interface-plugins.md) — плагин модели без интерфейса;
     модели сортировки, фильтров и поиска.
@@ -58,7 +58,7 @@
     причиной, dev-warn'ы.
   - [ADR 0039](0039-reactive-plugin-arguments.md) — живые аргументы и договоры на время
     жизни.
-  - [ADR 0092](0092-memory-leaks.md), [ADR 0099](0099-perf-gates-and-ab-compare.md) —
+  - [ADR 0092](../handbook/how-we-measure-speed.md), [ADR 0099](../handbook/how-we-measure-speed.md) —
     утечки, счётчики работы и гейт против базы.
 
 ## Контекст

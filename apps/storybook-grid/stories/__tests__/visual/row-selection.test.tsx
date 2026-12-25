@@ -14,7 +14,7 @@ import { rowSelectionLabels } from '../../../../../libs/plugins/features/row-sel
 // (RS1–RS18 from the requirements table in docs/decisions/0014-row-selection.md).
 // So `npm test` reports — and fails — each requirement individually, and the test
 // name points straight at the requirement it guards (see the naming rule in
-// docs/decisions/0009-test-coverage-visual-and-performance.md).
+// docs/handbook/how-we-test.md).
 // Tests drive the `RowSelectionPlayground` story (flat rows, whole page visible) for the
 // per-row and select-all-on-page mechanics, and the same story with
 // `subRowSelectionArgs` (a deterministic tree) for the sub-row cascade. State is read from the DOM/ARIA

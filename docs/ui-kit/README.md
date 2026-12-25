@@ -46,7 +46,7 @@
 Для обсуждения будущих полей см. [исследование ввода и региональных настроек](../research/ui-fields-regions.md). Контракты числовых полей закреплены в [ADR 0273](../decisions/0273-numeric-field-values.md). Для текстовых полей см. [ADR 0286](../decisions/0286-public-text-field.md), [ADR 0288](../decisions/0288-public-text-area.md) и [правила выбора поля](reference/fields.md).
 
 Откройте [каталог и сценарии ревью](catalog.md). Стандарт действует при создании и исправлении
-компонентов в `Quarelle/UI Kit` и `Quarelle/Grid UI`. Истории фич DataGrid следуют [ADR 0117](../decisions/0117-story-controls.md).
+компонентов в `Quarelle/UI Kit` и `Quarelle/Grid UI`. Истории фич DataGrid следуют [правилам Storybook](../guides/storybook.md).
 
 Начните с задачи. Для явной команды с подписью откройте [Button](components/Button.md).
 Для команды только со значком посмотрите [IconButton](components/IconButton.md),

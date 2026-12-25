@@ -20,8 +20,8 @@
     «Скрыть колонку» (CV3, CV14; здесь — HS13).
   - [ADR 0022](0022-plugin-compatibility-contract.md) — ColumnDragging под вложенной
     шапкой инертен; не меняется.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md),
-    [ADR 0043](0043-honest-test-coverage.md) — покрытие тестами.
+  - [ADR 0009](../handbook/how-we-test.md),
+    [ADR 0043](../handbook/how-we-test.md) — покрытие тестами.
 
 ## Контекст
 

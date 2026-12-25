@@ -23,7 +23,7 @@
   - [ADR 0026](0026-migrate-to-tanstack-v9.md) — кнопка группировки подписана на
     состояние группировки колонки через `useSelector` (TanStack Store), а не на
     глобальный ре-рендер.
-  - [ADR 0009](0009-test-coverage-visual-and-performance.md) — покрытие
+  - [ADR 0009](../handbook/how-we-test.md) — покрытие
     визуальными + перформанс-тестами; требования (`RG<n>`) кодируются тестами, а
     состояние читается из контракта DOM (запрет хардкода мок-данных).
   - [ADR 0010](0010-invert-core-plugins-registry.md) — плагин добавляет
@@ -122,7 +122,7 @@ column.getCanGroup()`; на служебной, при `enableGrouping: false` �
 ### Контракт DOM
 
 Состояние группировки выражено в разметке — seam, за который цепляются тесты (см.
-[ADR 0009](0009-test-coverage-visual-and-performance.md) про запрет хардкода
+[ADR 0009](../handbook/how-we-test.md) про запрет хардкода
 мок-данных: состояние читается из атрибутов, а не из литералов мока):
 
 - **`.column-group__button`** — стабильный класс кнопки группировки, за который цепляются тесты и потребитель.
@@ -164,15 +164,15 @@ column.getCanGroup()`; на служебной, при `enableGrouping: false` �
 ## Требования и покрытие тестами
 
 Критерии приёмки, которые кодируют тесты. По конвенции проекта
-([ADR 0001](0001-spec-driven-development.md),
-[ADR 0009](0009-test-coverage-visual-and-performance.md)) каждое требование —
+([ADR 0001](../handbook/how-we-decide.md),
+[ADR 0009](../handbook/how-we-test.md)) каждое требование —
 **отдельный именованный тест** с ID-префиксом `RG<n>:`, совпадающим с ID из
 таблиц ниже. Визуальные тесты живут в
 `stories/__tests__/visual/row-grouping.test.tsx` (vitest-browser, реальный
 Chromium) и гоняют историю `RowGrouping` (плоский детерминированный набор из
 генератора, стартует без группировки). Перформанс-покрытие даёт кейс группировки
 в общей перф-матрице (`stories/__tests__/performance/`, см.
-[ADR 0009](0009-test-coverage-visual-and-performance.md)).
+[ADR 0009](../handbook/how-we-test.md)).
 
 **Активация и афорданс**
 
