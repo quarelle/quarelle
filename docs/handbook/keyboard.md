@@ -12,7 +12,7 @@ Rows also appear and disappear during scrolling. If the focused cell leaves the 
 
 **There are two levels, and both are complete.** With `enableKeyboardNavigation`, the table works like a spreadsheet: one Tab stop, and arrows between cells. Without it, the table is a plain table, and Tab visits each control in reading order. The first level costs some work on each cell, so an app turns it on.
 
-**A cell has two modes.** Arrows move between cells. Enter goes inside a cell, to its buttons or its editor, and Escape comes back. Inside, Tab moves only between the controls of that cell. This follows the grid pattern of WAI-ARIA, which screen reader users already know.
+**A cell has two modes.** Arrows move between cells. Enter does the main thing of the cell: it opens the editor or sorts the column. Ctrl+Enter goes to the buttons inside, and Escape comes back. Inside, Tab moves only between the controls of that cell. This follows the grid pattern of WAI-ARIA, which screen reader users already know.
 
 **Focus isn't selection.** The active cell can be a header or a checkbox, which can't be part of a copied range. When both exist, an arrow moves both.
 
