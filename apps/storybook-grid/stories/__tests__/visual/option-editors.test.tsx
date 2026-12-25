@@ -459,7 +459,9 @@ describe('редакторы вариантов (ADR 0175)', () => {
     ).toBeNull()
     if (outcome === 'failure') {
       await userEvent.keyboard('{ArrowDown}')
-      await expect.poll(() => field()?.getAttribute('aria-activedescendant')).toBe(itemOf('m4')!.id)
+      await expect
+        .poll(() => field()?.getAttribute('aria-activedescendant'))
+        .toBe(itemOf('m4')!.id)
       await userEvent.keyboard('{Enter}')
     } else await humanClick(itemOf('m4')!)
     await expect.poll(field).toBeNull()

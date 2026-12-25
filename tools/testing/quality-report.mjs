@@ -392,7 +392,9 @@ if (react18?.status === 'present') {
   const modes = new Map()
   for (const test of cases) {
     if (test.suite !== 'react18') continue
-    const match = /^react18(-legacy)?(-touch)? \(chromium\):(.+)$/.exec(test.file)
+    const match = /^react18(-legacy)?(-touch)? \(chromium\):(.+)$/.exec(
+      test.file,
+    )
     if (!match) continue
     const identity = JSON.stringify([match[2], match[3], test.name])
     const pair = modes.get(identity) ?? {}
@@ -403,18 +405,30 @@ if (react18?.status === 'present') {
   }
   const probe = 'tools/react18/renderer.test.tsx'
   for (const renderer of ['react18', 'react18-legacy']) {
-    if (!cases.some(t => t.suite === 'react18' &&
-        t.file === renderer + ' (chromium):' + probe && t.state === 'passed'))
+    if (
+      !cases.some(
+        t =>
+          t.suite === 'react18' &&
+          t.file === renderer + ' (chromium):' + probe &&
+          t.state === 'passed',
+      )
+    )
       react18.missing.push(renderer + ' renderer probe')
   }
   for (const [key, pair] of modes) {
-    if (!pair.modern || !pair.legacy ||
-        (['passed','failed'].includes(pair.modern) !== ['passed','failed'].includes(pair.legacy)))
+    if (
+      !pair.modern ||
+      !pair.legacy ||
+      ['passed', 'failed'].includes(pair.modern) !==
+        ['passed', 'failed'].includes(pair.legacy)
+    )
       react18.missing.push(key)
   }
   if (react18.missing.length) {
     react18.status = 'incomplete'
-    issues.push('React 18 renderer matrix incomplete: ' + react18.missing.length)
+    issues.push(
+      'React 18 renderer matrix incomplete: ' + react18.missing.length,
+    )
   }
 }
 const e2e = {}
@@ -515,9 +529,16 @@ try {
     ]),
   )
   functional = functionalCoverage(catalog, cases)
-  if (['release', 'docker-verify-coverage', 'docker-verify-release'].includes(profile)) {
+  if (
+    ['release', 'docker-verify-coverage', 'docker-verify-release'].includes(
+      profile,
+    )
+  ) {
     const gaps = functional.scenarios.filter(s => !s.executed)
-    if (gaps.length) issues.push('Unverified functional scenarios: ' + gaps.map(s => s.id).join(', '))
+    if (gaps.length)
+      issues.push(
+        'Unverified functional scenarios: ' + gaps.map(s => s.id).join(', '),
+      )
   }
 } catch (error) {
   issues.push('Functional catalog: ' + error.message)

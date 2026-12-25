@@ -306,8 +306,20 @@
         ),
       ],
       Retries: [tests, cases.filter(t => t.attempts > 1)],
-      'React 18 createRoot': [tests, cases.filter(t => t.suite === 'react18' && /^react18(-touch)? \(chromium\):/.test(t.file))],
-      'React 18 legacy': [tests, cases.filter(t => t.suite === 'react18' && t.file.startsWith('react18-legacy'))],
+      'React 18 createRoot': [
+        tests,
+        cases.filter(
+          t =>
+            t.suite === 'react18' &&
+            /^react18(-touch)? \(chromium\):/.test(t.file),
+        ),
+      ],
+      'React 18 legacy': [
+        tests,
+        cases.filter(
+          t => t.suite === 'react18' && t.file.startsWith('react18-legacy'),
+        ),
+      ],
       Jobs: [['name', 'result'], jobs],
       Suites: [['suite', 'attempt', 'count', 'ms'], suites],
       'Not executed': [

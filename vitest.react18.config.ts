@@ -29,8 +29,11 @@ const react18 = (name: string) =>
 const excluded = REACT18_EXCLUSIONS.map(exclusion => exclusion.file)
 
 const modes = ['react18', 'react18-legacy'] as const
-const shared = (name: typeof modes[number]) => ({
-  setupFiles: ['./vitest.setup.ts', ...(name === 'react18-legacy' ? ['./tools/react18/legacy.ts'] : [])],
+const shared = (name: (typeof modes)[number]) => ({
+  setupFiles: [
+    './vitest.setup.ts',
+    ...(name === 'react18-legacy' ? ['./tools/react18/legacy.ts'] : []),
+  ],
   fileParallelism: false,
 })
 

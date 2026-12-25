@@ -177,10 +177,7 @@ function Reorder() {
 function Layout() {
   const [columnOrder, onColumnOrderChange] = useSaved('columns', [])
   const [sizes, onColumnSizingChange] = useSaved('sizes', {})
-  const [visibility, onColumnVisibilityChange] = useSaved(
-    'visibility',
-    {},
-  )
+  const [visibility, onColumnVisibilityChange] = useSaved('visibility', {})
   const table = useCreateTable({
     ...base,
     data: rows,

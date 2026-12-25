@@ -34,7 +34,9 @@ it('Custom sections follow their declared slice on the same table', async () => 
       active: () => true,
       visible: (table: unknown) =>
         id === 'always' ||
-        !(table as ToolbarComponentProps['table']).getColumn('name')!.getIsVisible(),
+        !(table as ToolbarComponentProps['table'])
+          .getColumn('name')!
+          .getIsVisible(),
       label: () => id,
       value: () => id,
     })),

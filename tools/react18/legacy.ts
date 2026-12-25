@@ -12,7 +12,12 @@ const dom = ReactDOM as typeof ReactDOM & {
 function legacyCall(fn: () => void) {
   const report = console.error
   console.error = (...args) => {
-    if (/^Warning: (ReactDOM.render is no longer supported in React 18|unmountComponentAtNode is deprecated|ReactDOM.unmountComponentAtNode is deprecated)/.test(String(args[0]))) return
+    if (
+      /^Warning: (ReactDOM.render is no longer supported in React 18|unmountComponentAtNode is deprecated|ReactDOM.unmountComponentAtNode is deprecated)/.test(
+        String(args[0]),
+      )
+    )
+      return
     report(...args)
   }
   try {
