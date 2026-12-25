@@ -68,7 +68,7 @@ There is also a less visible danger. If the table holds only a part of the recor
 
 ## Behaviour
 
-The user guides explain [client-side and server-side data](../../apps/docs/src/content/docs/features/data.mdx), [paging](../../apps/docs/src/content/docs/data/pagination.mdx) and [loading and errors](../../apps/docs/src/content/docs/data/loading.mdx). [Data loading](../architecture/data-loading.md) describes the mechanism. The tests for [the server row model](../../apps/storybook-grid/stories/__tests__/visual/server-row-model.test.tsx), [grouping](../../apps/storybook-grid/stories/__tests__/visual/server-grouping.test.tsx) and [transactions](../../tests/integration/serverTransactions.dom.test.tsx) hold the details.
+The [guide to large tables and server data](../../apps/docs/src/content/docs/data/server.mdx) shows how an app loads pages, an endless list or blocks. Other guides explain [client-side and server-side data](../../apps/docs/src/content/docs/features/data.mdx), [paging](../../apps/docs/src/content/docs/data/pagination.mdx) and [loading and errors](../../apps/docs/src/content/docs/data/loading.mdx). [Data loading](../architecture/data-loading.md) describes the mechanism. The tests for [the server row model](../../apps/storybook-grid/stories/__tests__/visual/server-row-model.test.tsx), [grouping](../../apps/storybook-grid/stories/__tests__/visual/server-grouping.test.tsx) and [transactions](../../tests/integration/serverTransactions.dom.test.tsx) hold the details.
 
 ---
 

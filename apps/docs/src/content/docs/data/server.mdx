@@ -1,0 +1,141 @@
+---
+title: Large tables and server data
+revision: 1
+---
+
+import { Code } from '@astrojs/starlight/components'
+import pages from '../../../../snippets/customer-pages.tsx?raw'
+import feed from '../../../../snippets/message-feed.tsx?raw'
+import log from '../../../../snippets/event-log.tsx?raw'
+import live from '../../../../snippets/live-events.ts?raw'
+import StoryLink from '../../../components/StoryLink.astro'
+
+If all records fit in the browser, pass them in `data`. The table draws only the rows near the screen, so a long list isn't a problem by itself. Load data in parts when the download is too large or too slow.
+
+## Choose how to load rows
+
+| Way              | Who keeps the rows                                      | Good for                                    |
+| ---------------- | ------------------------------------------------------- | ------------------------------------------- |
+| All in `data`    | Your application                                        | Lists that the browser can download at once |
+| Pages            | Your application keeps one page                         | Results that people read page by page       |
+| `infiniteScroll` | Your application adds rows at the end                   | Lists that people read from the top         |
+| `serverRowModel` | The table keeps the blocks that were used most recently | Very long lists, with a jump to any place   |
+
+In every case, set [`getRowId`](../../core/data/). Without stable IDs, selection and edits can move to the wrong record when new rows arrive.
+
+## Say where each operation runs
+
+When `data` holds only a part of the records, sorting it in the browser gives a wrong result. The table option `dataMode` moves operations to the server:
+
+- `dataMode: 'server'` moves all of them.
+- `{ sorting: 'server', pagination: 'server' }` moves only these. The others are `filtering`, `search` and `export`.
+
+Pass a constant, because the table reads `dataMode` only when it opens. During development, the console warns when the browser processes only a part of the rows. `serverRowModel` doesn't need this option: everything except export already runs on the server.
+
+## Pages
+
+Pass one page in `data` and the number of all matching rows in `rowCount`.
+
+<Code code={pages} lang="tsx" title="customer-pages.tsx" />
+
+Each control has a callback that can return a promise:
+
+| Control       | Callback                                |
+| ------------- | --------------------------------------- |
+| Sorting       | `onToggleColumnSort` in `columnSorting` |
+| Page and size | `onPageChange` in `pagination`          |
+| Filters       | `onFilterChange` in `columnFiltering`   |
+| Search        | `onSearchChange` in `quickSearch`       |
+
+- **Waiting.** The table shows progress until the promise settles. You don't need the `loading` option here.
+- **A newer action.** It aborts the previous `signal`. Read the whole query from `table.store.get()`, as in the example, so that a quick second click keeps the first change.
+- **Refusal.** Reject the promise with an `Error`. Sorting and the page return to the last loaded state, and a message shows the reason and a retry button. Search text stays in its field.
+
+:::caution
+Return the promise from the callbacks listed above. `onSortingChange` and the other callbacks that report a new state ignore it, so there is no progress and no error message.
+:::
+
+:::caution
+With server pages, a new sort, filter or search doesn't return to the first page. Call `table.setPageIndex(0)` before the request, as the example does for sorting. Otherwise people can see an empty page after filtering.
+:::
+
+## Infinite scroll
+
+`onLoadMore` runs before people reach the end. Add the new rows to the end of `data`.
+
+<Code code={feed} lang="tsx" title="message-feed.tsx" />
+
+While the promise is pending, the table shows skeleton rows at the end. If it rejects, the last row shows the reason and a retry button. `loaded` is the number of rows that you already have. When records often appear at the top of the list, ask the server for rows after the last ID instead, otherwise some rows can repeat.
+
+The rows stay in memory, so use `serverRowModel` if people scroll through hundreds of thousands of them.
+
+## Very long lists
+
+With `serverRowModel`, the table requests blocks by itself. Leave `data` empty and pass `getRows`:
+
+<Code code={log} lang="tsx" title="event-log.tsx" />
+
+- **The request.** It contains `start`, `end` (not included), `sorting`, `columnFilters`, `globalFilter` and `signal`. A change of sorting, filters or search starts from the beginning of the list, and old rows stay visible until new ones arrive.
+- **The answer.** Return `rows` and the total in `rowCount`. If the total is unknown, leave it out. The list then grows as people scroll, and a block with fewer rows than requested ends it.
+- **An error.** If one block fails, only that block shows the reason and a retry button.
+- **Memory.** A block has 100 rows, and the table keeps 100 blocks. `blockSize` and `maxBlocks` change these numbers. A block that was dropped is requested again when people return to it.
+
+### Go to a record
+
+`table.scrollToRow` can't find a row that hasn't loaded. Ask the server for the record's place in the current sorting and filters, and pass it as `index`, as in the example. The result is `false` if another record is there now. To go to a position without knowing the ID, use `table.scrollToRowIndex`.
+
+With grouping or nested rows, the server also receives `grouping`, `groupKeys` and `parentId`. The [request type](../../api/plugins/interfaces/serverrowsrequest/) describes them.
+
+## Show changes without loading everything again
+
+When a message about a change arrives, pass it to the table:
+
+<Code code={live} lang="ts" title="live-events.ts" />
+
+| Data             | What happens                                                                                                                                     |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `serverRowModel` | Loaded rows change in place, without a request. For new rows in `add`, also pass `index`. Without it, the table requests the visible rows again. |
+| `data`           | The table prepares the next array and passes it to the `onDataChange` table option. Put it in your state. Without this option, nothing changes.  |
+
+If you don't know what changed, call `table.refreshRows()` with `serverRowModel`. The rows stay on the screen until the answer arrives.
+
+## Export and copy
+
+An incomplete file could look complete, so `dataExport` and copying load the missing rows of `serverRowModel` first. Above 10,000 rows, the table refuses and gives the reason. `maxLoadedRows` in `dataExport` changes the limit for export.
+
+For larger files, set `dataMode: { export: 'server' }` and create the file on the server in [`onExport`](../../api/plugins/functions/dataexport/).
+
+## Stop waiting
+
+People can cancel a pending operation in the table. To do it from code, call `table.cancelPending()`, or `table.cancelPending({ kind: 'server' })` for sorting, filters, search and pages only. The `signal` is aborted, and sorting returns to its previous state without an error message.
+
+## Reference
+
+[DataMode](../../api/core/type-aliases/datamode/) · [ServerActionContext](../../api/plugins/interfaces/serveractioncontext/) · [infiniteScroll](../../api/plugins/interfaces/infinitescrolloptions/) · [serverRowModel](../../api/plugins/interfaces/serverrowmodeloptions/) · [RowTransaction](../../api/core/interfaces/rowtransaction/) · [ScrollToRowOptions](../../api/core/interfaces/scrolltorowoptions/) · [CancelPendingFilter](../../api/core/interfaces/cancelpendingfilter/)
+
+## Live examples in Storybook
+
+- <StoryLink
+    id="tessera-datagrid-data-loading-server-actions--server-actions-refused"
+    label="The server refuses a request"
+  />
+- <StoryLink
+    id="tessera-datagrid-data-loading-infinite-scroll--infinite-scroll-errors"
+    label="Infinite scroll with an error"
+  />
+- <StoryLink
+    id="tessera-datagrid-data-loading-server-row-model--server-row-model-million-rows"
+    label="A million rows"
+  />
+- <StoryLink
+    id="tessera-datagrid-data-loading-server-row-model--server-row-model-open-at-record"
+    label="Open the table at a record"
+  />
+- <StoryLink
+    id="tessera-datagrid-data-loading-server-row-model-transactions--server-transaction-live"
+    label="Live changes"
+  />
+- <StoryLink
+    id="tessera-datagrid-data-loading-server-row-model-export--export-server-rows-limit"
+    label="The export limit"
+  />
