@@ -35,7 +35,7 @@ A feature's settings, callbacks and state all go into its own function. The core
 
 **A plugin that can't work says so.** Sorting decides the order of rows, so dragging them is off while a sort is active. In development the console explains this once. `table.getPluginDiagnostics()` returns the state of each plugin with a reason. The table never throws an error over a combination, because combinations change while people work.
 
-**A crash stays inside the plugin.** If a plugin's button fails to draw, that button disappears and the rest of the table works. `table.getPluginDiagnostics()` marks the plugin as failed, and the error is logged once. In production the console stays silent unless the app sets `logLevel`. Two things aren't covered: a crash inside a plugin's row processing can still stop the table, and a failed component doesn't try again until the table is created anew.
+**A crash stays inside the plugin.** If a plugin's button fails to draw, that button disappears and the rest of the table works. `table.getPluginDiagnostics()` marks the plugin as failed, and the error is logged once. That includes production, where ordinary warnings stay silent. `logLevel: 'silent'` turns it off. Two things aren't covered: a crash inside a plugin's row processing can still stop the table, and a failed component doesn't try again until the table is created anew.
 
 **Outside plugins have their own names.** They may write `data-<id>-*` and `aria-*` attributes and `--<id>-*` variables. Anything else is ignored with a warning, so two plugins can't overwrite each other by accident.
 
@@ -61,6 +61,7 @@ A feature's settings, callbacks and state all go into its own function. The core
 | Every built-in plugin reports when it can't work                  | [Plugin contract test](../../tests/integration/pluginContract.test.ts)                                |
 | Every built-in plugin passes the accessibility scan               | [Plugin accessibility test](../../apps/storybook-grid/stories/__tests__/visual/plugin-a11y.test.tsx)  |
 | A failing plugin doesn't take the table down                      | [Plugin error tests](../../tests/integration/pluginErrors.dom.test.tsx)                               |
+| A plugin crash is logged in production                            | [Plugin error log test](../../tests/integration/pluginErrors.test.ts)                                 |
 | Options are live unless declared fixed                            | [Live option tests](../../tests/integration/reactiveArgs.dom.test.tsx)                                |
 | A narrower option keeps the saved state                           | [Effective state tests](../../tests/integration/effectiveState.dom.test.tsx)                          |
 | Built-in plugins together cause no overwrite warnings             | [Plugin warning tests](../../tests/integration/pluginWarnings.dom.test.tsx)                           |

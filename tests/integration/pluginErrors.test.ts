@@ -1,5 +1,5 @@
 /**
- * Статус `error` в снимке плагинов и лог пойманных ошибок (ADR 0037, PE4–PE5);
+ * Статус `error` в снимке плагинов и лог пойманных ошибок (ADR 0037, PE4–PE5, PE9);
  * стабильная обёртка шаблонов сервисной колонки (PE8).
  * Запуск: npx vitest run --config vitest.node.config.ts
  */
@@ -26,7 +26,7 @@ import {
 import { withPluginBoundary } from '../../libs/grid/engine/src/extensions/pluginBoundary'
 import { rowSelection } from '../../libs/plugins/features/row-selection/src'
 
-const build = (plugins: any[]) => {
+const build = (plugins: any[], options: Record<string, unknown> = {}) => {
   const entries = [
     {
       id: 'reactivity',
@@ -42,6 +42,7 @@ const build = (plugins: any[]) => {
     getRowId: (row: any) => row.id,
     ...folded.options,
     pluginDiagnostics: folded.pluginDiagnostics,
+    ...options,
   } as never) as any
 }
 
@@ -102,6 +103,21 @@ describe('ошибки плагинов в снимке', () => {
     expect(messages).toHaveLength(1)
     expect(messages[0]).toContain('menu')
     expect(messages[0]).toContain('first')
+  })
+
+  it("PE9: в проде падение плагина слышно без logLevel, явный logLevel 'silent' его глушит", () => {
+    __setLoggerProduction(true)
+
+    const table = build([{ id: 'menu' }])
+    table.reportPluginError('menu', new Error('crashed'))
+    expect(errorSpy).toHaveBeenCalledTimes(1)
+    expect(String(errorSpy.mock.calls[0]?.[0])).toContain('crashed')
+
+    __resetLogger()
+    const muted = build([{ id: 'menu' }], { logLevel: 'silent' })
+    muted.reportPluginError('menu', new Error('crashed'))
+    expect(errorSpy).toHaveBeenCalledTimes(1)
+    expect(statusOf(muted, 'menu').status).toBe('error')
   })
 })
 

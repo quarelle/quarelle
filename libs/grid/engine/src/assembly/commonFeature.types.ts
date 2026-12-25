@@ -258,6 +258,7 @@ export interface CommonOptions extends CoreOptions {
   statusIndicators?: StatusIndicator[]
   pluginDiagnostics?: PluginDiagnosticSource[]
   actionMenu?: SlotActionMenuV9
+  /** Console threshold. Default: `warn` in development; in production only plugin crashes are printed. */
   logLevel?: LogLevel
   /** Атом номера перерисовки ячеек: растёт при новой функции-аргументе плагина (ADR 0039, ADR 0171). */
   pluginRenderVersion?: RenderVersionAtom

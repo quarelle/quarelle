@@ -4,7 +4,11 @@
  * мере рендера: инертен ли плагин, решает его `diagnose` — та же проверка, что
  * гасит его `getCan*`.
  */
-import { logError, logWarn } from '../../../../runtime/diagnostics/src/logger'
+import {
+  logError,
+  logWarn,
+  type LoggerHost,
+} from '../../../../runtime/diagnostics/src/logger'
 
 /** Why an attached plugin currently does nothing. */
 export type PluginInertReason =
@@ -122,8 +126,10 @@ export const createPluginErrorRegistry = (
       if (!errors.has(pluginId)) {
         errors.set(pluginId, message)
       }
+      // Падение слышно и в проде: порог по умолчанию там глушит всё.
+      const { logLevel = 'error' } = (table as LoggerHost).options ?? {}
       logError(
-        table as Parameters<typeof logError>[0],
+        { options: { logLevel } },
         `${pluginId} упал: ${message}`,
         `${pluginId}:error`,
       )
