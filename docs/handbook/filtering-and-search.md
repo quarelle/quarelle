@@ -50,17 +50,17 @@ A filter can also mislead. If someone forgets about it, they decide that a custo
 
 ## Rules
 
-| Rule                                                             | Checked by                                                                                                             |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Hiding a column doesn't remove its filter, and the filter shows  | [Filter tests](../../apps/storybook-grid/stories/__tests__/visual/filtering.test.tsx), FL13                            |
-| Rows chosen before filtering stay chosen                         | [Filter tests](../../apps/storybook-grid/stories/__tests__/visual/filtering.test.tsx), FL20                            |
-| An empty result keeps the header and offers a reset              | [Filter tests](../../apps/storybook-grid/stories/__tests__/visual/filtering.test.tsx), FL27                            |
-| A filter can be saved as JSON without losing anything            | [Date](../../tests/integration/filteringDates.test.ts), DF4, and [option](../../tests/integration/filteringOptions.test.ts), SF5, tests |
-| Days are counted in the table's time zone                        | [Date filter tests](../../tests/integration/filteringDates.test.ts), DF8                                               |
-| An unapplied server filter survives closing the panel and a failure | [Server filter tests](../../apps/storybook-grid/stories/__tests__/visual/filter-apply.test.tsx), FD5 |
-| Search uses the displayed text of visible columns                | [Filter tests](../../tests/integration/filtering.test.ts), FL14                                                        |
-| The search hint and the server get the same columns              | [Search hint tests](../../tests/integration/quickSearchHint.dom.test.tsx), QS6 and QS7                                 |
-| Joined search text gives the same rows as checking every column  | [Search text tests](../../tests/integration/quickSearchJoined.test.ts), QT1                                            |
+| Rule                                                                | Checked by                                                                                                                              |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Hiding a column doesn't remove its filter, and the filter shows     | [Filter tests](../../apps/storybook-grid/stories/__tests__/visual/filtering.test.tsx), FL13                                             |
+| Rows chosen before filtering stay chosen                            | [Filter tests](../../apps/storybook-grid/stories/__tests__/visual/filtering.test.tsx), FL20                                             |
+| An empty result keeps the header and offers a reset                 | [Filter tests](../../apps/storybook-grid/stories/__tests__/visual/filtering.test.tsx), FL27                                             |
+| A filter can be saved as JSON without losing anything               | [Date](../../tests/integration/filteringDates.test.ts), DF4, and [option](../../tests/integration/filteringOptions.test.ts), SF5, tests |
+| Days are counted in the table's time zone                           | [Date filter tests](../../tests/integration/filteringDates.test.ts), DF8                                                                |
+| An unapplied server filter survives closing the panel and a failure | [Server filter tests](../../apps/storybook-grid/stories/__tests__/visual/filter-apply.test.tsx), FD5                                    |
+| Search uses the displayed text of visible columns                   | [Filter tests](../../tests/integration/filtering.test.ts), FL14                                                                         |
+| The search hint and the server get the same columns                 | [Search hint tests](../../tests/integration/quickSearchHint.dom.test.tsx), QS6 and QS7                                                  |
+| Joined search text gives the same rows as checking every column     | [Search text tests](../../tests/integration/quickSearchJoined.test.ts), QT1                                                             |
 
 ## Behaviour
 

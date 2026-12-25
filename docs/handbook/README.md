@@ -34,7 +34,7 @@ Chapters without a link are not written yet. The outline may change as we work t
 ### 4. Working with data
 
 - [Sorting](sorting.md)
-- Filtering and search
+- [Filtering and search](filtering-and-search.md)
 - Grouping, trees and totals
 - Selection and clipboard
 - Editing, drafts and undo
