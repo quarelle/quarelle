@@ -17,11 +17,11 @@ Chapters without a link are not written yet. The outline may change as we work t
 
 ### 2. Foundations
 
-- What Quarelle is and isn't
-- Why TanStack, and where we left it
-- Packages and boundaries
-- Plugins
-- State and updates
+- [What Quarelle is and isn't](what-quarelle-is.md)
+- [Why TanStack, and where we left it](why-tanstack.md)
+- [Packages and boundaries](packages-and-boundaries.md)
+- [Plugins](plugins.md)
+- [State and updates](state-and-updates.md)
 
 ### 3. The table
 
