@@ -95,8 +95,13 @@ export function browserProject(
         'tests/**',
         'libs/**/test/**',
         'apps/storybook-grid/stories/__tests__/performance/**',
+        // Замер покрытия замедляет снимки памяти до таймаута: утечки ловят обычный прогон и прод.
         ...(process.env.QUARELLE_COVERAGE
-          ? ['**/guide-*.test.tsx', '**/touch-guides.test.tsx']
+          ? [
+              '**/guide-*.test.tsx',
+              '**/touch-guides.test.tsx',
+              '**/__tests__/memory/**',
+            ]
           : []),
         // Касания — только в мобильной эмуляции `test:engines` (ADR 0084, CB4).
         MOBILE_SUITE,

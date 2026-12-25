@@ -94,6 +94,10 @@ describe('CI', () => {
     expect(source('vitest.shared.ts')).toContain(
       'process.env.QUARELLE_COVERAGE',
     )
+    // Снимки памяти под замером покрытия не укладываются в таймаут.
+    expect(source('vitest.shared.ts')).toMatch(
+      /QUARELLE_COVERAGE\s*\?[^:]*'\*\*\/__tests__\/memory\/\*\*'/,
+    )
     expect(source('tests/consumers/check-workspace-packages.mjs')).toContain(
       'process.env.QUARELLE_MIN_NODE',
     )

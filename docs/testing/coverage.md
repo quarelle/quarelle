@@ -13,11 +13,11 @@ docker compose -f tools/ci-linux/compose.yaml run --rm -v ./coverage:/workspace/
 docker compose -f tools/ci-linux/compose.yaml run --rm -v ./coverage:/workspace/coverage --entrypoint pnpm tests run coverage:browser
 ```
 
-| Команда                | Что запускает                                                             | Отчёт                             |
-| ---------------------- | ------------------------------------------------------------------------- | --------------------------------- |
-| `coverage:unit`        | Тесты библиотек и каталоги unit в Storybook                               | `coverage/unit/index.html`        |
-| `coverage:integration` | Проект integration из tests/integration, включая проверки DOM в happy-dom | `coverage/integration/index.html` |
-| `coverage:browser`     | Браузерный проект Vitest в Chromium без тестов навигатора гайдов          | `coverage/browser/index.html`     |
+| Команда                | Что запускает                                                                    | Отчёт                             |
+| ---------------------- | -------------------------------------------------------------------------------- | --------------------------------- |
+| `coverage:unit`        | Тесты библиотек и каталоги unit в Storybook                                      | `coverage/unit/index.html`        |
+| `coverage:integration` | Проект integration из tests/integration, включая проверки DOM в happy-dom        | `coverage/integration/index.html` |
+| `coverage:browser`     | Браузерный проект Vitest в Chromium без тестов навигатора гайдов и утечек памяти | `coverage/browser/index.html`     |
 
 Группы определены расположением файлов и проектом Vitest. Тесты архитектуры, отдельные проекты Storybook, Playwright, производительность и мобильная эмуляция в эти три замера не входят.
 
