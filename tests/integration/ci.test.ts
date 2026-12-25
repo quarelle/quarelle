@@ -881,6 +881,52 @@ it('counts added line ranges only and ignores deleted ranges in diff coverage', 
   expect(JSON.parse(result.stdout)).toEqual([5, 6, 19])
 })
 
+it('names the source file of an invalid coverage counter', () => {
+  const root = mkdtempSync(join(tmpdir(), 'quality-counter-'))
+  try {
+    const file = join(root, 'coverage-final.json')
+    const path = 'libs/ui/button/src/Button.tsx'
+    const loc = { start: { line: 2, column: 0 }, end: { line: 4, column: 1 } }
+    writeFileSync(
+      file,
+      JSON.stringify({
+        file: {
+          path: '/repo/' + path,
+          statementMap: { 1: loc },
+          s: { 1: 33 },
+          branchMap: {
+            1: { type: 'if', loc, locations: [loc, { start: {}, end: {} }] },
+          },
+          b: { 1: [46, -13] },
+          fnMap: {},
+          f: {},
+        },
+      }),
+    )
+    const child = spawnSync(
+      process.execPath,
+      [
+        '--input-type=module',
+        '-e',
+        "import { codeMetrics } from './tools/testing/code-metrics.mjs'; " +
+          'const issues = []; ' +
+          "codeMetrics(new Map([['unit', process.argv[1]]]), '', issues); " +
+          'console.log(JSON.stringify(issues))',
+        file,
+      ],
+      { cwd: ROOT, encoding: 'utf8' },
+    )
+    expect(child.status, child.stderr).toBe(0)
+    expect(JSON.parse(child.stdout)).toContain(
+      'Coverage unit: ' +
+        path +
+        ': Invalid counter branches if/2:0:4:1/implicit-else/1',
+    )
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
 it('preserves partial evidence and rejects stale artifacts from rerun jobs', () => {
   const root = mkdtempSync(join(tmpdir(), 'quality-ci-'))
   try {

@@ -380,7 +380,11 @@ export function codeMetrics(inputs, base, issues, e2e = {}, options = {}) {
         if (!key || !owned(key) || files.has(key))
           throw Error('Unexpected or duplicate source ' + path)
         const maps = blank()
-        collect(maps, source)
+        try {
+          collect(maps, source)
+        } catch (error) {
+          throw Error(key + ': ' + error.message, { cause: error })
+        }
         files.set(key, maps)
       }
       const layer = summarize(files)

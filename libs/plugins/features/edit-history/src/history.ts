@@ -1369,16 +1369,19 @@ export const step = (
       source,
     })
     const notes: Note[] = []
-    const ok = entry.app
-      ? await stepApp(table, entry, direction)
-      : entry.rows && entry.cells.length > 0
-        ? (stepRows(table, entry, direction, notes, false),
-          await stepCells(table, entry, index, direction, notes))
-        : entry.rows
-          ? stepRows(table, entry, direction, notes)
-          : entry.move
-            ? await stepMove(table, entry, index, direction, notes)
-            : await stepCells(table, entry, index, direction, notes)
+    let ok: boolean
+    if (entry.app) {
+      ok = await stepApp(table, entry, direction)
+    } else if (entry.rows && entry.cells.length > 0) {
+      stepRows(table, entry, direction, notes, false)
+      ok = await stepCells(table, entry, index, direction, notes)
+    } else if (entry.rows) {
+      ok = stepRows(table, entry, direction, notes)
+    } else if (entry.move) {
+      ok = await stepMove(table, entry, index, direction, notes)
+    } else {
+      ok = await stepCells(table, entry, index, direction, notes)
+    }
     if (ok || notes.length > 0)
       announceLabel(table, all =>
         [
