@@ -12,13 +12,13 @@ We first tried this with the tools that we had. Changing the icon left our own c
 
 **Choose the smallest level that solves the task.** There are five, and one table can mix them.
 
-| Level                         | Example                                      |
-| ----------------------------- | -------------------------------------------- |
-| Theme and styles              | Our button in the product's colours          |
-| Content of one place          | An avatar in a cell                          |
-| A shared component            | One product checkbox everywhere              |
-| The view of one plugin        | A special "select all" checkbox              |
-| A whole widget                | The product's own pager or panel             |
+| Level                  | Example                             |
+| ---------------------- | ----------------------------------- |
+| Theme and styles       | Our button in the product's colours |
+| Content of one place   | An avatar in a cell                 |
+| A shared component     | One product checkbox everywhere     |
+| The view of one plugin | A special "select all" checkbox     |
+| A whole widget         | The product's own pager or panel    |
 
 **Shared components are roles.** The `components` prop takes a component for a role, such as `Checkbox`, `Button` or `Field`. A role that isn't given keeps our control. The map works for one table, including its menus and tooltips, so two tables on a page can look different.
 
@@ -59,20 +59,20 @@ Not every built-in control can be replaced yet. Each place that still draws our 
 
 ## Rules
 
-| Rule                                                             | Checked by                                                                                                                               |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| A control with a role is drawn through that role                 | [Role rules](../../tests/architecture/uiRoleRules.test.ts), DCMP17 and DCMP18                                                            |
-| A missing role uses the built-in control                         | [Component tests](../../apps/storybook-grid/stories/__tests__/visual/components.test.tsx), DCMP1                                         |
-| `ref`, focus and accessibility attributes reach the replacement  | [Component tests](../../apps/storybook-grid/stories/__tests__/visual/components.test.tsx), DCMP7                                         |
-| Replacing one role doesn't redraw the users of another           | [Component tests](../../apps/storybook-grid/stories/__tests__/visual/components.test.tsx), DCMP5 and DCMP6                               |
-| Each table uses its own components in menus                      | [Component tests](../../apps/storybook-grid/stories/__tests__/visual/components.test.tsx), DCMP12                                        |
-| A replacement can use the built-in control                       | [Delegation tests](../../apps/storybook-grid/stories/__tests__/visual/role-delegation.test.tsx), UIKB16 and UIKB33                       |
-| Escape closes the inner list before the panel                    | [Nested select tests](../../apps/storybook-grid/stories/__tests__/visual/nested-select.test.tsx), DCMP21                                 |
-| Public hooks of widgets have the same four parts                 | [Controller tests](../../tests/integration/featureController.test.ts), DCMP24                                                            |
-| The UI Kit doesn't depend on the table's list of roles           | [Shared layer tests](../../tests/architecture/sharedLayer.test.ts), UIKB32                                                               |
-| Every public icon name can be replaced                           | [Icon tests](../../apps/storybook-grid/stories/__tests__/visual/grid-icon-overrides.test.tsx), IC4                                       |
-| A new icon name has a visible place, with a test there           | Review                                                                                                                                   |
-| A new control names its owner and the way to replace it          | Review                                                                                                                                   |
+| Rule                                                            | Checked by                                                                                                         |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| A control with a role is drawn through that role                | [Role rules](../../tests/architecture/uiRoleRules.test.ts), DCMP17 and DCMP18                                      |
+| A missing role uses the built-in control                        | [Component tests](../../apps/storybook-grid/stories/__tests__/visual/components.test.tsx), DCMP1                   |
+| `ref`, focus and accessibility attributes reach the replacement | [Component tests](../../apps/storybook-grid/stories/__tests__/visual/components.test.tsx), DCMP7                   |
+| Replacing one role doesn't redraw the users of another          | [Component tests](../../apps/storybook-grid/stories/__tests__/visual/components.test.tsx), DCMP5 and DCMP6         |
+| Each table uses its own components in menus                     | [Component tests](../../apps/storybook-grid/stories/__tests__/visual/components.test.tsx), DCMP12                  |
+| A replacement can use the built-in control                      | [Delegation tests](../../apps/storybook-grid/stories/__tests__/visual/role-delegation.test.tsx), UIKB16 and UIKB33 |
+| Escape closes the inner list before the panel                   | [Nested select tests](../../apps/storybook-grid/stories/__tests__/visual/nested-select.test.tsx), DCMP21           |
+| Public hooks of widgets have the same four parts                | [Controller tests](../../tests/integration/featureController.test.ts), DCMP24                                      |
+| The UI Kit doesn't depend on the table's list of roles          | [Shared layer tests](../../tests/architecture/sharedLayer.test.ts), UIKB32                                         |
+| Every public icon name can be replaced                          | [Icon tests](../../apps/storybook-grid/stories/__tests__/visual/grid-icon-overrides.test.tsx), IC4                 |
+| A new icon name has a visible place, with a test there          | Review                                                                                                             |
+| A new control names its owner and the way to replace it         | Review                                                                                                             |
 
 ## Behaviour
 
