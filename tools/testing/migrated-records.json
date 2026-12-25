@@ -15913,6 +15913,238 @@
     {
       "id": "RPN43",
       "record": "0241"
+    },
+    {
+      "id": "DR1",
+      "record": "0178"
+    },
+    {
+      "id": "DR2",
+      "record": "0178"
+    },
+    {
+      "id": "DR3",
+      "record": "0178"
+    },
+    {
+      "id": "DR4",
+      "record": "0178"
+    },
+    {
+      "id": "DR5",
+      "record": "0178"
+    },
+    {
+      "id": "DR6",
+      "record": "0178"
+    },
+    {
+      "id": "DR7",
+      "record": "0178"
+    },
+    {
+      "id": "DR8",
+      "record": "0178"
+    },
+    {
+      "id": "DR9",
+      "record": "0178"
+    },
+    {
+      "id": "DR10",
+      "record": "0178"
+    },
+    {
+      "id": "DR11",
+      "record": "0178"
+    },
+    {
+      "id": "DR12",
+      "record": "0178"
+    },
+    {
+      "id": "DR13",
+      "record": "0178"
+    },
+    {
+      "id": "DR14",
+      "record": "0178"
+    },
+    {
+      "id": "DR15",
+      "record": "0178"
+    },
+    {
+      "id": "DR16",
+      "record": "0178"
+    },
+    {
+      "id": "DR17",
+      "record": "0178"
+    },
+    {
+      "id": "DR18",
+      "record": "0178"
+    },
+    {
+      "id": "DR19",
+      "record": "0178"
+    },
+    {
+      "id": "DR20",
+      "record": "0178"
+    },
+    {
+      "id": "DR21",
+      "record": "0178"
+    },
+    {
+      "id": "DR22",
+      "record": "0178"
+    },
+    {
+      "id": "DR23",
+      "record": "0178"
+    },
+    {
+      "id": "DR24",
+      "record": "0178"
+    },
+    {
+      "id": "DR25",
+      "record": "0178"
+    },
+    {
+      "id": "DR26",
+      "record": "0178"
+    },
+    {
+      "id": "DR27",
+      "record": "0178"
+    },
+    {
+      "id": "DR28",
+      "record": "0178"
+    },
+    {
+      "id": "DR29",
+      "record": "0178"
+    },
+    {
+      "id": "DR30",
+      "record": "0178"
+    },
+    {
+      "id": "DR31",
+      "record": "0178"
+    },
+    {
+      "id": "DR32",
+      "record": "0178"
+    },
+    {
+      "id": "DR33",
+      "record": "0178"
+    },
+    {
+      "id": "DR34",
+      "record": "0178"
+    },
+    {
+      "id": "DR35",
+      "record": "0178"
+    },
+    {
+      "id": "DR36",
+      "record": "0178"
+    },
+    {
+      "id": "DR37",
+      "record": "0178"
+    },
+    {
+      "id": "DR38",
+      "record": "0178"
+    },
+    {
+      "id": "DR39",
+      "record": "0178"
+    },
+    {
+      "id": "DR40",
+      "record": "0178"
+    },
+    {
+      "id": "DR41",
+      "record": "0178"
+    },
+    {
+      "id": "DR42",
+      "record": "0178"
+    },
+    {
+      "id": "DR43",
+      "record": "0178"
+    },
+    {
+      "id": "DR44",
+      "record": "0178"
+    },
+    {
+      "id": "DR45",
+      "record": "0178"
+    },
+    {
+      "id": "DR46",
+      "record": "0178"
+    },
+    {
+      "id": "DR47",
+      "record": "0178"
+    },
+    {
+      "id": "DR48",
+      "record": "0178"
+    },
+    {
+      "id": "DR49",
+      "record": "0178"
+    },
+    {
+      "id": "DR50",
+      "record": "0178"
+    },
+    {
+      "id": "DR51",
+      "record": "0178"
+    },
+    {
+      "id": "DR52",
+      "record": "0178"
+    },
+    {
+      "id": "DR53",
+      "record": "0178"
+    },
+    {
+      "id": "DR54",
+      "record": "0178"
+    },
+    {
+      "id": "DR55",
+      "record": "0178"
+    },
+    {
+      "id": "DR56",
+      "record": "0178"
+    },
+    {
+      "id": "DR57",
+      "record": "0178"
+    },
+    {
+      "id": "DR58",
+      "record": "0178"
     }
   ],
   "scenarios": [
@@ -18130,6 +18362,61 @@
       "record": "0241",
       "id": "S14",
       "story": "ServerPinningRefused"
+    },
+    {
+      "record": "0178",
+      "id": "S1",
+      "story": "FilterDraftClosedPanel"
+    },
+    {
+      "record": "0178",
+      "id": "S2",
+      "story": "FilterDraftAfterRefusal"
+    },
+    {
+      "record": "0178",
+      "id": "S3",
+      "story": "DraftsFromUrl"
+    },
+    {
+      "record": "0178",
+      "id": "S4",
+      "story": "UnsavedChangesApply"
+    },
+    {
+      "record": "0178",
+      "id": "S5",
+      "story": "ManualSaveCells"
+    },
+    {
+      "record": "0178",
+      "id": "S6",
+      "story": "ManualSavePartialRefusal"
+    },
+    {
+      "record": "0178",
+      "id": "S7",
+      "story": "CellDraftRollback"
+    },
+    {
+      "record": "0178",
+      "id": "S8",
+      "story": "RowDraftInsert"
+    },
+    {
+      "record": "0178",
+      "id": "S9",
+      "story": "RowDraftDelete"
+    },
+    {
+      "record": "0178",
+      "id": "S10",
+      "story": "RowDraftsCommitRefused"
+    },
+    {
+      "record": "0178",
+      "id": "S11",
+      "story": "WidgetsProductUnsavedChanges"
     }
   ]
 }

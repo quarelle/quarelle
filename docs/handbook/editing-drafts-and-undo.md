@@ -22,7 +22,7 @@ With paste and fill, one movement changes thousands of cells. Now one bad value,
 
 **Paste, fill, clear and code use one path.** They all become one list of changes with the same checks. The app can receive the list in one call. Good cells are saved and bad ones are reported, because one wrong date shouldn't cancel ten thousand cells.
 
-**Saving with a button is a mode.** Changes stay as drafts until "Apply". A cell shows its draft, but sorting, filters and export use the saved data, so a row doesn't jump while someone types. New and deleted rows can be drafts too.
+**Saving with a button is a mode.** Changes stay as drafts until "Apply". A cell shows its draft, but sorting, filters and export use the saved data, so a row doesn't jump while someone types. New and deleted rows can be drafts too. The table doesn't warn people who leave the page with unsaved changes. The app has the list of drafts and knows when a warning is needed.
 
 **One panel shows everything that isn't saved.** Each change is one entry with its own "Apply" and "Revert", in the order people made them. We don't group them by row: a new row is one action, however many values it has. Filters that aren't applied yet come below, because they change the view and not the data. A press on an entry shows its cell or row.
 
@@ -39,6 +39,9 @@ With paste and fill, one movement changes thousands of cells. Now one bad value,
 - **One request for each pasted cell.** Thousands of requests, and no single answer. It stays only for apps without the list callback.
 - **All or nothing when some cells are wrong.** One bad cell would destroy a large paste.
 - **Pasting into rows hidden by a filter.** Excel sometimes does it, and people change data they can't see.
+- **A new row always at the top.** It is simpler, but then nobody can insert a row in the middle.
+- **A new row placed by the current sorting and filters.** It could leave the screen as soon as it was added.
+- **A crossed-out deleted row.** The line works only for text, and a cell can hold icons or the app's own content. The whole row is dimmed instead.
 - **A copy of all data for undo.** The table doesn't own the data, and with a server it holds only a part.
 - **Sorting and filters in the same history.** Ctrl+Z would undo a sort before the edit that the person wants back.
 - **Undoing over someone else's change by default.** It would erase their work in silence.

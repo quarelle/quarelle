@@ -2,7 +2,7 @@
 
 Why Quarelle works the way it does: the problems we met, what we chose, what we rejected and what we changed our minds about. Read it from start to finish, or open the chapter you need.
 
-The handbook replaced our [482 decision records](../decisions/README.md). Three of them are still in use, because their checks aren't finished: increased contrast, the contrast checks, and drafts. [How we decide and change things](how-we-decide.md) describes the process.
+The handbook replaced our [482 decision records](../decisions/README.md). Two of them, about contrast, are still in use, because their checks are paused and come back before the release. [How we decide and change things](how-we-decide.md) describes the process.
 
 ## Contents
 
