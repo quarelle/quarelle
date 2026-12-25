@@ -42,7 +42,7 @@ Chapters without a link are not written yet. The outline may change as we work t
 
 ### 5. Interaction
 
-- Keyboard
+- [Keyboard](keyboard.md)
 - Touch
 - Drag and drop
 - Actions and menus
