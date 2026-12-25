@@ -40,6 +40,15 @@ for (const file of files) {
       check(file, url)
     continue
   }
+  // Without this order the theme reset removes the spacing of guide text.
+  if (text.includes('sl-markdown-content')) {
+    const order = text.indexOf('@layer base, starlight;')
+    const styles = text.search(
+      /<link rel="stylesheet"|<style(?![^>]*layer-order)/,
+    )
+    if (order < 0 || (styles >= 0 && styles < order))
+      throw new Error(`Style layers are not ordered first in ${file}`)
+  }
   anchors.set(
     file,
     new Set(Array.from(text.matchAll(/\sid="([^"]+)"/g), match => match[1])),

@@ -2,6 +2,8 @@
 import Default from '@astrojs/starlight/components/Head.astro'
 import { ClientRouter } from 'astro:transitions'
 ---
+<!-- The theme resets margins in `base`; Starlight's text styles must win. Persisted: a page switch must not move it below the stylesheets. -->
+<style is:inline data-astro-transition-persist="layer-order">@layer base, starlight;</style>
 <Default />
 <ClientRouter fallback="swap" />
 
