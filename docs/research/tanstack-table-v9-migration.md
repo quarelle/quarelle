@@ -308,12 +308,12 @@ dist/index.cjs`, `exports["."].require`. Если наш CJS-бандл во в�
 
 - **TanStack Virtual** ([ADR 0005](../handbook/rendering-and-virtualization.md)) —
   отдельный пакет, версия v9 таблицы на него не влияет.
-- **dnd-kit** ([ADR 0006](../decisions/0006-dnd-with-dnd-kit.md)) — независим (его
+- **dnd-kit** ([ADR 0006](../handbook/drag-and-drop.md)) — независим (его
   апгрейд — отдельный пункт roadmap).
 - **Тема/CSS-переменные** ([ADR 0018](../decisions/0018-external-theming.md),
   [0019](../decisions/0019-token-architecture.md)), **UI-примитивы Base UI**
   ([ADR 0017](../decisions/0017-ui-components.md)), **иконки**, **a11y/клавиатура**
-  ([ADR 0020](../decisions/0020-accessibility.md)/[0021](../decisions/0021-keyboard-navigation.md)) —
+  ([ADR 0020](../handbook/accessibility.md)/[0021](../handbook/keyboard.md)) —
   наш слой поверх таблицы, от версии ядра не зависят напрямую.
 
 ---

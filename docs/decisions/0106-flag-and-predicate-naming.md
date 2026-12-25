@@ -8,7 +8,7 @@
 - **Изменяет:**
   - [ADR 0060](../handbook/rendering-and-virtualization.md) — скелет первой загрузки включает
     `loading: 'initial'` вместо `enableSkeleton`.
-  - [ADR 0094](0094-loading-glow.md) — свечение обновления включает `loading: 'refresh'`
+  - [ADR 0094](../handbook/waiting-errors-and-cancelling.md) — свечение обновления включает `loading: 'refresh'`
     вместо `enableLoading`; тайминги — `refreshOptions` (тип `RefreshOptions`) вместо
     `loadingOptions` (`LoadingOptions`).
   - [ADR 0028](../handbook/plugins.md), [ADR 0040](../handbook/editing-drafts-and-undo.md) —
@@ -18,7 +18,7 @@
     `canDragRow`.
 - **Связано:** [ADR 0010](../handbook/packages-and-boundaries.md) — плагины по наличию,
   [ADR 0046](../handbook/layout-sizing-and-pinning.md) — `enableToolbar`/`enableStatusBar`,
-  [ADR 0096](0096-load-error.md) — `loadError`/`onRetry`,
+  [ADR 0096](../handbook/waiting-errors-and-cancelling.md) — `loadError`/`onRetry`,
   [ADR 0029](../handbook/selection-and-clipboard.md) — `canSelectCell`.
 
 ## Контекст

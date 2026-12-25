@@ -11,7 +11,7 @@
   - [ADR 0104](../handbook/rendering-and-virtualization.md) — §3: `behavior: 'smooth'` идёт по той же схеме.
   - [ADR 0008](../handbook/rendering-and-virtualization.md) — программная прокрутка грида быструю не включает
     (FS8).
-- **Связано:** [ADR 0021](0021-keyboard-navigation.md) — активная ячейка,
+- **Связано:** [ADR 0021](../handbook/keyboard.md) — активная ячейка,
   [ADR 0017](0017-ui-components.md) — уменьшенное движение.
 
 ## Контекст

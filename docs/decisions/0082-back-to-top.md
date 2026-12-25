@@ -13,10 +13,10 @@
   - [ADR 0038](0038-pagination-and-status-bar.md) — нижняя панель, стороны и порядок
     слотов, компактный вид на узкой ширине (SB7–SB14), пагинация.
   - [ADR 0081](../handbook/server-side-data.md) — лента и её счётчик `loadedCount`.
-  - [ADR 0021](0021-keyboard-navigation.md) — активная ячейка и roving tabindex;
+  - [ADR 0021](../handbook/keyboard.md) — активная ячейка и roving tabindex;
     `Ctrl+Home`.
   - [ADR 0008](../handbook/rendering-and-virtualization.md) — скелеты быстрой прокрутки.
-  - [ADR 0034](0034-wcag-22-dragging-and-target-size.md) — зона нажатия 24×24 (TS1).
+  - [ADR 0034](../handbook/drag-and-drop.md) — зона нажатия 24×24 (TS1).
   - [ADR 0036](../handbook/plugins.md) — `diagnose`.
   - [ADR 0017](0017-ui-components.md) — `IconButton`, токены движения.
   - [ADR 0009](../handbook/how-we-test.md),

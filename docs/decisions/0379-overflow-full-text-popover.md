@@ -3,7 +3,7 @@
 - **Слой:** L4, ячейки грида. Способ раскрытия полного значения зависит от размеров текста и доступного места в окне.
 
 - **Статус:** Принято 17 декабря 2026 года.
-- Уточняет [ADR 0075](0075-overflow-tooltip.md), [ADR 0350](0350-tooltip-available-width.md) и [ADR 0378](0378-body-cell-hints.md).
+- Уточняет [ADR 0075](0075-overflow-tooltip.md), [ADR 0350](0350-tooltip-available-width.md) и [ADR 0378](../handbook/actions-and-menus.md).
 
 ## Контекст
 

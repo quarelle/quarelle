@@ -1,6 +1,6 @@
 # ADR 0308 — Ожидание удаления тега
 
-- **Слой:** UI Kit. Дополнение к [ADR 0301](0301-public-tag.md) и [ADR 0306](0306-ui-async-states.md).
+- **Слой:** UI Kit. Дополнение к [ADR 0301](0301-public-tag.md) и [ADR 0306](../handbook/waiting-errors-and-cancelling.md).
 
 - **Статус:** Заменено [ADR 0313](0313-synchronous-selection.md). Требования ниже сохранены для истории.
 

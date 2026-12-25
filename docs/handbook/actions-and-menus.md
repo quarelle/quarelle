@@ -48,16 +48,18 @@ Each new place made it worse. The same command had one name on the button, anoth
 
 ## Rules
 
-| Rule                                                                     | Checked by                                                                                              |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| When space ends, actions that are off leave the row first                | [Action layout tests](../../tests/integration/slots.test.ts), KA1 and KA2                               |
-| Every reported action has a name in the catalogue                        | [Catalogue tests](../../tests/integration/actionCatalog.dom.test.tsx), AN8                              |
-| The texts of a plugin live in the plugin                                 | [Catalogue tests](../../tests/integration/actionCatalog.dom.test.tsx), AN13                             |
-| Every built-in plugin reports its actions                                | [Action channel tests](../../tests/integration/debugActions.test.ts), AL8                               |
-| While checks finish, menu items don't appear, disappear or change places | [Menu state tests](../../apps/storybook-grid/stories/__tests__/visual/menu-actions-async.test.tsx), MI5 |
-| A menu has no layer over the page                                        | [Menu tests](../../apps/storybook-grid/stories/__tests__/visual/non-modal-menus.test.tsx), MM1          |
-| A hint without free space lets the press through                         | [Hint tests](../../apps/storybook-grid/stories/__tests__/visual/tooltip-pass-through.test.tsx), RHT5    |
-| A new action is a description, not a ready button                        | Review                                                                                                  |
+| Rule                                                                                      | Checked by                                                                                              |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| When space ends, actions that are off leave the row first                                 | [Action layout tests](../../tests/integration/slots.test.ts), KA1 and KA2                               |
+| Every reported action has a name in the catalogue                                         | [Catalogue tests](../../tests/integration/actionCatalog.dom.test.tsx), AN8                              |
+| The texts of a plugin live in the plugin                                                  | [Catalogue tests](../../tests/integration/actionCatalog.dom.test.tsx), AN13                             |
+| Every built-in plugin reports its actions                                                 | [Action channel tests](../../tests/integration/debugActions.test.ts), AL8                               |
+| While checks finish, menu items don't appear, disappear or change places                  | [Menu state tests](../../apps/storybook-grid/stories/__tests__/visual/menu-actions-async.test.tsx), MI5 |
+| A menu has no layer over the page                                                         | [Menu tests](../../apps/storybook-grid/stories/__tests__/visual/non-modal-menus.test.tsx), MM1          |
+| A hint without free space lets the press through                                          | [Hint tests](../../apps/storybook-grid/stories/__tests__/visual/tooltip-pass-through.test.tsx), RHT5    |
+| The published package knows the texts of its plugins, and a typo in a key is a type error | `pnpm run check:package`                                                                                |
+| Importing one plugin brings in neither the code nor the texts of others                   | `pnpm run check:tree-shaking`                                                                           |
+| A new action is a description, not a ready button                                         | Review                                                                                                  |
 
 ## Behaviour
 

@@ -27,7 +27,7 @@
 | React          | Типы компонентов и ref                                                                                                                                        | Ожидаемая зависимость                                                                                                             |
 | Base UI        | Switch `src/lib/ui/Switch/Switch.tsx` наследует свойства Root. RadioGroup и Item `src/lib/ui/Radio/Radio.tsx` наследуют свойства группы и Radio.Root          | Первыми проверить собственные типы Tessera. Обновление upstream сейчас может поменять набор пропсов без правки исходников Tessera |
 | DayPicker      | Calendar `src/lib/ui/Calendar/Calendar.tsx` объявляет PublicCalendar и внутренний Calendar в одном модуле. DateRange и DayPickerLocale нужны внутренней части | Отделить экспортируемую сигнатуру и проверить полученный граф. Публичный CalendarRange уже использует свои даты                   |
-| TanStack Table | Прежний SortButton принимал SortDirection                                                                                                                     | Экспорт удалён по [ADR 0466](../decisions/0466-header-action-buttons.md)                                                          |
+| TanStack Table | Прежний SortButton принимал SortDirection                                                                                                                     | Экспорт удалён по [ADR 0466](../handbook/actions-and-menus.md)                                                                    |
 
 Файл MenuParts.d.ts также упоминает Base UI, но в эти два графа не входит. Поиск по всему dist даёт ложное срабатывание. Удаление внешнего импорта из декларации само по себе не доказывает независимость поведения.
 

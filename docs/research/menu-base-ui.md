@@ -1,6 +1,6 @@
 # Menu и Menu.Section в сравнении с Base UI
 
-17 декабря 2026 года. Ниже зафиксировано поведение до изменений. По итогам аудита принято [решение 0372](../decisions/0372-menu-continuity.md).
+17 декабря 2026 года. Ниже зафиксировано поведение до изменений. По итогам аудита принято [решение 0372](../handbook/actions-and-menus.md).
 
 ## Результат исправлений
 
@@ -22,7 +22,7 @@
 | Вложенность                          | SubmenuRoot и SubmenuTrigger открывают ещё одно меню со своим позиционером                | Menu.Section заменяет уровень в текущем окне. Строка возврата, путь, анимация и высота принадлежат Tessera |
 | Загрузка                             | Приложение определяет содержимое меню                                                     | Приложение также владеет запросом. Раздел отображает скелеты, ошибку и повтор                              |
 
-Источники — [Base UI Menu](https://base-ui.com/react/components/menu), [RadioItem 1.8.0](https://github.com/mui/base-ui/blob/v1.8.0/packages/react/src/menu/radio-item/MenuRadioItem.tsx), [CheckboxItem 1.8.0](https://github.com/mui/base-ui/blob/v1.8.0/packages/react/src/menu/checkbox-item/MenuCheckboxItem.tsx), [ADR 0326](../decisions/0326-menu-presentation.md) и [ADR 0330](../decisions/0330-menu-sections.md). В контрольном примере после → видны два узла menu у Base UI и один у Tessera. После выбора второго RadioItem меню Base UI осталось открытым, Tessera закрыла его по MNU5.
+Источники — [Base UI Menu](https://base-ui.com/react/components/menu), [RadioItem 1.8.0](https://github.com/mui/base-ui/blob/v1.8.0/packages/react/src/menu/radio-item/MenuRadioItem.tsx), [CheckboxItem 1.8.0](https://github.com/mui/base-ui/blob/v1.8.0/packages/react/src/menu/checkbox-item/MenuCheckboxItem.tsx), [ADR 0326](../handbook/actions-and-menus.md) и [ADR 0330](../handbook/actions-and-menus.md). В контрольном примере после → видны два узла menu у Base UI и один у Tessera. После выбора второго RadioItem меню Base UI осталось открытым, Tessera закрыла его по MNU5.
 
 [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/) описывает отдельные подменю. Возврат на исходный пункт, клавиши и доступное имя применимы для сравнения. Модель замены содержимого на месте, удержание высоты и события загрузки в этом руководстве не определены.
 

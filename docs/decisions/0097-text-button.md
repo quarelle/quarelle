@@ -10,8 +10,8 @@
   покоя кнопок (`control-color`), высота — общий `--qrl-comp-button-size`, иконка —
   `--qrl-comp-button-icon-size`; 2026-10-21 — размер и вес подписи из токенов, отступ
   слева при иконке (BN10–BN11).
-- **Изменено:** [ADR 0136](0136-outcome-on-target-not-button.md) (2026-10-24) — BN4: пропа `errorFlash` нет — отказ задаёт `failure`.
-- **Изменено:** [ADR 0206](0206-danger-tone.md) (2026-11-10) — тон опасного действия
+- **Изменено:** [ADR 0136](../handbook/waiting-errors-and-cancelling.md) (2026-10-24) — BN4: пропа `errorFlash` нет — отказ задаёт `failure`.
+- **Изменено:** [ADR 0206](../handbook/accessibility.md) (2026-11-10) — тон опасного действия
   `tone="danger"`, независимый от варианта: красные подпись и рамка (этап 1).
 - **Изменено:** [ADR 0183](0183-popup-kit.md) (2026-11-09, PK25) — отступы выводятся из общего
   отступа контрола `--qrl-comp-control-padding-x` (8px): подпись — 8px от внешнего края рамки
@@ -21,15 +21,15 @@
 - **Связано:**
   - [ADR 0017](0017-ui-components.md) — UI-примитивы и контракт семейств кнопок
     (F1–F4); здесь — семейство F5.
-  - [ADR 0055](0055-button-pending-and-error-flash.md),
-    [ADR 0095](0095-pending-and-error-light.md) — ожидание и вспышка ошибки кнопки.
-  - [ADR 0096](0096-load-error.md) — плашка и заглушка ошибки загрузки: «Retry».
+  - [ADR 0055](../handbook/waiting-errors-and-cancelling.md),
+    [ADR 0095](../handbook/waiting-errors-and-cancelling.md) — ожидание и вспышка ошибки кнопки.
+  - [ADR 0096](../handbook/waiting-errors-and-cancelling.md) — плашка и заглушка ошибки загрузки: «Retry».
   - [ADR 0081](../handbook/server-side-data.md) — строка ошибки ленты: «Retry».
   - [ADR 0045](../handbook/filtering-and-search.md), [ADR 0048](../handbook/filtering-and-search.md),
     [ADR 0047](../handbook/filtering-and-search.md) — кнопки панелей фильтра, сводки и заглушки.
   - [ADR 0035](../handbook/layout-sizing-and-pinning.md), [ADR 0044](../handbook/export.md) —
     кнопки меню «Колонки» и панели экспорта.
-  - [ADR 0087](0087-forced-colors.md) — высокая контрастность.
+  - [ADR 0087](../handbook/accessibility.md) — высокая контрастность.
 
 ## Контекст
 
@@ -163,4 +163,4 @@ original» стояла с рамкой, а «Clear all» и «Clear value» —
 
 ## Ожидание команды (BN15)
 
-[ADR 0252](0252-button-operation-ownership.md) закрепляет отмену за владельцем операции. Кнопка запуска сохраняет назначение.
+[ADR 0252](../handbook/waiting-errors-and-cancelling.md) закрепляет отмену за владельцем операции. Кнопка запуска сохраняет назначение.

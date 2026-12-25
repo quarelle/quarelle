@@ -36,8 +36,8 @@ import { violations } from '../../../../../examples/storybook/shared/__tests__/v
 import * as drop from './row-drop-helpers'
 
 // Every Row Dragging requirement is its own named test, prefixed with its spec ID
-// (D1–D14, the row block of the shared drag & drop requirements table in
-// docs/decisions/0006-dnd-with-dnd-kit.md; columns are D15–D30).
+// (D1–D14, the rows of the drag & drop requirements; columns are D15–D30). The
+// reasons are in docs/handbook/drag-and-drop.md.
 // So `npm test` reports — and fails — each requirement individually, and the test
 // name points straight at the requirement it guards (see the naming rule in
 // docs/handbook/how-we-test.md). All tests drive the canonical `RowDraggingPlayground`

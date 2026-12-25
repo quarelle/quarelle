@@ -5,7 +5,7 @@
 - **Статус:** Принято
 - **Дата:** 2026-12-12
 - **Слой:** документация и Storybook. Публичный API, токены и код грида не меняются.
-- **Связано:** [0097](0097-text-button.md), [0098](0098-button-system.md), [0117](../handbook/how-we-test.md), [0128](0128-derived-button-contract.md), [0177](0177-pending-and-failure-on-the-object.md).
+- **Связано:** [0097](0097-text-button.md), [0098](0098-button-system.md), [0117](../handbook/how-we-test.md), [0128](0128-derived-button-contract.md), [0177](../handbook/waiting-errors-and-cancelling.md).
 
 ## Контекст
 
@@ -47,7 +47,7 @@
 ## Опасное действие в Button Variants (UG2)
 
 Для Outline и Ghost покажите одну и ту же опасную команду в покое и при `pending` рядом.
-Дуга сохраняет обычный цвет ожидания ([ADR 0206](0206-danger-tone.md), DX4).
+Дуга сохраняет обычный цвет ожидания ([ADR 0206](../handbook/accessibility.md), DX4).
 Красная дуга могла бы восприниматься как сообщение об ошибке.
 
 ## Язык Docs (UG3, UG4)

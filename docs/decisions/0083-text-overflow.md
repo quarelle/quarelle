@@ -10,9 +10,9 @@
 - **Связано:**
   - [ADR 0075](0075-overflow-tooltip.md) — тултип обрезанного текста ячейки, шапки и
     футера; этот ADR распространяет правило на остальной интерфейс.
-  - [ADR 0024](0024-slot-action-descriptor-and-menu.md),
-    [ADR 0078](0078-async-menu-actions.md),
-    [ADR 0079](0079-nested-menu-sections.md) — меню действий, причины и разделы.
+  - [ADR 0024](../handbook/actions-and-menus.md),
+    [ADR 0078](../handbook/actions-and-menus.md),
+    [ADR 0079](../handbook/actions-and-menus.md) — меню действий, причины и разделы.
   - [ADR 0035](../handbook/layout-sizing-and-pinning.md) — тулбар, меню «Колонки».
   - [ADR 0045](../handbook/filtering-and-search.md), [ADR 0048](../handbook/filtering-and-search.md) — сводка
     фильтров, чек-лист вариантов.

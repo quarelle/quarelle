@@ -122,14 +122,14 @@ describe('канал действий (ADR 0125)', () => {
     ])
   })
 
-  it('AL8: у каждого встроенного плагина (экспорта /plugins) есть строка перечня ADR 0125; в перечне нет неизвестных плагинов', () => {
-    const adr = readFileSync(
-      join(__dirname, '..', '..', 'docs', 'decisions', '0125-debug-actions.md'),
+  it('AL8: у каждого встроенного плагина (экспорта /plugins) есть строка перечня в docs/architecture/actions.md; в перечне нет неизвестных плагинов', () => {
+    const doc = readFileSync(
+      join(__dirname, '..', '..', 'docs', 'architecture', 'actions.md'),
       'utf8',
     )
     const listed = new Set<string>()
     let inTable = false
-    for (const line of adr.split(/\r?\n/)) {
+    for (const line of doc.split(/\r?\n/)) {
       if (!line.startsWith('|')) {
         inTable = false
         continue

@@ -13,7 +13,7 @@ import { getScroller, humanClick } from '../helpers'
 import { cssVar, nextFrame } from './core-helpers'
 
 // Плагин keyboardNavigation: каждое требование — свой именованный тест `KN<n>`
-// (таблица требований в docs/decisions/0021-keyboard-navigation.md, правило
+// (причины — в docs/handbook/keyboard.md, правило
 // именования — ADR 0009). Истории гоняются реальным вводом (`userEvent` — CDP-клавиши
 // и клики), состояние читается из DOM-контракта: роль контейнера/ячеек, roving
 // `tabindex`, `data-kn-active`, `document.activeElement`, `data-index` строки,

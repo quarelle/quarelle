@@ -1,6 +1,6 @@
 # Команда панели инструментов
 
-Решение [ADR 0467](../decisions/0467-toolbar-button-api.md) по [ревью старого входа /ui](legacy-ui-exports.md). Из него удалены `ToolbarButton` и `ToolbarButtonProps`. В новом core уже есть `Toolbar.Button`. Сохранить внутренний адаптер штатных команд и роль `DataGrid.components.ToolbarButton`.
+Решение [ADR 0467](../handbook/actions-and-menus.md) по [ревью старого входа /ui](legacy-ui-exports.md). Из него удалены `ToolbarButton` и `ToolbarButtonProps`. В новом core уже есть `Toolbar.Button`. Сохранить внутренний адаптер штатных команд и роль `DataGrid.components.ToolbarButton`.
 
 ## Границы ответственности
 

@@ -8,13 +8,13 @@
 - **Статус:** Принято (решения — по итогам прожарки 2026-10-12)
 - **Дата:** 2026-10-12
 - **Изменён:** 2026-10-14 — у `IconButton` размер `compact` (`--qrl-comp-button-size-compact`,
-  24px) для ручек перетаскивания ([ADR 0114](0114-async-column-moves.md)); 2026-10-21 —
+  24px) для ручек перетаскивания ([ADR 0114](../handbook/drag-and-drop.md)); 2026-10-21 —
   производные кнопки делят с базой пропсы занятости, отказа и тултипа выключенной, показ по
   наведению — `revealOnHover` ([ADR 0128](0128-derived-button-contract.md)); 2026-10-21 —
   включённое состояние базы — цвет и бабл (точка или число), свой значок
   ([ADR 0129](0129-button-active-state.md)); 2026-11-09 — отступы кнопки с подписью — от общего
   отступа контрола `--qrl-comp-control-padding-x` ([ADR 0183](0183-popup-kit.md), PK25); 2026-11-10 —
-  тон опасного действия `tone="danger"` у обеих баз ([ADR 0206](0206-danger-tone.md), этап 1).
+  тон опасного действия `tone="danger"` у обеих баз ([ADR 0206](../handbook/accessibility.md), этап 1).
 - **Меняет:**
   - [ADR 0017](0017-ui-components.md) — палитра, размер и иконка кнопок F1/F2/F4/F5 —
     общие токены; формы — `circle` и `square` базы `IconButton`.
@@ -25,9 +25,9 @@
   - [ADR 0097](0097-text-button.md) — подпись `Button` цветом покоя кнопок
     (`control-color`); высота — общий `--qrl-comp-button-size`, иконка —
     `--qrl-comp-button-icon-size`.
-- **Изменено:** [ADR 0136](0136-outcome-on-target-not-button.md) (2026-10-24) — UB3: состояние отказа — отметка, а не вспышка.
-- **Связано:** [ADR 0055](0055-button-pending-and-error-flash.md),
-  [ADR 0095](0095-pending-and-error-light.md) — ожидание и вспышка ошибки;
+- **Изменено:** [ADR 0136](../handbook/waiting-errors-and-cancelling.md) (2026-10-24) — UB3: состояние отказа — отметка, а не вспышка.
+- **Связано:** [ADR 0055](../handbook/waiting-errors-and-cancelling.md),
+  [ADR 0095](../handbook/waiting-errors-and-cancelling.md) — ожидание и вспышка ошибки;
   [ADR 0059](../handbook/layout-sizing-and-pinning.md) — шеврон раскрытия в отступе дерева;
   [ADR 0093](../handbook/how-we-test.md) — каталог историй.
 

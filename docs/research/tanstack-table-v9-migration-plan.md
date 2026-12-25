@@ -106,8 +106,8 @@ v9-`TFeatures`. Наиболее вероятно `TFeatures` становитс
 4. `rowGrouping` — aggregation отделена от grouping, оба флага явно; контекстный aggregation API. [ADR 0016](../handbook/grouping-trees-and-totals.md)
 5. `columnSizing` — **сплит** `columnSizing`/`columnResizing`; `columnSizingInfo→columnResizing`. [ADR 0013](../handbook/layout-sizing-and-pinning.md)
 6. `columnPinning` — `left/right→start/end` по коду и тестам; `enablePinning→enableColumnPinning`; выверить sticky-offset `calc()` и `enableLeafPinning`. [ADR 0011](../handbook/layout-sizing-and-pinning.md)
-7. `columnDragging` / `rowDragging` — единственные с плотной `create*`-логикой (`getCanDrag/getDraggableIndex`); переносить в `assign*Prototype`; сверить с `keepFeatureWhenDisabled`. [ADR 0006](../decisions/0006-dnd-with-dnd-kit.md)
-8. `rowActions`, `headerActionMenu`, `rowActionMenu` — в основном слоты/меню поверх; правки по опциям и `slotActions`. [ADR 0024](../decisions/0024-slot-action-descriptor-and-menu.md)/[0025](../decisions/0025-row-actions.md)
+7. `columnDragging` / `rowDragging` — единственные с плотной `create*`-логикой (`getCanDrag/getDraggableIndex`); переносить в `assign*Prototype`; сверить с `keepFeatureWhenDisabled`. [ADR 0006](../handbook/drag-and-drop.md)
+8. `rowActions`, `headerActionMenu`, `rowActionMenu` — в основном слоты/меню поверх; правки по опциям и `slotActions`. [ADR 0024](../handbook/actions-and-menus.md)/[0025](../handbook/actions-and-menus.md)
 
 ### Фаза F — Дистрибутив
 

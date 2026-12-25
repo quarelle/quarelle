@@ -10,8 +10,8 @@
     меняет значения `colorMode`.
   - [ADR 0019](0019-token-architecture.md) — три уровня токенов, мост к палитре shadcn.
   - [ADR 0017](0017-ui-components.md) — токены движения (MO1–MO6).
-  - [ADR 0080](0080-highlight-api.md) — слои подсветки на `@property`.
-  - [ADR 0087](0087-forced-colors.md), [ADR 0088](0088-increased-contrast.md) — режимы
+  - [ADR 0080](../handbook/waiting-errors-and-cancelling.md) — слои подсветки на `@property`.
+  - [ADR 0087](../handbook/accessibility.md), [ADR 0088](0088-increased-contrast.md) — режимы
     контраста; порталы уже получают атрибут контраста.
   - [ADR 0089](0089-contrast-matrix.md) — матрица контраста.
 

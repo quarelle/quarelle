@@ -34,7 +34,7 @@
   ([ADR 0163](../handbook/packages-and-boundaries.md), [ADR 0166](../handbook/packages-and-boundaries.md)).
   Загрузка вариантов колонки (`useLoadedOptions`) — логика плагинов и остаётся в `shared/`;
   ключи словаря `options` и `calendar` остаются у своих владельцев в `shared/`
-  ([ADR 0182](0182-action-catalog.md), §8), словарь читает плагин и передаёт тексты киту.
+  ([ADR 0182](../handbook/actions-and-menus.md), §8), словарь читает плагин и передаёт тексты киту.
 - **Изменяет:** [ADR 0017](0017-ui-components.md) — тесты PP11–PP13 ставятся на `PopupPanel`
   (этап 3 этого ADR).
 - **Связано:**

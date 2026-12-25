@@ -26,16 +26,16 @@
   - [ADR 0138](../handbook/server-side-data.md), [ADR 0158](../handbook/server-side-data.md) — серверная
     модель зовёт `getPinnedRows` плагина на новую выборку и `refreshRows`.
   - [ADR 0151](../handbook/how-we-test.md) — реестр исходов: `onRowPin` и `getPinnedRows`.
-  - [ADR 0182](0182-action-catalog.md) — действия `rowPinning.pinTop`, `pinBottom`, `unpin`, `move`.
+  - [ADR 0182](../handbook/actions-and-menus.md) — действия `rowPinning.pinTop`, `pinBottom`, `unpin`, `move`.
 - **Связано:**
   - [ADR 0011](../handbook/layout-sizing-and-pinning.md) — закрепление колонок: та же модель «уходит к краю».
   - [ADR 0118](../handbook/layout-sizing-and-pinning.md) — липкий футер под нижней областью.
-  - [ADR 0024](0024-slot-action-descriptor-and-menu.md), [ADR 0025](0025-row-actions.md) — действия
+  - [ADR 0024](../handbook/actions-and-menus.md), [ADR 0025](../handbook/actions-and-menus.md) — действия
     строки в слоте `actionRowSlot` и кебабе.
-  - [ADR 0078](0078-async-menu-actions.md) — асинхронная доступность и итог пункта меню.
-  - [ADR 0134](0134-outcome-flash.md), [ADR 0177](0177-pending-and-failure-on-the-object.md) —
+  - [ADR 0078](../handbook/actions-and-menus.md) — асинхронная доступность и итог пункта меню.
+  - [ADR 0134](../handbook/waiting-errors-and-cancelling.md), [ADR 0177](../handbook/waiting-errors-and-cancelling.md) —
     вспышка итога, ожидание и отказ на строке, журнал отказов.
-  - [ADR 0107](0107-row-motion.md) — движение строк при закреплении.
+  - [ADR 0107](../handbook/drag-and-drop.md) — движение строк при закреплении.
   - [ADR 0106](0106-flag-and-predicate-naming.md) — `enabled` и `canPinRow`.
 
 ## Контекст

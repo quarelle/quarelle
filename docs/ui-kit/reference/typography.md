@@ -59,7 +59,7 @@
 
 ## Миграция темы
 
-По [ADR 0358](../../decisions/0358-message-typography.md) кегль Alert задаёт `--qrl-comp-alert-font-size`. Заголовки Alert и Stub используют `--qrl-comp-message-title-font-weight` (500). Описание Stub масштабируется вместе с заголовком. Для прямой настройки используйте `--qrl-comp-stub-description-font-size` в обычном размере и `--qrl-comp-stub-description-font-size-compact` в компактном. TYP4 и TYP5 проверяют эти настройки.
+По [Waiting, errors and cancelling](../../handbook/waiting-errors-and-cancelling.md) кегль Alert задаёт `--qrl-comp-alert-font-size`. Заголовки Alert и Stub используют `--qrl-comp-message-title-font-weight` (500). Описание Stub масштабируется вместе с заголовком. Для прямой настройки используйте `--qrl-comp-stub-description-font-size` в обычном размере и `--qrl-comp-stub-description-font-size-compact` в компактном. TYP4 и TYP5 проверяют эти настройки.
 
 [ADR 0305](../../decisions/0305-ui-typography.md) отделяет подписи выбора от ячеек и вес ссылок от сегментов. В стандартной теме значения сохранены. Если приложение намеренно связывало роли, задайте новые переменные в той же области темы.
 

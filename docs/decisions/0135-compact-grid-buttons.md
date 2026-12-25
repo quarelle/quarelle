@@ -10,11 +10,11 @@
     кнопок заголовка; расчёт вместимости берёт новый размер и отступ у края (§4);
     **изменяется** здесь: GB2 — подпись заходит под зону своего грипа и затухает; GB3 —
     зона грипа соседа лежит в отступе, ручка — сразу за ней (§3а).
-  - [ADR 0034](0034-wcag-22-dragging-and-target-size.md) — зона нажатия 24×24 (TS1, TS2);
-    [ADR 0086](0086-touch-support.md) — зона во всю высоту ячейки при касании (TU11). Не
+  - [ADR 0034](../handbook/drag-and-drop.md) — зона нажатия 24×24 (TS1, TS2);
+    [ADR 0086](../handbook/touch.md) — зона во всю высоту ячейки при касании (TU11). Не
     меняются.
-  - [ADR 0114](0114-async-column-moves.md) — компактная кнопка ручки 24px; не меняется.
-  - [ADR 0127](0127-initiator-pending-and-failure.md) — дуга ожидания и кольцо фокуса по
+  - [ADR 0114](../handbook/drag-and-drop.md) — компактная кнопка ручки 24px; не меняется.
+  - [ADR 0127](../handbook/waiting-errors-and-cancelling.md) — дуга ожидания и кольцо фокуса по
     контуру кнопки; [ADR 0129](0129-button-active-state.md) — бабл включённой кнопки.
   - [ADR 0059](../handbook/layout-sizing-and-pinning.md), [ADR 0102](../handbook/grouping-trees-and-totals.md) — отступ
     вложенности и линии дерева от тоггла раскрытия.

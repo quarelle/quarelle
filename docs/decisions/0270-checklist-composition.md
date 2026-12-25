@@ -5,7 +5,7 @@
 > [ADR 0295](0295-list-box-grid.md) заменяет Checklist и ChecklistSkeleton на ListBox и ListBoxSkeleton. [Переход на новый API](../ui-kit/components/ListBox.md#переход-с-checklist).
 
 - **Статус:** Принято
-- Уточняет [ADR 0266](0266-public-checklist.md) и [ADR 0269](0269-responsive-stub.md).
+- Уточняет [ADR 0266](0266-public-checklist.md) и [ADR 0269](../handbook/waiting-errors-and-cancelling.md).
 
 ## Контекст
 

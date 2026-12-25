@@ -10,7 +10,7 @@
   2026-10-09 — раскладка кнопки ячейки больше не переключается мгновенно: ширина и
   отступ под грип раскрываются переходом ([ADR 0076](../handbook/rendering-and-virtualization.md)).
   2026-10-12 — у единого гасителя движения (MO3) одно исключение: индикатор загрузки
-  при уменьшенном движении медленно пульсирует яркостью ([ADR 0094](0094-loading-glow.md), GL4).
+  при уменьшенном движении медленно пульсирует яркостью ([ADR 0094](../handbook/waiting-errors-and-cancelling.md), GL4).
   2026-10-12 — семейство F5: кнопка с подписью `Button`
   ([ADR 0097](0097-text-button.md)). 2026-10-12 — единая система кнопок
   ([ADR 0098](0098-button-system.md)): кнопки F1/F2/F4/F5 — одного размера
@@ -19,7 +19,7 @@
   `--qrl-comp-button-radius-square`); `--qrl-comp-radius-round` заменён на
   `--qrl-comp-button-radius-circle`. 2026-10-13 — у движения строк своя длительность
   `--qrl-comp-row-motion-duration`, выведенная из базовой (MO1,
-  [ADR 0107](0107-row-motion.md)). 2026-10-14 — цифры `Bubble` тона `accent` — токен
+  [ADR 0107](../handbook/drag-and-drop.md)). 2026-10-14 — цифры `Bubble` тона `accent` — токен
   `--qrl-comp-accent-fg` вместо белого: в тёмной теме акцент светлый, и белые цифры
   счётчика строк в облаке перетаскивания не читались (BU5). 2026-10-14 — у счётчиков
   `Bubble` один размер `sm`: размер `md` (25px) облака перетаскивания убран, счётчик
@@ -57,7 +57,7 @@
     [ADR 0011](../handbook/layout-sizing-and-pinning.md) — потребители: тоггл раскрытия и контролы
     сортировки/закрепления собраны из `IconButton` + `Tooltip` + иконки
     (`useIcons`).
-  - [ADR 0020](0020-accessibility.md) — доступность: `Tooltip` имя триггеру не
+  - [ADR 0020](../handbook/accessibility.md) — доступность: `Tooltip` имя триггеру не
     проставляет, поэтому icon-кнопки и чекбоксы выбора получают `aria-label` из
     локализации; там же — enforcement доступности через axe.
 
@@ -110,7 +110,7 @@ Tessera рендерит служебные контролы (тоггл рас�
 атрибут `disabled`, курсор `default` и опциональный `disabledClassName`; hover
 низкой специфичности (`:where(...)`), чтобы прикладной hover перекрывал базовый.
 Состояния ожидания (`pending`) и вспышки ошибки (`errorFlash`) — в
-[ADR 0055](0055-button-pending-and-error-flash.md).
+[ADR 0055](../handbook/waiting-errors-and-cancelling.md).
 
 ### `Tooltip`
 

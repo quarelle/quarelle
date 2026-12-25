@@ -300,7 +300,7 @@ Bubble и [useButtonStates](../../../libs/ui/button-states/src/useButtonStates.t
 [активность](../../../apps/storybook-grid/stories/__tests__/visual/active-state.test.tsx),
 [опасные действия](../../../apps/storybook-grid/stories/__tests__/visual/danger-tone.test.tsx).
 Решения — [0098](../../decisions/0098-button-system.md), [0129](../../decisions/0129-button-active-state.md),
-[0206](../../decisions/0206-danger-tone.md), [0250](../../decisions/0250-unified-button-pending.md).
+[0206](../../handbook/accessibility.md), [0250](../../decisions/0250-unified-button-pending.md).
 
 ## API
 

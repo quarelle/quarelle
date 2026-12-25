@@ -33,7 +33,7 @@ const ruleRows = (text: string) => {
 describe('Ожидание на данных (ADR 0155)', () => {
   it('PW5: правило «что ждёт → как видно» — в docs/architecture/rendering.md', () => {
     const text = readFileSync(RENDERING, 'utf8')
-    expect(text).toContain('0155-pending-on-data.md')
+    expect(text).toContain('waiting-errors-and-cancelling.md')
     const rows = ruleRows(text)
     const howOf = (pattern: RegExp) =>
       rows.find(([what]) => pattern.test(what))?.[1]

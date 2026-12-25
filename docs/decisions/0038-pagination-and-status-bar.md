@@ -19,7 +19,7 @@
   `pageSizes`, `onPageChange`, `revertOnReject`. Свой пейджер — `paginationModel()` без
   `enableStatusBar: false`.
 - **Связано:**
-  - [ADR 0061](0061-lazy-popover-loading.md) — выбор размера страницы: ожидание,
+  - [ADR 0061](../handbook/waiting-errors-and-cancelling.md) — выбор размера страницы: ожидание,
     отмена и ошибка загрузки модуля (LZ15–LZ16).
   - [ADR 0035](../handbook/layout-sizing-and-pinning.md) — рамка грида, тулбар и
     `toolbarSlot`; нижняя панель — симметричная ему строка под таблицей. Здесь же
@@ -37,8 +37,8 @@
     межплагинные тесты.
   - [ADR 0036](../handbook/plugins.md) — обязательный
     `diagnose` и a11y каждого плагина.
-  - [ADR 0020](0020-accessibility.md), [ADR 0021](0021-keyboard-navigation.md),
-    [ADR 0034](0034-wcag-22-dragging-and-target-size.md) — роли, фокус, зона нажатия.
+  - [ADR 0020](../handbook/accessibility.md), [ADR 0021](../handbook/keyboard.md),
+    [ADR 0034](../handbook/drag-and-drop.md) — роли, фокус, зона нажатия.
   - [ADR 0009](../handbook/how-we-test.md) — визуальные,
     перформанс и модульные тесты.
 

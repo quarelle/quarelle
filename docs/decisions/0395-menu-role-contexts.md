@@ -1,6 +1,6 @@
 # ADR 0395 — Контексты представления меню
 
-- **Статус:** Принято. Дополняет [0326](0326-menu-presentation.md), [0330](0330-menu-sections.md) и [0394](0394-text-area-popover-contexts.md).
+- **Статус:** Принято. Дополняет [0326](../handbook/actions-and-menus.md), [0330](../handbook/actions-and-menus.md) и [0394](0394-text-area-popover-contexts.md).
 - **Слой:** UI.
 
 ## Контекст

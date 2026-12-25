@@ -6,7 +6,7 @@
 - **Изменено:** 2026-10-22 — сценарии S1–S2 с историями-гайдами (ADR 0117, §5–§6); MC11 —
   только `Default`, рецепт стал сценарием S2.
 - **Связано:**
-  - [ADR 0087](0087-forced-colors.md) — высокая контрастность Windows (`forced-colors`);
+  - [ADR 0087](../handbook/accessibility.md) — высокая контрастность Windows (`forced-colors`);
     в границах ADR 0087 этот режим вынесен в отдельное решение.
   - [ADR 0018](0018-external-theming.md), [ADR 0019](0019-token-architecture.md) — тема,
     три уровня токенов, мост к палитре shadcn.

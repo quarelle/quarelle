@@ -121,7 +121,7 @@
 
 ### 9. Menu и Menu.Section
 
-[Аудит Menu и Menu.Section](menu-base-ui.md) сопоставляет смену команд на месте с подменю Base UI. Управление путём, доступные имена и возврат фокуса уточнены в [ADR 0372](../decisions/0372-menu-continuity.md).
+[Аудит Menu и Menu.Section](menu-base-ui.md) сопоставляет смену команд на месте с подменю Base UI. Управление путём, доступные имена и возврат фокуса уточнены в [ADR 0372](../handbook/actions-and-menus.md).
 
 ### 10. Tooltip
 

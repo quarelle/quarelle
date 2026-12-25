@@ -14,8 +14,8 @@ import { DRAG_ICON_SIZE, firePointer, nextFrame } from '../../rowDragging.dnd'
 import { ColumnDraggingGrid } from './columns-fixtures'
 
 // Every Column Dragging requirement is its own named test, prefixed with its spec
-// ID (D15–D30, the column block of the shared drag & drop requirements table in
-// docs/decisions/0006-dnd-with-dnd-kit.md; rows are D1–D14). So `npm test` reports
+// ID (D15–D30, the columns of the drag & drop requirements; rows are D1–D14). The
+// reasons are in docs/handbook/drag-and-drop.md. So `npm test` reports
 // — and fails — each requirement individually, and the test name points straight at
 // the requirement it guards (see the naming rule in docs/handbook/how-we-test.md).
 // All tests drive the canonical `ColumnDragging` story, sized to overflow on both

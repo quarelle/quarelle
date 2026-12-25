@@ -2,7 +2,7 @@
 
 18 декабря 2026 года. Аудит после [изоляции внешних зависимостей](ui-kit-dependency-isolation.md). Состав компонентов соответствует [инвентаризации](ui-kit-base-ui-inventory.md). Предложения не меняют публичный API.
 
-**После аудита.** [ADR 0385](../handbook/packages-and-boundaries.md) выделяет внутренний вход с 48 экспортами значений. Публичный /ui сохраняет все 57. [ADR 0386](../decisions/0386-grid-tooltip-placement.md) переносит расчёт препятствий и размещение команд в грид. [ADR 0387](../decisions/0387-ui-kit-icons.md) отделяет общие иконки от команд грида. В графах ESM и CommonJS внутреннего входа вместе с ленивыми модулями осталось по 978 модулей вместо 1013. [ADR 0388](../decisions/0388-independent-load-error.md) отделяет компактное представление ошибки от строки таблицы. В обоих графах осталось по 976 модулей. Ниже зафиксированы измерения до разделения.
+**После аудита.** [ADR 0385](../handbook/packages-and-boundaries.md) выделяет внутренний вход с 48 экспортами значений. Публичный /ui сохраняет все 57. [ADR 0386](../handbook/actions-and-menus.md) переносит расчёт препятствий и размещение команд в грид. [ADR 0387](../decisions/0387-ui-kit-icons.md) отделяет общие иконки от команд грида. В графах ESM и CommonJS внутреннего входа вместе с ленивыми модулями осталось по 978 модулей вместо 1013. [ADR 0388](../handbook/waiting-errors-and-cancelling.md) отделяет компактное представление ошибки от строки таблицы. В обоих графах осталось по 976 модулей. Ниже зафиксированы измерения до разделения.
 
 ## Вывод
 
@@ -23,7 +23,7 @@
 
 ### Почему импорт зависит от окружения
 
-Публичный вход `src/ui.ts` на момент аудита экспортировал пять компонентов из плагинов. После [ADR 0466](../decisions/0466-header-action-buttons.md) остались ExpandButton и ResizeHandler. В отдельных сборках SortButton, PinButton, ExpandButton и GroupButton используют локализацию ядра. ResizeHandler `src/lib/plugins/columnSizing/ResizeHandler.tsx` дополнительно подключает меню, обработку ввода и прокрутку. Из этой пятёрки только он сохранил внешний импорт TanStack Table в исполняемом JS. В декларациях причина другая — тип операции SortButton `src/lib/plugins/columnSorting/SortButton.tsx`. Замена одного SortDirection не устранит зависимость Node.
+Публичный вход `src/ui.ts` на момент аудита экспортировал пять компонентов из плагинов. После [ADR 0466](../handbook/actions-and-menus.md) остались ExpandButton и ResizeHandler. В отдельных сборках SortButton, PinButton, ExpandButton и GroupButton используют локализацию ядра. ResizeHandler `src/lib/plugins/columnSizing/ResizeHandler.tsx` дополнительно подключает меню, обработку ввода и прокрутку. Из этой пятёрки только он сохранил внешний импорт TanStack Table в исполняемом JS. В декларациях причина другая — тип операции SortButton `src/lib/plugins/columnSorting/SortButton.tsx`. Замена одного SortDirection не устранит зависимость Node.
 
 Ещё три специализированных экспорта, CellButton, RowButton и ToolbarButton, физически лежат в ui. Для них достаточно внутренних модулей кита, но они обслуживают таблицу. Из пяти инфраструктурных экспортов UiLocaleProvider и UiPortalProvider нужны самостоятельным компонентам. useGridPortalContainer читает универсальный контекст под историческим именем. useNestedPopupRef координирует вложенные панели. useUiComponent связан с реестром ролей таблицы.
 

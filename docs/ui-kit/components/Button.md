@@ -277,7 +277,7 @@ export function ExportButton({
 Проверьте отсутствие сдвига подписи и повторного запуска во время ожидания.
 См. [визуальные тесты](../../../apps/storybook-grid/stories/__tests__/visual/button.test.tsx),
 [ADR 0097](../../decisions/0097-text-button.md), [0098](../../decisions/0098-button-system.md),
-[0177](../../decisions/0177-pending-and-failure-on-the-object.md) и [0249](../../decisions/0249-ui-component-guides.md).
+[0177](../../handbook/waiting-errors-and-cancelling.md) и [0249](../../decisions/0249-ui-component-guides.md).
 
 ## API
 

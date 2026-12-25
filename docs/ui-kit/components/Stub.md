@@ -88,4 +88,4 @@ Default подходит для страницы или таблицы. В па�
 
 Поддерживаются атрибуты `div`, кроме `children` и нативного `title`. Ссылка `ref` указывает на корневой элемент.
 
-[Истории](../../../apps/storybook-ui/stories/UI.Stub.stories.tsx) · [Docs](../../../apps/storybook-ui/stories/UI.Stub.mdx) · [ADR 0269](../../decisions/0269-responsive-stub.md)
+[Истории](../../../apps/storybook-ui/stories/UI.Stub.stories.tsx) · [Docs](../../../apps/storybook-ui/stories/UI.Stub.mdx) · [Waiting, errors and cancelling](../../handbook/waiting-errors-and-cancelling.md)

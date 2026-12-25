@@ -14,7 +14,7 @@ import { columnSizingLabels } from '../../../../../libs/plugins/features/column-
 import { contextMenuLabels } from '../../../../../libs/plugins/features/context-menu/src/labels'
 
 // Соответствие WCAG 2.1.1: каждое требование — свой именованный тест `KB<n>`
-// (таблица требований в docs/decisions/0031-wcag-keyboard.md). Ввод — реальные
+// (причины — в docs/handbook/keyboard.md). Ввод — реальные
 // CDP-клавиши, состояние читается из DOM и вычисленных стилей.
 
 const HEAD_CELL = '.data-grid__head-cell'

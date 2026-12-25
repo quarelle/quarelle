@@ -1,6 +1,6 @@
 # Публичная граница раскрытия строки
 
-По [ADR 0468](../decisions/0468-row-expansion-button.md) из старого входа `/ui` удалены `ExpandButton` и `ExpandButtonProps`. Реализация осталась внутри `rowExpanding`. В новые пакеты эти имена переносить не нужно.
+По [ADR 0468](../handbook/actions-and-menus.md) из старого входа `/ui` удалены `ExpandButton` и `ExpandButtonProps`. Реализация осталась внутри `rowExpanding`. В новые пакеты эти имена переносить не нужно.
 
 ## Кто управляет раскрытием
 

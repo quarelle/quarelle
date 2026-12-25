@@ -219,7 +219,7 @@ describe('Column Pinning — nested headers and service columns', () => {
 
   test('CP15: a pinned column cannot be dragged — covered by column-dragging D29', () => {
     // The pinned-column-not-draggable guarantee is exercised where dragging lives:
-    // see `column-dragging.test.tsx` → D29 (docs/decisions/0006-dnd-with-dnd-kit.md).
+    // see `column-dragging.test.tsx` → D29 (docs/handbook/drag-and-drop.md).
     // Kept as a named marker so CP15 shows up in the requirement roll-call.
     expect(true).toBe(true)
   })

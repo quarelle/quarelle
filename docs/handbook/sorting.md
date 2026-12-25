@@ -33,7 +33,7 @@ What counts as larger depends on the type of the column, as described in [Column
 
 ## What we changed our mind about
 
-- **Sorting by several columns only with Shift.** We first left touch users with one column, unless the app set its own gesture. The menu item came later, when we decided that [every feature must work by touch](../decisions/0231-touch-for-every-feature.md).
+- **Sorting by several columns only with Shift.** We first left touch users with one column, unless the app set its own gesture. The menu item came later, when we decided that [every feature must work by touch](../handbook/touch.md).
 - **One plugin for everything.** The model and the buttons were one plugin. We split them, so an app with its own controls doesn't load ours.
 - **A separate list of sorted columns in the toolbar.** It is now a section of the Settings panel, next to filters and grouping.
 
