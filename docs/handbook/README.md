@@ -12,8 +12,8 @@ Chapters without a link are not written yet. The outline may change as we work t
 
 - [How we decide and change things](how-we-decide.md)
 - [How we test](how-we-test.md)
-- How we measure speed
-- How we release
+- [How we measure speed](how-we-measure-speed.md)
+- [How we release](how-we-release.md)
 
 ### 2. Foundations
 

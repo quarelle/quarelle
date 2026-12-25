@@ -55,7 +55,7 @@ Line coverage would not have helped. Those tests ran the right lines.
 
 ## What we changed our mind about
 
-**One browser is enough.** Everyday tests ran only in Chromium. Our first full run in Firefox and WebKit found real defects: after a mouse click, arrow keys moved focus in Firefox with no visible focus ring, and deep tree lines disappeared. Now every browser suite also runs in both engines before a release, except for listed exclusions with a reason. The run is too long for every change, so a defect in one engine can stay unnoticed until then.
+**One browser is enough.** Almost all tests ran only in Chromium. Our first full run in Firefox and WebKit found real defects: after a mouse click, arrow keys moved focus in Firefox with no visible focus ring, and deep tree lines disappeared. Now every browser suite also runs in both engines before a release, except for listed exclusions with a reason. The run is too long for every change, so a defect in one engine can stay unnoticed until then.
 
 **Separate tests for stories.** They repeated the steps the story already described. The story now carries its own check.
 
