@@ -42,15 +42,15 @@ A finger also has to do two jobs with one movement: scroll the table, and drag t
 
 ## Rules
 
-| Rule | Checked by |
-| --- | --- |
-| Every plugin has a touch test, or a written reason why it needs none | [Touch register](../../tests/integration/touchRegistry.test.ts), TV1 |
-| A swipe over cells scrolls and never drags | [Touch tests](../../apps/storybook-grid/stories/__tests__/visual/touch.test.tsx), TU9 |
-| Press areas are at least 24 pixels wide, as tall as the cell, and don't overlap | [Touch tests](../../apps/storybook-grid/stories/__tests__/visual/touch.test.tsx), TU11 |
-| Hover styles don't work after a touch | [Mixed device tests](../../apps/storybook-grid/stories/__tests__/visual/touch-hybrid.test.tsx), TV4 |
-| A quick double touch doesn't zoom the page | [Mixed device tests](../../apps/storybook-grid/stories/__tests__/visual/touch-hybrid.test.tsx), TV5 |
-| An action that needs a key with the mouse has a button or a menu item for touch | Review |
-| The editor stays visible above the screen keyboard | [Mixed device tests](../../apps/storybook-grid/stories/__tests__/visual/touch-hybrid.test.tsx), TV10, and Review on a real phone before release |
+| Rule                                                                            | Checked by                                                                                                                                      |
+| ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Every plugin has a touch test, or a written reason why it needs none            | [Touch register](../../tests/integration/touchRegistry.test.ts), TV1                                                                            |
+| A swipe over cells scrolls and never drags                                      | [Touch tests](../../apps/storybook-grid/stories/__tests__/visual/touch.test.tsx), TU9                                                           |
+| Press areas are at least 24 pixels wide, as tall as the cell, and don't overlap | [Touch tests](../../apps/storybook-grid/stories/__tests__/visual/touch.test.tsx), TU11                                                          |
+| Hover styles don't work after a touch                                           | [Mixed device tests](../../apps/storybook-grid/stories/__tests__/visual/touch-hybrid.test.tsx), TV4                                             |
+| A quick double touch doesn't zoom the page                                      | [Mixed device tests](../../apps/storybook-grid/stories/__tests__/visual/touch-hybrid.test.tsx), TV5                                             |
+| An action that needs a key with the mouse has a button or a menu item for touch | Review                                                                                                                                          |
+| The editor stays visible above the screen keyboard                              | [Mixed device tests](../../apps/storybook-grid/stories/__tests__/visual/touch-hybrid.test.tsx), TV10, and Review on a real phone before release |
 
 ## Behaviour
 
