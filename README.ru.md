@@ -89,6 +89,10 @@ export function People() {
   </tr>
 </table>
 
+## Участвуйте в разработке
+
+Нашли ошибку или есть идея? Начните с [руководства для контрибьюторов](./CONTRIBUTING.md) на английском языке. [Handbook](./docs/handbook/README.md) объясняет, почему Quarelle устроена именно так.
+
 ## Другие языки
 
 [English](./README.md)

@@ -85,6 +85,10 @@ Explore the full collection of [interactive Storybook examples](https://master--
   </tr>
 </table>
 
+## Contributing
+
+Found a bug or have an idea? Start with the [contributor guide](./CONTRIBUTING.md). The [handbook](./docs/handbook/README.md) explains why Quarelle works the way it does.
+
 ## Other languages
 
 [Русский](./README.ru.md)
