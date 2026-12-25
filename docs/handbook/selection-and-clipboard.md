@@ -56,7 +56,7 @@ Copying has its own trap. A cell shows `$1,234.50`, while the value is `1234.498
 
 ## Behaviour
 
-The [rows](../../apps/docs/src/content/docs/features/rows.mdx) and [cells](../../apps/docs/src/content/docs/features/cells.mdx) guides show how to turn selection on. The tests for [rows](../../apps/storybook-grid/stories/__tests__/visual/row-selection.test.tsx), [cells](../../apps/storybook-grid/stories/__tests__/visual/cell-selection.test.tsx) and [paste](../../apps/storybook-grid/stories/__tests__/visual/paste.test.tsx) hold the details. [Server-side data](server-side-data.md) describes the limit on copying rows that haven't loaded, and [Grouping, trees and totals](grouping-trees-and-totals.md) describes choosing groups.
+The [selection and paste guide](../../apps/docs/src/content/docs/data/selection.mdx) shows how to choose the scope of "Select all", act on selected rows and change what is pasted. The tests for [rows](../../apps/storybook-grid/stories/__tests__/visual/row-selection.test.tsx), [cells](../../apps/storybook-grid/stories/__tests__/visual/cell-selection.test.tsx) and [paste](../../apps/storybook-grid/stories/__tests__/visual/paste.test.tsx) hold the details. [Server-side data](server-side-data.md) describes the limit on copying rows that haven't loaded, and [Grouping, trees and totals](grouping-trees-and-totals.md) describes choosing groups.
 
 ---
 

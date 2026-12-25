@@ -29,6 +29,7 @@ export const sidebar = [
     'data/loading',
     'features/data',
     'data/editing',
+    'data/selection',
     'data/sorting',
     'data/filtering',
     'data/pagination',

@@ -10,7 +10,7 @@
 - Закончить проверку [подмены компонентов](#подмена-компонентов) и [границ поставки](#границы-поставки).
 - Сверить переносимые примеры [Storybook MCP](#storybook-mcp-в-grid-и-ui-kit) с поведением стендов.
 - **Русский [справочник API](guides/jsdoc.md).** На финальном этапе провести редакторскую сверку переводов Core, Plugins и UI Kit с оригиналами, включая общие описания, токены темы, параметры, ограничения и примеры.
-- **Пробелы гайдов.** Описать в гайдах сайта публичные опции, которые сейчас есть только в JSDoc: `selectAll`, `canSelectCell`, `parseClipboard`, `runCellAction`, `aggregationScope`, `changeFlash`, `maxLoadedRows`, `onExport`, `slotActions`, `onDebugAction`, `cancelPending`, `table.highlight`.
+- **Пробелы гайдов.** Описать в гайдах сайта публичные опции, которые сейчас есть только в JSDoc: `runCellAction`, `aggregationScope`, `changeFlash`, `maxLoadedRows`, `onExport`, `slotActions`, `onDebugAction`, `cancelPending`, `table.highlight`.
 
 ### Готовность к выпуску Quarelle
 

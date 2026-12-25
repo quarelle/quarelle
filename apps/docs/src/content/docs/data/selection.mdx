@@ -1,0 +1,117 @@
+---
+title: Selection and paste
+revision: 1
+---
+
+import { Code } from '@astrojs/starlight/components'
+import archive from '../../../../snippets/archive-orders.tsx?raw'
+import request from '../../../../snippets/selection-request.ts?raw'
+import budget from '../../../../snippets/budget-paste.tsx?raw'
+import StoryLink from '../../../components/StoryLink.astro'
+
+People select rows to act on records, and cells to copy and paste values. These are two plugins, and a table can use one or both.
+
+| What people need                              | Plugin                          |
+| --------------------------------------------- | ------------------------------- |
+| Archive, export or delete several records     | `rowSelection`                  |
+| Copy values to a spreadsheet or another table | `cellSelection`                 |
+| Paste, fill or clear many cells in one step   | `cellSelection` + `cellEditing` |
+
+Set [`getRowId`](../../core/data/) first. Selected rows are stored by this ID.
+
+## Choose what "Select all" means
+
+The `selectAll` option of `rowSelection` sets which rows the checkbox in the header selects:
+
+| Value                     | Selected rows                                    |
+| ------------------------- | ------------------------------------------------ |
+| `'filtered'`, the default | Rows that match the filters, on all pages        |
+| `'currentPage'`           | Rows on the current page                         |
+| `'all'`                   | All rows in `data`, also those hidden by filters |
+
+A selected row stays selected when a filter hides it. Set `selectedCount: true` to show the number of selected rows below the table, including how many are hidden.
+
+## Act on selected rows from a server
+
+When the server has the rows, the table can't list the IDs it has never received. "Select all" is then stored as "all except these":
+
+- `{ 'order-1': true, 'order-7': true }` means only these two rows.
+- `{ all: true, except: ['order-3'] }` means every row that matches the current filter, except `order-3`.
+
+`except` can contain rows from any page. This function turns both forms into one request:
+
+<Code code={request} lang="ts" title="selection-request.ts" />
+
+The example shows one page of orders at a time. It can archive all of them without loading the other pages. The same value comes from `serverRowModel`.
+
+<Code code={archive} lang="tsx" title="archive-orders.tsx" />
+
+- **Send the filter too.** "All" has no meaning without it. Here it is `status`. The server applies the filter, then removes the exceptions.
+- **Clear the selection when the filter changes.** Otherwise "all except" silently applies to the new result. In this example, render `<ArchiveOrders key={status} />`.
+- **Show the number before a dangerous action.** Rows may appear or disappear on the server before the request arrives, so return the real number of changed records.
+- **Check access on the server.** "All" can include records that this person may not change. The table has no option that locks single rows against selection.
+
+With row groups or nested rows on the server, the value can also contain `groups` or `branches`. Each one describes a part of the table that differs from the level above it. Don't use the function above in this case: send the whole value, and let the closest group or parent decide for each row. The types [`RowSelectionGroup`](../../api/plugins/interfaces/rowselectiongroup/) and [`RowSelectionBranch`](../../api/plugins/interfaces/rowselectionbranch/) describe these parts.
+
+## Select and copy cells
+
+Add `cellSelection()`. People drag, use Shift+click to extend the range, and Ctrl+click or Cmd+click to add another one. Copying puts the text they see into the clipboard, and exact values for other Quarelle tables.
+
+`canSelectCell` excludes cells from selection. Columns with checkboxes and buttons are always excluded.
+
+:::caution
+`canSelectCell` isn't protection. When a range crosses an excluded column, copying skips it, and the columns after it move one place to the left. Pasting still writes to that column if it can be edited, so exclude it in `canEditCell` as well.
+:::
+
+Copying is limited to 10,000 rows. Above that, nothing is copied and the table explains why. `maxCopyRows` changes the limit. For larger volumes, use [`dataExport`](../../features/data/#dataexport).
+
+## Paste
+
+Paste works when the table has both `cellSelection` and `cellEditing`. Your application receives the new values in the [same callbacks as other edits](../../data/editing/#paste-fill-and-clear).
+
+- **One cell is selected.** The copied block starts there and takes as much space as it needs. Rows after the last one aren't added.
+- **One value is copied.** It fills the whole selected range.
+- **The range is an exact multiple of the block.** The block repeats. Otherwise it is pasted once, from the corner.
+- **A cell can't be edited.** It keeps its value, and the other values stay in their places.
+
+Set `paste: false` to turn off paste, cut and clear, and keep copying.
+
+### Change the text before pasting
+
+Use `parseClipboard` when people copy from a program with its own format. This budget accepts columns separated by semicolons, and asks before it writes anything:
+
+<Code code={budget} lang="tsx" title="budget-paste.tsx" />
+
+- Return rows of text cells. The table then converts and checks each value by the type of its column.
+- Return `null` to cancel.
+- Return a promise for slow work, such as a request to a server. The table shows the wait, and people can stop it. Pass `signal` to the request, so that it stops too.
+- Call `confirm()` to ask the question in the table. It returns `true` or `false`.
+
+`parseClipboard` receives every paste, also from another Quarelle table, and only as text and HTML. Exact values from the other table aren't used.
+
+## Reference
+
+[rowSelection](../../api/plugins/interfaces/rowselectionoptions/) · [RowSelectionAll](../../api/plugins/interfaces/rowselectionall/) · [cellSelection](../../api/plugins/interfaces/cellselectionoptions/) · [ParseClipboard](../../api/plugins/type-aliases/parseclipboard/)
+
+## Live examples in Storybook
+
+- <StoryLink
+    id="tessera-datagrid-rows-selection--rows-selection-select-all-filtered"
+    label="Select all with a filter"
+  />
+- <StoryLink
+    id="tessera-datagrid-data-loading-server-row-model-selection--server-row-model-select-all-except"
+    label="All except, with a server"
+  />
+- <StoryLink
+    id="tessera-datagrid-cells-selection--cell-selection-range"
+    label="A cell range"
+  />
+- <StoryLink
+    id="tessera-datagrid-cells-paste-fill--paste-from-spreadsheet"
+    label="Paste from a spreadsheet"
+  />
+- <StoryLink
+    id="tessera-datagrid-cells-paste-fill--paste-confirm"
+    label="Confirm before pasting"
+  />
