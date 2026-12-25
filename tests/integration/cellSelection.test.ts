@@ -1,6 +1,6 @@
 /**
  * Headless/чистые проверки плагина cellSelection и ядровой сериализации буфера.
- * Требования CRS8, CRS10, CRS17–CRS24 из docs/decisions/0029-cell-range-selection.md — каждое
+ * Требования CRS8, CRS10, CRS17–CRS24, см. docs/handbook/selection-and-clipboard.md — каждое
  * отдельным именованным тестом (ADR 0009).
  * Запуск: npx vitest run --config vitest.node.config.ts
  */

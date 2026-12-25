@@ -2,7 +2,7 @@
 
 - **Слой:** L1–L2, ядро грида. Жизненный цикл асинхронных действий ячеек общий для пользовательских и встроенных команд.
 
-Статус — принято. Заменяет способ запуска из [ADR 0176](0176-cell-action-status.md), расширяет [ADR 0153](0153-cancel-long-operations.md) и сохраняет приоритет целей из [ADR 0446](0446-cell-action-results.md).
+Статус — принято. Заменяет способ запуска из [ADR 0176](../handbook/editing-drafts-and-undo.md), расширяет [ADR 0153](0153-cancel-long-operations.md) и сохраняет приоритет целей из [ADR 0446](0446-cell-action-results.md).
 
 [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/guides/query-cancellation) передаёт сигнал в функцию чтения. [Redux Toolkit](https://redux.js.org/toolkit/api/createAsyncThunk) позволяет прервать запущенную операцию и отличить отмену от ошибки. [React Router](https://reactrouter.com/explanation/race-conditions) предупреждает, что сервер может завершить запись после отмены. Поэтому повторное сохранение вытесняет прежний результат в гриде без автоматического прерывания запроса.
 

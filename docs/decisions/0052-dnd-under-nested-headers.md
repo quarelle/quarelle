@@ -14,7 +14,7 @@
     reorder-out (`leafPinning`), закреплённые колонки не перетаскиваются (D29).
   - [ADR 0031](0031-wcag-keyboard.md), [ADR 0034](0034-wcag-22-dragging-and-target-size.md)
     — `Alt+Shift+←/→` (KB3) и меню ручки «Move left / Move right» (DA1–DA2).
-  - [ADR 0040](0040-action-sessions.md) — `onColumnDragCancel` с причиной.
+  - [ADR 0040](../handbook/editing-drafts-and-undo.md) — `onColumnDragCancel` с причиной.
   - [ADR 0009](../handbook/how-we-test.md),
     [ADR 0043](../handbook/how-we-test.md) — покрытие тестами.
 

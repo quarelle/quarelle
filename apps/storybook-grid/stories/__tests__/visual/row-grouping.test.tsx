@@ -6,7 +6,7 @@ import { wideViewport } from '../helpers'
 import { composed, plainGroupingArgs } from '../stories'
 
 // Each Row Grouping requirement is its own named test, prefixed with its spec ID
-// (RG1–RG11 from the requirements table in docs/decisions/0016-row-grouping.md).
+// (RG1–RG11, see docs/handbook/grouping-trees-and-totals.md).
 // So `npm test` reports — and fails — each requirement individually, and the test
 // name points straight at the requirement it guards (see the naming rule in
 // docs/handbook/how-we-test.md).

@@ -127,7 +127,7 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 
 ## Сегменты выбора и навигации
 
-16 декабря 2026 года. Проверяли, различимы ли соседние варианты до активации, можно ли прочитать полную подпись и остаётся ли текст внутри индикатора при увеличении шрифта. У [Segments и SegmentedLinks](../decisions/0074-segments-and-export-panel-sections.md) общая геометрия, но разные последствия перемещения фокуса. Стрелка меняет выбор в группе. Tab на ссылке не меняет адрес.
+16 декабря 2026 года. Проверяли, различимы ли соседние варианты до активации, можно ли прочитать полную подпись и остаётся ли текст внутри индикатора при увеличении шрифта. У [Segments и SegmentedLinks](../handbook/export.md) общая геометрия, но разные последствия перемещения фокуса. Стрелка меняет выбор в группе. Tab на ссылке не меняет адрес.
 
 В [Mantine](https://github.com/mantinedev/mantine/blob/master/packages/%40mantine/core/src/components/SegmentedControl/SegmentedControl.module.css) подпись однострочная с многоточием. В [Ant Design](https://github.com/ant-design/ant-design/blob/master/components/segmented/style/index.ts) при заполнении ширины пункты делят место поровну, текст допускает усечение. [Radix Themes](https://github.com/radix-ui/themes/blob/main/packages/radix-ui-themes/src/components/segmented-control.css) задаёт равные колонки и минимальную ширину по полному содержимому. В тесной панели при таком подходе нужно отдельно решать переполнение группы. Аналоги проверены по стилям сегментов выбора. Они не определяют поведение ссылок в навигации.
 

@@ -54,4 +54,4 @@ function CitySearch({ find }: { find: (query: string) => void }) {
 
 [Свойства SearchField и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/searchfield/#props)
 
-[SearchFieldProps](../../../libs/ui/search-field/src/SearchField.tsx) · [Истории](../../../apps/storybook-ui/stories/UI.SearchField.stories.tsx) · [Docs](../../../apps/storybook-ui/stories/UI.SearchField.mdx) · [ADR 0481](../../decisions/0481-public-search-field.md)
+[SearchFieldProps](../../../libs/ui/search-field/src/SearchField.tsx) · [Истории](../../../apps/storybook-ui/stories/UI.SearchField.stories.tsx) · [Docs](../../../apps/storybook-ui/stories/UI.SearchField.mdx) · [Filtering and search](../../handbook/filtering-and-search.md)

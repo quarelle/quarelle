@@ -36,7 +36,7 @@
 | `highlights`                | `{}`                             | Приложение через highlight и clearHighlights, отрисовка целей и диапазонов            | Кандидат в самостоятельное расширение подсветки. Прямые вызовы без плагинов потребуют совместимого пути или миграции                |
 | `flashes`                   | `{}`                             | flashOutcome, cellEditing, rowDragging, rowExpanding, editHistory, valueChangeFlash   | Общий механизм временных отметок. Не переносить целиком в valueChangeFlash. Проверить успех, откат, таймеры и снижение движения     |
 
-Четыре среза колонок закреплены в coreState `src/lib/core/coreState.ts`. Там же владельцем grouping указан плагин. createState `src/lib/core/createState.ts` объединяет размеры и закрепление приложения с обязательной геометрией служебных колонок. [ADR 0178](../decisions/0178-drafts.md) прямо закрепляет общий реестр черновиков в ядре. [ADR 0176](../decisions/0176-cell-action-status.md) и [ADR 0177](../decisions/0177-pending-and-failure-on-the-object.md) связывают действие с его целью.
+Четыре среза колонок закреплены в coreState `src/lib/core/coreState.ts`. Там же владельцем grouping указан плагин. createState `src/lib/core/createState.ts` объединяет размеры и закрепление приложения с обязательной геометрией служебных колонок. [ADR 0178](../decisions/0178-drafts.md) прямо закрепляет общий реестр черновиков в ядре. [ADR 0176](../handbook/editing-drafts-and-undo.md) и [ADR 0177](../decisions/0177-pending-and-failure-on-the-object.md) связывают действие с его целью.
 
 ### Проверка первого кандидата
 

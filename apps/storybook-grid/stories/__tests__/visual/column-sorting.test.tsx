@@ -8,7 +8,7 @@ import { tableLabels } from '../labels'
 import { columnSortingLabels } from '../../../../../libs/plugins/features/column-sorting/src/labels'
 
 // Every Column Sorting requirement is its own named test, prefixed with its spec
-// ID (CS1–CS13 from the requirements table in docs/decisions/0012-column-sorting.md).
+// ID (CS1–CS13, see docs/handbook/sorting.md).
 // So `npm test` reports — and fails — each requirement individually, and the test
 // name points straight at the requirement it guards (see the naming rule in
 // docs/handbook/how-we-test.md).
@@ -449,8 +449,8 @@ describe('Column Sorting — requirements', () => {
 // `isMultiSortEvent`, `maxMultiSortColCount`, `column.getSortIndex()`); the plugin
 // adds the config surface, the header priority badge and the a11y label. The
 // default gesture is Shift+click, so a plain click still replaces the sort — which
-// is why the single-column requirements above are unaffected. See the CS16–CS23
-// table in docs/decisions/0012-column-sorting.md.
+// is why the single-column requirements above are unaffected. CS16–CS23:
+// see docs/handbook/sorting.md.
 
 describe('Column Sorting — multi-sort requirements', () => {
   test('CS16: Shift+click adds a second column to the sort', async () => {

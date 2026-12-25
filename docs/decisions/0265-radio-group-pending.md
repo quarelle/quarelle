@@ -1,7 +1,7 @@
 # 0265. Сохранение выбора RadioGroup
 
 - **Слой:** UI Kit, публичный вход /ui
-- **Связано:** [ADR 0176](0176-cell-action-status.md), [ADR 0262](0262-radio-group.md)
+- **Связано:** [ADR 0176](../handbook/editing-drafts-and-undo.md), [ADR 0262](0262-radio-group.md)
 
 - **Статус:** Заменено [ADR 0313](0313-synchronous-selection.md). Требования ниже сохранены для истории.
 

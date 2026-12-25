@@ -2,7 +2,7 @@
 
 - **Статус:** Принято для проектирования и прототипа. Публикация компонентов не входит в этот этап.
 - **Слой:** целевая реализация в L4 UI, общий ввод не зависит от плагинов. Прототип живёт только в Storybook для разработки.
-- **Связано:** [исследование](../research/ui-fields-regions.md), [ADR 0174](../handbook/columns-and-data-types.md), [ADR 0175](0175-data-type-editors.md), [ADR 0272](0272-field-composition.md).
+- **Связано:** [исследование](../research/ui-fields-regions.md), [ADR 0174](../handbook/columns-and-data-types.md), [ADR 0175](../handbook/editing-drafts-and-undo.md), [ADR 0272](0272-field-composition.md).
 
 ## Контекст
 

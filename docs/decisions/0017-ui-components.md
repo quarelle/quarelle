@@ -53,7 +53,7 @@
     визуальными тестами обязательно **для каждого UI-компонента**; требования
     (`IB/TT/SW/SK/PR/IC<n>`) кодируются отдельными именованными тестами, а
     состояние читается из контракта DOM/ARIA, а не из деталей реализации.
-  - [ADR 0015](0015-row-expanding.md), [ADR 0012](0012-column-sorting.md),
+  - [ADR 0015](../handbook/grouping-trees-and-totals.md), [ADR 0012](../handbook/sorting.md),
     [ADR 0011](../handbook/layout-sizing-and-pinning.md) — потребители: тоггл раскрытия и контролы
     сортировки/закрепления собраны из `IconButton` + `Tooltip` + иконки
     (`useIcons`).

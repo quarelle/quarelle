@@ -30,11 +30,11 @@
   - [ADR 0055](0055-button-pending-and-error-flash.md) — вид ожидания и вспышки ошибки —
     по этому ADR: BS3–BS7, BS9–BS11, BS14–BS17 сняты в пользу IR1–IR11; BS18 и BS19 —
     про дугу. Пропы `pending` и `errorFlash`, атрибуты, удержание и угасание не меняются.
-  - [ADR 0057](0057-async-cell-edit-feedback.md) — CF1, CF8 сужены до значения и подсветки
+  - [ADR 0057](../handbook/editing-drafts-and-undo.md) — CF1, CF8 сужены до значения и подсветки
     сохранения, CF2, CF3 сняты: ожидание и отказ сохранения показывает кнопка правки, а не
     свет по периметру ячейки. Подсветка сохранения (`cellSaved`) остаётся до ADR о
     вспышках.
-  - [ADR 0041](0041-async-business-callbacks.md) — AS2, AS5: ячейка в ожидании и после
+  - [ADR 0041](../handbook/editing-drafts-and-undo.md) — AS2, AS5: ячейка в ожидании и после
     отказа показывает только значение; `aria-busy`, метка и описание отказа — у кнопки
     правки (IR16).
   - [ADR 0078](0078-async-menu-actions.md) — отметка отказа (`ErrorDot`, MI12) — у любой

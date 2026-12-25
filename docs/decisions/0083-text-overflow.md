@@ -14,12 +14,12 @@
     [ADR 0078](0078-async-menu-actions.md),
     [ADR 0079](0079-nested-menu-sections.md) — меню действий, причины и разделы.
   - [ADR 0035](../handbook/layout-sizing-and-pinning.md) — тулбар, меню «Колонки».
-  - [ADR 0045](0045-filtering.md), [ADR 0048](0048-option-filtering.md) — сводка
+  - [ADR 0045](../handbook/filtering-and-search.md), [ADR 0048](../handbook/filtering-and-search.md) — сводка
     фильтров, чек-лист вариантов.
   - [ADR 0038](0038-pagination-and-status-bar.md) — нижняя панель, компактный вид
     (SB7–SB14).
   - [ADR 0081](../handbook/server-side-data.md) — строка ошибки ленты.
-  - [ADR 0074](0074-segments-and-export-panel-sections.md) — панель экспорта в виде
+  - [ADR 0074](../handbook/export.md) — панель экспорта в виде
     меню.
   - [ADR 0017](0017-ui-components.md), [ADR 0019](0019-token-architecture.md) —
     токены.

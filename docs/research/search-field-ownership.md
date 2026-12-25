@@ -1,6 +1,6 @@
 # Поиск и редактирование текста
 
-Решение принято в [ADR 0481](../decisions/0481-public-search-field.md). Подмена поиска грида проходит через Field по [ADR 0477](../decisions/0477-grid-field-role.md).
+Решение принято в [ADR 0481](../handbook/filtering-and-search.md). Подмена поиска грида проходит через Field по [ADR 0477](../handbook/filtering-and-search.md).
 
 ## Какую задачу решает поле
 

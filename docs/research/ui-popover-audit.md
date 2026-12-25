@@ -216,7 +216,7 @@
 
 В Storybook при 1250 × 760 в русской светлой теме поиск zzzzzz сохранял высоту «Колонок» (290 px) и справки (146 px), а панель стран уменьшалась с 210 до 70 px. У «Колонок» использовался цвет недоступного контрола.
 
-[Base UI Combobox](https://base-ui.com/react/components/combobox) оставляет Empty в DOM для объявления результата. [Ant Design Empty](https://ant.design/components/empty/) предлагает общее оформление и упрощённую иллюстрацию. Размер при фильтрации определяет PK40 Tessera. По [ADR 0331](../decisions/0331-popup-empty-search.md) контейнер сохраняет размеры и семантику, адаптивное содержимое даёт EmptyState.
+[Base UI Combobox](https://base-ui.com/react/components/combobox) оставляет Empty в DOM для объявления результата. [Ant Design Empty](https://ant.design/components/empty/) предлагает общее оформление и упрощённую иллюстрацию. Размер при фильтрации определяет PK40 Tessera. По [ADR 0331](../handbook/filtering-and-search.md) контейнер сохраняет размеры и семантику, адаптивное содержимое даёт EmptyState.
 
 В фильтре и редакторе вариантов уже используются ListBoxSkeleton, EmptyState и LoadErrorState. Для выдачи Select и Combobox обновление и дозагрузку ведёт CollectionStatus. У меню и настроек загрузка раздела использует PopupSkeletonRows, ошибка использует компактный Stub с повтором. Ожидание команды принадлежит пункту открытого меню. Пустой журнал ошибок, история и черновики используют Stub со своими описаниями и иллюстрациями.
 

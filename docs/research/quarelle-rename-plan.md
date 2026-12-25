@@ -23,7 +23,7 @@
 - ✓ [Брендбук и графика](../../brand/README.md) с названием Quarelle и знаком Andamento.
 - ✓ [Предметные имена TypeScript](../handbook/packages-and-boundaries.md). Сохраняем DataGrid, useCreateTable, Grid и Table по назначению. Компонентам и типам не добавляем брендовый префикс.
 - ✓ [CSS-токены](../handbook/packages-and-boundaries.md) используют `--qrl-`.
-- ✓ [Буфер обмена](../decisions/0436-grid-clipboard-type.md) пишет `application/vnd.quarelle.grid+json`. Чтение `application/x-tessera` и тесты совместимости остаются.
+- ✓ [Буфер обмена](../handbook/selection-and-clipboard.md) пишет `application/vnd.quarelle.grid+json`. Чтение `application/x-tessera` и тесты совместимости остаются.
 - ✓ Пять пакетов и три приложения проверены локально. Полная регрессия и удалённый CI остаются перед выпуском.
 
 ## 1. Зафиксировать исходное состояние и внешние адреса

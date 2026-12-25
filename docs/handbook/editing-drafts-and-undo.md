@@ -28,7 +28,7 @@ With paste and fill, one movement changes thousands of cells. Now one bad value,
 
 **History follows rows, not their places.** Sorting, filters and new data don't clear it.
 
-**Large changes have a limit.** Above 5,000 cells the table asks, and above 15,000 it refuses. A mistake of this size is hard to repair, and the page would freeze. An app can change both numbers or remove them.
+**Large changes have a limit.** Above 5,000 cells the table asks, and above 15,000 it refuses. A mistake of this size is hard to repair, and the page would freeze. The numbers come from a measurement: on a processor slowed down four times, writing takes about 70 ms for each 1,000 cells, so 15,000 cells need about one second. An app can change both numbers or remove them.
 
 **A change from outside can flash.** This is a plugin. It ignores the person's own changes, because they already know about them.
 

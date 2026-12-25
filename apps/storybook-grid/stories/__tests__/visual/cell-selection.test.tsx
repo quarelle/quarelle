@@ -5,8 +5,8 @@ import { describe, expect, test } from 'vitest'
 import { humanClick } from '../helpers'
 import { composed } from '../stories'
 
-// Каждое требование cellSelection — свой именованный тест `CR<n>` (таблица
-// требований в docs/decisions/0029-cell-range-selection.md), чтобы `npm test`
+// Каждое требование cellSelection — свой именованный тест `CR<n>` (причины
+// и правила — в docs/handbook/selection-and-clipboard.md), чтобы `npm test`
 // сообщал и валил их по отдельности (правило именования — ADR 0009).
 // Тесты гоняют историю `CellSelectionPlayground` (умеренный грид, обе оси в окне) и читают
 // состояние из DOM-контракта: ячейка `data-cell-selected` / `data-cell-focused`,

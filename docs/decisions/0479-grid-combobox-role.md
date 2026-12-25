@@ -2,7 +2,7 @@
 
 - **Слой:** L1 и L3, роль Combobox и cellEditing. Редактор справочника управляет загрузкой, черновиком и сохранением.
 
-Статус — принято. Уточняет [0175](0175-data-type-editors.md), [0243](0243-design-system-components.md), [0245](0245-nested-product-layers.md) и [0478](0478-grid-select-role.md).
+Статус — принято. Уточняет [0175](../handbook/editing-drafts-and-undo.md), [0243](0243-design-system-components.md), [0245](0245-nested-product-layers.md) и [0478](0478-grid-select-role.md).
 
 По итогам [проверки трёх дизайн-систем](../research/grid-combobox-role.md) добавляем необязательную роль components.Combobox для встроенных редакторов вариантов. Явный editor колонки, типа или плагина сохраняет приоритет. При подмене загружается модуль адаптера без запроса OptionEditors. Фильтры и короткие списки не меняются.
 

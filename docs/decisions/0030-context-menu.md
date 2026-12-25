@@ -21,7 +21,7 @@
     контрибьютят, ядро собирает).
   - [ADR 0017](0017-ui-components.md) — меню на Base UI `Menu`; здесь —
     **контекстный** триггер с виртуальным якорем у курсора.
-  - [ADR 0029](0029-cell-range-selection.md) — cellSelection; первый контрибьютор
+  - [ADR 0029](../handbook/selection-and-clipboard.md) — cellSelection; первый контрибьютор
     (пункт «Копировать», позже «Вставить»); координация «правый клик по невыбранной
     ячейке» (см. Открытые вопросы).
   - [ADR 0020](0020-accessibility.md) — `role="menu"`, клавиатура/фокус меню (Base
@@ -59,7 +59,7 @@ ContextMenuAction[]`, где `ContextMenuAction = MenuAction<ContextMenuContext>
 данными; порядок — по `order`; группировка — `menuGroupLabel`/`menuItems`.
 
 Первый контрибьютор — `cellSelection`: пункт «Копировать» (у него уже есть
-`getSelectedCellRangesData` + сериализация, [ADR 0029](0029-cell-range-selection.md)),
+`getSelectedCellRangesData` + сериализация, [ADR 0029](../handbook/selection-and-clipboard.md)),
 позже «Вставить». `rowActions`/сортировка/пиннинг могут контрибьютить свои действия.
 
 ### Триггер и позиционирование (требование 2)
@@ -123,7 +123,7 @@ interface ContextMenuContext extends CellComponentProps {
 - **Клавиатурный вызов** (`Menu`-клавиша / `Shift+F10`) — вне первого среза;
   ложится на будущий `keyboardNavigation` ([ADR 0021](0021-keyboard-navigation.md)).
 - **Вставка** как пункт — зависит от `cellEditing`/валидации
-  ([ADR 0029](0029-cell-range-selection.md), роадмап), не входит сюда.
+  ([ADR 0029](../handbook/selection-and-clipboard.md), роадмап), не входит сюда.
 - **Вложенные подменю** — при необходимости, но не в первом срезе.
 
 ## Последствия
@@ -203,6 +203,6 @@ unit-логика в `__tests__/contextMenu.test.ts`.
 - **Фаза 4 (позже).** Touch (long-press), клавиатурный вызов, «Вставить».
 
 См. [ADR 0024](0024-slot-action-descriptor-and-menu.md) про дескриптор и движок
-меню, [ADR 0029](0029-cell-range-selection.md) про cellSelection как первого
+меню, [ADR 0029](../handbook/selection-and-clipboard.md) про cellSelection как первого
 контрибьютора и [ADR 0010](../handbook/packages-and-boundaries.md) про инверсию
 «плагины контрибьютят — ядро собирает».

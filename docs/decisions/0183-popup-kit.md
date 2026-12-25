@@ -42,8 +42,8 @@
   - [ADR 0117](../handbook/how-we-test.md) — истории кита (SN30–SN32), гайды (§6, §6а).
   - [ADR 0093](../handbook/how-we-test.md), [ADR 0089](0089-contrast-matrix.md) — каталог
     историй и матрица контраста.
-  - [ADR 0047](0047-date-filtering.md), [ADR 0048](0048-option-filtering.md),
-    [ADR 0175](0175-data-type-editors.md) — потребители календаря, поля и списка вариантов.
+  - [ADR 0047](../handbook/filtering-and-search.md), [ADR 0048](../handbook/filtering-and-search.md),
+    [ADR 0175](../handbook/editing-drafts-and-undo.md) — потребители календаря, поля и списка вариантов.
 
 ## Контекст
 

@@ -25,9 +25,9 @@
     [ADR 0095](0095-pending-and-error-light.md) — ожидание и вспышка ошибки кнопки.
   - [ADR 0096](0096-load-error.md) — плашка и заглушка ошибки загрузки: «Retry».
   - [ADR 0081](../handbook/server-side-data.md) — строка ошибки ленты: «Retry».
-  - [ADR 0045](0045-filtering.md), [ADR 0048](0048-option-filtering.md),
-    [ADR 0047](0047-date-filtering.md) — кнопки панелей фильтра, сводки и заглушки.
-  - [ADR 0035](../handbook/layout-sizing-and-pinning.md), [ADR 0044](0044-export.md) —
+  - [ADR 0045](../handbook/filtering-and-search.md), [ADR 0048](../handbook/filtering-and-search.md),
+    [ADR 0047](../handbook/filtering-and-search.md) — кнопки панелей фильтра, сводки и заглушки.
+  - [ADR 0035](../handbook/layout-sizing-and-pinning.md), [ADR 0044](../handbook/export.md) —
     кнопки меню «Колонки» и панели экспорта.
   - [ADR 0087](0087-forced-colors.md) — высокая контрастность.
 

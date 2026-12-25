@@ -35,7 +35,7 @@ import { IconButton, type IconButtonProps } from '@quarelle/ui'
 import { rowExpandingLabels } from '../../../../../libs/plugins/features/row-expanding/src/labels'
 
 // Each Row Expanding requirement is its own named test, prefixed with its spec ID
-// (RE1–RE11, RE41, RE74 from the requirements table in docs/decisions/0015-row-expanding.md).
+// (RE1–RE11, RE41, RE74, see docs/handbook/grouping-trees-and-totals.md).
 // So `npm test` reports — and fails — each requirement individually, and the test
 // name points straight at the requirement it guards (see the naming rule in
 // docs/handbook/how-we-test.md).

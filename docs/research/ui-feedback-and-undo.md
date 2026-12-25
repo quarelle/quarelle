@@ -30,7 +30,7 @@
 
 ## 4. Что именно можно отменить
 
-[React-admin](https://marmelab.com/react-admin/Edit.html#mutationmode) позволяет отказаться от изменения до отправки запроса. [AG Grid](https://www.ag-grid.com/javascript-data-grid/undo-redo-edits/) отменяет последнюю правку через историю. В Tessera уже разделены [остановка операции](../decisions/0252-button-operation-ownership.md) и [откат правки](../decisions/0222-undo-redo.md). Откладывать все записи ради уведомления означало бы менять момент сохранения.
+[React-admin](https://marmelab.com/react-admin/Edit.html#mutationmode) позволяет отказаться от изменения до отправки запроса. [AG Grid](https://www.ag-grid.com/javascript-data-grid/undo-redo-edits/) отменяет последнюю правку через историю. В Tessera уже разделены [остановка операции](../decisions/0252-button-operation-ownership.md) и [откат правки](../handbook/editing-drafts-and-undo.md). Откладывать все записи ради уведомления означало бы менять момент сохранения.
 
 | Состояние                            | Предлагаемая команда | Условие                                                                                                        |
 | ------------------------------------ | -------------------- | -------------------------------------------------------------------------------------------------------------- |

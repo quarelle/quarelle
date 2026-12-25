@@ -109,7 +109,7 @@ export function ExportFormat() {
 
 ## Реализация и проверки
 
-[Компонент](../../../libs/ui/segments/src/Segments.tsx) · [Панель выгрузки](../../../libs/plugins/features/data-export/src/ExportPanel.tsx) · [Истории](../../../apps/storybook-ui/stories/UI.Segments.stories.tsx) · [Проверки](../../../apps/storybook-ui/stories/__tests__/visual/segments.test.tsx) · [ADR 0074](../../decisions/0074-segments-and-export-panel-sections.md)
+[Компонент](../../../libs/ui/segments/src/Segments.tsx) · [Панель выгрузки](../../../libs/plugins/features/data-export/src/ExportPanel.tsx) · [Истории](../../../apps/storybook-ui/stories/UI.Segments.stories.tsx) · [Проверки](../../../apps/storybook-ui/stories/__tests__/visual/segments.test.tsx) · [Export](../../handbook/export.md)
 
 ## API
 

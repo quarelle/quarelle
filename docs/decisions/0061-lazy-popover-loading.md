@@ -10,7 +10,7 @@
   - [ADR 0055](0055-button-pending-and-error-flash.md) — блик ожидания и вспышка
     ошибки по контуру (`pending`, `errorFlash`, классы `ringStates`).
   - [ADR 0035](../handbook/layout-sizing-and-pinning.md),
-    [ADR 0045](0045-filtering.md), [ADR 0044](0044-export.md) — кнопки тулбара
+    [ADR 0045](../handbook/filtering-and-search.md), [ADR 0044](../handbook/export.md) — кнопки тулбара
     «Колонки», «Фильтры», «Экспорт».
   - [ADR 0030](0030-context-menu.md) — контекстное меню.
   - [ADR 0034](0034-wcag-22-dragging-and-target-size.md) — меню ручки перетаскивания

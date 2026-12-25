@@ -16,7 +16,7 @@
   - [ADR 0114](0114-async-column-moves.md) — компактная кнопка ручки 24px; не меняется.
   - [ADR 0127](0127-initiator-pending-and-failure.md) — дуга ожидания и кольцо фокуса по
     контуру кнопки; [ADR 0129](0129-button-active-state.md) — бабл включённой кнопки.
-  - [ADR 0059](../handbook/layout-sizing-and-pinning.md), [ADR 0102](0102-curved-tree-lines.md) — отступ
+  - [ADR 0059](../handbook/layout-sizing-and-pinning.md), [ADR 0102](../handbook/grouping-trees-and-totals.md) — отступ
     вложенности и линии дерева от тоггла раскрытия.
   - [ADR 0117](../handbook/how-we-test.md) — истории по сценариям с гайдом.
 

@@ -10,8 +10,8 @@
   - [ADR 0127](0127-initiator-pending-and-failure.md),
     [ADR 0136](0136-outcome-on-target-not-button.md) — отметка отказа на кнопке-инициаторе,
     итог на цели.
-  - [ADR 0057](0057-async-cell-edit-feedback.md),
-    [ADR 0041](0041-async-business-callbacks.md) — отказ сохранения правки ячейки.
+  - [ADR 0057](../handbook/editing-drafts-and-undo.md),
+    [ADR 0041](../handbook/editing-drafts-and-undo.md) — отказ сохранения правки ячейки.
   - [ADR 0149](../handbook/how-we-measure-speed.md) — значок скрытой кнопки со своим состоянием
     виден всегда.
   - [ADR 0039](../handbook/plugins.md) — живые аргументы фабрик.

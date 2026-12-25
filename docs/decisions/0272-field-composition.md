@@ -3,7 +3,7 @@
 - **Слой:** L4, Field в UI Kit. Поле объединяет подпись, контрол и сообщения независимо от формы и таблицы.
 
 - **Статус:** Принято
-- Уточняет [ADR 0271](0271-public-field.md), [ADR 0183](0183-popup-kit.md) и [ADR 0053](0053-quick-search-columns-hint.md).
+- Уточняет [ADR 0271](0271-public-field.md), [ADR 0183](0183-popup-kit.md) и [ADR 0053](../handbook/filtering-and-search.md).
 
 ## Контекст
 

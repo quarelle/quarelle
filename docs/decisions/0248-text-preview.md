@@ -3,7 +3,7 @@
 - **Статус:** Предложено. На ревью — контракт и прототип поповера. Внедрение после согласования.
 - **Дата:** 2026-12-12
 - **Слой:** L1 — фабрика, типы, методы таблицы и контроллер. L3 — плагин `textPreview` владеет состоянием, командами, обработчиками и представлением. L4 — существующие точки подключения грида и примитивы UI-кита. Просмотр нужен по выбору приложения, поэтому его код не входит в базовый `DataGrid`.
-- **Связано:** [0010](../handbook/packages-and-boundaries.md), [0075](0075-overflow-tooltip.md), [0170](../handbook/plugins.md), [0231](0231-touch-for-every-feature.md), [0243](0243-design-system-components.md), [0244](0244-feature-controllers.md), [0245](0245-nested-product-layers.md).
+- **Связано:** [0010](../handbook/packages-and-boundaries.md), [0075](0075-overflow-tooltip.md), [0170](../handbook/plugins.md), [0231](0231-touch-for-every-feature.md), [0243](0243-design-system-components.md), [0244](../handbook/filtering-and-search.md), [0245](0245-nested-product-layers.md).
 
 ## Контекст
 

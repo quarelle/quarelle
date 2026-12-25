@@ -2,7 +2,7 @@
 
 - **Слой:** L1–L2, ядро грида. Жизненный цикл асинхронных действий ячеек общий для пользовательских и встроенных команд.
 
-Статус — принято. Уточняет [ADR 0176](0176-cell-action-status.md), [ADR 0177](0177-pending-and-failure-on-the-object.md) и [ADR 0125](0125-debug-actions.md).
+Статус — принято. Уточняет [ADR 0176](../handbook/editing-drafts-and-undo.md), [ADR 0177](0177-pending-and-failure-on-the-object.md) и [ADR 0125](0125-debug-actions.md).
 
 [MUI X](https://mui.com/x/react-data-grid/editing/persistence/) связывает результат сохранения с правкой строки. [AG Grid](https://www.ag-grid.com/react-data-grid/server-side-model-retry/) различает неудачные загрузки блоков. В нашем API приложение может передать произвольное действие над несколькими целями. Приоритет ответов определяем для каждой цели отдельно.
 

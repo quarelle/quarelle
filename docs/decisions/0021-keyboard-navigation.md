@@ -6,7 +6,7 @@
   остальных; второй модификатор сочетание не запускает (KX11).
 - **Изменено:** [ADR 0220](0220-shortcuts-by-key-code.md) (2026-11-12) — Ctrl/Cmd+A выделяет все ячейки по коду клавиши `KeyA`, на любой раскладке (KC1); событие канала клавиш навигации несёт `code`.
 - **Изменено:** [ADR 0218](../handbook/layout-sizing-and-pinning.md) (2026-11-12) — KN6: при строках разной высоты PageUp/PageDown листают на видимую высоту в пикселях по местам строк; при одной высоте итог прежний.
-- **Изменено:** [ADR 0175](0175-data-type-editors.md) (2026-11-01) — на редактируемой булевой ячейке `Space` переключает значение; выбор строки — ещё и `Shift+Space` на любой ячейке тела (KN12, ED20).
+- **Изменено:** [ADR 0175](../handbook/editing-drafts-and-undo.md) (2026-11-01) — на редактируемой булевой ячейке `Space` переключает значение; выбор строки — ещё и `Shift+Space` на любой ячейке тела (KN12, ED20).
 - **Изменено:** [ADR 0170](../handbook/plugins.md) (2026-10-31) — плагина `keyboardNavigation` нет:
   навигацию включает опция ядра `useCreateTable({ enableKeyboardNavigation })`, активную
   ячейку задают опции `activeCell` и `onActiveCellChange`; роль `treegrid` — по факту
@@ -33,7 +33,7 @@
     [ADR 0028](../handbook/plugins.md) — форма плагина
     (`definePlugin`, presence-based, локальный `state`). Плагин **сознательно
     расширяет** контракт: он не выразим сервисной колонкой и требует швов ядра.
-  - [ADR 0029](0029-cell-range-selection.md) — `cellSelection`: у стоковой v9-фичи
+  - [ADR 0029](../handbook/selection-and-clipboard.md) — `cellSelection`: у стоковой v9-фичи
     своя «focused»-ячейка (anchor последнего диапазона) и свой roving `tabindex`.
     ADR 0029 отдал клавиатуру этому плагину — синхронизация описана ниже.
   - [ADR 0028](../handbook/plugins.md) (`cellEditing`) и
@@ -63,7 +63,7 @@
 - держит `role="grid"`-семантику и её обязательства ограниченными теми, кто явно
   её включил.
 
-С момента первой редакции появился `cellSelection` ([ADR 0029](0029-cell-range-selection.md)),
+С момента первой редакции появился `cellSelection` ([ADR 0029](../handbook/selection-and-clipboard.md)),
 у стоковой фичи которого уже есть активная ячейка, `moveCellSelection` и roving
 `tabindex`. Рассмотрен вариант «навигация поверх `cellSelectionFeature`» и
 **отвергнут**: стоковая активная ячейка живёт только в теле и перепрыгивает
@@ -203,7 +203,7 @@ interface KeyboardAction {
 ### Синхронизация с `cellSelection`
 
 Активная ячейка навигации и focused-ячейка выделения — одна и та же ячейка
-(как и предполагал [ADR 0029](0029-cell-range-selection.md)):
+(как и предполагал [ADR 0029](../handbook/selection-and-clipboard.md)):
 
 - стрелка/Home/End/Page на выбираемую ячейку тела **схлопывает** выделение в неё
   (`table.setFocusedCell`) — `Ctrl/Cmd+C` копирует то, на чём стоит фокус;

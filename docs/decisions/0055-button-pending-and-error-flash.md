@@ -24,9 +24,9 @@
   - [ADR 0035](../handbook/layout-sizing-and-pinning.md) — `ToolbarButton` (F4,
     квадратная).
   - [ADR 0019](0019-token-architecture.md) — трёхуровневые токены `--qrl-comp-*`.
-  - [ADR 0041](0041-async-business-callbacks.md) — асинхронные колбэки: ожидание и
+  - [ADR 0041](../handbook/editing-drafts-and-undo.md) — асинхронные колбэки: ожидание и
     отказ, которые кнопки теперь показывают.
-  - [ADR 0054](0054-lazy-row-children.md) — первый потребитель: тоггл раскрытия при
+  - [ADR 0054](../handbook/grouping-trees-and-totals.md) — первый потребитель: тоггл раскрытия при
     загрузке детей.
   - [ADR 0020](0020-accessibility.md), [ADR 0032](0032-wcag-aa-remainder.md) —
     доступность: `aria-busy`, контраст нецветового индикатора (WCAG 1.4.11).

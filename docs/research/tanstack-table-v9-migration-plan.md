@@ -100,10 +100,10 @@ v9-`TFeatures`. Наиболее вероятно `TFeatures` становитс
 ([ADR 0009](../handbook/how-we-test.md)). Порядок — от
 простого к сложному:
 
-1. `columnSorting` — переименования `sortingFn→sortFn`, `getSortingFn→getSortFn`; UI мульти-сорта поверх (ломается мало). [ADR 0012](../decisions/0012-column-sorting.md)
-2. `rowExpanding` — `expandedRowModel` в слот. [ADR 0015](../decisions/0015-row-expanding.md)
-3. `rowSelection` — shift-range теперь дефолт (`enableRowRangeSelection:false` для старого поведения); семантика `getIsSomeRowsSelected` изменилась → правка индетерминантного чекбокса. [ADR 0014](../decisions/0014-row-selection.md)
-4. `rowGrouping` — aggregation отделена от grouping, оба флага явно; контекстный aggregation API. [ADR 0016](../decisions/0016-row-grouping.md)
+1. `columnSorting` — переименования `sortingFn→sortFn`, `getSortingFn→getSortFn`; UI мульти-сорта поверх (ломается мало). [ADR 0012](../handbook/sorting.md)
+2. `rowExpanding` — `expandedRowModel` в слот. [ADR 0015](../handbook/grouping-trees-and-totals.md)
+3. `rowSelection` — shift-range теперь дефолт (`enableRowRangeSelection:false` для старого поведения); семантика `getIsSomeRowsSelected` изменилась → правка индетерминантного чекбокса. [ADR 0014](../handbook/selection-and-clipboard.md)
+4. `rowGrouping` — aggregation отделена от grouping, оба флага явно; контекстный aggregation API. [ADR 0016](../handbook/grouping-trees-and-totals.md)
 5. `columnSizing` — **сплит** `columnSizing`/`columnResizing`; `columnSizingInfo→columnResizing`. [ADR 0013](../handbook/layout-sizing-and-pinning.md)
 6. `columnPinning` — `left/right→start/end` по коду и тестам; `enablePinning→enableColumnPinning`; выверить sticky-offset `calc()` и `enableLeafPinning`. [ADR 0011](../handbook/layout-sizing-and-pinning.md)
 7. `columnDragging` / `rowDragging` — единственные с плотной `create*`-логикой (`getCanDrag/getDraggableIndex`); переносить в `assign*Prototype`; сверить с `keepFeatureWhenDisabled`. [ADR 0006](../decisions/0006-dnd-with-dnd-kit.md)

@@ -1,6 +1,6 @@
 # Независимая подмена календаря и времени в DataGrid
 
-Исследование для [сложных полей](grid-complex-field-roles.md). Итоговое решение закреплено в [ADR 0480](../decisions/0480-grid-calendar-time-roles.md).
+Исследование для [сложных полей](grid-complex-field-roles.md). Итоговое решение закреплено в [ADR 0480](../handbook/filtering-and-search.md).
 
 ## Проверка публичных ролей после внедрения
 

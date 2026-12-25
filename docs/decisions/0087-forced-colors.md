@@ -17,11 +17,11 @@
 - **Связано:**
   - [ADR 0084](../handbook/how-we-test.md) — аудит высокой контрастности (шаг 5).
   - [ADR 0019](0019-token-architecture.md) — токены темы.
-  - [ADR 0014](0014-row-selection.md), [ADR 0080](0080-highlight-api.md),
+  - [ADR 0014](../handbook/selection-and-clipboard.md), [ADR 0080](0080-highlight-api.md),
     [ADR 0055](0055-button-pending-and-error-flash.md),
-    [ADR 0057](0057-async-cell-edit-feedback.md), [ADR 0058](0058-tree-lines.md),
+    [ADR 0057](../handbook/editing-drafts-and-undo.md), [ADR 0058](../handbook/grouping-trees-and-totals.md),
     [ADR 0060](../handbook/rendering-and-virtualization.md) — состояния, которые пропадают.
-  - [ADR 0017](0017-ui-components.md), [ADR 0074](0074-segments-and-export-panel-sections.md)
+  - [ADR 0017](0017-ui-components.md), [ADR 0074](../handbook/export.md)
     — примитивы `/ui`.
 
 ## Контекст

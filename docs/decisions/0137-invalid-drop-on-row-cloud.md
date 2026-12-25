@@ -18,7 +18,7 @@
 - **Связано:**
   - [ADR 0006](0006-dnd-with-dnd-kit.md) — облако `OverlayBodyRow`, пределы уровня места
     (`getMinDepth`/`getMaxDepth`) и запрет вкладывать строку с детьми.
-  - [ADR 0109](0109-drop-into-collapsed-groups.md) — раскрытие паузой и подсветка родителя
+  - [ADR 0109](../handbook/grouping-trees-and-totals.md) — раскрытие паузой и подсветка родителя
     идут только на допустимом месте.
   - [ADR 0087](0087-forced-colors.md) — высокая контрастность: тон ошибки — `Mark`.
   - [ADR 0130](../handbook/how-we-test.md) — состояние каталога `drag.rowInvalid` и

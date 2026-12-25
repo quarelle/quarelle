@@ -28,7 +28,7 @@
   - [ADR 0024](0024-slot-action-descriptor-and-menu.md) — дескриптор действия
     `MenuAction`/`SlotAction` и кебаб; здесь контракт расширяется.
   - [ADR 0030](0030-context-menu.md) — контекстное меню на том же дескрипторе.
-  - [ADR 0041](0041-async-business-callbacks.md) — промис от колбэка как асинхронный
+  - [ADR 0041](../handbook/editing-drafts-and-undo.md) — промис от колбэка как асинхронный
     контракт, текст отказа (`rejectionText`).
   - [ADR 0055](0055-button-pending-and-error-flash.md) — блик ожидания и вспышка
     ошибки по контуру (`ringStates`).

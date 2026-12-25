@@ -27,12 +27,12 @@
   - [ADR 0017](0017-ui-components.md) — MO1: у движения строк своя длительность
     `--qrl-comp-row-motion-duration`, выведенная из базовой.
 - **Связано:**
-  - [ADR 0015](0015-row-expanding.md), [ADR 0016](0016-row-grouping.md) — раскрытие и
+  - [ADR 0015](../handbook/grouping-trees-and-totals.md), [ADR 0016](../handbook/grouping-trees-and-totals.md) — раскрытие и
     группы.
-  - [ADR 0054](0054-lazy-row-children.md), [ADR 0056](../handbook/our-row-engine.md),
+  - [ADR 0054](../handbook/grouping-trees-and-totals.md), [ADR 0056](../handbook/our-row-engine.md),
     [ADR 0066](../handbook/our-row-engine.md) — приход ленивых детей и его
     подсветка.
-  - [ADR 0012](0012-column-sorting.md), [ADR 0045](0045-filtering.md) — сортировка,
+  - [ADR 0012](../handbook/sorting.md), [ADR 0045](../handbook/filtering-and-search.md) — сортировка,
     фильтр и поиск.
   - [ADR 0008](../handbook/rendering-and-virtualization.md), [ADR 0104](../handbook/rendering-and-virtualization.md),
     [ADR 0105](0105-smooth-back-to-edge.md) — прокрутка.

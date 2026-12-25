@@ -21,12 +21,12 @@
 
 - control содержит базовый контрол и его контракт. layout размещает подпись, описание и ошибку. Числовые поля и выбор могут использовать эти части без зависимости от PhoneField.
 - text обслуживает TextField и TextArea. Текстовый черновик не должен зависеть от раскрытия TextAreaPopover, телефонного справочника или поиска.
-- search содержит внутреннее поле и подсветку совпадений. Подсветка нужна также спискам без поля поиска. Сохраняем прямой вход в SearchMatch. Публичный ui-search-field добавляет поведение формы, QuickSearch управляет запросом таблицы. Это три разных потребителя одной реализации согласно [ADR 0481](../decisions/0481-public-search-field.md).
+- search содержит внутреннее поле и подсветку совпадений. Подсветка нужна также спискам без поля поиска. Сохраняем прямой вход в SearchMatch. Публичный ui-search-field добавляет поведение формы, QuickSearch управляет запросом таблицы. Это три разных потребителя одной реализации согласно [ADR 0481](../handbook/filtering-and-search.md).
 - useFieldForm отвечает за сброс формы. Его импортируют восемь файлов, включая CheckboxGroup, Radio, Switch и числовой редактор. Предлагается передать его существующему ui-form рядом с validation.ts, сохранить поставку через plugins-runtime и обновить разрешённые входы. Перемещение внутри libs не должно переносить Form.tsx в зависимости плагинов.
 
 ## Calendar — выбор дня, ввод по сегментам и составные поля
 
-В React Aria [DateField и TimeField](https://github.com/adobe/react-spectrum/blob/main/packages/react-aria-components/src/DateField.tsx) делят механизм сегментов. [DatePicker](https://github.com/adobe/react-spectrum/blob/main/packages/react-aria-components/src/DatePicker.tsx) связывает поле, календарь и Popover. У нас выбор дня и ввод времени также подключаются в гриде независимо по [ADR 0480](../decisions/0480-grid-calendar-time-roles.md).
+В React Aria [DateField и TimeField](https://github.com/adobe/react-spectrum/blob/main/packages/react-aria-components/src/DateField.tsx) делят механизм сегментов. [DatePicker](https://github.com/adobe/react-spectrum/blob/main/packages/react-aria-components/src/DatePicker.tsx) связывает поле, календарь и Popover. У нас выбор дня и ввод времени также подключаются в гриде независимо по [ADR 0480](../handbook/filtering-and-search.md).
 
 | Внутри ui-calendar | Файлы                                                                                                                           |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------- |

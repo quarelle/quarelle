@@ -12,8 +12,8 @@
   - [ADR 0031](0031-wcag-keyboard.md) — сочетания действий плагинов (`keys` у `KeyboardAction`) с
     буквой или цифрой совпадают по коду клавиши.
 - **Связано:**
-  - [ADR 0219](0219-paste-fill-and-bulk-edit.md) — Ctrl/Cmd+D и Ctrl/Cmd+R по коду клавиши (WR19).
-  - [ADR 0029](0029-cell-range-selection.md) — выделение ячеек, Ctrl+A.
+  - [ADR 0219](../handbook/editing-drafts-and-undo.md) — Ctrl/Cmd+D и Ctrl/Cmd+R по коду клавиши (WR19).
+  - [ADR 0029](../handbook/selection-and-clipboard.md) — выделение ячеек, Ctrl+A.
 
 ## Контекст
 

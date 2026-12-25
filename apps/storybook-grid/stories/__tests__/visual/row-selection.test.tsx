@@ -11,7 +11,7 @@ import { tableLabels } from '../labels'
 import { rowSelectionLabels } from '../../../../../libs/plugins/features/row-selection/src/labels'
 
 // Each Row Selection requirement is its own named test, prefixed with its spec ID
-// (RS1–RS18 from the requirements table in docs/decisions/0014-row-selection.md).
+// (RS1–RS18, see docs/handbook/selection-and-clipboard.md).
 // So `npm test` reports — and fails — each requirement individually, and the test
 // name points straight at the requirement it guards (see the naming rule in
 // docs/handbook/how-we-test.md).

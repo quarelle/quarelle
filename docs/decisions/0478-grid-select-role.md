@@ -2,7 +2,7 @@
 
 - **Слой:** L1 и L3, роли DataGrid и адаптеры плагинов. Плагины передают выбранным контролам подготовленные значения и обработчики.
 
-Статус — принято. Уточняет [0243](0243-design-system-components.md), [0245](0245-nested-product-layers.md) и [0477](0477-grid-field-role.md).
+Статус — принято. Уточняет [0243](0243-design-system-components.md), [0245](0245-nested-product-layers.md) и [0477](../handbook/filtering-and-search.md).
 
 Пагинация и фильтр получают подмену из контекста таблицы и передают её в SelectAdapter. Общий адаптер импортирует только контракт из core/fieldRoles.
 

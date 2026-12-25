@@ -97,7 +97,7 @@ Tab и Shift+Tab перемещают фокус между ссылками. Т
 
 ## Реализация и проверки
 
-[Компонент](../../../libs/ui/segments/src/SegmentedLinks.tsx) · [Истории](../../../apps/storybook-ui/stories/UI.SegmentedLinks.stories.tsx) · [Проверки](../../../apps/storybook-ui/stories/__tests__/visual/segments.test.tsx) · [ADR 0074](../../decisions/0074-segments-and-export-panel-sections.md)
+[Компонент](../../../libs/ui/segments/src/SegmentedLinks.tsx) · [Истории](../../../apps/storybook-ui/stories/UI.SegmentedLinks.stories.tsx) · [Проверки](../../../apps/storybook-ui/stories/__tests__/visual/segments.test.tsx) · [Export](../../handbook/export.md)
 
 ## API
 

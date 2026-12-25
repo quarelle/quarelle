@@ -1,6 +1,6 @@
 # ADR 0396 — Контексты пустого поиска и ошибки дозагрузки
 
-- **Статус:** Принято. Дополняет [0331](0331-popup-empty-search.md), [0388](0388-independent-load-error.md) и [0395](0395-menu-role-contexts.md).
+- **Статус:** Принято. Дополняет [0331](../handbook/filtering-and-search.md), [0388](0388-independent-load-error.md) и [0395](0395-menu-role-contexts.md).
 - **Слой:** UI.
 
 ## Контекст

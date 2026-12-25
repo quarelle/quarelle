@@ -18,7 +18,7 @@
     (KX3); KB10 заменяет KX2.
   - [ADR 0021](0021-keyboard-navigation.md) — `Ctrl` и `Cmd` больше не равны на всех платформах
     (KX11).
-  - [ADR 0222](0222-undo-redo.md) — повтор по платформе (KX13).
+  - [ADR 0222](../handbook/editing-drafts-and-undo.md) — повтор по платформе (KX13).
   - [ADR 0020](0020-accessibility.md) — граница соответствия в README.
 - **Связано:**
   - [ADR 0231](0231-touch-for-every-feature.md) — тот же реестр для касаний.

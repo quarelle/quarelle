@@ -13,7 +13,7 @@
     опирается на него и закрывает то, что плагин оставил за бортом.
   - [ADR 0006](0006-dnd-with-dnd-kit.md) — перестановка строк и колонок
     перетаскиванием; [ADR 0013](../handbook/layout-sizing-and-pinning.md) — изменение ширины;
-    [ADR 0029](0029-cell-range-selection.md) — выделение диапазона ячеек.
+    [ADR 0029](../handbook/selection-and-clipboard.md) — выделение диапазона ячеек.
   - [ADR 0009](../handbook/how-we-test.md) — один тест на
     требование; префикс требований этого ADR — `KB<n>`.
 

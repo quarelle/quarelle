@@ -21,8 +21,8 @@
   - [ADR 0146](../handbook/server-side-data.md) §4 — ожидающее копирование отменяет и человек.
   - [ADR 0152](0152-menu-action-outcome-on-target.md) — отмена снимает ожидание на цели тихо.
 - **Связано:**
-  - [ADR 0044](0044-export.md), [ADR 0073](0073-xlsx-export.md) — выгрузка и асинхронный формат.
-  - [ADR 0054](0054-lazy-row-children.md) — ленивые дети.
+  - [ADR 0044](../handbook/export.md), [ADR 0073](../handbook/export.md) — выгрузка и асинхронный формат.
+  - [ADR 0054](../handbook/grouping-trees-and-totals.md) — ленивые дети.
   - [ADR 0081](../handbook/server-side-data.md), [ADR 0138](../handbook/server-side-data.md) — загрузки,
     которые грид отменяет сам.
   - [ADR 0061](0061-lazy-popover-loading.md) — ожидание ленивого поповера уже отменяется

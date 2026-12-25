@@ -21,9 +21,9 @@
   - [ADR 0089](0089-contrast-matrix.md) — матрица контраста; порог приглушённого тела.
   - [ADR 0087](0087-forced-colors.md), [ADR 0088](0088-increased-contrast.md) — режимы
     контраста.
-  - [ADR 0040](0040-action-sessions.md) — черновик правки переживает смену данных.
+  - [ADR 0040](../handbook/editing-drafts-and-undo.md) — черновик правки переживает смену данных.
   - [ADR 0055](0055-button-pending-and-error-flash.md),
-    [ADR 0057](0057-async-cell-edit-feedback.md) — блик кнопок и ячеек в ожидании.
+    [ADR 0057](../handbook/editing-drafts-and-undo.md) — блик кнопок и ячеек в ожидании.
   - [ADR 0093](../handbook/how-we-test.md) — каталог состояний.
   - [ADR 0009](../handbook/how-we-test.md),
     [ADR 0043](../handbook/how-we-test.md) — покрытие тестами.

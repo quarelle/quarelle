@@ -17,8 +17,8 @@
   - [ADR 0010](../handbook/packages-and-boundaries.md) — presence-based композиция и
     декларативные `slots`. Действия-дескрипторы — **сестринский декларативный
     канал** (`RegistryEntry.slotActions`), свёрнутый ядром так же реактивно.
-  - [ADR 0011](../handbook/layout-sizing-and-pinning.md), [ADR 0012](0012-column-sorting.md),
-    [ADR 0016](0016-row-grouping.md) — плагины, чьи кнопки заголовка переведены с
+  - [ADR 0011](../handbook/layout-sizing-and-pinning.md), [ADR 0012](../handbook/sorting.md),
+    [ADR 0016](../handbook/grouping-trees-and-totals.md) — плагины, чьи кнопки заголовка переведены с
     опаковых слот-компонентов на дескрипторы (см. правки в этих ADR).
   - [ADR 0013](../handbook/layout-sizing-and-pinning.md) — `columnSizing` **остаётся опаковым**
     (resize-грип — аффорданс) и помечен `countsAsHeaderAction: false`.
@@ -94,7 +94,7 @@ threshold }`); ядро сворачивает декларации в карт�
   колонки, читает лишь факт схлопывания из `actionMenu`; при live-переключении меню
   ширина следует без перезагрузки).
 
-- **Действие с панелью** (`panel`, [ADR 0045](0045-filtering.md), FL9): содержимое
+- **Действие с панелью** (`panel`, [ADR 0045](../handbook/filtering-and-search.md), FL9): содержимое
   поповера вместо обработчика — инлайн-кнопка и пункт кебаба открывают одну и ту же
   панель; из кебаба она встаёт у его кнопки, и кебаб остаётся видимым, пока панель
   открыта. Если содержимое панели — ленивый модуль, действие задаёт `preload`:

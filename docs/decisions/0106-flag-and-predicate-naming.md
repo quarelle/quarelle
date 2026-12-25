@@ -11,7 +11,7 @@
   - [ADR 0094](0094-loading-glow.md) — свечение обновления включает `loading: 'refresh'`
     вместо `enableLoading`; тайминги — `refreshOptions` (тип `RefreshOptions`) вместо
     `loadingOptions` (`LoadingOptions`).
-  - [ADR 0028](../handbook/plugins.md), [ADR 0040](0040-action-sessions.md) —
+  - [ADR 0028](../handbook/plugins.md), [ADR 0040](../handbook/editing-drafts-and-undo.md) —
     предикат `cellEditing` называется `canEditCell` вместо `canEdit`.
   - [ADR 0039](../handbook/plugins.md) — аргумент `rowDragging` `enable` заменён
     предикатом `canDragRow`; булева форма снята, вкл/выкл — `enabled`. RX23 проверяет
@@ -19,7 +19,7 @@
 - **Связано:** [ADR 0010](../handbook/packages-and-boundaries.md) — плагины по наличию,
   [ADR 0046](../handbook/layout-sizing-and-pinning.md) — `enableToolbar`/`enableStatusBar`,
   [ADR 0096](0096-load-error.md) — `loadError`/`onRetry`,
-  [ADR 0029](0029-cell-range-selection.md) — `canSelectCell`.
+  [ADR 0029](../handbook/selection-and-clipboard.md) — `canSelectCell`.
 
 ## Контекст
 

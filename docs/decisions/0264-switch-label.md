@@ -2,7 +2,7 @@
 
 - **Статус:** Принято
 - **Слой:** UI Kit, публичный вход /ui
-- **Связано:** [ADR 0017](0017-ui-components.md), [ADR 0176](0176-cell-action-status.md), [ADR 0261](0261-checkbox-label.md), [ADR 0262](0262-radio-group.md)
+- **Связано:** [ADR 0017](0017-ui-components.md), [ADR 0176](../handbook/editing-drafts-and-undo.md), [ADR 0261](0261-checkbox-label.md), [ADR 0262](0262-radio-group.md)
 
 ## Контекст
 

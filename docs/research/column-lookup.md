@@ -1,10 +1,10 @@
 # Справочники в колонках DataGrid
 
 Итоговое решение — [ADR 0402](../handbook/columns-and-data-types.md). Ниже сохранены исследованные варианты. Для оформления пункта и выбранного значения приняты две отдельные функции.
-Действующие контракты описаны в [ADR 0048](../decisions/0048-option-filtering.md),
+Действующие контракты описаны в [ADR 0048](../handbook/filtering-and-search.md),
 [0063](../handbook/columns-and-data-types.md), [0172](../handbook/columns-and-data-types.md),
 [0174](../handbook/columns-and-data-types.md) и
-[0175](../decisions/0175-data-type-editors.md).
+[0175](../handbook/editing-drafts-and-undo.md).
 
 ## Что взять у других гридов
 

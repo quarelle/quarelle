@@ -10,8 +10,8 @@
   - [ADR 0024](0024-slot-action-descriptor-and-menu.md) — дескриптор действия слота
     (`SlotAction.active`, `adornment`), схлопывание в кебаб.
   - [ADR 0035](../handbook/layout-sizing-and-pinning.md) — тулбар и кнопка «Колонки».
-  - [ADR 0045](0045-filtering.md) — счётчик на кнопке «Фильтры» (FL12).
-  - [ADR 0012](0012-column-sorting.md) — номер приоритета мультисортировки.
+  - [ADR 0045](../handbook/filtering-and-search.md) — счётчик на кнопке «Фильтры» (FL12).
+  - [ADR 0012](../handbook/sorting.md) — номер приоритета мультисортировки.
   - [ADR 0017](0017-ui-components.md) — `Bubble`, токены движения (MO1–MO6).
   - [ADR 0019](0019-token-architecture.md) — уровни токенов `ref → sys → comp`.
 
