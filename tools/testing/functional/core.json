@@ -339,15 +339,6 @@
           }
         ]
       },
-      "nested": {
-        "expect": "В HeaderGroupsPlayground прокрутка сохраняет набор индексов и первый столбец",
-        "tests": [
-          {
-            "file": "apps/storybook-grid/stories/__tests__/visual/virtualization.test.tsx",
-            "id": "V3"
-          }
-        ]
-      },
       "fast": {
         "expect": "При быстром движении скелеты появляются только у новых ячеек",
         "tests": [

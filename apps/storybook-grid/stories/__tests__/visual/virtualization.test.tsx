@@ -1,11 +1,9 @@
 import { expectOverflowOnBothAxes } from './grid-geometry'
 import { userEvent } from 'vitest/browser'
-import { render } from 'vitest-browser-react'
 import { describe, expect, test } from 'vitest'
 
 import {
   SEL,
-  Stories,
   bodyRows,
   getScroller,
   headCells,
@@ -20,8 +18,8 @@ import {
 // и падал по каждому требованию поимённо (см. docs/decisions/0009-test-coverage-visual-and-performance.md).
 // Основная часть тестов гоняет каноническую историю `All Features`, подобранную по
 // размеру так, чтобы переполнять по обеим осям (иначе виртуализация «схлопнется» и
-// требования пройдут вхолостую); guard-тест V11 их защищает. Путь с вложенными
-// заголовками (V3) проверяется на истории `Header Groups` (`grid`-layout).
+// требования пройдут вхолостую); guard-тест V11 их защищает. Вложенные
+// заголовки проверяет `head-window` (NV1).
 
 const nextFrame = () =>
   new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
@@ -107,21 +105,6 @@ describe('Виртуализация — окно строк и столбцов
     const rendered = headCells().length
     expect(rendered).toBeGreaterThan(0)
     expect(rendered).toBeLessThan(columnCount)
-  })
-
-  test('V3: при вложенных заголовках виртуализация столбцов отключена — набор не меняется при скролле', async () => {
-    render(<Stories.HeaderGroupsPlayground />)
-    await waitForGrid()
-
-    const before = renderedColumnIndexes().sort((a, b) => a - b)
-
-    await scrollToEnd('x')
-    const after = renderedColumnIndexes().sort((a, b) => a - b)
-
-    // Все leaf-столбцы всегда в DOM: набор индексов не изменился прокруткой, и
-    // крайний левый (0) остаётся отрендеренным даже у правого края.
-    expect(after).toEqual(before)
-    expect(before).toContain(0)
   })
 
   test('V4: закреплённый столбец удерживается в диапазоне при любом горизонтальном скролле', async () => {

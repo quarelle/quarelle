@@ -100,7 +100,6 @@
 - `sticky-title` [NV4](../../apps/storybook-grid/stories/__tests__/visual/head-window.test.tsx#L172)
 - `rows` [V1](../../apps/storybook-grid/stories/__tests__/visual/virtualization.test.tsx#L62)
 - `columns` [V2](../../apps/storybook-grid/stories/__tests__/visual/virtualization.test.tsx#L99)
-- `nested` [V3](../../apps/storybook-grid/stories/__tests__/visual/virtualization.test.tsx#L109)
 - `fast` [FS6](../../apps/storybook-grid/stories/__tests__/visual/fast-scroll.test.tsx#L52)
 - `wide-nested` [NV1](../../apps/storybook-grid/stories/__tests__/visual/head-window.test.tsx#L116)
 - `groups` [NV2](../../apps/storybook-grid/stories/__tests__/visual/head-window.test.tsx#L142)
