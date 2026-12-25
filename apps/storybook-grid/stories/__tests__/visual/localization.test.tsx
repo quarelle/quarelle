@@ -1,3 +1,4 @@
+import { UiLocaleProvider } from '@quarelle/ui'
 import { useMemo } from 'react'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
@@ -137,6 +138,7 @@ const ROWS = 12_340
 const columns = [{ id: 'name', accessorKey: 'name', header: 'Name' }]
 
 interface HostProps {
+  lang?: string
   localization?: LabelDictionary
   locale?: string
   /** Выбор строк со счётчиком в нижней панели. */
@@ -146,6 +148,7 @@ interface HostProps {
 }
 
 const Host = ({
+  lang,
   localization,
   locale,
   selection = false,
@@ -171,6 +174,7 @@ const Host = ({
     columns: columns as never,
     data,
     plugins,
+    lang,
     locale,
   })
   return (
@@ -233,7 +237,13 @@ describe('Словарь подписей на таблице', () => {
     const scrollTop = scroller.scrollTop
 
     await view.rerender(
-      <Host selection search localization={RU_LABELS} locale="ru-RU" />,
+      <Host
+        selection
+        search
+        localization={RU_LABELS}
+        lang="ru"
+        locale="ru-RU"
+      />,
     )
     await expect.poll(selectedText).toBe('Выбрано: 2 строки')
     expect(input()!.placeholder).toBe('Поиск')
@@ -250,7 +260,9 @@ describe('Словарь подписей на таблице', () => {
       Object.values(RU_LABELS).filter(value => typeof value !== 'string'),
     ).toEqual([])
     expect(unknownLabelKeys(RU_LABELS, allLabelSets)).toEqual([])
-    await render(<Host localization={RU_LABELS} locale="ru-RU" selection />)
+    await render(
+      <Host localization={RU_LABELS} lang="ru" locale="ru-RU" selection />,
+    )
     await expect.poll(range).toBe(`1–25 из 12${NBSP}340`)
     expect(
       document.querySelector('[role="table"]')?.getAttribute('aria-label'),
@@ -269,7 +281,22 @@ describe('Словарь подписей на таблице', () => {
     }
   })
 
-  test('LC5: опция locale таблицы задаёт язык форм числа, чисел и списков; по умолчанию en-US', async () => {
+  test('inherits UI language and region and accepts an independent table override', async () => {
+    const sample = (locale?: string) => (
+      <UiLocaleProvider lang="ru" locale="en-US">
+        <Host selection localization={RU_LABELS} locale={locale} />
+      </UiLocaleProvider>
+    )
+    const view = await render(sample())
+    await expect.poll(range).toContain('12,340')
+    for (const box of rowBoxes().slice(0, 5)) await userEvent.click(box)
+    await expect.poll(selectedText).toBe('Выбрано: 5 строк')
+    await view.rerender(sample('ru-RU'))
+    await expect.poll(range).toContain('12' + NBSP + '340')
+    await expect.poll(selectedText).toBe('Выбрано: 5 строк')
+  })
+
+  test('LC5: регион задаёт формат чисел независимо от языка команд', async () => {
     const localization = { 'pagination.pageRange': '{from}–{to} из {total}' }
     const view = await render(<Host localization={localization} />)
     await expect.poll(range).toBe('1–25 из 12,340')
@@ -314,13 +341,19 @@ describe('Словарь подписей на таблице', () => {
       warn.mock.calls
         .map(([message]) => String(message))
         .filter(message => message.includes('unknown label key'))
-    const view = await render(<Host localization={RU_LABELS} locale="ru-RU" />)
+    const view = await render(
+      <Host localization={RU_LABELS} lang="ru" locale="ru-RU" />,
+    )
     await expect.poll(range).toBe(`1–25 из 12${NBSP}340`)
     expect(unknownKeys()).toEqual([])
 
     const typo = { 'pagination.pageRang': 'опечатка' }
     await view.rerender(
-      <Host localization={{ ...RU_LABELS, ...typo }} locale="ru-RU" />,
+      <Host
+        localization={{ ...RU_LABELS, ...typo }}
+        lang="ru"
+        locale="ru-RU"
+      />,
     )
     await expect
       .poll(unknownKeys)

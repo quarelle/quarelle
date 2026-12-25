@@ -5,34 +5,55 @@ export interface CalendarRange {
   /** Last day, YYYY-MM-DD. */
   to: string | null
 }
-
 /** Controlled selection of a day or an inclusive range of local dates. */
 export type CalendarProps = {
-  /** BCP 47 locale for Gregorian dates and the first day of the week. */
+  /**
+   * Regional format for dates or times. Independent of the interface language.
+   *
+   * @defaultValue Provider dateLocale, then locale, then system format
+   */
   locale?: string
-  /** IANA time zone for calendar days. Defaults to the local time zone. */
+  /**
+   * IANA time zone for calendar dates.
+   *
+   * @defaultValue Provider time zone or system zone
+   */
   timeZone?: string
-  /** Visible YYYY-MM from 1900 to 2100. Invalid months retain the last valid view. */
+  /** Controlled month (YYYY-MM). Omit to navigate freely, starting at the selection or the current month. */
   month?: string
-  /** Requested visible month, independent of selection. */
+  /** Requests a month when navigating or entering a date. */
   onMonthChange?: (month: string) => void
-  /** Synchronous availability check for YYYY-MM-DD, including off-screen days in a range. */
+  /** Excludes a date from selection and entry. Pass a new function or use a loading cycle when availability changes. */
   isDateDisabled?: (day: string) => boolean
-  /** Optional hint for a day (YYYY-MM-DD), including disabled days. Hidden during loading. */
+  /** Hint for a YYYY-MM-DD date. An empty string, null or undefined hides it. */
   getDateTooltip?: (day: string) => string | null | undefined
-  /** Block selection while availability loads. Navigation remains available. */
+  /**
+   * Blocks selection while availability loads. Month navigation remains available.
+   *
+   * @defaultValue `false`
+   */
   loading?: boolean
 } & (
   | {
+      /** A single day or a range. */
       mode: 'single'
+      /** Date or an object with from and to endpoints. Use null for a missing date. */
       value: string | null
+      /** Receives the next value for the selected mode. */
       onValueChange: (day: string | null) => void
-      /** Prevent clearing the selected day by selecting it again. */
+      /**
+       * Prevent clearing the selection in single mode.
+       *
+       * @defaultValue `false`
+       */
       required?: boolean
     }
   | {
+      /** A single day or a range. */
       mode: 'range'
+      /** Date or an object with from and to endpoints. Use null for a missing date. */
       value: CalendarRange
+      /** Receives the next value for the selected mode. */
       onValueChange: (range: CalendarRange) => void
       required?: never
     }

@@ -1,4 +1,9 @@
 import {
+  formatTemplate,
+  pickTemplate,
+} from '../../../runtime/messages/src/templates'
+import { LocaleContext } from '../../../runtime/react/src/localeContext'
+import {
   createContext,
   useContext,
   useMemo,
@@ -104,44 +109,52 @@ export interface UiLocaleProviderProps {
   lang?: string
   /** Regional format for dates and numbers, e.g. en-GB. */
   locale?: string
+  /** Regional format for dates and times, overriding locale. */
+  dateLocale?: string
+  /** IANA time zone for calendar days and instants. Defaults to the environment. */
+  timeZone?: string
   /** Overrides for individual messages. Explicit component labels take precedence. */
   messages?: UiMessages
   children: ReactNode
 }
 
-const UiLocaleContext = createContext<{
-  lang?: string
-  locale?: string
-  messages: UiMessages
-}>({ messages: {} })
+const UiMessagesContext = createContext<UiMessages>({})
 
 /** Set the language, regional format and built-in messages for a UI subtree. */
 export function UiLocaleProvider({
   lang,
   locale,
+  dateLocale,
+  timeZone,
   messages,
   children,
 }: UiLocaleProviderProps) {
-  const parent = useContext(UiLocaleContext)
+  const parent = useContext(LocaleContext)
+  const inherited = useUiMessages()
   const value = useMemo(
     () => ({
       lang: lang ?? parent.lang,
       locale: locale ?? parent.locale,
-      messages: messages
-        ? { ...parent.messages, ...messages }
-        : parent.messages,
+      dateLocale: dateLocale ?? parent.dateLocale,
+      timeZone: timeZone ?? parent.timeZone,
     }),
-    [lang, locale, messages, parent],
+    [lang, locale, dateLocale, timeZone, parent],
+  )
+  const texts = useMemo(
+    () => (messages ? { ...inherited, ...messages } : inherited),
+    [inherited, messages],
   )
   return (
-    <UiLocaleContext.Provider value={value}>
-      {children}
-    </UiLocaleContext.Provider>
+    <LocaleContext.Provider value={value}>
+      <UiMessagesContext.Provider value={texts}>
+        {children}
+      </UiMessagesContext.Provider>
+    </LocaleContext.Provider>
   )
 }
 
 export function useUiMessages() {
-  return useContext(UiLocaleContext).messages
+  return useContext(UiMessagesContext)
 }
 
 export const isRussian = (language: string) => /^ru(?:-|$)/i.test(language)
@@ -149,13 +162,10 @@ export const isRussian = (language: string) => /^ru(?:-|$)/i.test(language)
 export function useUiLocale(
   ref?: RefObject<Element | null>,
   language?: string,
-  dateLocale?: string,
-  fallback = 'en',
 ) {
-  const context = useContext(UiLocaleContext)
-  // An explicit date locale historically supplies both format and language.
-  // A provider's regional format alone must not change the language of commands.
-  const explicit = language || context.lang || dateLocale
+  const context = useContext(LocaleContext)
+  const messages = useUiMessages()
+  const explicit = language || context.lang
   const [inherited, setInherited] = useState('')
   useIsomorphicLayoutEffect(() => {
     if (!ref || explicit) return
@@ -170,11 +180,38 @@ export function useUiLocale(
     }
     return () => observer.disconnect()
   }, [ref, explicit])
-  const lang = explicit || inherited || fallback
+  const lang = explicit || inherited || 'en'
   return {
     lang,
     ru: isRussian(lang),
-    locale: dateLocale ?? context.locale,
-    messages: context.messages,
+    locale: context.locale,
+    dateLocale: context.dateLocale ?? context.locale,
+    timeZone: context.timeZone,
+    messages,
   }
+}
+
+type Slots<S extends string> = S extends `${string}{${infer Key}}${infer Tail}`
+  ? Key | Slots<Tail>
+  : never
+
+/** Internal fallback. Overrides keep the original, unformatted arguments. */
+export function uiText<const T extends { en: string; ru: string }>(
+  templates: T,
+  russian: boolean,
+  ...args: [Slots<T['en']>] extends [never]
+    ? []
+    : [params: Record<Slots<T['en']>, string | number>, locale?: string]
+) {
+  const lang = russian ? 'ru' : 'en'
+  const params: Record<string, string | number> | undefined = args[0]
+  if (!params) return templates[lang]
+  const template =
+    pickTemplate(templates, lang, params.count, lang) ?? templates[lang]
+  return formatTemplate(
+    template,
+    params,
+    args[1] ?? (russian ? 'ru-RU' : 'en-US'),
+    lang,
+  )
 }

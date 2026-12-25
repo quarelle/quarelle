@@ -1,3 +1,4 @@
+import * as copy from '../../locale/src/messages'
 import '../../theme/src/theme.css'
 import { focusInvalid } from '../../form/src/validation'
 import { useFieldMessage } from '../../field/src/layout/useFieldMessage'
@@ -29,6 +30,7 @@ import {
   type FieldProps,
 } from '../../field/src/control/Field'
 import {
+  uiText,
   useUiLocale,
   isRussian,
   type UiMessages,
@@ -62,44 +64,106 @@ type Native = Omit<
 >
 /** @inline */
 type NumericProps<T> = Native &
-  Partial<NumericLimits<T>> & {
-    /** Display digit groups while editing. */
+  Partial<Omit<NumericLimits<T>, 'step'>> & {
+    /**
+     * Language of built-in messages.
+     *
+     * @defaultValue Provider, HTML lang, then en
+     */
+    lang?: Native['lang']
+    /**
+     * Require a value for form submission.
+     *
+     * @defaultValue `false`
+     */
+    required?: Native['required']
+    /** Form key. Submitted decimal values use a dot. */
+    name?: Native['name']
+
+    /**
+     * Group digits while typing.
+     *
+     * @defaultValue `true`
+     */
     useGrouping?: boolean
-    /** Minimum displayed fraction digits after commit. */
+    /**
+     * Minimum displayed decimal places.
+     *
+     * @defaultValue `0`
+     */
     minFractionDigits?: number
-    /** Visible label associated with the text input. */
+    /** Visible label above the input. */
     label?: string
-    /** Number format, independent of the language of validation messages. */
+    /**
+     * Number format (ru-RU or en-US), independent of validation messages.
+     *
+     * @defaultValue Provider region or interface language
+     */
     locale?: NumericLocale
-    /** Display decrement and increment buttons. Arrow keys remain available. */
+    /**
+     * Shows step buttons. Arrow keys remain available when the buttons are hidden.
+     *
+     * @defaultValue `true`
+     */
     showStepper?: boolean
-    /** Controlled value. Use null to clear the field. */
+    /** Controlled value. Pass null to clear. */
     value?: T | null
-    /** Initial uncontrolled value. */
+    /**
+     * Initial uncontrolled value. Restored on form reset.
+     *
+     * @defaultValue `null`
+     */
     defaultValue?: T | null
-    /** Reports valid edits, clearing and restoration on Escape. */
+    /** Valid edits, clearing, undo and stepping. */
     onValueChange?: (value: T | null) => void
-    /** Reports a changed value once on Enter in the input or when focus leaves the group. */
+    /** Commits a change on Enter in the input or when focus leaves the group. Stepping does not commit. */
     onValueCommitted?: (value: T | null) => void
   }
-
 /** @inline */
 type UnitFormat =
   | { style: 'unit'; unit: string; label?: never }
   | { style: 'unit'; label: string; unit?: never }
-
 /** Props for editing a safe JavaScript number.
  * @interface
  */
 export type NumberFieldProps = NumericProps<number> & {
-  /** Display a percentage ratio or append a localized unit or custom label. */
+  /**
+   * Increment for step buttons and arrow keys.
+   *
+   * @defaultValue 0.01 for percentages, otherwise 1
+   */
+  step?: number
+
+  /** Use percent for ratios. For unit, supply a unit identifier (unit) or custom text (label). */
   format?: { style: 'percent' } | UnitFormat
 }
 /** Props for editing a decimal string with a dot and no group separators.
  * @interface
  */
-export type DecimalFieldProps = NumericProps<string> & {
-  /** Display a ratio, currency amount or measurement without rounding. */
+export type DecimalFieldProps = Omit<
+  NumericProps<string>,
+  'minFractionDigits' | 'maxFractionDigits'
+> & {
+  /**
+   * Decimal string used by step buttons and arrow keys.
+   *
+   * @defaultValue Percent: '0.01'. Currency: smallest allowed unit. Otherwise '1', '0.1' or '0.01' for zero, one or more decimal places.
+   */
+  step?: string
+  /**
+   * Minimum number of displayed decimal places.
+   *
+   * @defaultValue Currency precision capped by maxFractionDigits, otherwise 0
+   */
+  minFractionDigits?: number
+  /**
+   * Maximum decimal places, including trailing zeros.
+   *
+   * @defaultValue Currency precision or minFractionDigits, whichever is greater. Unlimited otherwise.
+   */
+  maxFractionDigits?: number
+
+  /** For measurements use style unit with a unit identifier or custom label. For ratios use style percent. For currency set style to currency, currency to a three-letter code and optionally currencyDisplay to symbol or code. */
   format?:
     | UnitFormat
     | { style: 'percent' }
@@ -121,36 +185,21 @@ function inputError(
   messages: UiMessages,
 ) {
   if (/^[+-]?$/.test(text))
-    return (
-      messages.digitsAfterSign ??
-      (ru ? 'Введите цифры после знака.' : 'Enter digits after the sign.')
-    )
+    return messages.digitsAfterSign ?? uiText(copy.digitsAfterSign, ru)
   if (text.includes(wrongSeparator(mark)))
     return (
       messages.decimalSeparator?.({ separator: mark }) ??
-      (ru
-        ? 'Дробный разделитель — «' + mark + '».'
-        : 'Use “' + mark + '” as the decimal separator.')
+      uiText(copy.decimalSeparator, ru, { separator: mark })
     )
   if (/^[+-]?\d+[.,]$/.test(text))
     return (
-      messages.digitsAfterSeparator ??
-      (ru
-        ? 'Введите цифры после разделителя.'
-        : 'Enter digits after the decimal separator.')
+      messages.digitsAfterSeparator ?? uiText(copy.digitsAfterSeparator, ru)
     )
   if (complete.test(text))
-    return (
-      messages.numberOutOfRange ??
-      (ru
-        ? 'Число выходит за допустимый диапазон.'
-        : 'The number is out of range.')
-    )
+    return messages.numberOutOfRange ?? uiText(copy.numberOutOfRange, ru)
   return (
     messages.numberExample?.({ separator: mark }) ??
-    (ru
-      ? 'Введите число в формате 1' + mark + '25.'
-      : 'Enter a number in the format 1' + mark + '25.')
+    uiText(copy.numberExample, ru, { separator: mark })
   )
 }
 
@@ -234,7 +283,7 @@ function NumericInput<T extends string | number>({
     ru,
     messages,
     locale: region,
-  } = useUiLocale(input, lang, undefined, formatLocale)
+  } = useUiLocale(input, lang)
   const locale =
     formatLocale ?? ((region ? isRussian(region) : ru) ? 'ru-RU' : 'en-US')
   const edit = useNumericEdit({
@@ -336,121 +385,61 @@ function NumericInput<T extends string | number>({
     draft?.text == null ? latest : undefined,
   )
   function message() {
-    if (invalidUnit)
-      return (
-        messages.invalidUnit ??
-        (ru ? 'Проверьте единицу измерения.' : 'Check the unit of measure.')
-      )
+    if (invalidUnit) return messages.invalidUnit ?? uiText(copy.invalidUnit, ru)
     if (rejected === 'unit')
-      return (
-        messages.pasteUnit ??
-        (ru
-          ? 'Вставьте число без единицы или с единицей поля.'
-          : 'Paste a number alone or with the field’s unit.')
-      )
+      return messages.pasteUnit ?? uiText(copy.pasteUnit, ru)
     if (unitFormat && rejected === 'selection')
-      return (
-        messages.selectMeasurement ??
-        (ru
-          ? 'Для вставки числа с единицей выделите всё значение.'
-          : 'Select the entire value to paste a measurement.')
-      )
+      return messages.selectMeasurement ?? uiText(copy.selectMeasurement, ru)
     if (currency === null)
-      return (
-        messages.invalidCurrency ??
-        (ru
-          ? 'Проверьте код и формат валюты.'
-          : 'Check the currency code and format.')
-      )
+      return messages.invalidCurrency ?? uiText(copy.invalidCurrency, ru)
     if (rejected === 'currency' && currency)
       return (
         messages.pasteCurrency?.({ currency: currency.code }) ??
-        (ru
-          ? 'Вставьте сумму в ' + currency.code + '.'
-          : 'Paste an amount in ' + currency.code + '.')
+        uiText(copy.pasteCurrency, ru, { currency: currency.code })
       )
     if (!configured)
       return (
-        messages.invalidNumberSettings ??
-        (ru
-          ? 'Проверьте настройки диапазона, шага и точности.'
-          : 'Check the range, step and precision settings.')
+        messages.invalidNumberSettings ?? uiText(copy.invalidNumberSettings, ru)
       )
     if (native.required && attempted && parsed === null && !locked && !rejected)
-      return (
-        messages.numberRequired ?? (ru ? 'Введите число.' : 'Enter a number.')
-      )
+      return messages.numberRequired ?? uiText(copy.numberRequired, ru)
     if (rejected === 'separator') return inputError(',', mark, ru, messages)
     if (rejected === 'cells')
-      return (
-        messages.pasteNumber ??
-        (ru ? 'Вставьте одно число.' : 'Paste a single number.')
-      )
+      return messages.pasteNumber ?? uiText(copy.pasteNumber, ru)
     if (percent && rejected === 'selection')
-      return (
-        messages.selectPercent ??
-        (ru
-          ? 'Для вставки процентов выделите всё значение.'
-          : 'Select the entire value to paste a percentage.')
-      )
+      return messages.selectPercent ?? uiText(copy.selectPercent, ru)
     if (percent && rejected === 'format')
-      return (
-        messages.pastePercent ??
-        (ru
-          ? 'Вставьте число с одним знаком % в конце или без него.'
-          : 'Paste a number with or without a single trailing % sign.')
-      )
+      return messages.pastePercent ?? uiText(copy.pastePercent, ru)
     if (rejected === 'selection')
       return (
-        messages.selectGroupedNumber ??
-        (ru
-          ? 'Для вставки числа с разделителями выделите всё значение.'
-          : 'Select the whole value to paste a grouped number.')
+        messages.selectGroupedNumber ?? uiText(copy.selectGroupedNumber, ru)
       )
     if (rejected === 'format')
-      return (
-        messages.invalidNumber ??
-        (ru
-          ? 'Проверьте цифры и разделители в числе.'
-          : 'Check the digits and separators.')
-      )
+      return messages.invalidNumber ?? uiText(copy.invalidNumber, ru)
     if (integer && /[.,]/.test(raw))
-      return (
-        messages.integerRequired ??
-        (ru ? 'Введите целое число.' : 'Enter a whole number.')
-      )
+      return messages.integerRequired ?? uiText(copy.integerRequired, ru)
     if (issue === 'min')
       return (
         messages.minimumNumber?.({ value: display(min!) }) ??
-        (ru
-          ? 'Введите число не меньше ' + display(min!) + '.'
-          : 'Enter a number greater than or equal to ' + display(min!) + '.')
+        uiText(copy.minimumNumber, ru, { value: display(min!) })
       )
     if (issue === 'max')
       return (
         messages.maximumNumber?.({ value: display(max!) }) ??
-        (ru
-          ? 'Введите число не больше ' + display(max!) + '.'
-          : 'Enter a number less than or equal to ' + display(max!) + '.')
+        uiText(copy.maximumNumber, ru, { value: display(max!) })
       )
     if (issue === 'precision')
       return (
         messages.decimalPlaces?.({ limit: limit!, separator: mark }) ??
-        (ru
-          ? (limit === 1 ? 'Один знак' : 'До ' + limit + ' знаков') +
-            ' после ' +
-            (mark === ',' ? 'запятой.' : 'точки.')
-          : limit === 1
-            ? 'Use at most one decimal place.'
-            : 'Use at most ' + limit + ' decimal places.')
+        uiText(
+          mark === ',' ? copy.decimalPlaces : copy.decimalPlaces_Point,
+          ru,
+          { count: limit! },
+          locale,
+        )
       )
     if (edit.stepFailed || (!issue && !wrong && parsed === undefined))
-      return (
-        messages.numberPrecision ??
-        (ru
-          ? 'Число нельзя сохранить без потери точности.'
-          : 'This number cannot be saved without losing precision.')
-      )
+      return messages.numberPrecision ?? uiText(copy.numberPrecision, ru)
     if (parsed === undefined) return inputError(raw, mark, ru, messages)
     return ''
   }
@@ -618,7 +607,7 @@ function NumericInput<T extends string | number>({
               <IconButton
                 size="compact"
                 shape="square"
-                label={messages.decrease ?? (ru ? 'Уменьшить' : 'Decrease')}
+                label={messages.decrease ?? uiText(copy.decrease, ru)}
                 disabled={
                   locked ||
                   !configured ||
@@ -633,7 +622,7 @@ function NumericInput<T extends string | number>({
               <IconButton
                 size="compact"
                 shape="square"
-                label={messages.increase ?? (ru ? 'Увеличить' : 'Increase')}
+                label={messages.increase ?? uiText(copy.increase, ru)}
                 disabled={
                   locked ||
                   !configured ||
@@ -660,7 +649,6 @@ function NumericInput<T extends string | number>({
     </div>
   )
 }
-
 /** Edit a number without silently dropping significant digits. */
 export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
   ({ format, ...props }, ref) => (
@@ -682,7 +670,6 @@ function decimalStepSize(digits: number | undefined, money: boolean) {
   if (!Number.isInteger(digits) || digits < 0 || digits > 100) return ''
   return '0.' + '0'.repeat(digits - 1) + '1'
 }
-
 /** Edit a decimal string while preserving its scale and significant digits. */
 export const DecimalField = forwardRef<HTMLInputElement, DecimalFieldProps>(
   (props, ref) => {

@@ -1,4 +1,9 @@
-import { useUiMessages, isRussian } from '../../locale/src/UiLocaleProvider'
+import * as copy from '../../locale/src/messages'
+import {
+  uiText,
+  useUiLocale,
+  isRussian,
+} from '../../locale/src/UiLocaleProvider'
 import clsx from 'clsx'
 import { useId } from 'react'
 import type { Limits } from '../../selection-model/src'
@@ -26,35 +31,37 @@ export function useSelectionFeedback(
 ) {
   const { lang } = props
   const id = useId()
-  const messages = useUiMessages()
+  const { messages, locale } = useUiLocale()
   const ru = isRussian(lang ?? 'en')
   const { min } = model
   const issue = inactive ? null : model.error
   const invalid = issue === 'maximum' || (issue === 'minimum' && touched)
   const message =
     issue === 'maximum'
-      ? (messages.tooManySelections ??
-        (ru ? 'Снимите лишние отметки' : 'Remove extra selections'))
+      ? (messages.tooManySelections ?? uiText(copy.tooManySelections, ru))
       : min === 1
-        ? (messages.selectOne ??
-          (ru ? 'Выберите хотя бы один вариант' : 'Select at least one option'))
+        ? (messages.selectOne ?? uiText(copy.selectOne, ru))
         : (messages.selectMore?.({ count: min - model.count }) ??
-          (ru ? 'Нужно выбрать ещё · ' : 'Select more · ') +
-            (min - model.count))
+          uiText(copy.selectMore, ru, { count: min - model.count }, locale))
   const maximum = props.maxSelected
   const counter =
     maximum !== undefined ? (
       <span className={layout.counter} id={id} role="status">
         <span className={hidden['visually-hidden']}>
-          {messages.selectedCountLabel ?? (ru ? 'Выбрано ' : 'Selected ')}
+          {messages.selectedCountLabel ?? uiText(copy.selectedCountLabel, ru)}
         </span>
-        {model.count + ' / ' + maximum}
+        {uiText(
+          copy.selectionCounter,
+          ru,
+          { count: model.count, maximum },
+          locale,
+        )}
       </span>
     ) : null
   const minimumHint =
     min > 0 && !counter
       ? (messages.minimumSelected?.({ count: min }) ??
-        (ru ? 'Минимум · ' : 'Minimum · ') + min)
+        uiText(copy.minimumSelected, ru, { count: min }, locale))
       : null
   const description =
     [

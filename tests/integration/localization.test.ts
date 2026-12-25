@@ -26,6 +26,27 @@ import { cellSelectionLabels } from '../../libs/plugins/features/cell-selection/
 import { infiniteScrollLabels } from '../../libs/plugins/features/infinite-scroll/src/labels'
 import { quickSearchLabels } from '../../libs/plugins/features/quick-search/src/labels'
 import { columnVisibilityLabels } from '../../libs/plugins/features/column-visibility/src/labels'
+import { filteringLabels } from '../../libs/plugins/filtering/src/labels'
+
+it('accepts both current filtering counters and rejects the retired keys', () => {
+  const dictionary = {
+    'filtering.filteredRows': 'Показано {shown} из {total}',
+    'filtering.filteredRowsShort': '{shown} / {total}',
+  }
+  const labels = filteringLabels(resolveLabels(dictionary, 'ru-RU'))
+  expect(labels.filteredRows(2, 5)).toBe('Показано 2 из 5')
+  expect(labels.filteredRowsShort(2, 5)).toBe('2 / 5')
+  expect(
+    unknownLabelKeys(
+      {
+        ...dictionary,
+        'filtering.matchingRows': '',
+        'filtering.matchingRowsOf': '',
+      },
+      [filteringLabels],
+    ),
+  ).toEqual(['filtering.matchingRows', 'filtering.matchingRowsOf'])
+})
 
 it('public settings count uses the supplied labels for all four combinations', () => {
   const labels = {
@@ -168,6 +189,33 @@ describe('Разрешитель подписей', () => {
         infiniteScrollLabels(en).announceMoreLoaded(count),
       ),
     ).toEqual(['Nothing more', 'One more row', '3 more rows'])
+  })
+
+  it('uses the language of each selected template for grammar and the region for numbers', () => {
+    const labels = resolveLabels(
+      {
+        pasteQuestionCount_one: 'Вставить {count} значение?',
+        pasteQuestionCount_few: 'Вставить {count} значения?',
+        pasteQuestionCount_many: 'Вставить {count} значений?',
+        'quickSearch.searchColumnsHint': 'Поиск: {columns}',
+      },
+      'en-US',
+      'ru',
+    )
+    expect([2, 5, 21, 1021].map(n => labels.pasteQuestionCount(n))).toEqual([
+      'Вставить 2 значения?',
+      'Вставить 5 значений?',
+      'Вставить 21 значение?',
+      'Вставить 1,021 значение?',
+    ])
+    expect(quickSearchLabels(labels).searchColumnsHint(['A', 'B'])).toBe(
+      'Поиск: A и B',
+    )
+    const fallback = resolveLabels({}, 'ru-RU', 'ru')
+    expect(fallback.pasteQuestionCount(21)).toBe('Paste 21 values?')
+    expect(quickSearchLabels(fallback).searchColumnsHint(['A', 'B'])).toContain(
+      'A and B',
+    )
   })
 
   it('LC4: числа в подстановках — Intl.NumberFormat(locale), списки — Intl.ListFormat(locale)', () => {

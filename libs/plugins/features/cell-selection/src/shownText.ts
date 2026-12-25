@@ -59,6 +59,7 @@ export const shownTextOf = (table: unknown) => {
   }
   return Object.assign(shown, {
     locale: t.options.locale,
+    dateLocale: t.options.dateLocale,
     timeZone: t.options.timeZone,
   })
 }

@@ -1,7 +1,8 @@
+import * as copy from '../../../locale/src/messages'
 import { useFormReset, useResetPress } from '../../../form/src/useFieldForm'
 import { useRef, useState, type RefObject, type ComponentProps } from 'react'
 import { useIsomorphicLayoutEffect } from '../../../../runtime/react/src/useIsomorphicLayoutEffect'
-import { useUiLocale } from '../../../locale/src/UiLocaleProvider'
+import { uiText, useUiLocale } from '../../../locale/src/UiLocaleProvider'
 import type { FieldLayout } from '../layout/FieldLayout'
 import type { TextFieldProps } from './textProps'
 
@@ -59,7 +60,7 @@ export function useTextControl(
     ...inputProps
   }: Options,
 ) {
-  const { lang, ru, messages } = useUiLocale(input, inputProps.lang)
+  const { lang, ru, messages, locale } = useUiLocale(input, inputProps.lang)
 
   const [local, setLocal] = useState(defaultValue)
   const value = inputValue(controlled ?? local, type)
@@ -89,32 +90,20 @@ export function useTextControl(
     minLength != null && value.length > 0 && value.length < minLength
   const lengthError = over
     ? (messages.maxLength?.({ limit: maxLength! }) ??
-      (ru
-        ? 'Максимальная длина — ' + maxLength + '.'
-        : 'Maximum length is ' + maxLength + '.'))
+      uiText(copy.maxLength, ru, { limit: maxLength! }, locale))
     : short
       ? (messages.minLength?.({ limit: minLength! }) ??
-        (ru
-          ? 'Минимальная длина — ' + minLength + '.'
-          : 'Minimum length is ' + minLength + '.'))
+        uiText(copy.minLength, ru, { limit: minLength! }, locale))
       : ''
   const customError = lengthError || error || ''
   const formatMessage =
     type === 'email'
-      ? (messages.invalidEmail ??
-        (ru
-          ? 'Введите адрес почты, например name@example.com.'
-          : 'Enter an email address, such as name@example.com.'))
-      : (messages.invalidUrl ??
-        (ru
-          ? 'Введите полный адрес, например https://example.com.'
-          : 'Enter a full URL, such as https://example.com.'))
+      ? (messages.invalidEmail ?? uiText(copy.invalidEmail, ru))
+      : (messages.invalidUrl ?? uiText(copy.invalidUrl, ru))
   function validationMessage() {
     if (locked || !attempted) return (over && lengthError) || error
     if (required && !value)
-      return (
-        messages.required ?? (ru ? 'Заполните поле.' : 'Fill in this field.')
-      )
+      return messages.required ?? uiText(copy.required, ru)
     if (lengthError) return lengthError
     if (attempted === 'format') return formatMessage
     return error

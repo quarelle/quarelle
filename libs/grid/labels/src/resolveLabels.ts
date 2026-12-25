@@ -52,8 +52,10 @@ export type ExactLabelDictionary<D> = D & {
 export const resolveLabels = (
   dictionary: LabelDictionary | undefined,
   locale: string,
+  lang = locale,
 ): GridLabels => {
   const source: LabelSource = {
+    lang,
     own: (dictionary ?? {}) as Record<string, unknown>,
     locale,
   }

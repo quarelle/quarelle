@@ -1,13 +1,45 @@
 import type { HTMLAttributes, ReactNode } from 'react'
-
 /** A dot carries its status visually. Only a count accepts content. */
 export type BubbleProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
   /**
-   * Tone for an active state, a draft, an error, or an accent count.
+   * Language for compact number formatting.
+   *
+   * @defaultValue Provider region or resolved language
+   */
+  lang?: HTMLAttributes<HTMLSpanElement>['lang']
+
+  /**
+   * Indicator color.
+   *
+   * @defaultValue `'accent'`
    */
   tone?: 'accent' | 'active' | 'draft' | 'error'
-  /** Largest count shown in full. Defaults to 99. Use Infinity for exact counts. */
+  /**
+   * Shows a plus sign above the limit. Negative values stay unchanged.
+   *
+   * @defaultValue `99`
+   */
   max?: number
-  /** Use compact notation instead of max. Set lang to override the regional format inherited from the provider. */
+  /**
+   * Uses localized compact numbers and takes priority over max.
+   *
+   * @defaultValue `false`
+   */
   compact?: boolean
-} & ({ size?: 'sm'; children?: ReactNode } | { size: 'dot'; children?: never })
+} & (
+    | {
+        /**
+         * Choose dot for an indicator without a value.
+         *
+         * @defaultValue `'sm'`
+         */
+        size?: 'sm'
+        /** Count content. Omit children for dots. Limits and compact notation apply to numbers. */
+        children?: ReactNode
+      }
+    | {
+        /** Choose dot for an indicator without a value. */
+        size: 'dot'
+        children?: never
+      }
+  )

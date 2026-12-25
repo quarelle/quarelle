@@ -1,3 +1,5 @@
+import { uiText } from '../../../locale/src/UiLocaleProvider'
+import * as copy from '../../../locale/src/messages'
 import '../../../theme/src/theme.css'
 import {
   renderDateField,
@@ -26,7 +28,7 @@ const DateClock: ClockSlot = ({
   const step = minuteStep(props.step)
   return picker ? (
     <TimeField
-      label={messages.time ?? (names.russian ? 'Время' : 'Time')}
+      label={messages.time ?? uiText(copy.time, names.russian)}
       step={step}
       locale={locale}
       disabled={blocked}

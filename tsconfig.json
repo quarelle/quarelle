@@ -38,6 +38,7 @@
     "apps/storybook-*/vitest.config.ts",
     "apps/storybook-*/stories",
     "apps/storybook-*/unit",
+    "tools/i18n",
     "tools/storybook"
   ],
   "exclude": ["node_modules", "dist"]

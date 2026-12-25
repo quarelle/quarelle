@@ -1,6 +1,8 @@
+import * as copy from '../../../locale/src/messages'
 import '../../../theme/src/theme.css'
 import { useSegmentValidation } from '../segments/useSegmentValidation'
 import {
+  uiText,
   UiLocaleProvider,
   useUiLocale,
   type UiMessages,
@@ -45,7 +47,6 @@ import {
 import field from '../../../field/src/control/Field.module.css'
 import styles from '../segments/Segments.module.css'
 import local from './DateField.module.css'
-
 /** One civil date, with a shared edit session for segments and calendar. */
 export type DateFieldProps = Omit<FieldInfo, 'required'> &
   Pick<
@@ -58,27 +59,42 @@ export type DateFieldProps = Omit<FieldInfo, 'required'> &
     | 'isDateDisabled'
     | 'getDateTooltip'
   > & {
-    /** Gregorian date in YYYY-MM-DD format or null when empty. */
+    /** Date in YYYY-MM-DD format or null. On submit, `Form` reports a format error. Invalid segments stay blank and valid ones remain visible. */
     value: string | null
-    /** Reports a complete available date or a clear. */
+    /** Reports a complete available date and time or a clear. */
     onValueChange: (value: string | null) => void
-    /** Reports an accepted change on Enter or leaving the whole field. */
+    /** Reports a committed change. */
     onValueCommitted?: (value: string | null) => void
-    /** Prevent editing while allowing keyboard focus. */
+    /**
+     * Read only, still focusable.
+     *
+     * @defaultValue `false`
+     */
     readOnly?: boolean
-    /** Prevent editing and skip keyboard focus. */
+    /**
+     * Skip keyboard focus.
+     *
+     * @defaultValue `false`
+     */
     disabled?: boolean
-    /** Block changes while saving the current value. */
+    /**
+     * Checking or saving the period.
+     *
+     * @defaultValue `false`
+     */
     pending?: boolean
   }
-
 /** One local calendar date and time, without an implicit UTC conversion. */
 export type DateTimeFieldProps = Omit<DateFieldProps, 'value'> & {
-  /** Local YYYY-MM-DDTHH:mm value or null. */
+  /** Local YYYY-MM-DDTHH:mm or null. On submit, `Form` reports a format error. Invalid segments stay blank and valid ones remain visible. */
   value: string | null
-  /** Minute increment for arrow keys and the picker, from 1 to 60. */
+  /**
+   * Minute step for arrows and the list, 1 to 60. Other minutes can be typed.
+   *
+   * @defaultValue `1`
+   */
   step?: number
-  /** Exclude a local YYYY-MM-DD and HH:mm combination. */
+  /** Return true to block a local HH:mm time on the given YYYY-MM-DD day. */
   isTimeDisabled?: (day: string, time: string) => boolean
 }
 
@@ -91,33 +107,6 @@ type Edit = {
   requested?: string
   confirm: boolean
 }
-const ru = {
-  russian: true,
-  day: 'День',
-  month: 'Месяц',
-  year: 'Год',
-  open: 'Выбрать дату',
-  both: 'Выбрать дату и время',
-  clearBoth: 'Очистить дату и время',
-  timeError: 'Это время недоступно.',
-  clear: 'Очистить дату',
-  invalid: 'Введите существующую дату с 1900 по 2100 год.',
-  unavailable: 'Эта дата недоступна.',
-}
-const en = {
-  russian: false,
-  day: 'Day',
-  month: 'Month',
-  year: 'Year',
-  open: 'Choose date',
-  both: 'Choose date and time',
-  clearBoth: 'Clear date and time',
-  timeError: 'This time is unavailable.',
-  clear: 'Clear date',
-  invalid: 'Enter a valid date from 1900 to 2100.',
-  unavailable: 'This date is unavailable.',
-}
-
 /** Type or pick a single calendar date without converting it to an instant. */
 export function DateField(props: DateFieldProps) {
   return renderDateField(props)
@@ -240,17 +229,12 @@ function DateInput(props: DateTimeFieldProps & { Clock?: ClockSlot }) {
     (!edit && !source.valid
       ? timed && day
         ? (messages.required ??
-          (names.russian
-            ? 'Введите дату и время в правильном формате.'
-            : 'Enter a valid date and time.'))
+          uiText(copy.required_DateTimeField, names.russian))
         : names.invalid
       : undefined) ||
     issue ||
     (date === undefined
-      ? (messages.required ??
-        (names.russian
-          ? 'Заполните все части поля.'
-          : 'Complete all parts of the field.'))
+      ? (messages.required ?? uiText(copy.required_DateField, names.russian))
       : undefined)
   if (edit?.confirm && !waiting && (problem || props.error))
     setEdit({ ...edit, confirm: false })
@@ -412,22 +396,19 @@ function DateInput(props: DateTimeFieldProps & { Clock?: ClockSlot }) {
 }
 
 function dateLabels(russian: boolean, m: UiMessages) {
-  const text = russian ? ru : en
   return {
     russian,
-    checking: russian
-      ? 'Проверяем доступность даты.'
-      : 'Checking date availability.',
-    day: m.day ?? text.day,
-    month: m.month ?? text.month,
-    year: m.year ?? text.year,
-    open: m.chooseDate ?? text.open,
-    both: m.chooseDateTime ?? text.both,
-    clearBoth: m.clearDateTime ?? text.clearBoth,
-    timeError: m.timeUnavailable ?? text.timeError,
-    clear: m.clearDate ?? text.clear,
-    invalid: m.invalidDate ?? text.invalid,
-    unavailable: m.dateUnavailable ?? text.unavailable,
+    checking: uiText(copy.checkingDate, russian),
+    day: m.day ?? uiText(copy.day, russian),
+    month: m.month ?? uiText(copy.month, russian),
+    year: m.year ?? uiText(copy.year, russian),
+    open: m.chooseDate ?? uiText(copy.chooseDate, russian),
+    both: m.chooseDateTime ?? uiText(copy.chooseDateTime, russian),
+    clearBoth: m.clearDateTime ?? uiText(copy.clearDateTime, russian),
+    timeError: m.timeUnavailable ?? uiText(copy.timeUnavailable, russian),
+    clear: m.clearDate ?? uiText(copy.clearDate, russian),
+    invalid: m.invalidDate ?? uiText(copy.invalidDate, russian),
+    unavailable: m.dateUnavailable ?? uiText(copy.dateUnavailable, russian),
   }
 }
 
@@ -436,12 +417,8 @@ export function useDateControl(locked: boolean, format?: string) {
   const labelId = useId()
   const control = useRef<HTMLDivElement>(null)
   const popup = useRef<HTMLDivElement>(null)
-  const {
-    lang,
-    locale,
-    ru: russian,
-    messages,
-  } = useUiLocale(control, undefined, format)
+  const { lang, dateLocale, ru: russian, messages } = useUiLocale(control)
+  const locale = format ?? dateLocale
   const names = dateLabels(russian, messages)
   const [open, setOpen] = useState(false)
   const focus = (index: number) =>

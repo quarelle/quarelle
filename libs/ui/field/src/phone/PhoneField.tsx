@@ -1,10 +1,11 @@
+import * as copy from '../../../locale/src/messages'
 import '../../../theme/src/theme.css'
 import {
   resetButton,
   useFormReset,
   useResetPress,
 } from '../../../form/src/useFieldForm'
-import { useUiLocale } from '../../../locale/src/UiLocaleProvider'
+import { uiText, useUiLocale } from '../../../locale/src/UiLocaleProvider'
 import { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 import { Field } from '../control/Field'
 import { FieldLayout, type FieldInfo } from '../layout/FieldLayout'
@@ -24,30 +25,49 @@ import {
   type PhoneDraft,
 } from './phoneAdapter'
 import styles from './PhoneField.module.css'
-
 /** A contact number with a searchable country selector. */
 export type PhoneFieldProps = FieldInfo & {
-  /** Language for country names and messages. Defaults to the inherited language. */
+  /**
+   * Language of built-in messages.
+   *
+   * @defaultValue Provider, HTML lang, then en
+   */
   lang?: string
-  /** Submit a single E.164 number under this name. */
+  /** Field name in FormData. */
   name?: string
-  /** Initial ISO 3166-1 alpha-2 code for local input. */
+  /** Initial two-letter ISO code for local input, such as GB. */
   defaultCountry?: string
-  /** Initial digits with an optional leading plus. */
+  /**
+   * Initial and reset number without separators.
+   *
+   * @defaultValue `''`
+   */
   defaultValue?: string
-  /** Controlled digits with an optional leading plus. Update synchronously on edit. */
+  /** Editable digits with an optional leading plus. May be incomplete. */
   value?: string
-  /** Country context for the supplied local value. */
+  /** Country for a supplied local number. An international prefix takes precedence. */
   country?: string
-  /** Exclude the field from focus and submission. */
+  /**
+   * Excludes the field from tab order and submission.
+   *
+   * @defaultValue `false`
+   */
   disabled?: boolean
-  /** Allow focus and copying without editing. */
+  /**
+   * Allows selection and copying without editing.
+   *
+   * @defaultValue `false`
+   */
   readOnly?: boolean
-  /** Show the clear action for nonempty editable values. */
+  /**
+   * Show the clear action for nonempty editable fields.
+   *
+   * @defaultValue `true`
+   */
   clearable?: boolean
-  /** Reports the draft without separators and the current country context. */
+  /** Unformatted draft and current country context, if available. */
   onValueChange?: (value: string, country?: string) => void
-  /** Reports a changed E.164 number or an empty string on Enter or group exit. */
+  /** Changed number in E.164 or an empty string on commit. */
   onValueCommitted?: (value: string) => void
 }
 /** Telephone input with editable calling code. The ref targets the native input. */
@@ -120,26 +140,17 @@ export const PhoneField = forwardRef<HTMLInputElement, PhoneFieldProps>(
     const result = confirmed(current)
     const inputProblem =
       !raw && info.required
-        ? (messages.phoneRequired ??
-          (ru ? 'Введите номер телефона' : 'Enter a phone number'))
+        ? (messages.phoneRequired ?? uiText(copy.phoneRequired, ru))
         : result === undefined
           ? !current.country && !raw.startsWith('+')
             ? (messages.phoneCountryRequired ??
-              (ru
-                ? 'Выберите страну или введите номер с плюсом'
-                : 'Choose a country or enter a number starting with +'))
-            : (messages.invalidPhone ??
-              (ru
-                ? 'Проверьте код и длину номера'
-                : 'Check the calling code and number length'))
+              uiText(copy.phoneCountryRequired, ru))
+            : (messages.invalidPhone ?? uiText(copy.invalidPhone, ru))
           : undefined
 
     if (checked && !inputProblem) setChecked(false)
     const pasteError = rejected
-      ? (messages.pastePhone ??
-        (ru
-          ? 'Вставьте один номер без добавочного'
-          : 'Paste one number without an extension'))
+      ? (messages.pastePhone ?? uiText(copy.pastePhone, ru))
       : undefined
     const problem = pasteError || info.error || inputProblem
     const error =
@@ -278,10 +289,7 @@ export const PhoneField = forwardRef<HTMLInputElement, PhoneFieldProps>(
                     type="button"
                     size="compact"
                     shape="square"
-                    label={
-                      messages.clearField ??
-                      (ru ? 'Очистить поле' : 'Clear field')
-                    }
+                    label={messages.clearField ?? uiText(copy.clearField, ru)}
                     onMouseDown={e => e.preventDefault()}
                     onClick={() => {
                       input.current?.focus()

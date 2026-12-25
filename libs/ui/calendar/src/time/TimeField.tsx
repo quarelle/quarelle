@@ -1,10 +1,11 @@
+import * as copy from '../../../locale/src/messages'
 import columnsStyles from './TimeColumns.module.css'
 import '../../../theme/src/theme.css'
 import { useSegmentEdit } from '../segments/useSegmentEdit'
 import { formatTime, parseTime, pad, readTime, type Time } from '../timeValue'
 export { formatTime, parseTime, type Time } from '../timeValue'
 import { useSegmentValidation } from '../segments/useSegmentValidation'
-import { useUiLocale } from '../../../locale/src/UiLocaleProvider'
+import { uiText, useUiLocale } from '../../../locale/src/UiLocaleProvider'
 import { useIsomorphicLayoutEffect } from '../../../../runtime/react/src/useIsomorphicLayoutEffect'
 import {
   FieldLayout,
@@ -36,7 +37,6 @@ import { useScrollFade } from '../../../popup/src/scroll/useScrollFade'
 import scrollStyles from '../../../popup/src/scroll/scrollFade.module.css'
 import fieldStyles from '../../../field/src/control/Field.module.css'
 import styles from '../segments/Segments.module.css'
-
 /** Accessible names for the time segments and picker. */
 export interface TimeFieldLabels {
   /** Hour segment and picker column. */
@@ -48,40 +48,44 @@ export interface TimeFieldLabels {
   /** Picker button and dialog. */
   chooseTime: string
 }
-
 /** A controlled local time, independent of a date or time zone. */
 export type TimeFieldProps = Omit<FieldInfo, 'required'> & {
-  /** Local time in HH:mm format, or an empty string. */
+  /** Time in HH:mm format or an empty string. On submit, `Form` reports a format error. Invalid segments stay blank and valid ones remain visible. */
   value: string
-  /** Reports a complete time or an empty string when both segments are cleared. */
+  /** Reports a complete time or an empty string after both segments are cleared. */
   onValueChange: (value: string) => void
-  /** Called once on Enter or focus leaving the field and picker. */
+  /** Reports committed changes. */
   onValueCommitted?: (value: string) => void
-  /** Locale for the clock and default accessible names. */
+  /**
+   * Regional format for dates or times. Independent of the interface language.
+   *
+   * @defaultValue Provider dateLocale, then locale, then system format
+   */
   locale?: string
-  /** Minute increment for arrows and the picker, from 1 to 60. */
+  /**
+   * Minute step for the picker and arrows, an integer from 1 to 60.
+   *
+   * @defaultValue `1`
+   */
   step?: number
-  /** Optional overrides for segment and picker names. */
+  /**
+   * Overrides for hours, minutes, dayPeriod and chooseTime.
+   *
+   * @defaultValue Localized time labels
+   */
   labels?: Partial<TimeFieldLabels>
-  /** Keep segments focusable but prevent editing. */
+  /**
+   * Read only, still focusable.
+   *
+   * @defaultValue `false`
+   */
   readOnly?: boolean
-  /** Exclude the entire control from keyboard navigation. */
+  /**
+   * Disable editing and focus.
+   *
+   * @defaultValue `false`
+   */
   disabled?: boolean
-}
-
-const defaults = {
-  ru: {
-    hours: 'Часы',
-    minutes: 'Минуты',
-    dayPeriod: 'До или после полудня',
-    chooseTime: 'Выбрать время',
-  },
-  en: {
-    hours: 'Hours',
-    minutes: 'Minutes',
-    dayPeriod: 'AM or PM',
-    chooseTime: 'Choose time',
-  },
 }
 
 interface SegmentFieldProps {
@@ -101,7 +105,6 @@ interface SegmentFieldProps {
 }
 
 type Segment = 'hours' | 'minutes' | 'period'
-
 /** Формат часов и подписи половины суток языка. */
 const clockOf = (locale?: string) => {
   const resolved = new Intl.DateTimeFormat(locale, {
@@ -122,7 +125,6 @@ const clockOf = (locale?: string) => {
 }
 
 const wrap = (value: number, size: number) => ((value % size) + size) % size
-
 /** Колонка списка открывается на выбранном: он посередине, а не за краем. */
 const centerPressed = (column: HTMLDivElement | null) => {
   if (!column) return
@@ -396,19 +398,17 @@ function useTimeLabels(
   format?: string,
   ref?: React.RefObject<HTMLDivElement | null>,
 ) {
-  const { lang, locale, ru, messages: m } = useUiLocale(ref, undefined, format)
-  const text = defaults[ru ? 'ru' : 'en']
+  const { lang, dateLocale, ru, messages: m } = useUiLocale(ref)
+  const locale = format ?? dateLocale
   return {
     lang,
     locale,
-    incomplete:
-      m.required ??
-      (ru ? 'Введите часы и минуты.' : 'Enter hours and minutes.'),
+    incomplete: m.required ?? uiText(copy.required_TimeField, ru),
     labels: {
-      hours: m.hours ?? text.hours,
-      minutes: m.minutes ?? text.minutes,
-      dayPeriod: m.dayPeriod ?? text.dayPeriod,
-      chooseTime: m.chooseTime ?? text.chooseTime,
+      hours: m.hours ?? uiText(copy.hours, ru),
+      minutes: m.minutes ?? uiText(copy.minutes, ru),
+      dayPeriod: m.dayPeriod ?? uiText(copy.dayPeriod, ru),
+      chooseTime: m.chooseTime ?? uiText(copy.chooseTime, ru),
     },
   }
 }
@@ -855,7 +855,6 @@ export const TimeField = (
     renderTime()
   )
 }
-
 /** Enter a local time with the keyboard or select it from the picker. */
 export const PublicTimeField: (props: TimeFieldProps) => React.ReactElement =
   TimeField

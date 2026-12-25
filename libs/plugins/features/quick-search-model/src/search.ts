@@ -24,7 +24,12 @@ import {
 } from '../../../../grid/engine/src/values/dataTypes'
 
 interface SearchTable {
-  options: { dataTypes?: DataTypeRegistry; locale?: string; timeZone?: string }
+  options: {
+    dataTypes?: DataTypeRegistry
+    locale?: string
+    dateLocale?: string
+    timeZone?: string
+  }
   getColumn: (id: string) => SearchFormatColumn | undefined
 }
 
@@ -91,6 +96,7 @@ const SEPARATOR = '\u0000'
 /** Подпись прохода: колонки поиска, язык, пояс и реестр типов (ADR 0201, §3). */
 interface Pass {
   columns: readonly { id: string; columnDef: object }[]
+  dateLocale: string | undefined
   locale: string | undefined
   timeZone: string | undefined
   dataTypes: DataTypeRegistry | undefined
@@ -103,11 +109,12 @@ const passOf = (
   table: SearchTable,
   columns: readonly SearchFormatColumn[],
 ): Pass => {
-  const { locale, timeZone, dataTypes } = table.options
+  const { locale, dateLocale, timeZone, dataTypes } = table.options
   const last = lastPass.get(table)
   if (
     last &&
     last.locale === locale &&
+    last.dateLocale === dateLocale &&
     last.timeZone === timeZone &&
     last.dataTypes === dataTypes &&
     last.columns.length === columns.length &&
@@ -122,6 +129,7 @@ const passOf = (
   const pass: Pass = {
     columns: columns.map(({ id, columnDef }) => ({ id, columnDef })),
     locale,
+    dateLocale,
     timeZone,
     dataTypes,
   }

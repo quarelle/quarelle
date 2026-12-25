@@ -14,8 +14,6 @@ export interface FilteringLabels {
   /** Clear all filters (summary, empty-result stub) */
   resetFilters: string
   /** "Showing N of M" in the status bar */
-  matchingRows: string
-  matchingRowsOf: (shown: number, total: number) => string
   filteredRows: (shown: number, total: number) => string
 }
 
@@ -30,14 +28,11 @@ export const filteringLabels = defineLabels<FilteringLabels>()(
     filteredRowsShort: '{shown} / {total}',
     noRowsMatchFilters: 'No rows match the filters',
     resetFilters: 'Reset filters',
-    matchingRows: 'Matching rows',
-    matchingRowsOf: '{shown} of {total}',
     filteredRows: 'Showing {shown} of {total}',
   },
   {
     tableSearchQuery: ['query'],
     filteredRowsShort: ['shown', 'total'],
-    matchingRowsOf: ['shown', 'total'],
     filteredRows: ['shown', 'total'],
   },
 )

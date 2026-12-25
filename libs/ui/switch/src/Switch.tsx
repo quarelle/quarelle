@@ -1,3 +1,4 @@
+import * as copy from '../../locale/src/messages'
 import type { SwitchProps } from './switchProps'
 import '../../theme/src/theme.css'
 import { forwardRef, useId, useRef, useState } from 'react'
@@ -7,7 +8,7 @@ import clsx from 'clsx'
 
 import { useIsomorphicLayoutEffect } from '../../../runtime/react/src/useIsomorphicLayoutEffect'
 import { useForwardedNode } from '../../../runtime/react/src/assignRef'
-import { useUiLocale } from '../../locale/src/UiLocaleProvider'
+import { uiText, useUiLocale } from '../../locale/src/UiLocaleProvider'
 import { useFormReset } from '../../form/src/useFieldForm'
 import { useCheckInput } from '../../form/src/useCheckInput'
 import { focusInvalid } from '../../form/src/validation'
@@ -70,13 +71,9 @@ export const Switch = forwardRef<HTMLElement, SwitchProps>(
       return () => node.removeEventListener('invalid', report)
     }, [input, rest.required])
 
-    const requiredText =
-      messages.required ??
-      (ru ? 'Включите переключатель.' : 'Turn on this switch.')
+    const requiredText = messages.required ?? uiText(copy.required_Switch, ru)
     const reason = rest.readOnly
-      ? ru
-        ? 'Переключатель должен быть включён, но доступен только для чтения.'
-        : 'This switch must be on, but it is read-only.'
+      ? uiText(copy.readOnlySwitch, ru)
       : requiredText
 
     return (

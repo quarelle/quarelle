@@ -39,6 +39,7 @@ export function rememberValue(
   col: number,
   locale = DEFAULT_LOCALE,
   timeZone?: string,
+  dateLocale = locale,
 ) {
   if (!column || column.columnDef?.lookup) return
   const type = column.getDataType?.()
@@ -61,7 +62,7 @@ export function rememberValue(
     metadata.formats.set(
       column,
       isDateKind(type.base)
-        ? dateFormat(type.base, type, locale, timeZone)
+        ? dateFormat(type.base, type, dateLocale, timeZone)
         : format
           ? formatterOf('number', format, locale, undefined).resolvedOptions()
           : null,

@@ -133,6 +133,7 @@ const regionRow = (
       values.length,
       shown.locale,
       shown.timeZone,
+      shown.dateLocale,
     )
     const scale = numericUnit(cell.column)
     if (typeof scale === 'object') {

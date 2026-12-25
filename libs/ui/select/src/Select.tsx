@@ -1,3 +1,4 @@
+import * as copy from '../../locale/src/messages'
 import '../../theme/src/theme.css'
 import type {
   OptionPresentation,
@@ -6,7 +7,7 @@ import type {
 import { useCollectionPresentation } from '../../selection/src/useCollectionPresentation'
 import { focusInvalid } from '../../form/src/validation'
 import { useFieldMessage } from '../../field/src/layout/useFieldMessage'
-import { useUiLocale } from '../../locale/src/UiLocaleProvider'
+import { uiText, useUiLocale } from '../../locale/src/UiLocaleProvider'
 import { useId, useMemo, useRef, useState } from 'react'
 import { Popover } from '@base-ui/react/popover'
 import { useSelectionSummary } from '../../selection/src/useSelectionSummary'
@@ -35,7 +36,6 @@ import clsx from 'clsx'
 import popupStyles from '../../popup/src/surface/Popup.module.css'
 import layout from '../../field/src/layout/FieldLayout.module.css'
 import styles from './Select.module.css'
-
 /** A keyed option with an optional non-interactive detail. */
 export type SelectOption<K extends Key = string, T = unknown> = ListBoxOption<
   K,
@@ -58,15 +58,27 @@ export type SelectProps<
   SearchProps<O & SelectOption<K>> & {
     /** Visible label and accessible name. */
     label: string
+    /** Options in display order. */
     options: readonly (O & SelectOption<K>)[]
-    /** Search option labels in the popup. */
+    /**
+     * Search labels in the popup.
+     *
+     * @defaultValue `false`
+     */
     searchable?: boolean
-    /** Render a window of rows for long lists. */
+    /**
+     * Render a window of rows with overscan.
+     *
+     * @defaultValue `false`
+     */
     virtualized?: boolean
-    /** Language of messages. Inherits the provider or HTML language, then defaults to English. */
+    /**
+     * Language for search, prompts and selection limits.
+     *
+     * @defaultValue Provider, HTML lang, then en
+     */
     lang?: string
   }
-
 /** Choose one or more options. Changes apply immediately. */
 export function Select<
   K extends Key = string,
@@ -162,7 +174,7 @@ export function Select<
     virtualized,
     surface: 'select' as const,
   }
-  const searchLabel = messages.search ?? (ru ? 'Поиск' : 'Search')
+  const searchLabel = messages.search ?? uiText(copy.search, ru)
   function changeOpen(next: boolean) {
     measureTrigger(next)
     setOpen(next)
@@ -282,9 +294,7 @@ export function Select<
                   }
                 }}
                 clear={{
-                  label:
-                    messages.clearSearch ??
-                    (ru ? 'Очистить поиск' : 'Clear search'),
+                  label: messages.clearSearch ?? uiText(copy.clearSearch, ru),
                   onClick: () => changeQuery(''),
                 }}
               />

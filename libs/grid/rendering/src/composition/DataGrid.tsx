@@ -179,8 +179,15 @@ const releaseContainerFocus = (event: FocusEvent<HTMLDivElement>) => {
   if (event.target === event.currentTarget) event.currentTarget.blur()
 }
 
-const localeOf = (table: unknown): string =>
-  commonOptionsOf(table).locale ?? DEFAULT_LOCALE
+function localeSettingsOf(table: unknown) {
+  const {
+    lang = 'en',
+    locale = DEFAULT_LOCALE,
+    dateLocale,
+    timeZone,
+  } = commonOptionsOf(table)
+  return { lang, locale, dateLocale, timeZone }
+}
 
 const DataGridView = <D extends LabelDictionary = LabelDictionary>({
   table: tableProp,
@@ -200,8 +207,7 @@ const DataGridView = <D extends LabelDictionary = LabelDictionary>({
 }: DataGridProps<D>) => {
   const table = tableProp as unknown as Table<any, any>
   const options = commonOptionsOf(table)
-  // Язык подписей — опция таблицы (ADR 0169, §5).
-  const locale = localeOf(table)
+  const { lang, locale, dateLocale, timeZone } = localeSettingsOf(table)
   // Реактивная подписка корня на СТРУКТУРНЫЕ срезы (всё, кроме rowSelection): смена
   // выбора строк не перестраивает раскладку/модель — её несут сами строки и чекбоксы
   // (useSelector в компонентах), поэтому корню на неё ре-рендериться незачем. Прочие
@@ -234,8 +240,8 @@ const DataGridView = <D extends LabelDictionary = LabelDictionary>({
   const rowCount = rowSource.count() + bodyEdgeCount(table)
 
   const labels = useMemo(
-    () => resolveLabels(localization, locale),
-    [localization, locale],
+    () => resolveLabels(localization, locale, lang),
+    [localization, locale, lang],
   )
   const loading = options.loading
   const initialLoading = loading === 'initial'
@@ -659,7 +665,13 @@ const DataGridView = <D extends LabelDictionary = LabelDictionary>({
             host={table as never}
           >
             <IconsProvider icons={icons}>
-              <GridLocaleProvider locale={locale} labels={labels}>
+              <GridLocaleProvider
+                lang={lang}
+                dateLocale={dateLocale}
+                timeZone={timeZone}
+                locale={locale}
+                labels={labels}
+              >
                 <FastScrollProvider store={fastScrollStore}>
                   <RowRevealContext.Provider value={rowReveal}>
                     <div

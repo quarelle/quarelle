@@ -6,7 +6,7 @@ import { IconButton as BuiltinIconButton } from '../../../ui/icon-button/src'
 import { useUiComponent } from './controls/components'
 import { useUiLocale } from '../../../ui/locale/src/UiLocaleProvider'
 import { useLocalization } from '../../engine/src/localization'
-import { labelSourceOf } from '../../labels/src'
+import { fullTextLabel, labelSourceOf } from '../../labels/src'
 
 interface Props {
   anchor: HTMLElement
@@ -28,11 +28,7 @@ export default function FullTextPopover({
   const custom =
     labelSourceOf(useLocalization()).own['contextMenu.showFullText']
   const label =
-    typeof custom === 'string'
-      ? custom
-      : ru
-        ? 'Показать полностью'
-        : 'Show full text'
+    typeof custom === 'string' ? custom : fullTextLabel[ru ? 'ru' : 'en']
   const host =
     anchor.closest('.data-grid__cell-wrapper-content') ?? anchor.parentElement
   const trigger = useRef<HTMLButtonElement>(null)

@@ -1,0 +1,6 @@
+{
+  "name": "runtime-messages",
+  "projectType": "library",
+  "tags": ["kind:source", "scope:runtime", "layer:model"],
+  "sourceRoot": "libs/runtime/messages/src"
+}

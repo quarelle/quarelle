@@ -23,7 +23,12 @@ import {
 } from './dataTypes'
 
 interface FormatTable {
-  options: { dataTypes?: DataTypeRegistry; locale?: string; timeZone?: string }
+  options: {
+    dataTypes?: DataTypeRegistry
+    locale?: string
+    dateLocale?: string
+    timeZone?: string
+  }
 }
 
 export interface FormatColumn {
@@ -262,7 +267,7 @@ const formatTyped = (
     case 'dateTime':
     case 'dateString':
     case 'dateTimeString':
-      return dateText(value, type, locale, timeZone)
+      return dateText(value, type, table.options.dateLocale ?? locale, timeZone)
     case 'numberString':
       // Строку `Intl` форматирует без перевода во float (TY9).
       return type.definition.format &&

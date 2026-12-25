@@ -1,5 +1,10 @@
+import * as copy from '../../locale/src/messages'
 import type { CollectionPresentation } from '../../selection/src/useCollectionPresentation'
-import { useUiMessages, isRussian } from '../../locale/src/UiLocaleProvider'
+import {
+  uiText,
+  useUiMessages,
+  isRussian,
+} from '../../locale/src/UiLocaleProvider'
 import hidden from '../../styles/src/visuallyHidden.module.css'
 import {
   useOptionalRoleComponent,
@@ -82,18 +87,14 @@ export function CollectionStatus({
           onRetry()
         }
       : undefined
-  const retry = messages.retry ?? (ru ? 'Повторить' : 'Retry')
+  const retry = messages.retry ?? uiText(copy.retry, ru)
   const failure =
     (more ? messages.loadMoreOptionsError : messages.loadOptionsError) ??
-    (ru
-      ? 'Не удалось загрузить варианты'
-      : more
-        ? 'Could not load more options'
-        : 'Could not load options')
+    uiText(more ? copy.loadMoreOptionsError : copy.loadOptionsError, ru)
   if (empty) {
     const { retained, result, skeleton } = presentation
     const loadingLabel =
-      messages.loadingOptions ?? (ru ? 'Загрузка вариантов' : 'Loading options')
+      messages.loadingOptions ?? uiText(copy.loadingOptions, ru)
     if (loading && !retained)
       return (
         <ListBoxSkeleton
@@ -134,18 +135,15 @@ export function CollectionStatus({
             size="compact"
             title={
               filtered
-                ? (messages.noResults ??
-                  (ru ? 'Ничего не найдено' : 'No results found'))
-                : (messages.noOptions ?? (ru ? 'Нет вариантов' : 'No options'))
+                ? (messages.noResults ?? uiText(copy.noResults, ru))
+                : (messages.noOptions ?? uiText(copy.noOptions, ru))
             }
           />
         )}
       </>
     )
   }
-  const label =
-    messages.updatingOptions ??
-    (ru ? 'Обновление списка…' : 'Updating options…')
+  const label = messages.updatingOptions ?? uiText(copy.updatingOptions, ru)
   return (
     <>
       {(loadingState !== undefined || source.resultsQuery !== undefined) && (
@@ -154,9 +152,7 @@ export function CollectionStatus({
             ? label
             : more && loading
               ? (messages.loadingMoreOptions ??
-                (ru
-                  ? 'Загрузка следующих вариантов…'
-                  : 'Loading more options…'))
+                uiText(copy.loadingMoreOptions, ru))
               : null}
         </span>
       )}

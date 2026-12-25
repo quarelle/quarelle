@@ -516,8 +516,6 @@
   "announceRowsRemoved": "Удалено {count} строки",
   "filtering.resetFilters": "Сбросить фильтры",
   "filtering.tableSearchQuery": "Поиск по таблице: «{query}»",
-  "filtering.matchingRows": "Найдено строк",
-  "filtering.matchingRowsOf": "{shown} из {total}",
   "filtering.filteredRows": "Показано {shown} из {total}",
   "actionMoveActiveCell": "Переход по ячейкам",
   "actionEnterActionMode": "Вход в режим действия",

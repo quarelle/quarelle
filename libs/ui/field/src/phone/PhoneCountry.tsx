@@ -1,4 +1,5 @@
-import { useUiMessages } from '../../../locale/src/UiLocaleProvider'
+import * as copy from '../../../locale/src/messages'
+import { uiText, useUiMessages } from '../../../locale/src/UiLocaleProvider'
 import { useEffect, useState, useRef, useMemo, type RefObject } from 'react'
 import { Combobox } from '@base-ui/react/combobox'
 import { Globe } from 'lucide-react'
@@ -80,13 +81,12 @@ export function PhoneCountry({
     [options],
   )
   const selected = options.find(item => item.iso === country)
-  const label = messages.country ?? (lang === 'ru' ? 'Страна' : 'Country')
+  const label = messages.country ?? uiText(copy.country, lang === 'ru')
   const name = selected
     ? [label, selected.label, selected.code].join(' ')
     : label
   const search =
-    messages.countrySearch ??
-    (lang === 'ru' ? 'Название или код' : 'Name or code')
+    messages.countrySearch ?? uiText(copy.countrySearch, lang === 'ru')
   return (
     <Combobox.Root
       items={options}
@@ -140,8 +140,7 @@ export function PhoneCountry({
             <PopupEmptyState
               announcedByParent
               title={
-                messages.noMatches ??
-                (lang === 'ru' ? 'Ничего не найдено' : 'No matches')
+                messages.noMatches ?? uiText(copy.noMatches, lang === 'ru')
               }
             />
           </Combobox.Empty>

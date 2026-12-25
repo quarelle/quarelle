@@ -1,6 +1,7 @@
+import * as copy from '../../../locale/src/messages'
 import '../../../theme/src/theme.css'
 import { optionalContent } from '../../../composition/src/composition'
-import { useUiLocale } from '../../../locale/src/UiLocaleProvider'
+import { uiText, useUiLocale } from '../../../locale/src/UiLocaleProvider'
 import { PortalLanguage, useLanguageAnchor } from '../surface/PortalLanguage'
 import { Menu as Base } from '@base-ui/react/menu'
 import {
@@ -28,78 +29,136 @@ import { ThemePortal } from '../../../theme/src/portalContainer'
 import { MenuSurface, MenuGroup, MenuRow } from './MenuParts'
 import hidden from '../../../styles/src/visuallyHidden.module.css'
 import styles from '../items/PopupGroup.module.css'
-
 /** A non-modal menu anchored to one button. */
 export interface MenuProps {
+  /** Trigger and menu */
   children: ReactNode
+  /** Controlled visibility */
   open?: boolean
+  /**
+   * Initially open
+   *
+   * @defaultValue `false`
+   */
   defaultOpen?: boolean
+  /** Visibility change request */
   onOpenChange?: (open: boolean) => void
 }
 /** A single button forwarding event handlers and its ref. */
 export interface MenuTriggerProps {
+  /** One trigger button */
   children: ReactElement
 }
 /** Items, groups and separators in keyboard order. */
 export interface MenuContentProps {
+  /** Items, groups and separators */
   children: ReactNode
-  /** Accessible name of the back command given the current section title. */
+  /**
+   * Overrides the default “Back from …” label.
+   *
+   * @defaultValue Localized back action with the section title
+   */
   backLabel?: (title: string) => string
 }
 /** A destination that replaces commands within the same menu. */
 export interface MenuSectionProps {
   /** Unique section ID within the menu. */
   id: string
-  /** Command label and nested menu title. */
+  /** Label of the section and its trigger. */
   title: string
-  /** Optional leading decoration. */
+  /** Content before the label */
   start?: ReactNode
-  /** Prevent entering this section. */
+  /**
+   * Prevent activation
+   *
+   * @defaultValue `false`
+   */
   disabled?: boolean
-  /** Commands, groups or other sections. */
+  /** Items, groups and nested sections. */
   children?: ReactNode
-  /** State of the section's commands, controlled by the application. */
+  /**
+   * Loading state of the section commands.
+   *
+   * @defaultValue `'idle'`
+   */
   loadingState?: 'idle' | 'loading' | 'error'
-  /** Error title shown above the retry button. */
+  /** Section load error title. */
   loadErrorMessage?: string
-  /** Localized retry button label. Defaults to Retry. */
+  /**
+   * Retry button label.
+   *
+   * @defaultValue Localized retry action
+   */
   retryLabel?: string
-  /** Retry loading this section. Omit to show a non-interactive message. */
+  /** Retry loading this section. */
   onRetry?: () => void
-  /** Reports entry and exit, including when the entire menu closes. */
+  /** Reports entry and exit, including when the menu closes. */
   onOpenChange?: (open: boolean) => void
 }
 /** Related items with an optional visible group label. */
 export interface MenuGroupProps {
+  /** Related items */
   children: ReactNode
+  /** Group label */
   label?: string
 }
 interface RowProps {
+  /** Command or setting label */
   children: string
+  /** Content before the label */
   start?: ReactNode
+  /** Content after the label */
   end?: ReactNode
+  /**
+   * Prevent activation
+   *
+   * @defaultValue `false`
+   */
   disabled?: boolean
-  /** Close on activation. Defaults to false for checkboxes and true otherwise. */
+  /**
+   * Close after activation
+   *
+   * @defaultValue `true`
+   */
   closeOnSelect?: boolean
 }
 /** A command. The application owns the operation and its result. */
 export interface MenuItemProps extends RowProps {
+  /**
+   * Emphasize a destructive action
+   *
+   * @defaultValue `false`
+   */
   danger?: boolean
+  /** Run the command */
   onSelect: () => void
 }
 /** An independently controlled setting. */
 export interface MenuCheckboxItemProps extends RowProps {
+  /**
+   * Close after toggling
+   *
+   * @defaultValue `false`
+   */
+  closeOnSelect?: boolean
+
+  /** Checked state */
   checked: boolean
+  /** Next checked state */
   onCheckedChange: (checked: boolean) => void
 }
 /** A controlled, mutually exclusive set of choices. */
 export interface MenuRadioGroupProps {
+  /** Menu.RadioItem elements */
   children: ReactNode
+  /** Selected value */
   value: string
+  /** Selection change request */
   onValueChange: (value: string) => void
 }
 /** A choice inside Menu.RadioGroup. */
 export interface MenuRadioItemProps extends RowProps {
+  /** Item value */
   value: string
 }
 
@@ -249,7 +308,7 @@ function SectionSurface({
   const failedLabel =
     active?.loadErrorMessage ||
     messages.loadCommandsError ||
-    (ru ? 'Не удалось загрузить команды' : 'Could not load commands')
+    uiText(copy.loadCommandsError, ru)
   return (
     <EnterContext.Provider value={enter}>
       <MenuSurface
@@ -287,12 +346,12 @@ function SectionSurface({
           backLabel={
             active
               ? backLabel?.(active.title)?.trim() ||
-                (ru ? 'Назад из раздела ' : 'Back from ') + active.title
+                uiText(copy.backFrom, ru, { title: active.title })
               : ''
           }
           failedLabel={failedLabel}
           retryLabel={
-            active?.retryLabel ?? messages.retry ?? (ru ? 'Повторить' : 'Retry')
+            active?.retryLabel ?? messages.retry ?? uiText(copy.retry, ru)
           }
           onBack={back}
         >

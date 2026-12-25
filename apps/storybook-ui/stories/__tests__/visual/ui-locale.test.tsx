@@ -15,6 +15,41 @@ import {
 } from '@quarelle/ui'
 import '../../../../../libs/ui/theme/src/theme.css'
 
+test('Removing a language override restores live HTML inheritance', async () => {
+  const sample = (lang?: 'en') => (
+    <div lang="ru">
+      <UiLocaleProvider lang={lang}>
+        <Select
+          searchable
+          label="Format"
+          value={null}
+          options={[]}
+          onValueChange={vi.fn()}
+        />
+      </UiLocaleProvider>
+    </div>
+  )
+  const view = await render(sample('en'))
+  const host = view.container.firstElementChild!
+  const trigger = host.querySelector<HTMLButtonElement>(
+    'button[aria-haspopup]',
+  )!
+  await userEvent.click(trigger)
+  const search = () =>
+    document.querySelector<HTMLInputElement>('input[type=search]')
+  await expect.poll(() => search()?.placeholder).toBe('Search')
+  const input = search()!
+  const original = trigger.textContent
+  await view.rerender(sample())
+  await expect.poll(() => trigger.textContent).toContain('Выберите')
+  await expect.poll(() => search()?.placeholder).toBe('Поиск')
+  host.setAttribute('lang', 'en')
+  await expect.poll(() => trigger.textContent).toBe(original)
+  await expect.poll(() => search()?.placeholder).toBe('Search')
+  expect(search()).toBe(input)
+  await userEvent.keyboard('{Escape}')
+})
+
 const named = (name: string) =>
   document.querySelector<HTMLElement>('[aria-label="' + name + '"]')
 
@@ -106,6 +141,28 @@ test('UIL2: changing the nearest HTML language updates an open portal and its ow
   expect(document.activeElement).toBe(input)
   expect(input.value).toBe('csv')
   await userEvent.keyboard('{Escape}')
+})
+
+test('date region overrides do not change the command language', async () => {
+  const view = await render(
+    <div lang="en">
+      <TimeField
+        locale="ru-RU"
+        label="Time"
+        value="14:30"
+        onValueChange={vi.fn()}
+      />
+    </div>,
+  )
+  expect(named('Hours')?.textContent).toBe('14')
+  await view.rerender(
+    <UiLocaleProvider lang="ru" locale="en-US" dateLocale="en-GB">
+      <TimeField label="Time" value="14:30" onValueChange={vi.fn()} />
+      <Bubble compact>{1300}</Bubble>
+    </UiLocaleProvider>,
+  )
+  expect(named('Часы')?.textContent).toBe('14')
+  expect(view.container.textContent).toContain('1.3K')
 })
 
 test('UIL3: changing language preserves focus, values and separate regional formats', async () => {

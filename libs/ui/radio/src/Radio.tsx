@@ -1,3 +1,4 @@
+import * as copy from '../../locale/src/messages'
 import '../../theme/src/theme.css'
 import type {
   ReactElement,
@@ -25,7 +26,7 @@ import { useIsomorphicLayoutEffect } from '../../../runtime/react/src/useIsomorp
 import { useFormReset } from '../../form/src/useFieldForm'
 import { useCheckInput } from '../../form/src/useCheckInput'
 import { focusInvalid, registerEdit } from '../../form/src/validation'
-import { useUiLocale } from '../../locale/src/UiLocaleProvider'
+import { uiText, useUiLocale } from '../../locale/src/UiLocaleProvider'
 import { selectionMessage } from '../../selection/src/SelectionFeedback'
 import { available, radioItems, useRadioNavigation } from './useRadioNavigation'
 import type { Key } from '../../selection-model/src'
@@ -35,7 +36,6 @@ import {
   type GroupFormProps,
 } from '../../selection/src/groupKeys'
 import styles from './Radio.module.css'
-
 /** One shared selection. Set value and onValueChange or use defaultValue.
  * A named group with non-string keys requires getFormValue and the typed
  * Item renderer. Selection callbacks receive the original key.
@@ -43,17 +43,27 @@ import styles from './Radio.module.css'
 export type RadioGroupProps<Value extends Key = string> =
   ChoiceAttributes<HTMLDivElement> &
     GroupFormProps<Value> & {
+      /** Accessible name. */
+      'aria-label'?: ChoiceAttributes<HTMLDivElement>['aria-label']
+      /** IDs of elements that provide the accessible name. */
+      'aria-labelledby'?: ChoiceAttributes<HTMLDivElement>['aria-labelledby']
+
+      /** ID of the associated form. */
       form?: string
+      /** Selected value when controlled by the application. */
       value?: Value
+      /** Initial uncontrolled selection. */
       defaultValue?: Value
-      /** Call details.cancel() before returning to reject the selection. */
+      /** Receives (value, details) with the original key. Call details.cancel() before returning to keep the previous selection. */
       onValueChange?: (value: Value, details: ChoiceChangeDetails) => void
+      /** String RadioGroup.Item options or a function receiving a typed Item. */
       children: GroupChildren<
         Value,
         ForwardRefExoticComponent<
           RadioGroupItemProps<Value> & RefAttributes<HTMLSpanElement>
         >
       >
+      /** CSS class for the root element. */
       className?: string
     }
 
@@ -65,7 +75,6 @@ type Options = {
   keys: Map<string, Key>
 }
 const GroupContext = createContext<Options | null>(null)
-
 /** A group of mutually exclusive options. Give it an accessible name via aria-label or aria-labelledby. */
 function Root(props: RadioGroupProps<string>): ReactElement
 function Root<Value extends Key>(props: RadioGroupProps<Value>): ReactElement
@@ -92,11 +101,8 @@ function Root<Value extends Key>({
   const { ru, messages } = useUiLocale(group, props.lang)
   const issueId = useId()
   const message = props.readOnly
-    ? ru
-      ? 'Требуется выбор, но изменить его нельзя.'
-      : 'A valid choice is required, but the group is read-only.'
-    : (messages.selectOne ??
-      (ru ? 'Выберите один вариант.' : 'Choose one option.'))
+    ? uiText(copy.readOnlyRadio, ru)
+    : (messages.selectOne ?? uiText(copy.selectOne_Radio, ru))
 
   useFormReset(
     anchor,
@@ -185,10 +191,14 @@ function Root<Value extends Key>({
 export interface RadioGroupItemProps<
   Value extends Key = string,
 > extends ChoiceRootProps {
+  /** Accessible name. */
+  'aria-label'?: ChoiceRootProps['aria-label']
+
+  /** Value reported to the group when selected. */
   value: Value
+  /** CSS class for the root element. */
   className?: string
 }
-
 /** One option in a RadioGroup. The group owns the selected value. */
 const Option = forwardRef<
   HTMLSpanElement,
@@ -255,6 +265,5 @@ TypedItem.displayName = 'RadioGroup.Item'
 const StringItem: ForwardRefExoticComponent<
   RadioGroupItemProps & RefAttributes<HTMLSpanElement>
 > = Radio
-
 /** Single selection among RadioGroup.Item options. */
 export const RadioGroup = Object.assign(Root, { Item: StringItem })

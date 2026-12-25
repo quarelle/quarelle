@@ -1,3 +1,4 @@
+export * from '../../../libs/ui/locale/src/messages'
 export * from '../../../libs/ui/locale/src/UiLocaleProvider'
 export * from '../../../libs/ui/spinner/src/Spinner'
 export * from '../../../libs/ui/skeleton/src/Skeleton'

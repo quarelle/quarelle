@@ -15,6 +15,7 @@ import {
 import { columnAggregationLabels } from './labels'
 
 const NUMBER = ['sum', 'mean', 'median', 'min', 'max', 'count'] as const
+const BUILTIN = [...NUMBER, 'uniqueCount', 'extent', 'unique'] as const
 const DATE = ['min', 'max', 'count'] as const
 const COUNTS = ['count', 'uniqueCount'] as const
 
@@ -110,12 +111,8 @@ export const functionLabel = (
     name
   ]
   if (custom) return custom.label
-  const own = columnAggregationLabels(labels) as unknown as Record<
-    string,
-    unknown
-  >
-  const text = own[name]
-  return typeof text === 'string' ? text : name
+  const key = BUILTIN.find(value => value === name)
+  return key ? columnAggregationLabels(labels)[key] : name
 }
 
 /** Результат сводки виден: строка итогов или группировка (ADR 0230, §3). */

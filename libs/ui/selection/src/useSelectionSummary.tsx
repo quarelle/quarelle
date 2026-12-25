@@ -1,6 +1,7 @@
+import * as copy from '../../locale/src/messages'
 import { useRef, useState } from 'react'
 import { useIsomorphicLayoutEffect } from '../../../runtime/react/src/useIsomorphicLayoutEffect'
-import { useUiMessages } from '../../locale/src/UiLocaleProvider'
+import { uiText, useUiLocale } from '../../locale/src/UiLocaleProvider'
 import { Bubble } from '../../bubble/src'
 import styles from './SelectionSummary.module.css'
 
@@ -64,12 +65,12 @@ export function useSelectionSummary(
   ru: boolean,
 ) {
   const { ref, hidden, shown, compact } = useSummary(labels, multiple)
-  const messages = useUiMessages()
+  const { messages, locale } = useUiLocale()
   const all = labels.join(', ')
-  const placeholder = messages.select ?? (ru ? 'Выберите' : 'Select')
+  const placeholder = messages.select ?? uiText(copy.select, ru)
   const total =
     messages.selected?.({ count: labels.length }) ??
-    (ru ? 'Выбрано ' : 'Selected ') + labels.length
+    uiText(copy.selected, ru, { count: labels.length }, locale)
   const remaining = labels.length - shown
   const visible = !labels.length
     ? placeholder

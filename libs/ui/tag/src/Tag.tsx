@@ -1,5 +1,6 @@
+import * as copy from '../../locale/src/messages'
 import '../../theme/src/theme.css'
-import { useUiLocale } from '../../locale/src/UiLocaleProvider'
+import { uiText, useUiLocale } from '../../locale/src/UiLocaleProvider'
 import { useRef, useState, type RefObject } from 'react'
 import { useIsomorphicLayoutEffect } from '../../../runtime/react/src/useIsomorphicLayoutEffect'
 import { useRoleComponent } from '../../roles/src/useRoleComponent'
@@ -13,14 +14,17 @@ import { TagGroupMotion } from './TagGroupMotion'
 import styles from './Tag.module.css'
 
 export interface TagProps {
-  /** Visible label. */
+  /** Tag text. */
   children: string
-  /** Action prefix for the remove button, followed by the label. */
+  /**
+   * Prefix of the accessible name and tooltip, followed by the tag label.
+   *
+   * @defaultValue Localized remove action
+   */
   removeLabel?: string
-  /** Requests removal. Omit for a static tag. */
+  /** Shows a button and handles removal requests. */
   onRemove?: () => void
 }
-
 /** A short text label with an optional remove action. */
 export function Tag(props: TagProps) {
   return <TagView {...props} />
@@ -126,7 +130,7 @@ function TagView({
             removeLabel !== undefined
               ? removeLabel + ' ' + children
               : (messages.remove?.({ label: children }) ??
-                (ru ? 'Удалить ' : 'Remove ') + children)
+                uiText(copy.remove, ru, { label: children }))
           }
           size="xs"
           shape="circle"
@@ -149,28 +153,34 @@ function TagView({
     </span>
   )
 }
-
 /** One uniquely keyed label in a tag group. */
 export interface TagItem<K extends Key = string> {
-  /** Stable key independent of the displayed text. */
+  /** Unique key. Strings, numbers and booleans are distinct. */
   value: K
-  /** Visible label. */
+  /** Tag text. */
   label: string
-  /** Set to false to keep this item fixed in a removable group. */
+  /**
+   * Set to false to keep a tag fixed even with onRemove.
+   *
+   * @defaultValue `true`
+   */
   removable?: boolean
 }
 
 export interface TagGroupProps<K extends Key = string> {
   /** Tags in display order. */
   items: readonly TagItem<K>[]
-  /** Accessible name of the group. */
+  /** Accessible group name. */
   label: string
-  /** Receives the key of the tag to remove. The caller updates items. */
+  /** Receives the key to remove. Without this handler all tags are static. */
   onRemove?: (key: K) => void
-  /** Action prefix for remove buttons. */
+  /**
+   * Prefix of the accessible name and tooltip, followed by the tag label.
+   *
+   * @defaultValue Localized remove action
+   */
   removeLabel?: string
 }
-
 /** A wrapping set with one tab stop for remove buttons and clipped static labels. */
 export function TagGroup<K extends Key>(props: TagGroupProps<K>) {
   return <TagGroupView {...props} />

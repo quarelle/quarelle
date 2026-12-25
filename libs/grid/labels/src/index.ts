@@ -18,3 +18,9 @@ export {
   type LabelSet,
   type PluginLabels,
 } from './pluginLabels'
+
+// The full-text button is available even when no context-menu plugin is installed.
+export const fullTextLabel = {
+  en: 'Show full text',
+  ru: 'Показать полностью',
+} as const

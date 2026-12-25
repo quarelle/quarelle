@@ -1,3 +1,4 @@
+import * as copy from '../../locale/src/messages'
 import '../../theme/src/theme.css'
 import type {
   OptionPresentation,
@@ -6,7 +7,7 @@ import type {
 import { useCollectionPresentation } from '../../selection/src/useCollectionPresentation'
 import { focusInvalid } from '../../form/src/validation'
 import { useFieldMessage } from '../../field/src/layout/useFieldMessage'
-import { useUiLocale } from '../../locale/src/UiLocaleProvider'
+import { uiText, useUiLocale } from '../../locale/src/UiLocaleProvider'
 import { Popover } from '@base-ui/react/popover'
 import { useId, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
@@ -54,16 +55,18 @@ import { useSelectionFeedback } from '../../selection/src/SelectionFeedback'
 import layout from '../../field/src/layout/FieldLayout.module.css'
 import rowsCss from '../../list-box/src/ListBox.module.css'
 import styles from './Combobox.module.css'
-
 /** An option can become fixed once it is selected in multiple mode. */
 export type ComboboxOption<K extends Key = string, T = unknown> = ListBoxOption<
   K,
   T
 > & {
-  /** Set to false to prevent removal after selection in multiple mode. */
+  /**
+   * In multiple mode, false prevents removing a selected item.
+   *
+   * @defaultValue `true`
+   */
   removable?: boolean
 }
-
 /** Selection is controlled by the caller. The search query belongs to the field.
  * With multiple, value and onValueChange use arrays and minSelected and
  * maxSelected bound the count. Use onQueryChange and resultsQuery for
@@ -81,18 +84,25 @@ export type ComboboxProps<
   SearchProps<O & ComboboxOption<K>> & {
     /** Visible label and accessible name. */
     label: string
-    /** Items in display order. */
+    /** Options in display order. */
     options: readonly (O & ComboboxOption<K>)[]
-    /** Render a window of rows for long lists. */
+    /**
+     * Render a window of rows with overscan.
+     *
+     * @defaultValue `false`
+     */
     virtualized?: boolean
-    /** Language of built-in messages. Inherits the provider or HTML language, then defaults to English. */
+    /**
+     * Language for search, prompts and selection limits.
+     *
+     * @defaultValue Provider, HTML lang, then en
+     */
     lang?: string
   }
 
 function fixed(item: ComboboxOption<Key> | undefined) {
   return item?.disabled || item?.removable === false
 }
-
 /** Search the options by typing directly into the field. */
 export function Combobox<
   K extends Key = string,
@@ -284,8 +294,8 @@ export function Combobox<
     }
   }
   const clearLabel = props.multiple
-    ? (messages.clearSearch ?? (ru ? 'Очистить поиск' : 'Clear search'))
-    : (messages.clearSelection ?? (ru ? 'Очистить выбор' : 'Clear selection'))
+    ? (messages.clearSearch ?? uiText(copy.clearSearch, ru))
+    : (messages.clearSelection ?? uiText(copy.clearSelection, ru))
   // Firefox computes the next Tab stop before a batched update removes portal guards.
   // Leave the actual focus move and the draft commit to native Tab and blur.
   const closeBeforeTab = () => flushSync(() => setOpen(false))
@@ -396,10 +406,9 @@ export function Combobox<
               placeholder={
                 tags.length
                   ? editing
-                    ? (messages.search ?? (ru ? 'Поиск' : 'Search'))
+                    ? (messages.search ?? uiText(copy.search, ru))
                     : ''
-                  : (messages.searchByName ??
-                    (ru ? 'Поиск по названию' : 'Search by name'))
+                  : (messages.searchByName ?? uiText(copy.searchByName, ru))
               }
               onClick={() => setOpen(true)}
               onChange={e => {

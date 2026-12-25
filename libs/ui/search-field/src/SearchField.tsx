@@ -1,29 +1,53 @@
+import * as copy from '../../locale/src/messages'
 import { forwardRef, useImperativeHandle, useRef, useState } from 'react'
-import { useUiLocale } from '../../locale/src/UiLocaleProvider'
+import { uiText, useUiLocale } from '../../locale/src/UiLocaleProvider'
 import { SearchField as SearchInput } from '../../field/src/search/SearchField'
 import { useFormReset } from '../../form/src/useFieldForm'
-
 /** A search query with an optional explicit Enter action. */
 export interface SearchFieldProps {
-  /** Accessible name of the search input. */
+  /** Accessible name. */
   label: string
   /** Controlled query. */
   value?: string
-  /** Initial query restored by form reset in uncontrolled mode. */
+  /**
+   * Initial query for reset.
+   *
+   * @defaultValue `''`
+   */
   defaultValue?: string
-  /** Called on input and clearing. */
+  /** Input and clearing. */
   onValueChange?: (query: string) => void
-  /** Handle Enter instead of implicitly submitting the form. */
+  /** Handle Enter instead of form submission. */
   onSearch?: (query: string) => void
+  /** FormData key. */
   name?: string
+  /** Example query. */
   placeholder?: string
+  /**
+   * Language of the clear action.
+   *
+   * @defaultValue Provider, HTML lang, then en
+   */
   lang?: string
+  /**
+   * Disable the field.
+   *
+   * @defaultValue `false`
+   */
   disabled?: boolean
+  /**
+   * Prevent editing.
+   *
+   * @defaultValue `false`
+   */
   readOnly?: boolean
-  /** Show the decorative search icon. Defaults to true. */
+  /**
+   * Show the search icon.
+   *
+   * @defaultValue `true`
+   */
   showIcon?: boolean
 }
-
 /** Search as the user types or handle Enter explicitly. The ref points to the input. */
 export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
   function SearchField(
@@ -66,8 +90,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
         value={query}
         onChange={event => change(event.currentTarget.value)}
         clear={{
-          label:
-            messages.clearSearch ?? (ru ? 'Очистить поиск' : 'Clear search'),
+          label: messages.clearSearch ?? uiText(copy.clearSearch, ru),
           onClick: () => change(''),
         }}
         onKeyDown={event => {

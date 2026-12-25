@@ -9,18 +9,20 @@ import {
 
 export interface LocalizationProviderProps {
   localization?: LabelDictionary
+  lang?: string
   locale?: string
   children: ReactNode
 }
 
 export const LocalizationProvider = ({
   localization,
-  locale = DEFAULT_LOCALE,
+  lang,
+  locale = lang ?? DEFAULT_LOCALE,
   children,
 }: LocalizationProviderProps) => {
   const value = useMemo(
-    () => resolveLabels(localization, locale),
-    [localization, locale],
+    () => resolveLabels(localization, locale, lang ?? 'en'),
+    [localization, locale, lang],
   )
 
   return (

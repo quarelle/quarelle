@@ -1,7 +1,8 @@
 import '../../theme/src/theme.css'
 import { useFormReset } from '../../form/src/useFieldForm'
 import { focusInvalid } from '../../form/src/validation'
-import { useUiLocale } from '../../locale/src/UiLocaleProvider'
+import * as copy from '../../locale/src/messages'
+import { uiText, useUiLocale } from '../../locale/src/UiLocaleProvider'
 import {
   createContext,
   useContext,
@@ -27,7 +28,6 @@ import {
   type GroupChildren,
   type GroupFormProps,
 } from '../../selection/src/groupKeys'
-
 /** Independent choices with one shared value and form validation.
  * Limit the selection with minSelected and maxSelected. A named group
  * submits one entry per key. Non-string keys require getFormValue and
@@ -35,28 +35,64 @@ import {
  */
 export type CheckboxGroupProps<K extends Key = string> = Limits &
   GroupFormProps<K> & {
+    /** Accessible name. */
     'aria-label': string
+    /** IDs of additional descriptions. */
     'aria-describedby'?: string
-    /** Use the supplied Item for numeric, boolean, mixed or narrowed keys. */
+    /** Use CheckboxGroup.Item for string keys. For numeric, boolean, mixed or narrowed keys, provide a function that receives an Item typed to the group key. */
     children: GroupChildren<
       K,
       (props: CheckboxGroupItemProps<K>) => ReactElement
     >
+    /** Receives the new array when selection changes. */
     onValueChange?: (value: K[]) => void
+    /**
+     * Prevents interaction.
+     *
+     * @defaultValue `false`
+     */
     disabled?: boolean
+    /**
+     * Static indicators outside the tab order.
+     *
+     * @defaultValue `false`
+     */
     readOnly?: boolean
+    /** CSS class for the item container. */
     className?: string
-    /** Language for built-in selection messages. Inherits the provider or HTML language, then defaults to English. */
+    /**
+     * Language for group messages.
+     *
+     * @defaultValue Provider, HTML lang, then en
+     */
     lang?: string
   } & (
-    | { value: readonly K[]; defaultValue?: never }
-    | { value?: never; defaultValue?: readonly K[] }
+    | {
+        /** Selected keys. Mutually exclusive with defaultValue. */
+        value: readonly K[]
+        defaultValue?: never
+      }
+    | {
+        value?: never
+        /**
+         * Initial uncontrolled selection.
+         *
+         * @defaultValue `[]`
+         */
+        defaultValue?: readonly K[]
+      }
   )
-
 /** A single choice inside CheckboxGroup, optionally nested in layout elements. */
 export interface CheckboxGroupItemProps<K extends Key = string> {
+  /** Unique key. CheckboxGroup.Item takes a string. The supplied Item takes a key of type K. */
   value: K
+  /** Visible text label. */
   children: string
+  /**
+   * Prevents interaction.
+   *
+   * @defaultValue `false`
+   */
   disabled?: boolean
 }
 
@@ -177,14 +213,9 @@ function Root<K extends Key>(props: CheckboxGroupProps<K>) {
     stringOnly: !!name && !getFormValue,
     typed: typeof children === 'function',
     readOnlyLabel(caption, checked) {
-      const state = ru
-        ? checked
-          ? 'выбрано'
-          : 'не выбрано'
-        : checked
-          ? 'checked'
-          : 'unchecked'
-      return caption.trim() + ', ' + state
+      return uiText(checked ? copy.checkedState : copy.uncheckedState, ru, {
+        caption: caption.trim(),
+      })
     },
     checked: key => model.has(key as K),
     blocked: key => model.blocked(key as K),

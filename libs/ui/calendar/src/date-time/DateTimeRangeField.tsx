@@ -1,3 +1,5 @@
+import { uiText } from '../../../locale/src/UiLocaleProvider'
+import * as copy from '../../../locale/src/messages'
 import '../../../theme/src/theme.css'
 import {
   renderRangeField,
@@ -54,9 +56,8 @@ const RangeClock: RangeClockSlot = ({
   const blocked = !!(loading || waiting || (day && isDateDisabled?.(day)))
   const chooseTime = start
     ? (messages.chooseStartTime ??
-      (ui.names.russian ? 'Выбрать время начала' : 'Choose start time'))
-    : (messages.chooseEndTime ??
-      (ui.names.russian ? 'Выбрать время окончания' : 'Choose end time'))
+      uiText(copy.chooseStartTime, ui.names.russian))
+    : (messages.chooseEndTime ?? uiText(copy.chooseEndTime, ui.names.russian))
   return (
     <TimeField
       label={label}

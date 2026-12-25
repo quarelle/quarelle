@@ -1,3 +1,5 @@
+import { uiText } from '../../locale/src/UiLocaleProvider'
+import * as copy from '../../locale/src/messages'
 import type { TextFieldProps } from './text/textProps'
 import '../../theme/src/theme.css'
 import { forwardRef, useImperativeHandle, useRef } from 'react'
@@ -56,10 +58,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
                       type="button"
                       shape="square"
                       size="compact"
-                      label={
-                        messages.clearField ??
-                        (ru ? 'Очистить поле' : 'Clear field')
-                      }
+                      label={messages.clearField ?? uiText(copy.clearField, ru)}
                       onMouseDown={event => event.preventDefault()}
                       onClick={() => {
                         input.current?.focus()

@@ -1,7 +1,7 @@
 /**
  * Отфильтрованная модель строк для `columnFiltering` и `quickSearch` (ADR 0045).
  * Стоковый кэш смотрит только на срезы фильтров, а быстрый поиск сверяет показанный текст
- * видимых колонок: при активном поиске смена видимости, `locale`, `dataTypes` и `timeZone`
+ * видимых колонок: при активном поиске смена видимости, `locale`, `dateLocale`, `dataTypes` и `timeZone`
  * пересобирает кэш (ADR 0201, QT12). Смена пояса дат (ADR 0047) при активных фильтрах колонок —
  * тоже. Без фильтров и поиска
  * второй проход подряд строки не обходит (ADR 0068). Срез операции, которую выполняет
@@ -74,6 +74,7 @@ interface FilteringTable {
   }
   options: {
     timeZone?: string
+    dateLocale?: string
     locale?: string
     dataTypes?: unknown
     filterFromLeafRows?: boolean
@@ -606,6 +607,7 @@ export const createSearchAwareFilteredRowModel = <
     const { atoms } = t
     let visibility: unknown = UNSET
     let timeZone: unknown = UNSET
+    let dateLocale: unknown = UNSET
     let locale: unknown = UNSET
     let dataTypes: unknown = UNSET
     let last: Filtered | undefined
@@ -658,12 +660,14 @@ export const createSearchAwareFilteredRowModel = <
         (searching &&
           (changed(visibility, next) ||
             changed(locale, nextLocale) ||
+            changed(dateLocale, t.options.dateLocale) ||
             changed(dataTypes, nextDataTypes) ||
             changed(timeZone, nextTimeZone))) ||
         (changed(timeZone, nextTimeZone) && filtering())
       visibility = next
       timeZone = nextTimeZone
       locale = nextLocale
+      dateLocale = t.options.dateLocale
       dataTypes = nextDataTypes
       // Смена — отбор заново, без сброса страницы.
       if (stale) last = undefined

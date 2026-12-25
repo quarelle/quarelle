@@ -1,6 +1,7 @@
+import * as copy from '../../locale/src/messages'
 import '../../theme/src/theme.css'
 import { useForwardedNode } from '../../../runtime/react/src/assignRef'
-import { useUiLocale } from '../../locale/src/UiLocaleProvider'
+import { uiText, useUiLocale } from '../../locale/src/UiLocaleProvider'
 import { ThemePortal } from '../../theme/src/portalContainer'
 /**
  * Календарь дат (ADR 0183, PK7; ADR 0047, ADR 0175): `@daypicker/react` в поясе и на языке
@@ -293,10 +294,13 @@ export const PublicCalendar = (props: CalendarProps) => {
   const root = useRef<HTMLDivElement>(null)
   const {
     ru: russian,
-    locale: format,
+    dateLocale: format,
+    timeZone: inheritedZone,
     messages,
-  } = useUiLocale(root, undefined, props.locale)
-  const locale = format ?? new Intl.DateTimeFormat().resolvedOptions().locale
+  } = useUiLocale(root)
+  const timeZone = props.timeZone ?? inheritedZone
+  const locale =
+    props.locale ?? format ?? new Intl.DateTimeFormat().resolvedOptions().locale
   const requested =
     props.month && validDay(props.month + '-01') ? props.month : undefined
   const [lastMonth, setLastMonth] = useState(requested)
@@ -327,32 +331,29 @@ export const PublicCalendar = (props: CalendarProps) => {
           day.focus()
           // DayPicker otherwise uses the previously blurred day for Tab.
           const date = day.closest('[data-day]')?.getAttribute('data-day')
-          if (date) setRestoredFocus(dateOfDay(date, props.timeZone))
+          if (date) setRestoredFocus(dateOfDay(date, timeZone))
           return
         }
       }
     }
     box.querySelector<HTMLElement>('[role=combobox]')?.focus()
-  }, [props.loading, props.timeZone])
+  }, [props.loading, timeZone])
 
   const labels = {
-    month: messages.month ?? (russian ? 'Месяц' : 'Month'),
-    year: messages.year ?? (russian ? 'Год' : 'Year'),
+    month: messages.month ?? uiText(copy.month, russian),
+    year: messages.year ?? uiText(copy.year, russian),
     monthNavigation:
-      messages.monthNavigation ??
-      (russian ? 'Переключение месяцев' : 'Navigation'),
-    today: messages.today ?? (russian ? 'Сегодня' : 'Today'),
-    selectedDay: messages.selectedDay ?? (russian ? 'Выбрано' : 'Selected'),
+      messages.monthNavigation ?? uiText(copy.monthNavigation, russian),
+    today: messages.today ?? uiText(copy.today, russian),
+    selectedDay: messages.selectedDay ?? uiText(copy.selectedDay, russian),
     previousMonth:
-      messages.previousMonth ??
-      (russian ? 'Предыдущий месяц' : 'Previous month'),
-    nextMonth:
-      messages.nextMonth ?? (russian ? 'Следующий месяц' : 'Next month'),
+      messages.previousMonth ?? uiText(copy.previousMonth, russian),
+    nextMonth: messages.nextMonth ?? uiText(copy.nextMonth, russian),
   }
   const base = {
     labels,
     locale,
-    timeZone: props.timeZone,
+    timeZone,
     restoredFocus,
     onDayBlur: restoredFocus ? () => setRestoredFocus(undefined) : undefined,
   }

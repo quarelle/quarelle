@@ -22,7 +22,8 @@ export function readSourceProjects() {
 const directions = {
   'runtime:adapter': [],
   'grid:contract': [],
-  'grid:model': [],
+  'runtime:model': [],
+  'grid:model': ['runtime:model'],
   'grid:adapter': ['grid:model'],
   'grid:engine': [
     'runtime:adapter',
@@ -40,7 +41,7 @@ const directions = {
     'ui:widget',
   ],
   'ui:model': [],
-  'ui:adapter': ['runtime:adapter', 'ui:adapter'],
+  'ui:adapter': ['runtime:model', 'runtime:adapter', 'ui:adapter'],
   'ui:view': ['runtime:adapter', 'ui:model', 'ui:adapter', 'ui:view'],
   'ui:widget': [
     'runtime:adapter',

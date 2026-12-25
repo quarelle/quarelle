@@ -31,17 +31,41 @@ export type { ListBoxOption } from './useListBoxRows'
 /** @inline */
 type Props = {
   options: readonly ListBoxOption<Key>[]
+  /** ID referenced by the search field. */
   id?: string
+  /**
+   * Options are updating and remain selectable.
+   *
+   * @defaultValue `false`
+   */
   busy?: boolean
+  /**
+   * Language of selection messages.
+   *
+   * @defaultValue Provider, HTML lang, then en
+   */
   lang?: string
+  /** Accessible list name. */
   label: string
+  /** IDs of elements that describe the list. */
   'aria-describedby'?: string
+  /** Application validation error. */
   'aria-invalid'?: boolean
 }
 /** @inline */
 type ListOptions = Props &
   CollectionProps & {
+    /**
+     * Text to highlight in option labels.
+     *
+     * @defaultValue `''`
+     */
     query?: string
+    /**
+     * Render a window of a long list.
+     *
+     * @defaultValue `false`
+     */
     virtualized?: boolean
   }
 /** A controlled, optionally virtualized list of selectable options.
@@ -53,6 +77,7 @@ export type ListBoxProps<
   K extends Key = string,
   O extends ListBoxOption<K> = ListBoxOption<K>,
 > = Omit<ListOptions, 'options'> & {
+  /** Options in display order. */
   options: readonly (O & ListBoxOption<K>)[]
 } & SelectionProps<K> &
   OptionPresentation<O>
@@ -63,7 +88,6 @@ function hasStatus(props: CollectionProps) {
     !!props.onLoadMore
   )
 }
-
 /** Navigate with arrows and select with Enter or Space. */
 export function ListBox<
   K extends Key = string,
@@ -76,7 +100,6 @@ export function ListBox<
   )
   return <ListBoxView<K, O> {...props} presentation={presentation} />
 }
-
 /** Internal popup adapter. The editor owns Enter for committing the draft. */
 export function ListBoxView<
   K extends Key,

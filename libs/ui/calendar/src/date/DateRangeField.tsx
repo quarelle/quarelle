@@ -1,3 +1,5 @@
+import { uiText } from '../../../locale/src/UiLocaleProvider'
+import * as copy from '../../../locale/src/messages'
 import '../../../theme/src/theme.css'
 import { firstDisabledDay } from '../calendarDates'
 import { useSegmentValidation } from '../segments/useSegmentValidation'
@@ -16,41 +18,46 @@ import {
 import { formatTime, type Time } from '../timeValue'
 import styles from './DateField.module.css'
 import { dateOfParts, type Parts } from '../dateSegments'
-
 /** One inclusive local date interval with a shared commit boundary. */
 export type DateRangeFieldProps = Omit<
   DateFieldProps,
   'value' | 'onValueChange' | 'onValueCommitted'
 > & {
-  /** Inclusive YYYY-MM-DD endpoints. Two nulls clear the interval. */
+  /** Inclusive from and to in YYYY-MM-DD. Empty endpoints are null. Form rejects malformed values and preserves valid segments. */
   value: CalendarRange
-  /** Reports a valid selection or a clear. */
+  /** A valid period or clear. */
   onValueChange: (value: CalendarRange) => void
-  /** Reports a change once on Enter or leaving the whole field. */
+  /** Reports a committed change. */
   onValueCommitted?: (value: CalendarRange) => void
-  /** Permit a missing start or end date. */
+  /**
+   * Allow either endpoint to be empty.
+   *
+   * @defaultValue `false`
+   */
   allowOpenRange?: boolean
-  /** Reject an ordered, complete interval using known availability. */
+  /** Reject a complete range. */
   isRangeDisabled?: (range: { from: string; to: string }) => boolean
 }
-
 /** Local date-time endpoints in YYYY-MM-DDTHH:mm. Null denotes an open end. */
 export type DateTimeRange = { from: string | null; to: string | null }
-
 /** A local date-time interval with a single commit boundary. */
 export type DateTimeRangeFieldProps = Omit<
   DateRangeFieldProps,
   'value' | 'onValueChange' | 'onValueCommitted'
 > & {
-  /** Inclusive date-time endpoints. Both null means empty. */
+  /** Inclusive from and to in YYYY-MM-DDTHH:mm. Empty endpoints are null. Form rejects malformed values and preserves valid segments. */
   value: DateTimeRange
-  /** Reports an available interval or a clear. */
+  /** A valid period or clear. */
   onValueChange: (value: DateTimeRange) => void
-  /** Reports the accepted interval on Enter or leaving the group. */
+  /** Reports a committed change. */
   onValueCommitted?: (value: DateTimeRange) => void
-  /** Minute step for list choices and arrows, from 1 to 60. */
+  /**
+   * Minute step for arrows and lists from 1 to 60.
+   *
+   * @defaultValue `1`
+   */
   step?: number
-  /** Exclude a local HH:mm for the specified endpoint. */
+  /** Checks the day, HH:mm and context. position identifies from or to and range contains completed endpoints. */
   isTimeDisabled?: (
     day: string,
     time: string,
@@ -121,7 +128,6 @@ function useBlockedEdge(
     [from, to, availability],
   )
 }
-
 /** Enter both ends of a date range in one field or pick them on a calendar. */
 export function DateRangeField(props: DateRangeFieldProps) {
   return renderRangeField(props)
@@ -214,10 +220,7 @@ function RangeInput(
     last &&
     (first > last || (first === last && from && to && from > to))
   )
-  if (reversed)
-    issue =
-      messages.rangeOrder ??
-      (ru ? 'Окончание раньше начала.' : 'End precedes start.')
+  if (reversed) issue = messages.rangeOrder ?? uiText(copy.rangeOrder, ru)
   const timeEdge =
     !reversed && !waiting && timed && isTimeDisabled
       ? edges.find(position => {
@@ -243,9 +246,7 @@ function RangeInput(
   if (checkDays) {
     invalidEdge = rejected ? 'from' : blocked
     if (invalidEdge)
-      issue =
-        messages.rangeUnavailable ??
-        (ru ? 'Этот период недоступен.' : 'This period is unavailable.')
+      issue = messages.rangeUnavailable ?? uiText(copy.rangeUnavailable, ru)
   }
   const valid =
     result && !issue && (!!from === !!to || props.allowOpenRange)
@@ -255,8 +256,7 @@ function RangeInput(
   const problem =
     issue ||
     (!valid
-      ? (messages.required ??
-        (ru ? 'Заполните период полностью.' : 'Complete the range.'))
+      ? (messages.required ?? uiText(copy.required_DateRangeField, ru))
       : undefined)
   const count = timed
     ? new Intl.DateTimeFormat(locale, { hour: 'numeric' }).resolvedOptions()
@@ -361,8 +361,8 @@ function RangeInput(
     onEnter: finish,
   }
   const names = {
-    from: messages.rangeStart ?? (ru ? 'Начало' : 'Start'),
-    to: messages.rangeEnd ?? (ru ? 'Окончание' : 'End'),
+    from: messages.rangeStart ?? uiText(copy.rangeStart, ru),
+    to: messages.rangeEnd ?? uiText(copy.rangeEnd, ru),
   }
   function clockChange(edge: Edge, time: Time, partial = false) {
     change(
@@ -438,12 +438,8 @@ function RangeInput(
           ? problem
           : undefined
       }
-      pickerLabel={
-        messages.chooseRange ?? (ru ? 'Выбрать период' : 'Choose date range')
-      }
-      clearLabel={
-        messages.clearRange ?? (ru ? 'Очистить период' : 'Clear date range')
-      }
+      pickerLabel={messages.chooseRange ?? uiText(copy.chooseRange, ru)}
+      clearLabel={messages.clearRange ?? uiText(copy.clearRange, ru)}
       hasValue={edges.some(
         edge =>
           endpoint(dateOfParts(draft[edge]), draft.clocks[edge], timed) !==

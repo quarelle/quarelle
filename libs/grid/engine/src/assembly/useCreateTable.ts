@@ -9,7 +9,8 @@
  *    прокидывается из state/handlers потребителя.
  */
 import { createPluginViews, updatePluginViews } from '../extensions/pluginViews'
-import { useMemo, useState } from 'react'
+import { useContext, useMemo, useState } from 'react'
+import { LocaleContext } from '../../../../runtime/react/src/localeContext'
 
 import { makeStateUpdater, useTable } from '@tanstack/react-table'
 import type {
@@ -95,6 +96,7 @@ const CORE_OPTION_KINDS: Record<
   dataMode: 'render',
   rowCount: 'render',
   totalRowCount: 'render',
+  lang: 'render',
   locale: 'render',
   dataTypes: 'render',
   timeZone: 'render',
@@ -187,8 +189,17 @@ export const useCreateTable = <
   state,
   handlers,
   defaultColumn,
-  ...coreOptions
+  ...provided
 }: UseCreateTableParams<TData, TEntries>) => {
+  const parent = useContext(LocaleContext)
+  const lang = provided.lang ?? parent.lang
+  const coreOptions = {
+    ...provided,
+    lang: lang ?? 'en',
+    locale: provided.locale ?? parent.locale ?? lang ?? 'en-US',
+    dateLocale: provided.dateLocale ?? parent.dateLocale,
+    timeZone: provided.timeZone ?? parent.timeZone,
+  }
   // Модель, которую несёт интерфейс, — своя запись перед ним (ADR 0120, §3).
   const { entries: withModels, mismatches: modelMismatches } =
     expandIncludedModels(plugins as readonly PluginEntry[])

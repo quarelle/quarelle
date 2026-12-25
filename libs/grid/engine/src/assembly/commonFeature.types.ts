@@ -102,9 +102,13 @@ export interface CoreOptions {
   rowCount?: number
   /** Rows on the server before filters and search — for "showing N of M". */
   totalRowCount?: number
-  /** Language of word forms, numbers and lists in labels (BCP 47), `en-US` by default (ADR 0169, §5). */
+  /** BCP 47 language for UI messages, plural rules and lists. Supply translated grid labels via DataGrid.localization.
+   * @defaultValue `'en'` without a provider
+   */
+  lang?: string
+  /** Regional data format. Defaults to the inherited locale, then the configured language, then en-US. */
   locale?: string
-  /** BCP 47 locale for date editors and filters. Defaults to locale, then en-US. */
+  /** BCP 47 locale for formatted dates, calendars, time controls and date filters. Defaults to locale, then en-US. */
   dateLocale?: string
   /**
    * Limits of one cell write operation (ADR 0223): above `confirm` the user is asked, above

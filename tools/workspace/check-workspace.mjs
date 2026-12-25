@@ -117,6 +117,7 @@ requires('ci-static', [
   'ci-requirements',
   'ci-workspace',
   'ci-unused',
+  'check-i18n',
   'check-theme-tokens',
 ])
 requires('ci-apps', ['@quarelle/docs:build', 'check-storybooks'])
