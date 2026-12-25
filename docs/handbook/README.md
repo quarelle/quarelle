@@ -37,7 +37,7 @@ Chapters without a link are not written yet. The outline may change as we work t
 - [Filtering and search](filtering-and-search.md)
 - [Grouping, trees and totals](grouping-trees-and-totals.md)
 - [Selection and clipboard](selection-and-clipboard.md)
-- Editing, drafts and undo
+- [Editing, drafts and undo](editing-drafts-and-undo.md)
 - Export
 
 ### 5. Interaction
