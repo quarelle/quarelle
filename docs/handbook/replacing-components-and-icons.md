@@ -30,7 +30,7 @@ We first tried this with the tools that we had. Changing the icon left our own c
 
 **Changing one role updates only its users.** A new map with the same components costs no renders. Even so, define the components outside render. Otherwise each render makes a new type, and the control loses its focus.
 
-**A whole widget gets commands, not internals.** Columns, search and pagination have public hooks with the state, the available commands and their status. A widget built on them takes the same path as ours, with its delays and server requests. The app takes care of its own popover, focus and Escape.
+**A whole widget gets commands, not internals.** Search and pagination have public hooks with the state, the available commands and their status. The list of columns has a hook too, with the same tree and commands as our panel. A widget built on them takes the same path as ours, with its delays and server requests. The app takes care of its own popover, focus and Escape.
 
 **A list inside our panel closes first.** A product's select may open its list elsewhere on the page. It opens the list in the container that we pass and reports when it opens and closes. The first Escape then closes the list, and the next one closes our panel.
 
@@ -68,7 +68,7 @@ Not every built-in control can be replaced yet. Each place that still draws our 
 | Each table uses its own components in menus                     | [Component tests](../../apps/storybook-grid/stories/__tests__/visual/components.test.tsx), DCMP12                  |
 | A replacement can use the built-in control                      | [Delegation tests](../../apps/storybook-grid/stories/__tests__/visual/role-delegation.test.tsx), UIKB16 and UIKB33 |
 | Escape closes the inner list before the panel                   | [Nested select tests](../../apps/storybook-grid/stories/__tests__/visual/nested-select.test.tsx), DCMP21           |
-| Public hooks of widgets have the same four parts                | [Controller tests](../../tests/integration/featureController.test.ts), DCMP24                                      |
+| The search and pagination hooks have the same four parts        | [Controller tests](../../tests/integration/featureController.test.ts), DCMP24                                      |
 | The UI Kit doesn't depend on the table's list of roles          | [Shared layer tests](../../tests/architecture/sharedLayer.test.ts), UIKB32                                         |
 | Every public icon name can be replaced                          | [Icon tests](../../apps/storybook-grid/stories/__tests__/visual/grid-icon-overrides.test.tsx), IC4                 |
 | A new icon name has a visible place, with a test there          | Review                                                                                                             |

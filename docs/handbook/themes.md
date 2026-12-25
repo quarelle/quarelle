@@ -16,7 +16,7 @@ Parts of the table make this harder. Menus and tooltips are drawn at the end of 
 
 **Two roles don't follow the app's palette.** The standard shadcn focus ring is too pale on white: 2.58:1, and accessibility rules ask for 3:1. We make the ring from the text colour. Unsaved changes also have a colour of their own, because a typical warning colour is too bright under a digit. The cost is that the ring ignores the brand colour. An app can change both through our variables, `--qrl-sys-ring` and `--qrl-sys-unsaved`.
 
-**The table follows the page.** `colorMode` is `auto` by default: with a `.dark` class on any parent, the table is dark. `light` and `dark` set the mode for one table, whatever is around it. A light table inside a dark area uses our light fallback colours, since the app's light values can't be reached from there.
+**The table follows the page.** `colorMode` is `auto` by default: with a `.dark` class on any parent, the table is dark. The system setting alone changes nothing, because shadcn apps switch by this class. `light` and `dark` set the mode for one table, whatever is around it. A light table inside a dark area uses our light fallback colours, since the app's light values can't be reached from there.
 
 **The theme changes in one frame.** The table notices the change before the page is painted and turns its transitions off for a moment. To do this, it puts a short-lived attribute on the `<html>` element. Hover stays smooth the rest of the time.
 

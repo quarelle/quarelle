@@ -40,8 +40,9 @@ Plurals are hard as well. English has "1 row" and "5 rows", and Russian has thre
 ### What we rejected
 
 - **The ICU message syntax inside a string.** Keys with plural forms are simpler and match the files that apps have.
-- **Our own list of plural rules.** The browser already knows them for every language.
-- **Guessing formats from the language.** The person who reads Russian commands may need American numbers.
+- **i18next or another framework inside.** An app would get a dependency that it may not use. We only follow the way its keys are named.
+- **Nested keys.** They make types and merging harder. A flat list is easier to override in part.
+- **Ready dictionaries in the package.** Every app would receive translations that it doesn't need. Our Russian dictionary is an [example](../../examples/localization/localization.ru.json) to copy.
 
 ## What we changed our mind about
 
