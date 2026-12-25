@@ -45,17 +45,17 @@ Automatic tests can't prove that the table is accessible. They catch changes in 
 
 ## Rules
 
-| Rule | Checked by |
-| --- | --- |
-| The table with all features has no errors in axe | [Accessibility tests](../../apps/storybook-grid/stories/__tests__/visual/a11y.test.tsx), A5 and A7 |
-| Column numbers follow the order on the screen | [Accessibility tests](../../apps/storybook-grid/stories/__tests__/visual/a11y.test.tsx), A6 |
-| What the browser gives to a screen reader changes only on purpose | [Browser tree tests](../../tools/storybook/stories/__tests__/visual/a11y-tree.test.tsx), AX1 |
-| Typical actions are spoken | [Speech tests](../../apps/storybook-grid/stories/__tests__/visual/screen-reader.test.tsx), SR2 and SR3 |
-| Changes are announced, and the app can turn this off | [WCAG tests](../../apps/storybook-grid/stories/__tests__/visual/wcag-aa.test.tsx), W9 |
-| Selection is visible in forced colours | [Forced colours tests](../../apps/storybook-grid/stories/__tests__/visual/forced-colors.test.tsx), HC1 and HC2 |
-| System colours are used only in the forced colours mode | [Theme tests](../../apps/storybook-grid/stories/__tests__/visual/theming-invariants.test.tsx), HC11 |
-| An action that destroys data has the danger tone | [Danger tone test](../../tests/architecture/dangerTone.test.ts), DX11 |
-| Text has a contrast of 4.5:1, controls and focus 3:1 | Review, until the paused checks return |
+| Rule                                                              | Checked by                                                                                                     |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| The table with all features has no errors in axe                  | [Accessibility tests](../../apps/storybook-grid/stories/__tests__/visual/a11y.test.tsx), A5 and A7             |
+| Column numbers follow the order on the screen                     | [Accessibility tests](../../apps/storybook-grid/stories/__tests__/visual/a11y.test.tsx), A6                    |
+| What the browser gives to a screen reader changes only on purpose | [Browser tree tests](../../tools/storybook/stories/__tests__/visual/a11y-tree.test.tsx), AX1                   |
+| Typical actions are spoken                                        | [Speech tests](../../apps/storybook-grid/stories/__tests__/visual/screen-reader.test.tsx), SR2 and SR3         |
+| Changes are announced, and the app can turn this off              | [WCAG tests](../../apps/storybook-grid/stories/__tests__/visual/wcag-aa.test.tsx), W9                          |
+| Selection is visible in forced colours                            | [Forced colours tests](../../apps/storybook-grid/stories/__tests__/visual/forced-colors.test.tsx), HC1 and HC2 |
+| System colours are used only in the forced colours mode           | [Theme tests](../../apps/storybook-grid/stories/__tests__/visual/theming-invariants.test.tsx), HC11            |
+| An action that destroys data has the danger tone                  | [Danger tone test](../../tests/architecture/dangerTone.test.ts), DX11                                          |
+| Text has a contrast of 4.5:1, controls and focus 3:1              | Review, until the paused checks return                                                                         |
 
 ## Behaviour
 

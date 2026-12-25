@@ -47,7 +47,7 @@ Chapters without a link are not written yet. The outline may change as we work t
 - [Drag and drop](drag-and-drop.md)
 - [Actions and menus](actions-and-menus.md)
 - [Waiting, errors and cancelling](waiting-errors-and-cancelling.md)
-- Accessibility
+- [Accessibility](accessibility.md)
 
 ### 6. UI Kit
 
