@@ -53,7 +53,7 @@ Chapters without a link are not written yet. The outline may change as we work t
 
 - [Principles and tokens](principles-and-tokens.md)
 - [Buttons and feedback](buttons-and-feedback.md)
-- Text and number fields
+- [Text and number fields](text-and-number-fields.md)
 - Dates and time
 - Lists and selection
 - Popovers and tooltips
