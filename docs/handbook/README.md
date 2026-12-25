@@ -61,6 +61,6 @@ Chapters without a link are not written yet. The outline may change as we work t
 
 ### 7. Making it yours
 
-- Themes
+- [Themes](themes.md)
 - Replacing components and icons
 - Languages and formats
