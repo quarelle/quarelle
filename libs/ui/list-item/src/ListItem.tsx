@@ -54,10 +54,13 @@ function Entry({
 }: ListItemRoleProps & { inPopup?: boolean }) {
   const id = useId()
   const showRef = useRef<HTMLButtonElement>(null)
-  // Подсказка точки по фокусу с клавиатуры на записи (ADR 0232, KX9; WCAG 1.4.13).
+  // Подсказка точки по фокусу с клавиатуры (ADR 0232, KX9; WCAG 1.4.13): на тексте записи, а без
+  // перехода — на любой её кнопке. Рядом с подсказкой кнопки вторая закрывала бы заголовок.
   const [hintShown, setHintShown] = useState(false)
-  const onFocus = () => {
-    if (startHint && isKeyboardInput()) setHintShown(true)
+  const onFocus = (event: FocusEvent<HTMLDivElement>) => {
+    if (onAction && !showRef.current?.contains(event.target))
+      setHintShown(false)
+    else if (startHint && isKeyboardInput()) setHintShown(true)
   }
   const onBlur = (event: FocusEvent<HTMLDivElement>) => {
     if (!event.currentTarget.contains(event.relatedTarget as Node | null))

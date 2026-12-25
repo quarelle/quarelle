@@ -16,7 +16,7 @@ Tooltips had the opposite trouble: they got in the way. The hint of a button in 
 
 This is a deliberate exception to the accessibility guideline about hover (WCAG 1.4.13). Such a hint only repeats a name that a screen reader and keyboard focus give as well.
 
-**One hint at a time.** Hover on one button and focus on another could show two. The newest wins. Escape hides a hint, or cancels one that is about to appear, without moving focus.
+**One hint at a time.** Hover on one button and focus on another could show two. The newest wins. In a list entry, the hint of the coloured dot appears with focus on the text, not on the buttons beside it. Escape hides a hint, or cancels one that is about to appear, without moving focus.
 
 **A press with the mouse doesn't open a hint.** After a click the pointer is already leaving, and nothing would close it.
 

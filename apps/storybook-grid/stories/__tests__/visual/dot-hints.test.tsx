@@ -12,6 +12,7 @@ import {
   unsavedChanges,
 } from '@quarelle/plugins'
 import { Bubble } from '@quarelle/ui'
+import { ItemButton } from '../../../../../libs/ui/popup/src/items/ItemButton'
 import { PopupListItem } from '../../../../../libs/ui/list-item/src/ListItem'
 import { PopupItem } from '../../../../../libs/ui/popup/src/items/PopupItem'
 import { cellEditingLabels } from '../../../../../libs/plugins/features/cell-editing/src/labels'
@@ -228,6 +229,41 @@ describe('Подсказки цветных точек (ADR 0224)', () => {
       expect(onPress).toHaveBeenCalledTimes(2)
       expect(document.activeElement).toBe(focusAfterItemClick)
       expect(icon.contains(document.activeElement)).toBe(false)
+    } finally {
+      await screen.unmount()
+    }
+  })
+
+  test('фокус на кнопке записи с переходом показывает одну подсказку — кнопки; подсказку точки показывает фокус на тексте', async () => {
+    const screen = await render(
+      <div className="data-grid-theme" style={{ width: 320, padding: 80 }}>
+        <button type="button" data-testid="before" />
+        <PopupListItem
+          start={<Bubble size="dot" tone="draft" />}
+          startHint={HINT}
+          title="Price · row 3"
+          onAction={() => {}}
+          actions={
+            <ItemButton label="Revert" data-testid="revert">
+              <span aria-hidden>R</span>
+            </ItemButton>
+          }
+        />
+      </div>,
+    )
+    try {
+      const shown = () =>
+        [...document.querySelectorAll('[data-tooltip-popup]')]
+          .filter(tip => !tip.closest('[data-ending-style]'))
+          .map(tip => tip.textContent?.trim())
+      byTestId('before').focus()
+      await userEvent.keyboard('{Tab}')
+      await expect.poll(shown).toEqual([HINT])
+      await userEvent.keyboard('{Tab}')
+      expect(document.activeElement).toBe(byTestId('revert'))
+      await expect.poll(shown).toEqual(['Revert'])
+      await userEvent.keyboard('{Shift>}{Tab}{/Shift}')
+      await expect.poll(shown).toEqual([HINT])
     } finally {
       await screen.unmount()
     }

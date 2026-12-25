@@ -1,6 +1,6 @@
 import { composeStories } from '@storybook/react-vite'
 import { expect, test } from 'vitest'
-import { userEvent } from 'vitest/browser'
+import { commands, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import * as stories from '../../UI.Bubble.stories'
 import { Bubble, UiLocaleProvider } from '@quarelle/ui'
@@ -145,5 +145,28 @@ test('BWI2: both limits are inclusive and localized compact values retain their 
         item => item.querySelector('span:not([aria-hidden])')?.textContent,
       ),
     ).toEqual(['1250', '1250', '2500000', '2500000'].map(value => sign + value))
+  }
+})
+
+test('a dot of every tone stays visible in forced colours', async () => {
+  const { container } = await render(
+    <div style={{ background: 'Canvas' }}>
+      <Bubble size="dot" tone="accent" />
+      <Bubble size="dot" tone="active" />
+      <Bubble size="dot" tone="draft" />
+      <Bubble size="dot" tone="error" />
+    </div>,
+  )
+  const surface = container.firstElementChild!
+  const forced = commands as unknown as {
+    forcedColors: (active: boolean) => Promise<void>
+  }
+  await forced.forcedColors(true)
+  try {
+    const canvas = getComputedStyle(surface).backgroundColor
+    for (const dot of surface.children)
+      expect(getComputedStyle(dot).backgroundColor).not.toBe(canvas)
+  } finally {
+    await forced.forcedColors(false)
   }
 })

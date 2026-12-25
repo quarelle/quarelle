@@ -54,10 +54,14 @@
 }
 
 /*
- * Высокая контрастность (ADR 0136, FB7): отметка отказа — системный `Mark`. Цвет темы
- * режим перекрашивает в `Canvas` — на кнопке `Canvas` точку не видно.
+ * Высокая контрастность (ADR 0136, FB7): отметка отказа — системный `Mark`, прочие точки —
+ * цвет текста. Цвет темы режим перекрашивает в `Canvas` — на фоне `Canvas` точку не видно.
  */
 @media (forced-colors: active) {
+  .dot {
+    background-color: CanvasText;
+  }
+
   .error {
     forced-color-adjust: none;
     background-color: Mark;
