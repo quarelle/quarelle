@@ -51,7 +51,7 @@ Chapters without a link are not written yet. The outline may change as we work t
 
 ### 6. UI Kit
 
-- Principles and tokens
+- [Principles and tokens](principles-and-tokens.md)
 - Buttons and feedback
 - Text and number fields
 - Dates and time
