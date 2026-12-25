@@ -442,9 +442,9 @@ for (const [mode, input] of profiles) {
   else if (item) item.status = 'incomplete'
 }
 const requiresBase = ['ci', 'release'].includes(profile)
-const producer = jobs.find(
+const producers = jobs.filter(
   job =>
-    job.name === 'coverage' ||
+    /^coverage(?:-|$)/.test(job.name) ||
     (profile === 'docker-verify-coverage' && job.name === 'verify-coverage'),
 )
 const code = safe(
@@ -452,7 +452,7 @@ const code = safe(
   () =>
     codeMetrics(coverageFiles, env.QUALITY_BASE, issues, e2e, {
       requiresBase,
-      producerFailed: !!producer && producer.result !== 'success',
+      producerFailed: producers.some(job => job.result !== 'success'),
     }),
   null,
 )

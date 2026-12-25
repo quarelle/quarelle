@@ -766,7 +766,15 @@ describe('CI', () => {
 
 it('uploads reports before enforcing completeness and keeps parity diagnostics', () => {
   const ci = workflow('ci.yml')
-  expect(jobOf(ci, 'coverage')).toContain('group: [unit, integration, browser]')
+  expect(jobOf(ci, 'coverage')).toContain('group: [unit, integration]')
+  expect(jobOf(ci, 'coverage-part')).toContain('part: [1, 2, 3, 4]')
+  // Объединение идёт и после упавшей части: иначе отчёт не узнает, чего не хватает.
+  expect(jobOf(ci, 'coverage-browser')).toMatch(
+    /name: Code coverage \(browser\)\n {4}needs: coverage-part\n {4}if: always\(\)/,
+  )
+  expect(jobOf(ci, 'quality')).toMatch(
+    /coverage,\s+coverage-part,\s+coverage-browser,/,
+  )
   expect(jobOf(ci, 'quality')).toContain('QUALITY_BASE:')
   expect(jobOf(workflow('prerelease.yml'), 'parity')).toContain('parity.json')
   for (const name of ['ci.yml', 'prerelease.yml', 'perf.yml']) {
@@ -774,6 +782,25 @@ it('uploads reports before enforcing completeness and keeps parity diagnostics',
     expect(yaml.lastIndexOf('quality-gate.mjs')).toBeGreaterThan(
       yaml.lastIndexOf('actions/upload-artifact'),
     )
+  }
+})
+
+it('refuses to merge browser coverage when a part is missing', () => {
+  const root = mkdtempSync(join(tmpdir(), 'coverage-parts-'))
+  try {
+    const blobs = join(root, 'node_modules/.cache/coverage-parts/blobs')
+    mkdirSync(blobs, { recursive: true })
+    for (const part of [1, 2, 4])
+      writeFileSync(join(blobs, 'part-' + part + '.json'), '')
+    const merge = spawnSync(
+      process.execPath,
+      [join(ROOT, 'tools/testing/code-coverage.mjs'), 'browser', 'merge'],
+      { cwd: root, encoding: 'utf8' },
+    )
+    expect(merge.status).toBe(1)
+    expect(merge.stderr).toMatch(/Missing coverage parts: \S+part-3\.json\n/)
+  } finally {
+    rmSync(root, { recursive: true, force: true })
   }
 })
 

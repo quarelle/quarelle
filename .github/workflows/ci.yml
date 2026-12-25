@@ -229,12 +229,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [unit, integration, browser]
+        group: [unit, integration]
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
         with:
-          browsers: ${{ matrix.group == 'browser' && 'chromium' || 'none' }}
+          browsers: none
       - run: pnpm run coverage:${{ matrix.group }}
         env:
           NODE_OPTIONS: --max-old-space-size=4096
@@ -253,11 +253,72 @@ jobs:
             !coverage/${{ matrix.group }}/coverage-final.json
           retention-days: 7
 
+  # Один браузер не выдерживает весь набор с покрытием: части идут в отдельных заданиях.
+  coverage-part:
+    name: Code coverage (browser ${{ matrix.part }}/4)
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          browsers: chromium
+      - run: pnpm run coverage:browser ${{ matrix.part }}
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-part-${{ matrix.part }}
+          overwrite: true
+          path: node_modules/.cache/coverage-parts/blobs/part-${{ matrix.part }}.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  coverage-browser:
+    name: Code coverage (browser)
+    needs: coverage-part
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          browsers: none
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: coverage-part-*
+          path: node_modules/.cache/coverage-parts/blobs
+          merge-multiple: true
+      - run: pnpm run coverage:browser merge
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-ci-coverage-browser-${{ github.run_attempt }}
+          path: coverage/browser/coverage-final.json
+          if-no-files-found: error
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-html-browser-${{ github.run_attempt }}
+          path: |
+            coverage/browser/
+            !coverage/browser/coverage-final.json
+          retention-days: 7
+
   quality:
     name: Quality report
     needs:
       [
         coverage,
+        coverage-part,
+        coverage-browser,
         checks,
         packages,
         test,
