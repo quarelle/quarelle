@@ -1,9 +1,15 @@
+import { composeKeys } from '../composition'
 import { forwardRef, useState } from 'react'
 import { test, expect, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { type UiRoleProps } from '@quarelle/core'
-import { TextAreaPopover, TextArea, type TextAreaProps } from '@quarelle/ui'
+import {
+  PanelStack,
+  TextAreaPopover,
+  TextArea,
+  type TextAreaProps,
+} from '@quarelle/ui'
 import { UiComponentsProvider } from '../../../../../libs/grid/rendering/src/controls/components'
 import '../../../../../libs/ui/theme/src/theme.css'
 
@@ -44,12 +50,43 @@ async function open(trigger: HTMLButtonElement) {
     .poll(() => area() !== null && area() === document.activeElement)
     .toBe(true)
 }
+test('Escape dismisses the editor before leaving its PanelStack section', async () => {
+  const commit = vi.fn()
+  const view = await render(
+    <PanelStack root="main" defaultPath={['notes']} backLabel={s => s}>
+      <PanelStack.Panel id="main" title="Main">
+        <PanelStack.Item to="notes" title="Open notes" />
+      </PanelStack.Panel>
+      <PanelStack.Panel id="notes" title="Notes">
+        <Sample commit={commit} />
+      </PanelStack.Panel>
+    </PanelStack>,
+  )
+  const trigger = view.container.querySelector<HTMLButtonElement>(
+    'button[id$="-button"]',
+  )!
+  await open(trigger)
+  await userEvent.keyboard('{End}B')
+  expect(area()?.value).toBe('AB')
+  await userEvent.keyboard('{Escape}')
+  await expect.poll(() => document.activeElement).toBe(trigger)
+  expect(trigger.textContent).toBe('A')
+  expect(commit).not.toHaveBeenCalled()
+  await userEvent.keyboard('{Escape}')
+  await expect.poll(() => view.container.textContent).toContain('Open notes')
+  expect(commit).not.toHaveBeenCalled()
+})
+
 test('UIREV1: Escape from the panel cancels the entire session', async () => {
   const commit = vi.fn()
   const view = await render(<Sample commit={commit} />)
   const trigger = view.container.querySelector('button')!
   await open(trigger)
   await userEvent.keyboard('{End}B')
+  composeKeys(area()!, 'Escape')
+  expect(area()?.value).toBe('AB')
+  expect(document.activeElement).toBe(area())
+  expect(commit).not.toHaveBeenCalled()
   dialog()!.focus()
   expect(document.activeElement).toBe(dialog())
   await userEvent.keyboard('{Escape}')

@@ -243,6 +243,10 @@ describe('ui/Segments', () => {
     expect(document.activeElement).toBe(segment('xlsx'))
     await userEvent.keyboard('{ArrowLeft}')
     expect(checked()).toEqual(['csv'])
+    expect(document.activeElement).toBe(segment('csv'))
+    expect(segments().filter(item => item.tabIndex === 0)).toEqual([
+      segment('csv'),
+    ])
   })
 
   test('SG11: changing the view leaves the track available', async () => {

@@ -5,7 +5,7 @@ import { commands, page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { afterAll, afterEach, beforeAll, describe, expect, test } from 'vitest'
 
-import { useCreateTable, DataGrid } from '@quarelle/core'
+import { useCreateTable, DataGrid, Toolbar } from '@quarelle/core'
 import { pluginStateKey } from '../../../../../libs/grid/engine/src/extensions/definePlugin'
 import { getBodyViewport } from '../../../../../libs/grid/engine/src/scroll/geometry'
 import {
@@ -15,6 +15,8 @@ import {
   columnSortingModel,
   contextMenu,
   editHistory,
+  RedoButton,
+  UndoButton,
   serverRowModel,
   unsavedChanges,
   valueChangeFlash,
@@ -70,7 +72,17 @@ const labels = editHistoryLabels(ENGLISH_LABELS)
 let api: any
 let answer: (batch: CellEditBatch) => unknown = () => undefined
 
+function HistoryToolbar() {
+  return (
+    <Toolbar>
+      <UndoButton />
+      <RedoButton />
+    </Toolbar>
+  )
+}
+
 interface GridProps {
+  customToolbar?: boolean
   history?: EditHistoryOptions | false
   role?: 'table' | 'grid' | 'treegrid'
   /** Сохранение по кнопке (ADR 0178); `pult` — с пультом несохранённого. */
@@ -82,6 +94,7 @@ interface GridProps {
 
 const Grid = ({
   history = {},
+  customToolbar = false,
   role = 'grid',
   manual = false,
   pult = false,
@@ -136,7 +149,11 @@ const Grid = ({
   api = table
   return (
     <div style={{ width: 640, height: 560 }}>
-      <DataGrid table={table as never} height={520} />
+      <DataGrid
+        table={table as never}
+        height={520}
+        toolbar={customToolbar ? HistoryToolbar : undefined}
+      />
     </div>
   )
 }
@@ -191,6 +208,34 @@ const menuItem = (action: string) =>
   )
 
 describe('История правок на настоящих событиях (ADR 0222)', () => {
+  test('custom toolbar undoes and redoes one write per click', async () => {
+    await mount({ customToolbar: true, history: { toolbar: false } })
+    const undo = () => byTestId('undo-button')!
+    const redo = () => byTestId('redo-button')!
+    const disabled = (button: HTMLElement) =>
+      button.hasAttribute('disabled') ||
+      button.getAttribute('aria-disabled') === 'true'
+    const state = () => [
+      priceOf('1'),
+      api.getHistory().position,
+      disabled(undo()),
+      disabled(redo()),
+    ]
+    await expect.poll(undo).not.toBeNull()
+    await write('1', 91)
+    await expect.poll(state).toEqual([91, 1, false, true])
+    const writes: unknown[] = []
+    answer = batch => {
+      writes.push(batch)
+    }
+    await humanClick(undo())
+    await expect.poll(state).toEqual([11, 0, true, false])
+    expect(writes).toHaveLength(1)
+    await humanClick(redo())
+    await expect.poll(state).toEqual([91, 1, false, true])
+    expect(writes).toHaveLength(2)
+  })
+
   test('UD20: список истории виртуализирован, длинная подпись переносится без прокрутки вбок', async () => {
     await mount({ history: { limit: 40 } })
     for (let i = 0; i < 30; i++)

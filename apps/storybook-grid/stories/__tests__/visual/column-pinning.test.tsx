@@ -1,3 +1,8 @@
+import {
+  expectOverflowOnBothAxes,
+  expectInactiveHeaderAction,
+  revealHeaderAction,
+} from './grid-geometry'
 import { commands, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { describe, expect, test, vi } from 'vitest'
@@ -52,8 +57,7 @@ const pointer = commands as unknown as {
 describe('Column Pinning — setup guard', () => {
   test('ColumnPinning story overflows on both axes (feeds CP10–CP12)', async () => {
     const scroller = scrollerOf(await renderColumnPinning())
-    expect(scroller.scrollWidth).toBeGreaterThan(scroller.clientWidth)
-    expect(scroller.scrollHeight).toBeGreaterThan(scroller.clientHeight)
+    expectOverflowOnBothAxes(scroller)
   })
 })
 
@@ -93,8 +97,7 @@ describe('Column Pinning — requirements', () => {
     // An unpinned column's toggle: hidden wrapper, not yet active.
     const button = pinButtonOf(renderedDataCells(container)[0])
     const wrapper = hiddenWrapperOf(button)
-    expect(wrapper.getAttribute('data-button-active')).toBe('false')
-    expect(getComputedStyle(wrapper).opacity).toBe('0')
+    expectInactiveHeaderAction(wrapper)
   })
 
   test('CP5: the pin button is revealed on header hover', async () => {
@@ -102,9 +105,7 @@ describe('Column Pinning — requirements', () => {
     const cell = renderedDataCells(container)[0]
     const wrapper = hiddenWrapperOf(pinButtonOf(cell))
 
-    // Trusted hover (real pointer) triggers the CSS `:hover` reveal on the cell.
-    await userEvent.hover(cell)
-    await expect.poll(() => getComputedStyle(wrapper).opacity).toBe('1')
+    await revealHeaderAction(cell, wrapper)
   })
 
   test('CP6: the tooltip names the menu or the direct pinning action', async () => {

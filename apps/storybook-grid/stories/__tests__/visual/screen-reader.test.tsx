@@ -17,6 +17,10 @@ import { pagination, rowExpanding } from '@quarelle/plugins'
 
 const settle = () => new Promise(resolve => setTimeout(resolve, 300))
 const spoken = () => virtual.spokenPhraseLog()
+const cellName = (cell: HTMLElement) => {
+  const id = cell.getAttribute('aria-labelledby')
+  return (id ? document.getElementById(id) : cell)?.textContent?.trim()
+}
 
 interface TreeItem {
   id: string
@@ -60,8 +64,12 @@ describe('Эмулятор скринридера (SR)', () => {
     await render(
       <>
         <button id="before-grid">before</button>
-        {/* Без тулбара «Настроек»: его остановка Tab стояла бы перед гридом (TB11). */}
-        <Stories.KeyboardPlayground enableToolbar={false} />
+        <Stories.KeyboardPlayground
+          enableToolbar={false}
+          enableRowSelection={false}
+          enableColumnPinning={false}
+          enableCellEditing={false}
+        />
       </>,
     )
     await waitForGrid()
@@ -70,7 +78,19 @@ describe('Эмулятор скринридера (SR)', () => {
 
     await userEvent.keyboard('{Tab}')
     await settle()
-    expect((await spoken()).at(-1)).toMatch(/^(columnheader|gridcell), /)
+    const cell = document.activeElement as HTMLElement
+    const role = cell.getAttribute('role')
+    expect(['columnheader', 'gridcell']).toContain(role)
+    const row = cell.closest('[role="row"]')!
+    expect(row.getAttribute('aria-rowindex')).toBe(
+      role === 'columnheader' ? '1' : '2',
+    )
+    expect(cell.getAttribute('aria-colindex')).toBe('1')
+    const name = cellName(cell)
+    expect(name).toBeTruthy()
+    const phrase = (await spoken()).at(-1)!
+    expect(phrase).toContain(`${role}, ${name}`)
+    expect(phrase).toContain('column index 1')
   })
 
   test('SR2: Enter на заголовке сортирует и объявляет «Sorted by …»', async () => {
@@ -82,17 +102,22 @@ describe('Эмулятор скринридера (SR)', () => {
     })
     await waitForGrid()
     await virtual.start({ container: document.body })
-    document
-      .querySelector<HTMLElement>(
-        '.data-grid__head-cell[data-kn-cell]:not([data-actions-column-cell="true"])',
-      )!
-      .focus()
-
-    await userEvent.keyboard('{Enter}')
+    const header = document.querySelector<HTMLElement>(
+      '.data-grid__head-cell[data-kn-cell]:not([data-actions-column-cell="true"])',
+    )!
+    const name = cellName(header)
+    expect(name).toBeTruthy()
+    header.focus()
     await settle()
-    expect(await spoken()).toContainEqual(
-      expect.stringMatching(/^polite: Sorted by .+, (ascending|descending)$/),
-    )
+    for (const direction of ['descending', 'ascending']) {
+      await virtual.clearSpokenPhraseLog()
+      await userEvent.keyboard('{Enter}')
+      await settle()
+      expect(header.getAttribute('aria-sort')).toBe(direction)
+      expect(await spoken()).toContain(
+        `polite: Sorted by ${name}, ${direction}`,
+      )
+    }
   })
 
   test('SR3: Space на строке выбирает её и объявляет «1 row selected»', async () => {

@@ -1,3 +1,4 @@
+import { expectOverflowOnBothAxes } from './grid-geometry'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { describe, expect, test } from 'vitest'
@@ -51,8 +52,7 @@ describe('Виртуализация — setup guard', () => {
     await waitForGrid()
 
     const scroller = getScroller()
-    expect(scroller.scrollHeight).toBeGreaterThan(scroller.clientHeight)
-    expect(scroller.scrollWidth).toBeGreaterThan(scroller.clientWidth)
+    expectOverflowOnBothAxes(scroller)
   })
 })
 
@@ -64,10 +64,39 @@ describe('Виртуализация — окно строк и столбцов
     renderGrid({ dataCount })
     await waitForGrid()
 
-    const rendered = bodyRows().length
-    expect(rendered).toBeGreaterThan(0)
-    // Видимых ~10 (500px / 50px) + overscan; заведомо меньше всего набора.
-    expect(rendered).toBeLessThan(dataCount)
+    const scroller = getScroller()
+    await expect.poll(() => bodyRows().length).toBeGreaterThan(0)
+    const height = bodyRows()[0]!.getBoundingClientRect().height
+    expect(height).toBeGreaterThan(0)
+    const capacity = Math.ceil(scroller.clientHeight / height)
+    const checkWindow = (target: number) => {
+      const indexes = renderedRowIndexes().sort((a, b) => a - b)
+      const first = indexes[0]!
+      const last = indexes.at(-1)!
+      expect(indexes).toContain(target)
+      expect(indexes).toEqual(
+        Array.from({ length: last - first + 1 }, (_, i) => first + i),
+      )
+      // Five rows on each side, or ten ahead and one behind while moving.
+      const overscan = 5
+      expect(indexes.length).toBeLessThanOrEqual(capacity + 2 * overscan + 2)
+      const view = scroller.getBoundingClientRect()
+      const top = headCells()[0]!.getBoundingClientRect().bottom
+      const boxes = bodyRows().map(row => row.getBoundingClientRect())
+      if (target === 0) expect(first).toBe(0)
+      else
+        expect(Math.min(...boxes.map(r => r.bottom))).toBeLessThanOrEqual(
+          top + 1,
+        )
+      expect(Math.max(...boxes.map(r => r.top))).toBeGreaterThanOrEqual(
+        view.top + scroller.clientHeight,
+      )
+    }
+    checkWindow(0)
+    scroller.scrollTop = height * 150
+    await expect.poll(renderedRowIndexes).toContain(150)
+    await expect.poll(renderedRowIndexes).not.toContain(0)
+    checkWindow(150)
   })
 
   test('V2: при плоских заголовках столбцы виртуализированы — в DOM только видимые + overscan', async () => {
@@ -104,6 +133,8 @@ describe('Виртуализация — окно строк и столбцов
     const firstHead = headCells().sort(
       (a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left,
     )[0]
+    const id = firstHead.getAttribute('data-column-id')
+    expect(id).toBeTruthy()
     await userEvent.hover(firstHead)
     await userEvent.click(
       firstHead.querySelector<HTMLElement>('.column-pin__button')!,
@@ -114,7 +145,18 @@ describe('Виртуализация — окно строк и столбцов
 
     // После прокрутки до правого края закреплённый заголовок всё ещё в DOM.
     await scrollToEnd('x')
-    expect(container.querySelector(PINNED_HEAD)).not.toBeNull()
+    const scroller = getScroller()
+    expect(scroller.scrollLeft).toBeGreaterThan(0)
+    const edge = scroller.getBoundingClientRect().left + scroller.clientLeft
+    for (const selector of [PINNED_HEAD, '.data-grid__body-cell']) {
+      const cell = container.querySelector(
+        `${selector}[data-column-id="${id}"]`,
+      )!
+      expect(cell.getAttribute('data-cell-pinned')).toBe('left')
+      expect(
+        Math.abs(cell.getBoundingClientRect().left - edge),
+      ).toBeLessThanOrEqual(1)
+    }
   })
 
   test('V5: диапазон строк расширен overscan — над/под вьюпортом смонтирован запас', async () => {

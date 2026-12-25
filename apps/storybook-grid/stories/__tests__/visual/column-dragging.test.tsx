@@ -1,3 +1,4 @@
+import { expectOverflowOnBothAxes } from './grid-geometry'
 import { commands, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { describe, expect, test } from 'vitest'
@@ -9,7 +10,7 @@ import { columnDraggingLabels } from '../../../../../libs/plugins/features/colum
 // The PointerEvent plumbing is plugin-agnostic; reuse the vetted primitives from
 // the row suite instead of duplicating them. Only the choreography below is
 // column-specific (horizontal activation, head-cell targets).
-import { firePointer, nextFrame } from '../../rowDragging.dnd'
+import { DRAG_ICON_SIZE, firePointer, nextFrame } from '../../rowDragging.dnd'
 import { ColumnDraggingGrid } from './columns-fixtures'
 
 // Every Column Dragging requirement is its own named test, prefixed with its spec
@@ -23,9 +24,6 @@ import { ColumnDraggingGrid } from './columns-fixtures'
 // CSS-`:hover` reveal (D21) — uses trusted browser input.
 
 // --- Selectors (part of the component contract) -------------------------------
-
-const DRAG_ICON_SIZE = 14
-/** Left content padding of a data cell (`COLUMN_CONTENT_PADDING`). */
 
 const HEAD_CELL = '.data-grid__head-cell'
 /** The drag handle inside a header cell (same handle class as the row plugin). */
@@ -165,8 +163,7 @@ const dragColumnOnto = async (source: HTMLElement, target: HTMLElement) => {
 describe('Column Dragging — setup guard', () => {
   test('ColumnDragging story overflows on both axes (feeds D26–D28)', async () => {
     const scroller = scrollerOf(await renderColumnDragging())
-    expect(scroller.scrollWidth).toBeGreaterThan(scroller.clientWidth)
-    expect(scroller.scrollHeight).toBeGreaterThan(scroller.clientHeight)
+    expectOverflowOnBothAxes(scroller)
   })
 })
 

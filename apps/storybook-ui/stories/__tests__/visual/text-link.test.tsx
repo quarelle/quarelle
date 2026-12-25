@@ -1,11 +1,38 @@
 import { composeStories } from '@storybook/react-vite'
-import { expect, onTestFinished, test } from 'vitest'
+import { createRef } from 'react'
+import { expect, onTestFinished, test, vi } from 'vitest'
+import { TextLink } from '@quarelle/ui'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import styles from './article.module.css'
 import * as stories from '../../UI.TextLink.stories'
 
 const { TextLinkOverflow: Overflow } = composeStories(stories)
+
+test('TextLink forwards focus and respects cancelled keyboard activation', async () => {
+  const ref = createRef<HTMLAnchorElement>()
+  const activated = vi.fn()
+  const before = location.href
+  const view = await render(
+    <TextLink
+      ref={ref}
+      href="#cancelled-navigation"
+      onClick={event => {
+        event.preventDefault()
+        activated(event.currentTarget)
+      }}
+    >
+      Details
+    </TextLink>,
+  )
+  const link = view.container.querySelector('a')!
+  expect(ref.current).toBe(link)
+  ref.current!.focus()
+  expect(document.activeElement).toBe(link)
+  await userEvent.keyboard('{Enter}')
+  expect(activated).toHaveBeenCalledExactlyOnceWith(link)
+  expect(location.href).toBe(before)
+})
 
 test('TLW1: a phrase and a URL wrap without clipping or extra tab stops', async () => {
   const { innerWidth, innerHeight } = window

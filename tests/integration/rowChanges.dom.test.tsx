@@ -3,7 +3,7 @@
  * Подсказка виртуализатору — место первого изменения строк (ADR 0145, HV3–HV7): модель
  * раскрытия, лента и серверная модель против полного пересчёта позиций. Размер строки —
  * от её ключа, поэтому неверная подсказка видна по позициям.
- * Запуск: npx vitest run --project unit rowChanges
+ * Запуск: pnpm exec vitest run --project integration rowChanges
  */
 import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'

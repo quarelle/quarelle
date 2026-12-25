@@ -41,6 +41,7 @@ const Grid = () => {
     data: DATA,
     getRowId: (row: (typeof DATA)[number]) => row.id,
     dataMode: { filtering: 'server' },
+    lang: ru ? 'ru' : 'en',
     locale: ru ? 'ru-RU' : undefined,
     plugins: [
       columnFiltering({ onFilterChange: () => Promise.resolve() }),

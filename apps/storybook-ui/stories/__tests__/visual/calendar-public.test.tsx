@@ -3,7 +3,7 @@ import { expect, test, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { composeStories } from '@storybook/react-vite'
-import { Calendar, type CalendarRange } from '@quarelle/ui'
+import { Calendar, UiLocaleProvider, type CalendarRange } from '@quarelle/ui'
 import * as stories from '../../UI.Calendar.stories'
 import '../../../../../libs/ui/theme/src/theme.css'
 
@@ -85,10 +85,41 @@ test('CALP1: first day, inclusive range and required single selection', async ()
   await userEvent.click(march(14))
   expect(change).toHaveBeenLastCalledWith({ from: '2026-03-14', to: null })
   await userEvent.click(march(16))
-  expect(chosen(march(15))).toBe('true')
+  expect(change).toHaveBeenLastCalledWith({
+    from: '2026-03-14',
+    to: '2026-03-16',
+  })
+  for (const day of [14, 15, 16]) expect(chosen(march(day))).toBe('true')
+  for (const day of [13, 17]) expect(chosen(march(day))).not.toBe('true')
   await userEvent.click(march(20))
   expect(change).toHaveBeenLastCalledWith({ from: '2026-03-20', to: null })
 })
+test('calendar inherits the time zone and honors a local override', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  try {
+    vi.setSystemTime(new Date('2026-03-19T01:30:00Z'))
+    const sample = (timeZone?: string) => (
+      <UiLocaleProvider timeZone="America/New_York">
+        <Calendar
+          mode="single"
+          timeZone={timeZone}
+          month="2026-03"
+          value={null}
+          onValueChange={() => {}}
+        />
+      </UiLocaleProvider>
+    )
+    const view = await render(sample())
+    const today = () =>
+      view.container.querySelector('[data-today]')?.getAttribute('data-day')
+    expect(today()).toBe('2026-03-18')
+    await view.rerender(sample('UTC'))
+    expect(today()).toBe('2026-03-19')
+  } finally {
+    vi.useRealTimers()
+  }
+})
+
 test('CALP2: visible month changes independently of a local day across zones', async () => {
   const value = vi.fn(),
     month = vi.fn()

@@ -41,6 +41,7 @@ const server = () => {
   return {
     save: () =>
       new Promise<void>((resolve, reject) => waiting.push({ resolve, reject })),
+    pendingCount: () => waiting.length,
     answer: () => waiting.splice(0).forEach(entry => entry.resolve()),
   }
 }
@@ -232,7 +233,7 @@ describe('ожидание действия на ячейке (ADR 0176)', () =>
 
     const request = (control: () => HTMLElement) =>
       control().closest('[data-selection-request]')!
-    for (const control of [checkbox, switchOf]) {
+    for (const [index, control] of [checkbox, switchOf].entries()) {
       await humanClick(control())
       await expect
         .poll(() =>
@@ -257,8 +258,10 @@ describe('ожидание действия на ячейке (ADR 0176)', () =>
       expect(control()).toHaveAttribute('aria-checked', 'true')
       // Нажатие во время ожидания не меняет значение.
       expect(control().hasAttribute('aria-busy')).toBe(false)
+      expect(backend.pendingCount()).toBe(index + 1)
       control().click()
       expect(control()).toHaveAttribute('aria-checked', 'true')
+      expect(backend.pendingCount()).toBe(index + 1)
     }
     await inBothThemes(async () => {
       const { violations } = await axe.run(cellOf('flag').closest('[role]')!, {
@@ -284,5 +287,13 @@ describe('ожидание действия на ячейке (ADR 0176)', () =>
         .poll(() => request(control).getAttribute('aria-busy'))
         .toBeNull()
     expect(checkbox().hasAttribute('aria-busy')).toBe(false)
+    for (const control of [checkbox, switchOf]) {
+      await humanClick(control())
+      await expect.poll(backend.pendingCount).toBe(1)
+      backend.answer()
+      await expect
+        .poll(() => request(control).getAttribute('aria-busy'))
+        .toBeNull()
+    }
   })
 })

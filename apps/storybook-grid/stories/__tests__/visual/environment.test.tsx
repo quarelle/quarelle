@@ -98,6 +98,53 @@ describe('Совместимость окружений (ADR 0091)', () => {
       )
     }
 
+    test('sorting one hydrated grid preserves its sibling container and row order', async () => {
+      const pair = (
+        <div>
+          <App />
+          <App />
+        </div>
+      )
+      const recoverable: unknown[] = []
+      const target = document.createElement('div')
+      host = target
+      target.innerHTML = renderToString(pair)
+      document.body.append(target)
+      const grids = () =>
+        target.querySelectorAll<HTMLElement>('.data-grid__container')
+      const sibling = grids()[1]!
+      expect(sibling).toBeTruthy()
+      root = hydrateRoot(target, pair, {
+        onRecoverableError: error => recoverable.push(error),
+      })
+      const values = (grid: HTMLElement) =>
+        Array.from(
+          grid.querySelectorAll('.data-grid__body-row [data-column-id="n"]'),
+          cell => cell.textContent,
+        ).slice(0, 3)
+      const first = grids()[0]!
+      const initial = ['5', '42', '79']
+      await expect.poll(() => values(first)).toEqual(initial)
+      await expect.poll(() => values(sibling)).toEqual(initial)
+      const head = first.querySelector<HTMLElement>(
+        '.data-grid__head-cell[data-column-id="n"]',
+      )!
+      await userEvent.hover(head)
+      const sort = head.querySelector<HTMLElement>('.column-sort__button')!
+      await expect.poll(() => getComputedStyle(sort).visibility).toBe('visible')
+      await userEvent.click(sort)
+      await expect
+        .poll(() => head.getAttribute('aria-sort'))
+        .toMatch(/^(ascending|descending)$/)
+      const ascending = head.getAttribute('aria-sort') === 'ascending'
+      await expect
+        .poll(() => values(first))
+        .toEqual(ascending ? ['0', '1', '2'] : ['199', '198', '197'])
+      expect(grids()[1]).toBe(sibling)
+      expect(values(sibling)).toEqual(initial)
+      expect(recoverable).toEqual([])
+    })
+
     test('WS4: серверный рендер и гидратация — грид целиком, без рамки и нарезки', async () => {
       const error = vi.spyOn(console, 'error').mockImplementation(() => {})
       try {
@@ -108,10 +155,15 @@ describe('Совместимость окружений (ADR 0091)', () => {
         const container = host.querySelector('.data-grid__container')
         expect(container).not.toBeNull()
         const serverRows = host.querySelectorAll('.data-grid__body-row').length
+        expect(serverRows).toBeGreaterThan(0)
+        const first = host.querySelector<HTMLElement>('.data-grid__body-row')!
+        expect(first.dataset.rowId).toBe(DATA[0]!.id)
         root = hydrateRoot(host, <App />)
         for (let i = 0; i < 10; i++) await frame()
         // Гидратация берёт серверную разметку: контейнер — тот же узел, строк не меньше.
         expect(host.querySelector('.data-grid__container')).toBe(container)
+        expect(host.querySelector('.data-grid__body-row')).toBe(first)
+        expect(first.dataset.rowId).toBe(DATA[0]!.id)
         expect(
           host.querySelectorAll('.data-grid__body-row').length,
         ).toBeGreaterThanOrEqual(serverRows)

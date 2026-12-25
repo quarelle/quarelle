@@ -18,7 +18,10 @@ import {
   ENGLISH_LABELS,
   resolveLabels,
 } from '../../libs/grid/engine/src/localization'
+import { columnFilteringModel } from '../../libs/plugins/features/column-filtering-model/src'
 import { columnPinning } from '../../libs/plugins/features/column-pinning/src'
+import { rowPinningModel } from '../../libs/plugins/features/row-pinning-model/src'
+import { pinnedEdges } from '../../libs/plugins/features/row-pinning-model/src/pinnedStage'
 import { columnSorting } from '../../libs/plugins/features/column-sorting/src'
 import { dataExport } from '../../libs/plugins/features/data-export/src'
 import { csvFormat } from '../../libs/plugins/features/data-export-model/src/csv'
@@ -329,6 +332,35 @@ describe('dataExport — строки', () => {
       true,
     )
     expect(firstNames(grouped, 'view').sort()).toEqual(['Ann', 'Bob', 'Cy'])
+  })
+
+  it('selected export retains pinned and off-page keys exactly once after filtering', () => {
+    const table = build({
+      data: [...DATA, { ...DATA[0]!, id: '4', first: 'Dee' }],
+      columns: [
+        { id: 'id', accessorKey: 'id' },
+        { id: 'team', accessorKey: 'team' },
+      ],
+      plugins: [
+        rowPinningModel({ visibility: 'keep' }),
+        columnFilteringModel(),
+        pagination({ initialPageSize: 1 }),
+        rowSelection(),
+      ],
+      state: { rowSelection: { '1': true, '3': true } },
+    })
+    table.pinRow('1', 'top')
+    table.setColumnFilters([
+      { id: 'team', value: { operator: 'contains', value: 'a' } },
+    ])
+    const center = () => table.getRowSource().at(0)?.id
+    expect(table.getPageCount()).toBe(2)
+    expect(center()).toBe('3')
+    table.setPageIndex(1)
+    expect(center()).toBe('4')
+    expect(pinnedEdges(table).top.map(row => row.id)).toEqual(['1'])
+    const selected = collectExportData(table, { rows: 'selected' })
+    expect(selected.rows.map(row => row[0]).sort()).toEqual(['1', '3'])
   })
 
   it('EX16: page — только текущая страница; selected — выбранные всех страниц в порядке view', () => {

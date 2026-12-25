@@ -3,7 +3,7 @@ import { expect, test } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import * as stories from '../../UI.Bubble.stories'
-import { Bubble } from '@quarelle/ui'
+import { Bubble, UiLocaleProvider } from '@quarelle/ui'
 
 test('UIREV10: a status dot never displays counter content', async () => {
   // @ts-expect-error Dot content is invalid in TS and ignored for JS callers.
@@ -17,11 +17,72 @@ const indicators = (root: HTMLElement) => [
     '[data-variant-grid] span[data-qrl-ui]',
   ),
 ]
-const visible = (el: HTMLElement) =>
+const visible = (el: Element) =>
   (el.querySelector('[aria-hidden]') ?? el).textContent?.replaceAll(
     '\u00a0',
     ' ',
   )
+
+test('Compact Bubble follows provider locale without duplicating the exact count', async () => {
+  const sample = (locale: string) => (
+    <UiLocaleProvider locale={locale}>
+      <Bubble compact>{1250}</Bubble>
+    </UiLocaleProvider>
+  )
+  const view = await render(sample('en-US'))
+  const node = view.container.firstElementChild!
+  const exact = () =>
+    Array.from(
+      node.querySelectorAll('span:not([aria-hidden])'),
+      el => el.textContent,
+    )
+  expect(visible(node)).toBe('1.3K')
+  expect(exact()).toEqual(['1250'])
+  await view.rerender(sample('ru-RU'))
+  expect(view.container.firstElementChild).toBe(node)
+  expect(visible(node)).toBe('1,3 тыс.')
+  expect(exact()).toEqual(['1250'])
+})
+
+test('Bubble preserves non-numeric children and exposes exact values at the limit', async () => {
+  const { container } = await render(
+    <>
+      <Bubble>{100}</Bubble>
+      <Bubble aria-hidden>{100}</Bubble>
+      <Bubble max={Infinity}>{1000}</Bubble>
+      <Bubble max={Infinity}>{-1000}</Bubble>
+      <Bubble compact max={10}>
+        {250}
+      </Bubble>
+      <Bubble compact>1250</Bubble>
+      <Bubble>1000</Bubble>
+      <Bubble>
+        <strong>1000</strong>
+      </Bubble>
+      <Bubble>{0}</Bubble>
+      <Bubble compact size="dot" />
+    </>,
+  )
+  const items = [...container.querySelectorAll<HTMLElement>('[data-qrl-ui]')]
+  expect(items.map(visible)).toEqual([
+    '99+',
+    '99+',
+    '1000',
+    '-1000',
+    '250',
+    '1250',
+    '1000',
+    '1000',
+    '0',
+    '',
+  ])
+  expect(items[0]!.querySelector('span:not([aria-hidden])')?.textContent).toBe(
+    '100',
+  )
+  expect(items[1]!.getAttribute('aria-hidden')).toBe('true')
+  expect(items[4]!.hasAttribute('max')).toBe(false)
+  expect(items[7]!.querySelector('strong')?.textContent).toBe('1000')
+})
 
 test('BWI1: a narrow row wraps its label without squeezing the count or dot', async () => {
   const { container } = await render(<BubbleOverflow />)

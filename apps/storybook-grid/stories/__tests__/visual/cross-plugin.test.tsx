@@ -174,12 +174,15 @@ describe('Cross-plugin — headerActionMenu × rowActionMenu', () => {
     await expect.poll(() => menuTexts().length).toBe(0)
 
     // …and the row kebab independently opens the row actions.
-    await humanClick(actionCell.querySelector<HTMLElement>(ROW_KEBAB)!)
+    const rowTrigger = actionCell.querySelector<HTMLElement>(ROW_KEBAB)!
+    await humanClick(rowTrigger)
     await expect
       .poll(() => menuTexts())
       .toEqual(expect.arrayContaining(['Edit', 'Duplicate', 'Delete']))
     await userEvent.keyboard('{Escape}')
 
+    await expect.poll(() => menuTexts()).toEqual([])
+    await expect.poll(() => document.activeElement).toBe(rowTrigger)
     // Header kebabs are untouched by the row menu interaction.
     expect(
       container.querySelectorAll(`${DATA_HEAD_CELL} ${KEBAB}`).length,
@@ -500,6 +503,20 @@ describe('Cross-plugin — rowSelection × rowGrouping', () => {
       container.querySelectorAll(`${BODY_ROW} ${CHECKBOX}`).length,
     ).toBeGreaterThan(0)
 
+    const records = () =>
+      Array.from(container.querySelectorAll<HTMLElement>(BODY_ROW)).filter(
+        row => row.dataset.groupRow !== 'true' && row.querySelector(CHECKBOX),
+      )
+    const selectedKeys = () =>
+      records()
+        .filter(isRowSelected)
+        .map(row => row.dataset.rowId)
+    const first = records()[0]!
+    const key = first.dataset.rowId!
+    expect(key).toBeTruthy()
+    await humanClick(first.querySelector<HTMLElement>(CHECKBOX)!)
+    await expect.poll(selectedKeys).toEqual([key])
+
     // Apply grouping by a low-cardinality column → the visible rows become groups.
     await userEvent.click(
       await revealControl(headCellById(container, 'gender'), GROUP_BUTTON),
@@ -517,9 +534,12 @@ describe('Cross-plugin — rowSelection × rowGrouping', () => {
     await userEvent.click(
       await revealControl(headCellById(container, 'gender'), GROUP_BUTTON),
     )
-    await expect
-      .poll(() => container.querySelector(CHECKBOX) !== null)
-      .toBe(true)
+    await expect.poll(() => groupRows(container)).toHaveLength(0)
+    await expect.poll(selectedKeys).toEqual([key])
+    const restored = records().find(row => row.dataset.rowId === key)!
+    await humanClick(restored.querySelector<HTMLElement>(CHECKBOX)!)
+    await expect.poll(selectedKeys).toEqual([])
+    expect(records().some(row => row.dataset.rowId === key)).toBe(true)
   })
 })
 

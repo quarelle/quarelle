@@ -971,17 +971,31 @@ describe('Движение строк (ADR 0107)', () => {
     expect(still()).toBe(true)
   })
 
+  const checkInstantExpansion = async () => {
+    const { parentId, belowId, toggle } = parentAndBelow()
+    const between = () => {
+      const ids = rowsTopDown().map(row => row.dataset.rowId)
+      const start = ids.indexOf(parentId)
+      const end = ids.indexOf(belowId)
+      expect(start).toBeGreaterThanOrEqual(0)
+      expect(end).toBeGreaterThan(start)
+      return ids.slice(start + 1, end)
+    }
+    expect(between()).toEqual([])
+    for (const expanded of [true, false]) {
+      const frames = await sampleFrames(still, () => userEvent.click(toggle()))
+      expect(frames.length).toBeGreaterThan(0)
+      expect(frames.every(Boolean)).toBe(true)
+      expect(rowById(parentId)!.dataset.expanded).toBe(String(expanded))
+      expect(between().length > 0).toBe(expanded)
+    }
+  }
+
   test('RM14: prefers-reduced-motion — без движения, проявления и призраков', async () => {
     await pointer.reducedMotion(true)
     try {
       await renderExpanding()
-      const { toggle } = parentAndBelow()
-      const expand = await sampleFrames(still, () => userEvent.click(toggle()))
-      expect(expand.every(Boolean)).toBe(true)
-      const collapse = await sampleFrames(still, () =>
-        userEvent.click(toggle()),
-      )
-      expect(collapse.every(Boolean)).toBe(true)
+      await checkInstantExpansion()
     } finally {
       await pointer.reducedMotion(false)
     }
@@ -989,11 +1003,7 @@ describe('Движение строк (ADR 0107)', () => {
 
   test('RM15: enableRowAnimation: false — смены модели мгновенны', async () => {
     await renderExpanding({ enableRowAnimation: false })
-    const { toggle } = parentAndBelow()
-    const expand = await sampleFrames(still, () => userEvent.click(toggle()))
-    expect(expand.every(Boolean)).toBe(true)
-    const collapse = await sampleFrames(still, () => userEvent.click(toggle()))
-    expect(collapse.every(Boolean)).toBe(true)
+    await checkInstantExpansion()
   })
 
   test('RM16: длительность — токен --qrl-comp-row-motion-duration из базового, кривая — общая', async () => {

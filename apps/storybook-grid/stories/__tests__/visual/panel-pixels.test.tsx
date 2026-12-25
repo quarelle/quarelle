@@ -26,31 +26,27 @@ const insets = (bar: Element) => {
 }
 
 /** Отступы — целые и равные сверху и снизу. */
-const offGrid = (bar: Element) =>
-  insets(bar).filter(
-    ([top, bottom]) => !Number.isInteger(top) || top !== bottom,
-  )
+async function expectAlignedControls(selector: string) {
+  await expect
+    .poll(() => document.querySelector(selector + ' button'))
+    .toBeTruthy()
+  const offsets = insets(document.querySelector(selector)!)
+  expect(offsets.length).toBeGreaterThan(1)
+  expect(
+    offsets.filter(([top, bottom]) => !Number.isInteger(top) || top !== bottom),
+  ).toEqual([])
+}
 
 describe('Контролы панелей на целых пикселях', () => {
   test('TB21: контролы тулбара — на целых пикселях, на равном расстоянии от верха и низа: разделитель уравновешен полем', async () => {
     const view = await render(<ToolbarPlayground />)
-    await expect
-      .poll(() => document.querySelector('[role="toolbar"] button'))
-      .toBeTruthy()
-    const bar = document.querySelector('[role="toolbar"]')!
-    expect(insets(bar).length).toBeGreaterThan(1)
-    expect(offGrid(bar)).toEqual([])
+    await expectAlignedControls('[role="toolbar"]')
     await view.unmount()
   })
 
   test('SB16: контролы нижней панели — на целых пикселях, на равном расстоянии от верха и низа: разделитель уравновешен полем', async () => {
     const view = await render(<PaginationPlayground />)
-    await expect
-      .poll(() => document.querySelector('[data-status-bar-layout] button'))
-      .toBeTruthy()
-    const bar = document.querySelector('[data-status-bar-layout]')!
-    expect(insets(bar).length).toBeGreaterThan(1)
-    expect(offGrid(bar)).toEqual([])
+    await expectAlignedControls('[data-status-bar-layout]')
     await view.unmount()
   })
 })

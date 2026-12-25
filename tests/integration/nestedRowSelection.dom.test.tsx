@@ -222,6 +222,15 @@ describe('выбор вложенных строк (ADR 0162)', () => {
       toggle('r1')
       expect(selected('r1'), name).toBe(true)
       expect(selected('r1.0'), name).toBe(subRows === true)
+      if (subRows === 'self') {
+        toggle('r1.0')
+        expect(selected('r1.0')).toBe(true)
+        expect(selected('r1.1')).toBe(false)
+        expect(selected('r1')).toBe(true)
+        toggle('r1.1')
+        expect(selected('r1.0')).toBe(true)
+        expect(selected('r1.1')).toBe(true)
+      }
       act(() => root.unmount())
       root = createRoot(document.createElement('div'))
     }
@@ -409,6 +418,9 @@ describe('выбор вложенных строк (ADR 0162)', () => {
     act(() => clientRow('p').toggleSelected(false))
     act(() => clientRow('g').toggleSelected(true))
     expect(clientRow('p').getIsSelected()).toBe(false)
+    expect(clientRow('g').getIsSelected()).toBe(true)
+    expect(clientRow('c').getIsSelected()).toBe(false)
+    expect(clientRow('q').getIsSelected()).toBe(false)
     expect(rowCheckboxOf(clientRow('p'))).toEqual({
       selected: false,
       indeterminate: false,

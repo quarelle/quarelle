@@ -409,7 +409,7 @@ describe('строки до сохранения (ADR 0178, §7)', () => {
       // Выгрузка — по данным.
       for (const rows of ['all', 'page'] as const) {
         const exported = collectExportData(api, { rows }).rows
-        expect(exported, rows).toHaveLength(DATA.length)
+        expect(exported, rows).toEqual(DATA.map(row => [row.name, row.age]))
       }
       // Флажок новой строки выключен; «выбрать всё» и счётчик — по данным.
       const box = rowOf(id)!.querySelector<HTMLElement>('[role="checkbox"]')!

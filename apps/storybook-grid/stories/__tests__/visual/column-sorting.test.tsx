@@ -1,3 +1,4 @@
+import { expectInactiveHeaderAction, revealHeaderAction } from './grid-geometry'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { describe, expect, test, vi } from 'vitest'
@@ -222,8 +223,7 @@ describe('Column Sorting — requirements', () => {
     const container = await renderColumnSorting()
     // An unsorted column's toggle: hidden wrapper, not yet active.
     const wrapper = hiddenWrapperOf(sortButtonOf(firstDataCell(container)))
-    expect(wrapper.getAttribute('data-button-active')).toBe('false')
-    expect(getComputedStyle(wrapper).opacity).toBe('0')
+    expectInactiveHeaderAction(wrapper)
   })
 
   test('CS5: the sort button is revealed on header hover', async () => {
@@ -231,9 +231,7 @@ describe('Column Sorting — requirements', () => {
     const cell = firstDataCell(container)
     const wrapper = hiddenWrapperOf(sortButtonOf(cell))
 
-    // Trusted hover (real pointer) triggers the CSS `:hover` reveal on the cell.
-    await userEvent.hover(cell)
-    await expect.poll(() => getComputedStyle(wrapper).opacity).toBe('1')
+    await revealHeaderAction(cell, wrapper)
   })
 
   test('CS6: a sorted column keeps its button visible without hover', async () => {
@@ -314,44 +312,26 @@ describe('Column Sorting — requirements', () => {
       .toBe(true)
   })
 
+  const checkSortCycle = async (
+    container: HTMLElement,
+    last: 'none' | 'descending',
+  ) => {
+    for (const direction of ['descending', 'ascending', last]) {
+      const button = await revealSort(firstDataCell(container))
+      await userEvent.click(button)
+      await expect
+        .poll(() => ariaSortOf(firstDataCell(container)))
+        .toBe(direction)
+    }
+  }
+
   test('CS9: clicking cycles descending → ascending → none (removal enabled)', async () => {
-    const container = await renderColumnSorting()
-    const button = await revealSort(firstDataCell(container))
-
-    // Direction is read from `aria-sort` — the contract signal, not the icon.
-    await userEvent.click(button)
-    await expect
-      .poll(() => ariaSortOf(firstDataCell(container)))
-      .toBe('descending')
-
-    await userEvent.click(sortButtonOf(firstDataCell(container)))
-    await expect
-      .poll(() => ariaSortOf(firstDataCell(container)))
-      .toBe('ascending')
-
-    // 3rd click clears the sort back to 'none'.
-    await userEvent.click(sortButtonOf(firstDataCell(container)))
-    await expect.poll(() => ariaSortOf(firstDataCell(container))).toBe('none')
+    await checkSortCycle(await renderColumnSorting(), 'none')
   })
 
   test('CS10: with removal disabled the cycle never clears (descending → ascending → descending)', async () => {
     const container = await renderColumnSorting({ columnSortingRemoval: false })
-    const button = await revealSort(firstDataCell(container))
-
-    await userEvent.click(button)
-    await expect
-      .poll(() => ariaSortOf(firstDataCell(container)))
-      .toBe('descending')
-    await userEvent.click(sortButtonOf(firstDataCell(container)))
-    await expect
-      .poll(() => ariaSortOf(firstDataCell(container)))
-      .toBe('ascending')
-
-    // Third click wraps back to descending instead of clearing to 'none'.
-    await userEvent.click(sortButtonOf(firstDataCell(container)))
-    await expect
-      .poll(() => ariaSortOf(firstDataCell(container)))
-      .toBe('descending')
+    await checkSortCycle(container, 'descending')
   })
 
   test('CS11: toggling calls the `onToggleColumnSort` hook with id and next direction', async () => {

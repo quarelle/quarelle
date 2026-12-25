@@ -1,3 +1,4 @@
+import { expectOverflowOnBothAxes } from './grid-geometry'
 import { addons, mockChannel } from 'storybook/preview-api'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
@@ -77,8 +78,7 @@ const movedBelow = (
 describe('Row Dragging — setup guard', () => {
   test('RowDragging story overflows on both axes (feeds D12–D14)', async () => {
     const scroller = scrollerOf(await renderRowDragging())
-    expect(scroller.scrollHeight).toBeGreaterThan(scroller.clientHeight)
-    expect(scroller.scrollWidth).toBeGreaterThan(scroller.clientWidth)
+    expectOverflowOnBothAxes(scroller)
   })
 })
 

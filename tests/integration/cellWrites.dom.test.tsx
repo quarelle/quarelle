@@ -182,6 +182,7 @@ interface HostProps {
   blockSize?: number
   maxCopyRows?: number
   locale?: string
+  dateLocale?: string
   timeZone?: string
   /** Пределы записи (ADR 0223). */
   writeLimits?: { confirm?: number; max?: number } | false
@@ -208,6 +209,7 @@ const Host = ({
   blockSize,
   maxCopyRows,
   locale,
+  dateLocale,
   timeZone,
   writeLimits,
 }: HostProps) => {
@@ -219,6 +221,7 @@ const Host = ({
     ...(onDraftsChange ? { onDraftsChange } : {}),
     ...(onDebugAction ? { onDebugAction } : {}),
     ...(locale ? { locale } : {}),
+    dateLocale,
     ...(timeZone ? { timeZone } : {}),
     ...(writeLimits === undefined ? {} : { writeLimits }),
     plugins: [
@@ -416,6 +419,21 @@ describe('вставка из буфера и запись в ячейки (ADR 
     expect(readServerAction(captured).loadingRows).toBeUndefined()
   })
 
+  const copySelection = () => {
+    const data: Record<string, string> = {}
+    act(() => {
+      copyCellSelection(captured, {
+        source: 'keyboard',
+        clipboardData: {
+          setData: (type, value) => {
+            data[type] = value
+          },
+        },
+      })
+    })
+    return data
+  }
+
   it('GMC5: rejects only the foreign amount when pasting a range', async () => {
     const onCommitEdits = vi.fn()
     render({
@@ -428,17 +446,7 @@ describe('вставка из буфера и запись в ячейки (ADR 
       })),
     })
     select(['0', 'c0', '0', 'c0'])
-    const data: Record<string, string> = {}
-    act(() => {
-      copyCellSelection(captured, {
-        clipboardData: {
-          setData: (k, v) => {
-            data[k] = v
-          },
-        },
-        source: 'keyboard',
-      })
-    })
+    const data = copySelection()
     select(['1', 'c1', '1', 'c2'])
     await paste(data['text/plain']!, { grid: data[GRID_CLIPBOARD_TYPE] })
     expect(cellsOf(onCommitEdits.mock.calls[0]![0])).toEqual([
@@ -467,17 +475,7 @@ describe('вставка из буфера и запись в ячейки (ADR 
       })),
     })
     select(['0', 'c0', '0', 'c0'])
-    const data: Record<string, string> = {}
-    act(() => {
-      copyCellSelection(captured, {
-        clipboardData: {
-          setData: (k, v) => {
-            data[k] = v
-          },
-        },
-        source: 'keyboard',
-      })
-    })
+    const data = copySelection()
     select(['1', 'c1', '1', 'c2'])
     await paste(data['text/plain']!, { grid: data[GRID_CLIPBOARD_TYPE] })
     expect(cellsOf(onCommitEdits.mock.calls[0]![0])).toEqual([
@@ -515,17 +513,7 @@ describe('вставка из буфера и запись в ячейки (ADR 
     })
     const transfer = async (from: string, to: string, typed = true) => {
       select(['0', from, '0', from])
-      const data: Record<string, string> = {}
-      act(() => {
-        copyCellSelection(captured, {
-          clipboardData: {
-            setData: (k, v) => {
-              data[k] = v
-            },
-          },
-          source: 'keyboard',
-        })
-      })
+      const data = copySelection()
       select(['1', to, '1', to])
       await paste(data['text/plain']!, {
         html: data['text/html']!,
@@ -557,13 +545,7 @@ describe('вставка из буфера и запись в ячейки (ADR 
     const onCommitEdits = vi.fn()
     render({ onCommitEdits })
     select(['0', 'born', '0', 'owner'])
-    const data: Record<string, string> = {}
-    act(() => {
-      copyCellSelection(captured, {
-        clipboardData: { setData: (type, value) => (data[type] = value) },
-        source: 'keyboard',
-      })
-    })
+    const data = copySelection()
     // Показанный текст: дата как в ячейке, булево подписью, варианты подписями.
     expect(data['text/plain']).toBe('2026-01-01\tYes\tRed\tAlpha\tAnn')
     expect(data['text/html']).toContain('<td>Yes</td>')
@@ -627,27 +609,13 @@ describe('вставка из буфера и запись в ячейки (ADR 
         },
       ],
     })
-    const copy = () => {
-      const data: Record<string, string> = {}
-      act(() => {
-        copyCellSelection(captured, {
-          source: 'keyboard',
-          clipboardData: {
-            setData: (k, v) => {
-              data[k] = v
-            },
-          },
-        })
-      })
-      return data
-    }
     select(['0', 'exact', '0', 'named'])
-    const mixed = copy()['text/html']!
+    const mixed = copySelection()['text/html']!
     expect(mixed).toContain('9007199254740993.45670')
     expect(mixed).not.toContain('12345.6789')
     expect(mixed).not.toContain('918273')
     select(['0', 'exact', '0', 'exact'])
-    const data = copy()
+    const data = copySelection()
     const html = data['text/html']!
     const text = data['text/plain']!
     expect(text).toBe('9007199254740993,46')
@@ -687,6 +655,8 @@ describe('вставка из буфера и запись в ячейки (ADR 
   it('QCH5: restores mixed dates and decimals across zones, ignores corrupt dates and masked values', async () => {
     const onCommitEdits = vi.fn()
     const iso = '2026-11-01T06:30:42.123Z'
+    const local = '2026-03-18T00:05:38.567'
+    const offset = local + '+03:00'
     const testColumns = [
       { id: 'moment', dataType: 'dateTime', accessorFn: () => new Date(iso) },
       {
@@ -694,6 +664,16 @@ describe('вставка из буфера и запись в ячейки (ADR 
         dataType: 'numberString',
         accessorFn: () => '12.3450',
         format: { maximumFractionDigits: 2 },
+      },
+      {
+        id: 'local',
+        dataType: 'dateTimeString',
+        accessorFn: () => local,
+      },
+      {
+        id: 'offset',
+        dataType: 'dateTimeString',
+        accessorFn: () => offset,
       },
       {
         id: 'masked',
@@ -709,17 +689,7 @@ describe('вставка из буфера и запись в ячейки (ADR 
       timeZone: 'America/New_York',
     })
     select(['0', 'moment', '0', 'masked'])
-    const data: Record<string, string> = {}
-    act(() => {
-      copyCellSelection(captured, {
-        source: 'keyboard',
-        clipboardData: {
-          setData: (k, v) => {
-            data[k] = v
-          },
-        },
-      })
-    })
+    const data = copySelection()
     const html = data['text/html']!
     expect(html).toContain(iso)
     expect(html).not.toContain('2030-01-02')
@@ -733,9 +703,11 @@ describe('вставка из буфера и запись в ячейки (ADR 
       onCommitEdits.mockClear()
       select(['1', 'moment', '1', 'moment'])
       await paste(data['text/plain']!, { html: markup })
-      expect(cellsOf(onCommitEdits.mock.calls[0]![0]).slice(0, 2)).toEqual([
+      expect(cellsOf(onCommitEdits.mock.calls[0]![0]).slice(0, 4)).toEqual([
         ['1', 'moment', new Date(expected)],
         ['1', 'exact', '12.3450'],
+        ['1', 'local', local],
+        ['1', 'offset', offset],
       ])
     }
     await check(html, iso)
@@ -747,6 +719,35 @@ describe('вставка из буфера и запись в ячейки (ADR 
       html.replace(iso, '2026-11-01T07:30:42.123Z'),
       '2026-10-31T16:30:00Z',
     )
+  })
+
+  it('keeps the original instant in HTML when date and number regions differ', async () => {
+    const onCommitEdits = vi.fn()
+    const instant = new Date('2026-03-19T01:30:42.123Z')
+    const testColumns = [
+      {
+        id: 'moment',
+        dataType: 'dateTime',
+        accessorFn: () => instant,
+        format: { dateStyle: 'long' },
+      },
+    ]
+    render({
+      testColumns,
+      onCommitEdits,
+      locale: 'en-US',
+      dateLocale: 'en-GB',
+      timeZone: 'America/New_York',
+    })
+    select(['0', 'moment', '0', 'moment'])
+    const data = copySelection()
+    expect(data['text/plain']).toContain('18 March 2026')
+    render({ testColumns, onCommitEdits, locale: 'ru-RU', timeZone: 'UTC' })
+    select(['1', 'moment', '1', 'moment'])
+    await paste(data['text/plain']!, { html: data['text/html']! })
+    expect(cellsOf(onCommitEdits.mock.calls[0]![0])).toEqual([
+      ['1', 'moment', instant],
+    ])
   })
 
   it('paste prefers grid JSON, then legacy JSON, then plain text', async () => {

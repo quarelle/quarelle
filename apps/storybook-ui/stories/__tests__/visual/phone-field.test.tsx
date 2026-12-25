@@ -1,3 +1,4 @@
+import { composeKeys } from '../composition'
 import { pasteText } from '../pasteText'
 import { afterEach, expect, test, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
@@ -250,6 +251,12 @@ test('PHF4: подтверждение один раз, очистка и вне
   const view = await render(<Editor />)
   await userEvent.fill(tel(), '02079460957')
   expect(change).toHaveBeenLastCalledWith('02079460957', 'GB')
+  const before = tel().value
+  const calls = change.mock.calls.length
+  tel().setSelectionRange(4, 4)
+  composeKeys(tel(), 'Backspace', 'Delete', 'Enter', 'Escape')
+  expect(tel().value).toBe(before)
+  expect(change).toHaveBeenCalledTimes(calls)
   expect(commit).not.toHaveBeenCalled()
   await userEvent.keyboard('{Enter}{Tab}{Tab}')
   expect(commit.mock.calls).toEqual([['+442079460957']])

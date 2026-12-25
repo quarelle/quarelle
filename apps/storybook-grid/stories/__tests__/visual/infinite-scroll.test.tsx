@@ -89,6 +89,7 @@ let table: {
 }
 
 interface FeedProps {
+  mounted?: boolean
   initial?: number
   total?: number
   knownTotal?: boolean
@@ -116,6 +117,7 @@ const WIDE_COLUMNS = [
 ]
 
 const Feed = ({
+  mounted = true,
   initial = 30,
   total = 100,
   knownTotal = true,
@@ -156,6 +158,7 @@ const Feed = ({
       ...plugins,
     ] as never,
   }) as never
+  if (!mounted) return null
   return (
     <div style={{ width: 640, height: 400, background: 'var(--card)' }}>
       <DataGrid table={table as never} />
@@ -271,6 +274,38 @@ describe('Лента: когда грид просит блок', () => {
 })
 
 describe('Лента: хвост ожидания и ответ', () => {
+  test('Remounted grid ignores the previous load failure during a new request', async () => {
+    const view = await mount({ total: 40 })
+    const original = table
+    await scrollToEnd()
+    const previous = await pendingCall()
+    await view.rerender(<Feed total={40} mounted={false} />)
+    expect(scroller()).toBeNull()
+    await view.rerender(<Feed total={40} />)
+    expect(table).toBe(original)
+    await expect
+      .poll(() => document.querySelectorAll('.data-grid__body-row').length)
+      .toBeGreaterThan(0)
+    await frames()
+    await scrollToEnd()
+    const current = await pendingCall(2)
+    await expect.poll(() => tailRows().length).toBeGreaterThan(0)
+    previous.reject(new Error('Obsolete load'))
+    await frames(4)
+    expect(errorRow()).toBeNull()
+    expect(liveText()).not.toContain('Obsolete load')
+    expect(gridRoot().getAttribute('aria-busy')).toBe('true')
+    expect(tailRows().length).toBeGreaterThan(0)
+    feed.append(10)
+    current.resolve()
+    await expect.poll(() => tailRows().length).toBe(0)
+    await scrollToEnd()
+    await expect.poll(() => !!rowEl('r39')).toBe(true)
+    expect(gridRoot().getAttribute('aria-busy')).toBeNull()
+    expect(errorRow()).toBeNull()
+    expect(calls).toHaveLength(2)
+  })
+
   test('IS2: пока промис ожидает, после последней строки — скелет-строки на высоту окна (не больше rowCount − loaded), с закреплёнными и служебными колонками; повторных вызовов нет, грид aria-busy', async () => {
     await mount({
       plugins: [rowSelection(), columnPinning()],

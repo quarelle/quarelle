@@ -127,6 +127,16 @@ describe('Одна раскладка шапки (ADR 0207)', () => {
     expect(document.querySelectorAll('.data-grid__body-cell').length).toBe(
       flatCells * document.querySelectorAll('.data-grid__body-row').length,
     )
+    const ids = (cells: NodeListOf<Element>) =>
+      Array.from(cells, cell => cell.getAttribute('data-column-id'))
+    const initial = ids(leafHeads())
+    expect(initial.length).toBeGreaterThan(0)
+    expect(initial).not.toContain(null)
+    expect(ids(firstRowCells())).toEqual(initial)
+    await scrollTo(getScroller().scrollWidth / 2)
+    await expect.poll(() => ids(leafHeads())).not.toEqual(initial)
+    expect(ids(leafHeads()).length).toBeGreaterThan(0)
+    expect(ids(firstRowCells())).toEqual(ids(leafHeads()))
   })
 
   test('NV2: ячейка группы рисуется, если в окне хотя бы один её лист; её начало — начало первого листа, ширина — сумма ширин её листьев', async () => {

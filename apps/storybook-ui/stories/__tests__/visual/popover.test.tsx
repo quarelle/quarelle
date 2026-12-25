@@ -1,10 +1,16 @@
 import { composeStories } from '@storybook/react-vite'
-import { useState } from 'react'
+import { createRef, useState } from 'react'
 import { renderToString } from 'react-dom/server'
 import { render } from 'vitest-browser-react'
 import { userEvent, page } from 'vitest/browser'
 import { expect, test, onTestFinished } from 'vitest'
-import { Button, Popover } from '@quarelle/ui'
+import {
+  Button,
+  Popover,
+  Tooltip,
+  UiPortalProvider,
+  useUiPortalContainer,
+} from '@quarelle/ui'
 import * as stories from '../../UI.Popover.stories'
 
 const {
@@ -15,6 +21,67 @@ const {
   PopoverSizing,
   PopoverLongLabel,
 } = composeStories(stories)
+test('Nested and sibling portal providers isolate floating content', async () => {
+  const parent = document.createElement('div')
+  const sibling = document.createElement('div')
+  document.body.append(parent, sibling)
+  onTestFinished(() => {
+    parent.remove()
+    sibling.remove()
+  })
+  const inner = createRef<HTMLDivElement>()
+  function Probe({ name }: { name: string }) {
+    const host = useUiPortalContainer()
+    const hosts = [parent, sibling, inner]
+    const index = hosts.findIndex(value => value === host)
+    return (
+      <output data-testid={name}>
+        {['parent', 'sibling', 'inner'][index] ?? 'missing'}
+      </output>
+    )
+  }
+  const screen = await render(
+    <>
+      <div ref={inner} />
+      <UiPortalProvider value={parent}>
+        <Probe name="outer" />
+        <UiPortalProvider value={inner}>
+          <Probe name="nested" />
+          <Popover defaultOpen>
+            <Popover.Trigger>
+              <button>Details</button>
+            </Popover.Trigger>
+            <Popover.Content label="Booking">
+              <Popover.Close>
+                <button>Dismiss booking</button>
+              </Popover.Close>
+            </Popover.Content>
+          </Popover>
+        </UiPortalProvider>
+      </UiPortalProvider>
+      <UiPortalProvider value={sibling}>
+        <Probe name="peer" />
+        <Tooltip open title="Separate hint">
+          <button style={{ marginInlineStart: 220 }}>Help</button>
+        </Tooltip>
+      </UiPortalProvider>
+    </>,
+  )
+  await expect.element(screen.getByTestId('outer')).toHaveTextContent('parent')
+  await expect.element(screen.getByTestId('nested')).toHaveTextContent('inner')
+  await expect.element(screen.getByTestId('peer')).toHaveTextContent('sibling')
+  const panel = () => inner.current?.querySelector('[role=dialog]')
+  const hint = () => sibling.querySelector('[role=tooltip]')
+  await expect.poll(() => panel()?.textContent).toContain('Dismiss booking')
+  await expect.poll(() => hint()?.textContent).toContain('Separate hint')
+  expect(parent.childElementCount).toBe(0)
+  const original = hint()
+  await userEvent.click(panel()!.querySelector('button')!)
+  await expect.poll(panel).toBeNull()
+  expect(hint()).toBe(original)
+  await screen.unmount()
+})
+
 const panels = () =>
   Array.from(document.querySelectorAll<HTMLElement>('[role="dialog"]'))
 const count = async (n: number) => expect.poll(() => panels().length).toBe(n)

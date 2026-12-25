@@ -129,6 +129,20 @@ describe('Значки скрытых кнопок по месту показа 
 
   test('PS5: кнопки появляются при наведении без сдвига раскладки, с прежним плавным проявлением', async () => {
     await mount(false)
+    const textBox = () => {
+      const walker = document.createTreeWalker(
+        cellAt(5, COLUMN),
+        NodeFilter.SHOW_TEXT,
+      )
+      let node = walker.nextNode()
+      while (node && !node.textContent?.trim()) node = walker.nextNode()
+      const range = document.createRange()
+      range.selectNodeContents(node!)
+      const { x, y, width, height } = range.getBoundingClientRect()
+      expect(width).toBeGreaterThan(0)
+      return [x, y, width, height]
+    }
+    const initialText = textBox()
     const before = [rowAt(5), rowAt(6)].map(row => row.getBoundingClientRect())
     const wrapper = () => mark(5).closest<HTMLElement>('.cell__button')!
     const readFrame = () => ({
@@ -146,6 +160,7 @@ describe('Значки скрытых кнопок по месту показа 
       true,
     )
     await expect.poll(readFrame).toEqual({ icon: true, opacity: 1 })
+    expect(textBox()).toEqual(initialText)
     const after = [rowAt(5), rowAt(6)].map(row => row.getBoundingClientRect())
     expect(after.map(r => [r.top, r.height])).toEqual(
       before.map(r => [r.top, r.height]),

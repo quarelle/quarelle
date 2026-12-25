@@ -547,6 +547,7 @@ describe('Сочетание у действия и сводка (ADR 0232)', ()
   test('KX19: подписи сводки и клавиш — из словаря таблицы; axe сводки без нарушений в обеих темах', async () => {
     const screen = await mount('other', {
       localization: RU_LABELS,
+      lang: 'ru',
       locale: 'ru-RU',
     })
     await openSheet()

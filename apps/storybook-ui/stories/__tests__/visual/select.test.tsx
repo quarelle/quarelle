@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { composeStories } from '@storybook/react-vite'
 import { expect, test, onTestFinished } from 'vitest'
 import { userEvent, page } from 'vitest/browser'
@@ -7,7 +8,6 @@ import * as stories from '../../UI.Select.stories'
 
 const {
   SelectVariants: Variants,
-  SelectSearch: Search,
   SelectLimits: Limits,
   SelectKeyboard: Keyboard,
   SelectOverflow: Overflow,
@@ -37,6 +37,43 @@ async function open(button: HTMLElement) {
 async function closed() {
   await expect.poll(list).toBeNull()
 }
+test('Select instances sharing options keep separate selections', async () => {
+  const shared = [
+    { value: 'a', label: 'Alpha' },
+    { value: 'b', label: 'Beta' },
+  ]
+  function Field({ label }: { label: string }) {
+    const [value, setValue] = useState<string | null>('a')
+    return (
+      <Select<string>
+        label={label}
+        options={shared}
+        value={value}
+        onValueChange={setValue}
+      />
+    )
+  }
+  await render(
+    <div className="qrl-theme">
+      <Field label="First" />
+      <Field label="Second" />
+    </div>,
+  )
+  const [first, second] = buttons()
+  await open(first!)
+  await userEvent.click(options()[1]!)
+  await closed()
+  expect(summary(first!)).toContain('Beta')
+  expect(summary(second!)).toContain('Alpha')
+  await open(second!)
+  expect(options().map(o => o.getAttribute('aria-selected'))).toEqual([
+    'true',
+    'false',
+  ])
+  await userEvent.keyboard('{Escape}')
+  await closed()
+})
+
 test('SELX1: one choice closes, several stay open in both search modes', async () => {
   await render(<Variants />)
   expect(buttons()).toHaveLength(4)
@@ -70,11 +107,46 @@ function expectSearchSpacing() {
   expect(results.offsetTop - field.offsetTop - field.offsetHeight).toBe(spacing)
 }
 test('SELX2: empty results, highlight and selected keys survive filtering', async () => {
-  await render(<Search />)
+  type Key = number | string | boolean
+  const items = [
+    { value: 0, label: 'Moscow' },
+    { value: false, label: 'Kazan' },
+    { value: 1, label: 'Omsk' },
+    { value: '1', label: 'Samara' },
+  ]
+  const changes: Key[][] = []
+  function Search() {
+    const [value, setValue] = useState<Key[]>([0, 1])
+    return (
+      <Select<Key>
+        label="Warehouses"
+        searchable
+        multiple
+        options={items}
+        value={value}
+        onValueChange={next => {
+          changes.push([...next])
+          setValue(next)
+        }}
+      />
+    )
+  }
+  await render(
+    <div className="qrl-theme">
+      <Search />
+    </div>,
+  )
   const trigger = buttons()[0]!
   await open(trigger)
   await expect.poll(() => document.activeElement === search()).toBe(true)
   expectSearchSpacing()
+  const selectedKeys = () =>
+    options()
+      .filter(option => option.getAttribute('aria-selected') === 'true')
+      .map(
+        option => items.find(item => item.label === option.textContent)?.value,
+      )
+  expect(selectedKeys()).toEqual([0, 1])
   const term = options()[1]!.textContent!.slice(0, 3)
   await userEvent.fill(search(), 'xyz404')
   await closed()
@@ -88,9 +160,10 @@ test('SELX2: empty results, highlight and selected keys survive filtering', asyn
   await closed()
   await open(trigger)
   expect(search().value).toBe('')
-  expect(
-    options().filter(o => o.getAttribute('aria-selected') === 'true'),
-  ).toHaveLength(3)
+  expect(selectedKeys()).toEqual([0, false, 1])
+  expect(changes).toHaveLength(1)
+  expect(changes[0]).toHaveLength(3)
+  expect(changes[0]).toEqual(expect.arrayContaining([0, false, 1]))
 })
 test('SELX3: minimum waits for exit, blocked additions and replacement work through the portal', async () => {
   await render(<Limits />)

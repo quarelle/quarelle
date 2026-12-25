@@ -94,6 +94,16 @@ describe('Column Pinning — right side', () => {
     )!
     expect(body).toBeTruthy()
     expect(getComputedStyle(body).position).toBe('sticky')
+    const scroller = scrollerOf(container)
+    const right =
+      scroller.getBoundingClientRect().left +
+      scroller.clientLeft +
+      scroller.clientWidth
+    for (const cell of [head, body]) {
+      expect(
+        Math.abs(cell.getBoundingClientRect().right - right),
+      ).toBeLessThanOrEqual(1)
+    }
   })
 
   test('CP22: a right-pinned column keeps a background and a left divider border', async () => {

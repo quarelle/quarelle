@@ -63,6 +63,22 @@ test.each(['ListBox', 'Select', 'Combobox', 'plain'] as const)(
   },
 )
 
+test('virtual ListBox keeps the same window when the data grows tenfold', async () => {
+  const view = await render(
+    <ListBox {...longList} options={longList.options.slice(0, 100)} />,
+  )
+  await expect.poll(() => rows().length).toBeGreaterThan(1)
+  const height = list().clientHeight
+  const extent = list().scrollHeight
+  const mounted = rows().length
+  expect(height).toBeGreaterThan(0)
+  expect(mounted).toBeLessThan(100)
+  await view.rerender(<ListBox {...longList} />)
+  await expect.poll(() => list().scrollHeight).toBeGreaterThan(extent * 9)
+  expect(list().clientHeight).toBe(height)
+  await expect.poll(() => rows().length).toBe(mounted)
+})
+
 test('VLH2: resizing preserves the visible row and the end of a virtual list', async () => {
   await render(<ListBox {...longList} />)
   const node = list()

@@ -1,7 +1,7 @@
 /**
  * Быстрый поиск по склеенному тексту строки (ADR 0201): тот же отбор, что по колонкам, текст
  * раз на строку, его сброс, путь по колонкам, общий форматтер и общие вердикты строки.
- * Запуск: npx vitest run --project unit quickSearchJoined
+ * Запуск: pnpm exec vitest run --project integration quickSearchJoined
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -334,6 +334,19 @@ describe('склеенный текст строки (ADR 0201)', () => {
     set(prev => ({ dataTypes: { ...prev.dataTypes } }))
     found(table, '#4')
     expect(calls()).toBe(19)
+  })
+
+  it('updates the active query when only the calendar region changes', () => {
+    const table = tableOf({
+      locale: 'en-US',
+      columns: COLUMNS.map(c =>
+        c.id === 'day' ? { ...c, format: { dateStyle: 'long' } } : c,
+      ),
+    })
+    expect(found(table, 'October 31, 2026')).toEqual(['a'])
+    table.setOptions((prev: object) => ({ ...prev, dateLocale: 'en-GB' }))
+    expect(table.getFilteredRowModel().rows).toHaveLength(0)
+    expect(found(table, '31 October 2026')).toEqual(['a'])
   })
 
   it('QT12: смена locale, dataTypes или timeZone при том же запросе поиска отбирает строки заново — по новому показанному тексту', () => {

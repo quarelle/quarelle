@@ -422,15 +422,16 @@ describe('редакторы вариантов (ADR 0175)', () => {
     expect(onCellEdit.mock.lastCall![0].value).toBe(CY)
   })
 
-  test('lookup: a late response cannot replace the current options or change the saved record', async () => {
+  async function staleLookup(outcome: 'success' | 'failure') {
     const onCellEdit = vi.fn()
     const requests: {
       signal: AbortSignal
       answer: (options: ColumnOption[]) => void
+      reject: (error: Error) => void
     }[] = []
     const load: LookupLoader = (_query, context) =>
-      new Promise(resolve =>
-        requests.push({ signal: context.signal, answer: resolve }),
+      new Promise((resolve, reject) =>
+        requests.push({ signal: context.signal, answer: resolve, reject }),
       )
     await render(
       <Grid onCellEdit={onCellEdit} onEditCancel={vi.fn()} load={load} />,
@@ -442,19 +443,36 @@ describe('редакторы вариантов (ADR 0175)', () => {
     await expect.poll(() => active().length).toBe(1)
     const previous = active()[0]!
     const initialCount = requests.length
+    await expect.poll(() => document.activeElement === field()).toBe(true)
     await userEvent.fill(field()!, 'Da')
     await expect.poll(() => previous.signal.aborted).toBe(true)
     expect(active()).toHaveLength(1)
     active()[0]!.answer([{ value: 'm4', label: 'Dana', record: DANA }])
     await expect.poll(() => itemOf('m4')).toBeTruthy()
-    previous.answer([{ value: 'm2', label: 'Bob', record: BOB }])
+    if (outcome === 'failure') previous.reject(new Error('stale request'))
+    else previous.answer([{ value: 'm2', label: 'Bob', record: BOB }])
     await new Promise(resolve => requestAnimationFrame(resolve))
     expect(itemOf('m2')).toBeNull()
-    await humanClick(itemOf('m4')!)
+    expect(itemOf('m4')?.textContent).toContain('Dana')
+    expect(
+      popup()!.querySelector('[data-testid="edit-options-retry"]'),
+    ).toBeNull()
+    if (outcome === 'failure') {
+      await userEvent.keyboard('{ArrowDown}')
+      await expect.poll(() => field()?.getAttribute('aria-activedescendant')).toBe(itemOf('m4')!.id)
+      await userEvent.keyboard('{Enter}')
+    } else await humanClick(itemOf('m4')!)
     await expect.poll(field).toBeNull()
+    expect(onCellEdit).toHaveBeenCalledTimes(1)
     expect(onCellEdit.mock.lastCall![0].value).toBe(DANA)
     expect(requests).toHaveLength(initialCount + 1)
-  })
+  }
+
+  test('lookup: a late response cannot replace the current options or change the saved record', () =>
+    staleLookup('success'))
+
+  test('lookup ignores a late failure after a successful search', () =>
+    staleLookup('failure'))
 
   test('lookup.multiple: objects selected across queries keep their identity and commit once', async () => {
     const onCellEdit = vi.fn()

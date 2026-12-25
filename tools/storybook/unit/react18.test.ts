@@ -36,17 +36,24 @@ const byName = (config: unknown, name: string) =>
 describe('Прогон на React 18', () => {
   it('EV1: test:react18 — браузерные наборы pnpm test на React 18 из tools/react18, исключения с причиной, серверный рендер в node', () => {
     const browser = byName(mainConfig, 'browser')
-    const react18 = byName(react18Config, 'react18')
     const unit = byName(react18Config, 'react18-unit')
-    const touch = byName(react18Config, 'react18-touch')
-
-    // Те же наборы, что у pnpm test, минус исключения.
-    expect(react18.include).toEqual(browser.include)
-    expect(react18.exclude).toEqual([
-      ...browser.exclude!,
-      ...REACT18_EXCLUSIONS.map(exclusion => exclusion.file),
-    ])
-    expect(touch.include).toEqual(byName(mainConfig, 'touch').include)
+    const renderer = 'tools/react18/renderer.test.tsx'
+    expect(existsSync(renderer), renderer).toBe(true)
+    for (const mode of ['react18', 'react18-legacy']) {
+      const react18 = byName(react18Config, mode)
+      const touch = byName(react18Config, mode + '-touch')
+      expect(react18.include).toEqual([renderer, ...browser.include!])
+      expect(react18.exclude).toEqual([
+        ...browser.exclude!,
+        ...REACT18_EXCLUSIONS.map(exclusion => exclusion.file),
+      ])
+      expect(touch.include).toEqual(byName(mainConfig, 'touch').include)
+      for (const project of [react18, touch]) {
+        expect(project.setupFiles?.includes('./tools/react18/legacy.ts')).toBe(
+          mode === 'react18-legacy',
+        )
+      }
+    }
     expect(unit).toMatchObject({ include: [SSR_SUITE], environment: 'node' })
 
     for (const exclusion of REACT18_EXCLUSIONS) {

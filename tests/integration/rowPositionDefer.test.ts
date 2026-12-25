@@ -1,7 +1,7 @@
 /**
  * Отложенная запись мест сдвинутых строк (ADR 0211, PD1–PD4): смена `data` сдвигом откладывает
  * места, первое обращение дописывает их; поиск уходящей строки при сортировке — по значениям.
- * Запуск: npx vitest run --project unit rowPositionDefer
+ * Запуск: pnpm exec vitest run --project integration rowPositionDefer
  */
 import { describe, expect, it } from 'vitest'
 

@@ -423,6 +423,8 @@ describe('Фильтр вариантов — панель', () => {
     expect(option('vip')!.getAttribute('aria-selected')).toBe('true')
     await chooseOperator('noneOf')
     await expect.poll(rowIds).toEqual(['3', '4', '5'])
+    await humanClick(byTestId('filter-clear-selection')!)
+    await expect.poll(rowIds).toEqual(ALL)
     await first.unmount()
 
     await render(<Grid />)
@@ -441,6 +443,10 @@ describe('Фильтр вариантов — панель', () => {
     // «Снять» снимает только видимые.
     await humanClick(byTestId('filter-clear-selection')!)
     await expect.poll(rowIds).toEqual(['1', '3', '6'])
+    await userEvent.clear(search()!)
+    await expect.poll(optionValues).toContain('lead')
+    await humanClick(byTestId('filter-clear-selection')!)
+    await expect.poll(rowIds).toEqual(ALL)
   })
 
   test('SF7: поиск в панели — по подписям, «содержит» без учёта регистра, через debounceMs', async () => {

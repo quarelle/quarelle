@@ -134,6 +134,15 @@ beforeEach(async () => {
 })
 afterEach(() => page.viewport(viewport.width, viewport.height))
 
+const pageSizeLabel = () => {
+  const trigger = bar().querySelector('[data-testid="page-size-select"]')!
+  const label = document.getElementById(
+    trigger.getAttribute('aria-labelledby')!.split(' ')[0]!,
+  )!
+  expect(label.textContent).toBe(paginationLabels(tableLabels).rowsPerPage)
+  return label
+}
+
 describe('Нижняя панель — узкая ширина', () => {
   test('SB7: содержимое не помещается в одну строку — компактный вид, подпись «Rows per page» скрыта визуально и остаётся доступным именем списка', async () => {
     await render(<Grid />)
@@ -141,13 +150,7 @@ describe('Нижняя панель — узкая ширина', () => {
     expect(layout()).toBe('full')
     await narrowUntil('compact')
 
-    const trigger = bar().querySelector<HTMLElement>(
-      '[data-testid="page-size-select"]',
-    )!
-    const label = document.getElementById(
-      trigger.getAttribute('aria-labelledby')!.split(' ')[0],
-    )!
-    expect(label.textContent).toBe(paginationLabels(tableLabels).rowsPerPage)
+    const label = pageSizeLabel()
     expect(label.getBoundingClientRect().width).toBeLessThanOrEqual(1)
     expect(getComputedStyle(label).clipPath).toBe('inset(50%)')
   })
@@ -214,6 +217,10 @@ describe('Нижняя панель — узкая ширина', () => {
 
     await setFrameWidth(900)
     await expect.poll(layout).toBe('full')
+    const label = pageSizeLabel()
+    expect(getComputedStyle(label).clipPath).toBe('none')
+    expect(label.getBoundingClientRect().width).toBeGreaterThan(1)
+    expect(label.scrollWidth).toBeLessThanOrEqual(label.clientWidth)
     changes.length = 0
     await new Promise(resolve => setTimeout(resolve, 400))
     observer.disconnect()

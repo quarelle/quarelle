@@ -1,7 +1,7 @@
 /**
  * Ранний переход к полной сборке при смене `data` (ADR 0212, EB1–EB2): новых объектов больше бюджета
  * — полная сборка без сборки по уровням; разнесённые вставки — сборка по уровням из прежней модели.
- * Запуск: npx vitest run --project unit earlyFullBuild
+ * Запуск: pnpm exec vitest run --project integration earlyFullBuild
  */
 import { describe, expect, it } from 'vitest'
 

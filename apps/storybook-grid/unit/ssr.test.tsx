@@ -24,8 +24,9 @@ describe('Серверный рендер', () => {
       const markup = renderToString(
         <UiLocaleProvider lang="en">
           <GridLocaleProvider
-            locale="ru-RU"
-            labels={resolveLabels(undefined, 'ru-RU')}
+            lang="ru"
+            locale="en-US"
+            labels={resolveLabels(undefined, 'en-US', 'ru')}
           >
             <Tag onRemove={() => {}}>CSV</Tag>
           </GridLocaleProvider>

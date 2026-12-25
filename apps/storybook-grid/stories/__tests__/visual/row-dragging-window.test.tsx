@@ -48,7 +48,7 @@ const shiftY = (row: HTMLElement) => {
  * Перетащить первую строку к нижнему краю, держать, пока автопрокрутка не уведёт
  * окно на `rows` строк ниже, и увести указатель в середину — прокрутка встаёт.
  */
-const dragPastWindow = async (rows = 5) => {
+const dragPastWindow = async (rows?: number) => {
   const { container } = await render(<composed.RowDraggingPlayground />)
   await expect
     .poll(() => container.querySelectorAll(ROW).length)
@@ -67,16 +67,18 @@ const dragPastWindow = async (rows = 5) => {
   const bottom = { x: handle.x, y: box.bottom - 4 }
   const middle = { x: handle.x, y: box.top + box.height / 2 }
 
+  const initialIds = new Set(rowIdOrder(container))
+  const distance = rows ?? initialIds.size
   await pointer.realDragHold(handle, bottom)
   await expect
     .poll(() => scroller.scrollTop, { timeout: 10_000 })
-    .toBeGreaterThan(rowHeight * rows)
+    .toBeGreaterThan(rowHeight * distance)
   await pointer.realMouseMove(bottom, middle, 6)
   for (let i = 0; i < 6; i++) {
     // eslint-disable-next-line no-await-in-loop
     await nextFrame()
   }
-  return { container, scroller, sourceId, rowHeight }
+  return { container, scroller, sourceId, rowHeight, initialIds }
 }
 
 describe('Перетаскивание строки через границу окна', () => {
@@ -147,7 +149,8 @@ describe('Перетаскивание строки через границу о
     )
   }
   test('D35: настоящее перетаскивание вниз через границу окна с автопрокруткой ставит строку на верный индекс', async () => {
-    const { container, sourceId, rowHeight } = await dragPastWindow()
+    const { container, sourceId, rowHeight, initialIds } =
+      await dragPastWindow()
     // Над-строка — последняя строка, сдвинутая на высоту строки вверх.
     const over = sortedRows(container)
       .filter(row => row.getAttribute('data-row-id') !== sourceId)
@@ -155,19 +158,21 @@ describe('Перетаскивание строки через границу о
       .at(-1)
     const targetId = over!.getAttribute('data-row-id')
     await pointer.realMouseUp()
+    expect(targetId).toBeTruthy()
+    expect(initialIds.has(targetId)).toBe(false)
 
     await expect
       .poll(() => {
         const order = rowIdOrder(container)
         const source = order.indexOf(sourceId)
         const target = order.indexOf(targetId)
-        return source !== -1 && target !== -1 && source > target
+        return target !== -1 && source === target + 1
       })
       .toBe(true)
   })
 
   test('D36: во время удержания после автопрокрутки строки до над-строки сдвинуты на высоту строки, остальные — на месте', async () => {
-    const { container, sourceId, rowHeight } = await dragPastWindow()
+    const { container, sourceId, rowHeight } = await dragPastWindow(5)
     try {
       for (let frame = 0; frame < 8; frame++) {
         const shifts = sortedRows(container)

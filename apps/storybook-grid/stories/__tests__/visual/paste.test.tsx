@@ -408,14 +408,14 @@ describe('Вставка и очистка выделения (ADR 0219)', () =>
         date: new Date('2026-03-18T00:00:00.001Z'),
         dateString: '2024-02-29',
         dateTime: new Date('2026-11-01T05:30:42.123Z'),
-        dateTimeString: '2026-03-18T14:05:38.567+03:00',
+        dateTimeString: '2026-03-18T00:05:38.567+03:00',
       },
       {
         id: '1',
         date: new Date('2026-03-18T23:59:59.999Z'),
         dateString: '2026-03-18',
         dateTime: new Date('2026-11-01T06:30:42.123Z'),
-        dateTimeString: '2026-03-18T14:05:38.567',
+        dateTimeString: '2026-03-18T00:05:38.567',
       },
     ]
     const data = [
@@ -458,8 +458,10 @@ describe('Вставка и очистка выделения (ADR 0219)', () =>
       await userEvent.keyboard('{ControlOrMeta>}v{/ControlOrMeta}')
       await expect.poll(() => onCommitEdits.mock.calls.length).toBe(1)
       expect(text.match(/2026-11-01 01:30/g)).toHaveLength(2)
-      expect(text).toContain('2026-03-18 14:05')
-      expect(html).toContain('2026-03-18T14:05:38.567+03:00')
+      expect(text).toContain('2026-03-18 00:05')
+      expect(text).toContain('2026-03-17 17:05')
+      expect(html).toContain('2026-03-18T00:05:38.567')
+      expect(html).toContain('2026-03-18T00:05:38.567+03:00')
       await selectCells(cell('4', 'date'))
       pasteText(cell('4', 'date'), text, html)
       await expect.poll(() => onCommitEdits.mock.calls.length).toBe(2)

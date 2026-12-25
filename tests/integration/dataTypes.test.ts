@@ -45,6 +45,34 @@ const textOf = (table: any, columnId: string, value: unknown) =>
   formatDataTypeValue(table, table.getColumn(columnId), value, {})
 
 describe('тип данных колонки (ADR 0172)', () => {
+  it('keeps dates, instants and numbers independent across regional formats', () => {
+    const table = tableWith(
+      [
+        ...['dateTime', 'dateString', 'dateTimeString'].map(id => ({
+          id,
+          accessorKey: id,
+          dataType: id,
+          format: { dateStyle: 'long' },
+        })),
+        {
+          id: 'amount',
+          accessorKey: 'amount',
+          dataType: 'number',
+          format: { minimumFractionDigits: 2 },
+        },
+      ],
+      { locale: 'en-US', dateLocale: 'en-GB', timeZone: 'America/New_York' },
+    )
+    expect(textOf(table, 'dateTime', new Date('2026-03-19T01:30:00Z'))).toBe(
+      '18 March 2026',
+    )
+    expect(textOf(table, 'dateString', '2026-03-19')).toBe('19 March 2026')
+    expect(textOf(table, 'dateTimeString', '2026-03-19T01:30')).toBe(
+      '19 March 2026',
+    )
+    expect(textOf(table, 'amount', 12345.67)).toBe('12,345.67')
+  })
+
   it('DT1: встроенные типы и вид значения в данных: text — строка, number — число, boolean — булево, date и dateTime — Date, dateString — YYYY-MM-DD, dateTimeString — ISO со временем, object — запись, numberString — десятичная строка (ADR 0174)', () => {
     expect([...BUILT_IN_DATA_TYPES]).toEqual([
       'text',

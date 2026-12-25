@@ -3,7 +3,7 @@
  * Выделение ячеек и копирование в серверной модели строк (ADR 0146; XC1, XC6, XC9–XC11,
  * XC16): диапазон по индексам, догрузка строк для буфера, предел, смена списка, канал
  * действий.
- * Запуск: npx vitest run --project unit indexCellSelection
+ * Запуск: pnpm exec vitest run --project integration indexCellSelection
  */
 import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'

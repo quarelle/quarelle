@@ -58,12 +58,12 @@ const BOUNDED: Record<string, string> = {
     'сравнение текста на язык: языков конечное число',
   'plugins/value-format/src/wallTime.ts:formatters':
     'форматтер на часовой пояс: поясов конечное число',
-  'grid/labels/src/labelTemplates.ts:numberFormats':
-    'форматтер чисел на язык: языков конечное число',
-  'grid/labels/src/labelTemplates.ts:listFormats':
-    'форматтер списков на язык: языков конечное число',
-  'grid/labels/src/labelTemplates.ts:pluralRules':
-    'правила форм слова на язык: языков конечное число',
+  'runtime/messages/src/templates.ts:numberFormats':
+    'форматтеры чисел, FIFO до 64 локалей',
+  'runtime/messages/src/templates.ts:listFormats':
+    'форматтеры списков, FIFO до 64 локалей',
+  'runtime/messages/src/templates.ts:pluralRules':
+    'правила форм слова, FIFO до 64 локалей',
 }
 
 const MODULE_COLLECTION =

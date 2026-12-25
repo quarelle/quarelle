@@ -1,7 +1,7 @@
 /**
  * Фон строк и ячеек без перехода (ADR 0214, NF1): токен перехода строки и переходы строк, ячеек
  * тела и футера не включают `background-color` — смена прилипания и чётности не запускает анимаций.
- * Запуск: npx vitest run --project unit rowBackgroundTransition
+ * Запуск: pnpm exec vitest run --project integration rowBackgroundTransition
  */
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'

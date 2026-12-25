@@ -99,6 +99,7 @@ describe('Ошибка в ячейке (ADR 0150)', () => {
     await waitForGrid()
     await away()
     await expect.poll(() => dotShown(ERROR_ROW)).toBe(true)
+    expect(description(lone(ERROR_ROW)!)).toBe(ERROR)
     const cell = cellOf(ERROR_ROW)!.getBoundingClientRect()
     const triangle = triangleOf(ERROR_ROW)!.getBoundingClientRect()
     expect(Math.abs(triangle.right - cell.right)).toBeLessThanOrEqual(1)

@@ -2,7 +2,7 @@
 /**
  * Плагины модели и интерфейса (ADR 0120, этап 1; MP4, MP5, MP8, MP9, MP16–MP19): модель —
  * своя запись, явная модель главнее включённой, срез — аргументами плагина.
- * Запуск: npx vitest run --project unit pluginModels
+ * Запуск: pnpm exec vitest run --project integration pluginModels
  */
 import { act, createElement, useState } from 'react'
 import type { ExpandedState } from '@tanstack/react-table'

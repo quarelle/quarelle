@@ -59,8 +59,9 @@ describe('cellSelection — сериализация буфера (CRS8)', () =>
   })
 
   it('CRS19: HTML — таблица на регион, спецсимволы экранированы', () => {
-    expect(cellRangesToHtml([[['a', 'b']]])).toBe(
-      '<table><tr><td>a</td><td>b</td></tr></table>',
+    expect(cellRangesToHtml([[['a', 'b']], [['c'], ['d']]])).toBe(
+      '<table><tr><td>a</td><td>b</td></tr></table>' +
+        '<table><tr><td>c</td></tr><tr><td>d</td></tr></table>',
     )
     expect(cellRangesToHtml([[['<x> & y']]])).toBe(
       '<table><tr><td>&lt;x&gt; &amp; y</td></tr></table>',

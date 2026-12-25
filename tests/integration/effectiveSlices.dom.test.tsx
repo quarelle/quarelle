@@ -210,6 +210,21 @@ describe('эффективное состояние в атомах (ADR 0171)',
     expect(captured.atoms.expanded.get()).toEqual({ p: true })
   })
 
+  it('controlled sorting requests one update and waits for its owner', () => {
+    const change = vi.fn()
+    const show = (sorting: typeof SORTED) =>
+      mount(<SortHost max={3} sorting={sorting} onSortingChange={change} />)
+    show([])
+    act(() => {
+      captured.getColumn('name').toggleSorting(false, false)
+    })
+    expect(change).toHaveBeenCalledExactlyOnceWith([SORTED[0]])
+    expect(captured.atoms.sorting.get()).toEqual([])
+    show(change.mock.calls[0]![0])
+    expect(captured.atoms.sorting.get()).toEqual([SORTED[0]])
+    expect(change).toHaveBeenCalledOnce()
+  })
+
   it('EF5: контролируемый срез — state ядра и аргумент среза плагина — линза читает из опций рендера, как TanStack state: новое значение видно всему коммиту, в том числе layout-эффектам дочерних компонентов; рендер атомы не пишет', () => {
     const inEffects: unknown[] = []
     let rendering = false

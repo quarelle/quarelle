@@ -112,6 +112,7 @@ const Host = ({
     columns: COLUMNS as never,
     data: rows,
     plugins,
+    lang: 'ru',
     locale: 'ru-RU',
     enableKeyboardNavigation: true,
   })

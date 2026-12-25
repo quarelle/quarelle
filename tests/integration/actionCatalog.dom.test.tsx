@@ -648,48 +648,54 @@ describe('Справочник действий (ADR 0182)', () => {
     )
   })
 
-  it('AN12: ключи словаря ядра — только ключи возможностей ядра; ядро и грид не читают ключей плагинов, плагин — ключей другого плагина; подпись чужого действия — только по id через ядро — страж слоёв', () => {
-    const files = sources(LIB)
-    const labelImports = (path: string) =>
-      [...readFileSync(path, 'utf8').matchAll(/from '([^']*\/labels)'/g)].map(
-        match => rel(resolve(dirname(path), match[1]!)),
+  const timeout =
+    process.env.QUARELLE_COVERAGE === 'integration' ? 150_000 : 20_000
+  it(
+    'AN12: ключи словаря ядра — только ключи возможностей ядра; ядро и грид не читают ключей плагинов, плагин — ключей другого плагина; подпись чужого действия — только по id через ядро — страж слоёв',
+    () => {
+      const files = sources(LIB)
+      const labelImports = (path: string) =>
+        [...readFileSync(path, 'utf8').matchAll(/from '([^']*\/labels)'/g)].map(
+          match => rel(resolve(dirname(path), match[1]!)),
+        )
+      const violations = files.flatMap(path => {
+        const area = areaOf(path)
+        return labelImports(path)
+          .filter(target => {
+            const targetArea = areaOf(join(LIB, target))
+            const owner = pluginOf(join(LIB, target))
+            if (area === 'plugins')
+              return targetArea === 'plugins' && owner !== pluginOf(path)
+            if (area === 'shared') return targetArea === 'plugins'
+            return targetArea === 'plugins' || targetArea === 'shared'
+          })
+          .map(target => `${rel(path)} -> ${target}`)
+      })
+      expect(violations).toEqual([])
+      const used = readGridLabels(
+        files.filter(
+          path =>
+            ['core', 'grid'].includes(areaOf(path)) &&
+            rel(path) !== 'grid/labels/src/labels.ts',
+        ),
       )
-    const violations = files.flatMap(path => {
-      const area = areaOf(path)
-      return labelImports(path)
-        .filter(target => {
-          const targetArea = areaOf(join(LIB, target))
-          const owner = pluginOf(join(LIB, target))
-          if (area === 'plugins')
-            return targetArea === 'plugins' && owner !== pluginOf(path)
-          if (area === 'shared') return targetArea === 'plugins'
-          return targetArea === 'plugins' || targetArea === 'shared'
-        })
-        .map(target => `${rel(path)} -> ${target}`)
-    })
-    expect(violations).toEqual([])
-    const used = readGridLabels(
-      files.filter(
-        path =>
-          ['core', 'grid'].includes(areaOf(path)) &&
-          rel(path) !== 'grid/labels/src/labels.ts',
-      ),
-    )
-    // The existing public menu error label is shared by both menu renderers.
-    for (const file of [
-      'plugins/action-menu/src/ActionMenuSections.tsx',
-      'plugins/features/context-menu/src/ContextMenuPopup.tsx',
-    ]) {
-      expect(
-        readGridLabels([join(LIB, file)]).has('sectionLoadFailed'),
-        file,
-      ).toBe(true)
-    }
-    used.add('sectionLoadFailed')
-    expect(Object.keys(ENGLISH_LABELS).filter(key => !used.has(key))).toEqual(
-      [],
-    )
-  }, 20000)
+      // The existing public menu error label is shared by both menu renderers.
+      for (const file of [
+        'plugins/action-menu/src/ActionMenuSections.tsx',
+        'plugins/features/context-menu/src/ContextMenuPopup.tsx',
+      ]) {
+        expect(
+          readGridLabels([join(LIB, file)]).has('sectionLoadFailed'),
+          file,
+        ).toBe(true)
+      }
+      used.add('sectionLoadFailed')
+      expect(Object.keys(ENGLISH_LABELS).filter(key => !used.has(key))).toEqual(
+        [],
+      )
+    },
+    timeout,
+  )
 
   it('AN13: английские подписи плагина — в его модуле: сборка DataGrid с useCreateTable без плагинов их не содержит', () => {
     // Граф импортов DataGrid и useCreateTable: модулей подписей владельцев в нём нет.

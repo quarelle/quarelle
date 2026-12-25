@@ -111,15 +111,19 @@ test('manual draft and summary buttons open one panel and follow plugin availabi
 test('manual scroll buttons move only their own axis', async () => {
   await render(<ManualGrid enabled />)
   const scroller = getScroller()
-  scroller.scrollTo(200, 200)
+  const position = () => [scroller.scrollLeft, scroller.scrollTop]
   for (const id of ['back-to-start', 'back-to-top']) {
+    scroller.scrollTo(200, 200)
     await expect.poll(() => !!byId(id)?.matches(':enabled')).toBe(true)
     expect(byId('manual-controls')?.contains(byId(id))).toBe(true)
+    const [left, top] = position()
+    expect(left).toBeGreaterThan(0)
+    expect(top).toBeGreaterThan(0)
     await userEvent.click(byId(id)!)
-    await expect.poll(() => scroller.scrollLeft).toBe(0)
-    if (id === 'back-to-start') expect(scroller.scrollTop).toBeGreaterThan(0)
+    await expect
+      .poll(position)
+      .toEqual(id === 'back-to-start' ? [0, top] : [left, 0])
   }
-  await expect.poll(() => scroller.scrollTop).toBe(0)
 })
 
 test('switching one panel preserves the other panel and restores automatic controls once', async () => {

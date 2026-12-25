@@ -4,6 +4,7 @@ import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import {
   DateTimeRangeField,
+  UiLocaleProvider,
   type DateTimeRangeFieldProps,
   type DateTimeRange,
 } from '@quarelle/ui'
@@ -82,6 +83,26 @@ async function time(i: number, h: string, m: string) {
     .poll(() => document.querySelector('[data-time-columns]'))
     .toBeNull()
 }
+test('provider language preserves unfinished end hours without committing', async () => {
+  const save = vi.fn()
+  const sample = (lang: 'ru' | 'en') => (
+    <UiLocaleProvider lang={lang} locale="ru-RU">
+      <Form locale={undefined} onValueCommitted={save} />
+    </UiLocaleProvider>
+  )
+  const view = await render(sample('ru'))
+  part(8)!.focus()
+  await keys('1')
+  await view.rerender(sample('en'))
+  expect(document.activeElement).toBe(part(8))
+  expect(save).not.toHaveBeenCalled()
+  await keys('2{Enter}')
+  expect(save).toHaveBeenCalledExactlyOnceWith({
+    ...period,
+    to: '2026-03-16T12:00',
+  })
+})
+
 test('a changed start date discards partial typing in the end time', async () => {
   const save = vi.fn()
   const view = await render(<Form onValueCommitted={save} />)

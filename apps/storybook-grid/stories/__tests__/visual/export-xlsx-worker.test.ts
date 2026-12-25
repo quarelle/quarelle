@@ -45,14 +45,21 @@ test('XZ1: XLSX без разрешения не создаёт Worker', async (
 
 test('XZ2: XLSX из Worker совпадает с обычным файлом', async () => {
   const actual = Worker
+  const results: Blob[] = []
   const create = vi.fn(function (url: URL | string, options?: WorkerOptions) {
-    return new actual(url, options)
+    const instance = new actual(url, options)
+    instance.addEventListener('message', event => {
+      if (event.data instanceof Blob) results.push(event.data)
+    })
+    return instance
   })
   vi.stubGlobal('Worker', create)
   const options = { sheetName: 'Report', timeZone: 'Asia/Singapore' }
   const baseline = await xlsxFormat(options).serialize(data)
   const worker = await xlsxFormat({ ...options, worker: true }).serialize(data)
   expect(create).toHaveBeenCalledOnce()
+  expect(results).toHaveLength(1)
+  expect(worker).toBe(results[0])
   expect(await bytes(worker)).toEqual(await bytes(baseline))
 })
 

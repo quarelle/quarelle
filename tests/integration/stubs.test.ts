@@ -78,8 +78,23 @@ describe('реестр заглушек (ADR 0123)', () => {
   })
 
   it('ES3: порядок встроенных — loadError → columnsHidden → noColumns → filtered → noData', () => {
+    const entries = stubEntriesOf(
+      tableOf([columnFiltering(), quickSearch(), columnVisibility()]),
+    )
+    expect(entries.map(item => item.id)).toEqual([
+      'loadError',
+      'columnsHidden',
+      'noColumns',
+      'filtered',
+      'noData',
+    ])
+    const empty = { ...CONTEXT, table: { getAllLeafColumns: () => [] } }
+    expect(resolveStub(entries, empty)?.id).toBe('noColumns')
     expect(
-      idsOf([columnFiltering(), quickSearch(), columnVisibility()]),
-    ).toEqual(['loadError', 'columnsHidden', 'noColumns', 'filtered', 'noData'])
+      resolveStub(entries, {
+        ...empty,
+        loadError: { ...empty.loadError, shown: true },
+      })?.id,
+    ).toBe('loadError')
   })
 })

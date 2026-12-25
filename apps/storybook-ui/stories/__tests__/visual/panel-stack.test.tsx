@@ -1,3 +1,4 @@
+import { composeKeys } from '../composition'
 import { useState } from 'react'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
@@ -171,6 +172,23 @@ test('PSTK1: two levels return focus to each opener', async () => {
   await panel('main')
   expect(document.activeElement).toBe(target('profile'))
 })
+test('Escape during composition preserves the panel and its parent', async () => {
+  await render(<WindowStack />)
+  await open()
+  await userEvent.click(target('profile'))
+  await panel('profile')
+  await userEvent.click(target('language'))
+  await panel('language')
+  const field = active().querySelector('input')!
+  await userEvent.click(field)
+  composeKeys(field, 'Escape')
+  expect(document.activeElement).toBe(field)
+  expect(active().dataset.panelPage).toBe('language')
+  await esc()
+  await panel('profile')
+  expect(document.activeElement).toBe(target('language'))
+})
+
 test('PSTK2: rejected controlled navigation stays put and parent can change the path', async () => {
   const change = vi.fn()
   function Controlled() {

@@ -27,6 +27,7 @@ import {
   columnFilteringModel,
   columnSortingModel,
   editHistory,
+  useEditHistory,
   paginationModel,
   quickSearchModel,
   rowDragging,
@@ -80,6 +81,7 @@ interface HostProps {
   onRowDragEnd?: (end: RowDragEnd) => void
   /** Без модели группировки: строки до сохранения работают в плоском списке (DR33). */
   flat?: boolean
+  observeHistory?: boolean
 }
 
 let table: any
@@ -120,6 +122,15 @@ const insertRows = (rows: Row[], batch: CellEditBatch, refused: Set<string>) =>
     return copy
   }, rows)
 
+function HistoryProbe() {
+  const { busy, position } = useEditHistory(table)
+  return (
+    <output>
+      {busy ? 'waiting' : 'idle'}-{position}
+    </output>
+  )
+}
+
 const Host = ({
   answer,
   saveMode = 'auto',
@@ -133,6 +144,7 @@ const Host = ({
   onDebugAction,
   onRowDragEnd,
   flat = false,
+  observeHistory = false,
 }: HostProps) => {
   const [rows, set] = useState(ROWS)
   setRows = set
@@ -199,7 +211,7 @@ const Host = ({
       } as never),
     ],
   } as never)
-  return null
+  return observeHistory ? <HistoryProbe /> : null
 }
 
 const render = (props: HostProps = {}) => {
@@ -581,6 +593,32 @@ describe('История правок (ADR 0222)', () => {
     )
     act(() => table.clearHistory())
     expect(table.getHistory()).toMatchObject({ entries: [], position: 0 })
+  })
+
+  it('useEditHistory notifies on busy changes without moving the rejected step', async () => {
+    render({ observeHistory: true })
+    const gate = deferred()
+    const observed = () => container!.querySelector('output')!.textContent
+    expect(observed()).toBe('idle-0')
+    act(() => {
+      table.pushHistory({
+        label: 'Archive',
+        undo: () => gate.promise,
+        redo: () => undefined,
+      })
+    })
+    expect(observed()).toBe('idle-1')
+    let undone!: Promise<boolean>
+    act(() => {
+      undone = table.undo()
+    })
+    await flush()
+    expect(observed()).toBe('waiting-1')
+    await act(async () => {
+      gate.reject(new Error('locked'))
+      expect(await undone).toBe(false)
+    })
+    expect(observed()).toBe('idle-1')
   })
 
   it('UD15: pushHistory кладёт запись приложения: undo и redo получают signal, промис ждёт, отказ и «стоп» — как у записи ячеек; target — цель «Показать»', async () => {

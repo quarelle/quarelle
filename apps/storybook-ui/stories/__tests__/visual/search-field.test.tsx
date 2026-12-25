@@ -13,6 +13,39 @@ import { composeStories } from '@storybook/react-vite'
 import * as stories from '../../UI.SearchField.stories'
 
 afterEach(cleanup)
+
+test('Search normalizes line breaks on replacement and reset', async () => {
+  const search = vi.fn()
+  const controlled = (value: string) => (
+    <SearchField label="City" value={value} onSearch={search} />
+  )
+  const view = await render(controlled('New\r\nYork'))
+  expect(input().value).toBe('NewYork')
+  await view.rerender(controlled('San\rDie\ngo'))
+  expect(input().value).toBe('SanDiego')
+  input().focus()
+  await userEvent.keyboard('{Enter}')
+  expect(search).toHaveBeenCalledExactlyOnceWith('SanDiego')
+  await view.unmount()
+  await render(
+    <Form>
+      <SearchField
+        label="City"
+        defaultValue={'New\r\nYork'}
+        onSearch={search}
+      />
+      <button type="reset">Reset</button>
+    </Form>,
+  )
+  await userEvent.fill(input(), 'Paris')
+  await userEvent.click(document.querySelector('button[type=reset]')!)
+  await expect.poll(() => input().value).toBe('NewYork')
+  expect(search).toHaveBeenCalledTimes(1)
+  input().focus()
+  await userEvent.keyboard('{Enter}')
+  expect(search.mock.calls).toEqual([['SanDiego'], ['NewYork']])
+})
+
 const input = () =>
   document.querySelector<HTMLInputElement>('input[type=search]')!
 test('QSF1: controlled input and localized clearing preserve focus', async () => {

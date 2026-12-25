@@ -1,3 +1,4 @@
+import { composeKeys } from '../composition'
 import { expect, test } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
@@ -75,6 +76,12 @@ for (const kind of ['ListBox', 'Select', 'Combobox'] as const) {
       const owner = await open(kind)
       await userEvent.keyboard('{ArrowDown}')
       await expect.poll(popup).toBe(name)
+      if (kind === 'Combobox') {
+        composeKeys(owner, 'Escape')
+        expect(popup()).toBe(name)
+        expect(document.activeElement).toBe(owner)
+        expect(list()).not.toBeNull()
+      }
       await userEvent.keyboard('{Escape}')
       await expect.poll(popup).toBeUndefined()
       expect(document.activeElement).toBe(owner)

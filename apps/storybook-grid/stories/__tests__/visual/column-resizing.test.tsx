@@ -1,3 +1,4 @@
+import { expectInactiveHeaderAction, revealHeaderAction } from './grid-geometry'
 import { commands, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { describe, expect, test, vi } from 'vitest'
@@ -173,16 +174,15 @@ describe('Column Resizing — requirements', () => {
   })
 
   test('CR2: each resizable data column gets a resize grip in its header', async () => {
-    const container = await renderColumnResizing()
-    const dataCells = renderedDataCells(container)
-    expect(dataCells.length).toBeGreaterThan(0)
-    dataCells.forEach(cell => {
-      expect(cell.getAttribute('data-column-resizable')).toBe('true')
-    })
-    // Every rendered data column carries exactly one grip.
-    expect(
-      container.querySelectorAll(`${DATA_HEAD_CELL} ${RESIZE_GRIP}`).length,
-    ).toBe(dataCells.length)
+    const { container } = await render(<ResizeHeadersGrid />)
+    const headers = () => renderedDataCells(container)
+    await expect.poll(() => headers().length).toBe(2)
+    for (const cell of headers()) {
+      const enabled = cell.dataset.columnId === 'name'
+      expect(cell.dataset.columnResizable).toBe(String(enabled))
+      expect(cell.querySelectorAll(RESIZE_GRIP)).toHaveLength(enabled ? 1 : 0)
+    }
+    expect(headers().map(cell => cell.dataset.columnId)).toEqual(['id', 'name'])
   })
 
   test('CR3: the resize grip exposes role="separator"', async () => {
@@ -194,8 +194,7 @@ describe('Column Resizing — requirements', () => {
   test('CR4: the grip is hidden (opacity 0) until the header is hovered', async () => {
     const container = await renderColumnResizing()
     const wrapper = wrapperOf(gripOf(firstDataCell(container)))
-    expect(wrapper.getAttribute('data-button-active')).toBe('false')
-    expect(getComputedStyle(wrapper).opacity).toBe('0')
+    expectInactiveHeaderAction(wrapper)
   })
 
   test('CR5: the grip is revealed on header hover', async () => {
@@ -203,9 +202,7 @@ describe('Column Resizing — requirements', () => {
     const cell = firstDataCell(container)
     const wrapper = wrapperOf(gripOf(cell))
 
-    // Trusted hover (real pointer) triggers the CSS `:hover` reveal on the cell.
-    await userEvent.hover(cell)
-    await expect.poll(() => getComputedStyle(wrapper).opacity).toBe('1')
+    await revealHeaderAction(cell, wrapper)
     await userEvent.hover(wrapper)
     await expect.poll(() => getComputedStyle(wrapper).cursor).toBe('col-resize')
   })

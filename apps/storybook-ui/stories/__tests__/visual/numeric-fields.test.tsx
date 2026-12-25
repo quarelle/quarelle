@@ -1,3 +1,4 @@
+import { composeKeys } from '../composition'
 import { pasteText } from '../pasteText'
 import { createRef, useState } from 'react'
 import { composeStories } from '@storybook/react-vite'
@@ -72,6 +73,39 @@ function ControlledPair({
   )
 }
 afterEach(cleanup)
+
+test.each(['number', 'decimal'])(
+  '%s leaves editing keys to the IME',
+  async kind => {
+    const commit = vi.fn()
+    const change = vi.fn()
+    const common = {
+      label: 'Count',
+      onValueCommitted: commit,
+      onValueChange: change,
+    }
+    const { container } = await render(
+      kind === 'number' ? (
+        <NumberField {...common} />
+      ) : (
+        <DecimalField {...common} />
+      ),
+    )
+    const input = container.querySelector<HTMLInputElement>(
+      'input:not([type=hidden])',
+    )!
+    await userEvent.fill(input, '12')
+    const draft = input.value
+    expect(draft).not.toBe('')
+    change.mockClear()
+    composeKeys(input, 'ArrowUp', 'ArrowDown', 'Enter', 'Escape')
+    expect(input.value).toBe(draft)
+    expect(change).not.toHaveBeenCalled()
+    expect(commit).not.toHaveBeenCalled()
+    await userEvent.keyboard('{Enter}')
+    expect(commit).toHaveBeenCalledTimes(1)
+  },
+)
 
 test('NUMF41: an initially visible error stays until the value is valid', async () => {
   const { container } = await render(

@@ -204,6 +204,7 @@ test('IXS1: sizes keep the icon centered for both shapes and all variants', asyn
       expect(svg.width).toBe(icon)
       expect(svg.height).toBe(icon)
       expect(svg.x - box.x).toBe((side - icon) / 2)
+      expect(svg.y - box.y).toBe((side - icon) / 2)
       if (size === 'xs') {
         expect(getComputedStyle(button).borderRadius).toBe(
           button.dataset.shape === 'circle' ? '50%' : '4px',

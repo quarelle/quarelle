@@ -32,10 +32,11 @@ const adrFiles = readdirSync(DECISIONS)
 const adrExists = (adr: number) =>
   adrFiles.some(file => file.startsWith(`${String(adr).padStart(4, '0')}-`))
 
-const knownProblems = () => {
-  const roadmap = readFileSync(join(ROOT, 'docs', 'roadmap.md'), 'utf8')
-  return roadmap.split('## Известные проблемы')[1]?.split('\n## ')[0] ?? ''
-}
+const knownProblems = (roadmap: string) =>
+  roadmap
+    .split(/^## Известные проблемы\r?$/m)[1]
+    ?.split(/^## /m)[0]
+    .trim() ?? ''
 
 const statusOf = (table: unknown, id: string) => {
   const entry = (
@@ -122,25 +123,39 @@ describe('паритет моделей строк (ADR 0187)', () => {
   })
 
   it('PY3: запись debt ссылается на строку «Известных проблем» roadmap', () => {
-    const known = knownProblems()
+    const known = knownProblems(
+      readFileSync(join(ROOT, 'docs', 'roadmap.md'), 'utf8'),
+    )
     expect(known).not.toBe('')
     expect(debtProblems(MODEL_PARITY, known)).toEqual([])
+
+    const fixture = [
+      '## Известные проблемы',
+      '### Модели строк',
+      '- **Открытая задача**',
+      '## Другой раздел',
+      '- **Задача вне раздела**',
+    ].join('\n')
     expect(
       debtProblems(
         {
           one: {
             debt: {
-              lost: { reason: 'Причина различия', roadmap: 'Нет такой записи' },
-              found: {
+              lost: {
                 reason: 'Причина различия',
-                roadmap: 'Свои модели строк опираются на внутренности TanStack',
+                roadmap: 'Задача вне раздела',
               },
+              found: { reason: 'Причина различия', roadmap: 'Открытая задача' },
+              blank: { reason: 'Причина различия', roadmap: ' ' },
             },
           },
         },
-        known,
+        knownProblems(fixture),
       ),
-    ).toEqual(['one.lost: нет в «Известных проблемах»'])
+    ).toEqual([
+      'one.lost: нет в «Известных проблемах»',
+      'one.blank: нет в «Известных проблемах»',
+    ])
   })
 
   it('PY4: каждая фабрика монтируется на обеих моделях; инертность только в SSRM требует записи, запись — инертности', () => {

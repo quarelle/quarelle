@@ -2,7 +2,7 @@
  * Прилипание закреплённых колонок без пересчёта всего грида (ADR 0213, PZ1): правила с атрибутом
  * прилипания не задают переменных на самом контейнере — переменные наследуются, и смена атрибута
  * пересчитывала бы стили всех потомков грида.
- * Запуск: npx vitest run --project unit pinnedStuckRules
+ * Запуск: pnpm exec vitest run --project integration pinnedStuckRules
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'

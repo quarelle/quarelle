@@ -130,6 +130,9 @@ test('NVIT3: только обрезанное значение показыва
   expect(values[0].scrollWidth).toBeLessThanOrEqual(values[0].clientWidth)
   expect(long.scrollWidth).toBeGreaterThan(long.clientWidth)
   expect(getComputedStyle(long).textOverflow).toBe('ellipsis')
+  await userEvent.hover(values[0]!)
+  await new Promise(resolve => setTimeout(resolve, 500))
+  expect(document.querySelector('[data-tooltip-popup]')).toBeNull()
   await userEvent.hover(long)
   await expect
     .poll(() => document.querySelector('[data-tooltip-popup]')?.textContent)
