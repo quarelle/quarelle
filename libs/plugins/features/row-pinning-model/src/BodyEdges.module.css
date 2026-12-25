@@ -5,6 +5,8 @@
 .track {
   position: sticky;
   z-index: 3;
+  /* The edge is wider than the visible area by the scrollbar; do not let it add scrolling. */
+  overflow-x: clip;
 }
 
 .track[data-edge-side='top'] {

@@ -209,6 +209,43 @@ describe('закреплённые области (ADR 0241, §1, §8)', () => {
     }
   })
 
+  test.each([
+    ['fits the window', 200],
+    ['is wider than the window', 600],
+  ])(
+    'pinned rows add no scrolling of their own when the table %s',
+    async (_name, size) => {
+      const columns = COLUMNS.map(column => ({ ...column, size }))
+      const area = () => {
+        const { scrollWidth, clientWidth, clientHeight, offsetWidth } =
+          scroller()
+        return { scrollWidth, clientWidth, clientHeight, offsetWidth }
+      }
+      const plain = await mount({ options: { columns } })
+      const without = area()
+      // Полоса прокрутки занимает место: иначе лишней ширине неоткуда взяться.
+      expect(without.offsetWidth).toBeGreaterThan(without.clientWidth)
+      expect(without.scrollWidth > without.clientWidth).toBe(size === 600)
+      await plain.unmount()
+
+      await mount({
+        pin: { initialRowPinning: { top: ['r0'], bottom: ['r59'] } },
+        options: { columns },
+      })
+      expect(area()).toEqual(without)
+      scroller().scrollLeft = 10_000
+      await nextFrame()
+      await nextFrame()
+      expect(scroller().scrollLeft).toBe(
+        without.scrollWidth - without.clientWidth,
+      )
+      const right = (id: string) =>
+        box(rowEl(id).querySelector('[data-column-id="team"]')!).right
+      expect(right('r0')).toBeCloseTo(right('r5'), 0)
+      expect(right('r59')).toBeCloseTo(right('r5'), 0)
+    },
+  )
+
   test('RPN11: from top to bottom come the header, the top edge, sticky group rows, the list, the bottom edge and the pinned footer', async () => {
     await mount({
       pin: { initialRowPinning: { top: ['r1', 'r2'], bottom: ['r59'] } },
