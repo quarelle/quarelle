@@ -72,7 +72,7 @@ function ProfileRow({ profile }: { profile?: Profile }) {
 
 Для списка вариантов используйте [ListBoxSkeleton](ListBox.md). При сохранении действия состояние ожидания показывает [Button](Button.md). Приложение управляет запросом и сменой содержимого.
 
-[Истории](../../../apps/storybook-ui/stories/UI.Skeleton.stories.tsx) · [Решение](../../decisions/0333-skeleton-shapes.md) · [Проверки](../../../tools/storybook/stories/__tests__/visual/skeleton-ui.test.tsx)
+[Истории](../../../apps/storybook-ui/stories/UI.Skeleton.stories.tsx) · [Решение](../../handbook/principles-and-tokens.md) · [Проверки](../../../tools/storybook/stories/__tests__/visual/skeleton-ui.test.tsx)
 
 ## API
 

@@ -237,7 +237,7 @@ export function ExportButton({
 Для самостоятельного процесса, например выгрузки, ожидание можно показать на самой кнопке.
 После ответа индикатор плавно исчезает. Красной отметки на кнопке нет.
 
-При миграции удалите проп `failed` и снимайте `pending` при любом ответе ([ADR 0250](../../decisions/0250-unified-button-pending.md)).
+При миграции удалите проп `failed` и снимайте `pending` при любом ответе ([Buttons and feedback](../../handbook/buttons-and-feedback.md)).
 Частая ошибка — передать только `aria-busy` и ожидать блокировки повторного вызова. Для блокировки используйте `pending`.
 
 ## Доступность
@@ -276,8 +276,8 @@ export function ExportButton({
 Сравните Outline, Ghost и Overlay у действий и ссылок. В Composition сравните иконку, количество и оба дополнения вместе. В Variants проверьте столбец «Запустить» в каждой строке и повторите действие после завершения.
 Проверьте отсутствие сдвига подписи и повторного запуска во время ожидания.
 См. [визуальные тесты](../../../apps/storybook-grid/stories/__tests__/visual/button.test.tsx),
-[ADR 0097](../../decisions/0097-text-button.md), [0098](../../decisions/0098-button-system.md),
-[0177](../../handbook/waiting-errors-and-cancelling.md) и [0249](../../decisions/0249-ui-component-guides.md).
+[Buttons and feedback](../../handbook/buttons-and-feedback.md),
+[Waiting, errors and cancelling](../../handbook/waiting-errors-and-cancelling.md) и [Principles and tokens](../../handbook/principles-and-tokens.md).
 
 ## API
 

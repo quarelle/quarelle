@@ -170,7 +170,7 @@ return (
 
 [Checkbox](../../../libs/ui/checkbox/src/Checkbox.tsx) объединяет Base UI и Tooltip. [CheckboxView](../../../libs/ui/checkbox/src/CheckboxView.tsx) рисует значение без интерактивного контрола. Состояние группы, проверка и запросы остаются у приложения.
 
-[Истории](../../../apps/storybook-ui/stories/UI.Checkbox.stories.tsx) · [Проверки PK15 и PK18](../../../tools/storybook/stories/__tests__/visual/popup-kit.test.tsx) · [ADR 0183](../../decisions/0183-popup-kit.md) · [ADR 0260](../../decisions/0260-checkbox-readonly.md) · [ADR 0261](../../decisions/0261-checkbox-label.md)
+[Истории](../../../apps/storybook-ui/stories/UI.Checkbox.stories.tsx) · [Проверки PK15 и PK18](../../../tools/storybook/stories/__tests__/visual/popup-kit.test.tsx) · [Buttons and feedback](../../handbook/buttons-and-feedback.md) · [Lists and selection](../../handbook/lists-and-selection.md)
 
 ## API
 

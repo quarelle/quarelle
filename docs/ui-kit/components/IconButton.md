@@ -30,11 +30,11 @@ export function FavoriteToggle() {
 - `variant="outline"` выделяет кнопку рамкой среди соседних действий.
 - `variant="overlay"` отделяет кнопку от текста или изображения непрозрачным фоном и тенью.
 - `shape="circle"` по умолчанию для строки и заголовка. В панели используйте `shape="square"` со скруглёнными углами. В стандартной теме радиус квадратной кнопки составляет 8 px, компактной — 4 px. [Правило расчёта](../rounding.md) действует и для кнопок внутри поля.
-- Для удаления тега используйте `size="xs"`. Кнопка 20 px и значок 12 px задаются токенами `--qrl-comp-button-size-xs` и `--qrl-comp-button-icon-size-xs`. Оставьте для кнопки 24 × 24 px с учётом встроенных отступов. Для подробных значков выбирайте размер крупнее. См. [ADR 0300](../../decisions/0300-xs-icon-button.md).
-- `size="default"` берёт размер из `--qrl-comp-button-size`, `compact` для ручек перетаскивания — из `--qrl-comp-button-size-compact`. Для обычных кнопок 32 px и кнопок ячеек 28 px размер значка задаёт `--qrl-comp-button-icon-size` (16 px). Для компактных кнопок 24 px используйте `--qrl-comp-button-icon-size-compact` (14 px, [ADR 0254](../../decisions/0254-compact-icon-size.md)). У Overlay проверьте `--qrl-comp-action-button-bg`, тень и видимость фокуса в обеих темах.
+- Для удаления тега используйте `size="xs"`. Кнопка 20 px и значок 12 px задаются токенами `--qrl-comp-button-size-xs` и `--qrl-comp-button-icon-size-xs`. Оставьте для кнопки 24 × 24 px с учётом встроенных отступов. Для подробных значков выбирайте размер крупнее. См. [Buttons and feedback](../../handbook/buttons-and-feedback.md).
+- `size="default"` берёт размер из `--qrl-comp-button-size`, `compact` для ручек перетаскивания — из `--qrl-comp-button-size-compact`. Для обычных кнопок 32 px и кнопок ячеек 28 px размер значка задаёт `--qrl-comp-button-icon-size` (16 px). Для компактных кнопок 24 px используйте `--qrl-comp-button-icon-size-compact` (14 px, [Buttons and feedback](../../handbook/buttons-and-feedback.md)). У Overlay проверьте `--qrl-comp-action-button-bg`, тень и видимость фокуса в обеих темах.
 
 Точка и счётчик привязаны к правому верхнему углу значка. При смене формы или размера кнопки
-расстояние до значка сохраняется. Если вы меняли тему, сверьте смещения с [ADR 0253](../../decisions/0253-icon-button-bubble-position.md).
+расстояние до значка сохраняется. Если вы меняли тему, сверьте смещения с [Buttons and feedback](../../handbook/buttons-and-feedback.md).
 `--qrl-comp-indicator-inset` задаёт сдвиг точки влево и вниз (по умолчанию 0 px),
 а `--qrl-comp-indicator-count-offset` задаёт сдвиг счётчика по горизонтали и вертикали (−1 px и 2 px).
 
@@ -299,8 +299,8 @@ Bubble и [useButtonStates](../../../libs/ui/button-states/src/useButtonStates.t
 [фокус и формы](../../../apps/storybook-grid/stories/__tests__/visual/button-system.test.tsx),
 [активность](../../../apps/storybook-grid/stories/__tests__/visual/active-state.test.tsx),
 [опасные действия](../../../apps/storybook-grid/stories/__tests__/visual/danger-tone.test.tsx).
-Решения — [0098](../../decisions/0098-button-system.md), [0129](../../decisions/0129-button-active-state.md),
-[0206](../../handbook/accessibility.md), [0250](../../decisions/0250-unified-button-pending.md).
+Решения — [Buttons and feedback](../../handbook/buttons-and-feedback.md) и
+[Accessibility](../../handbook/accessibility.md).
 
 ## API
 

@@ -46,17 +46,18 @@ Often only the server knows which days are free, and it answers for one month at
 
 ## Rules
 
-| Rule                                                      | Checked by                                                                                                                                                                        |
-| --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A time zone never changes the chosen day                  | [Calendar tests](../../apps/storybook-ui/stories/__tests__/visual/calendar-public.test.tsx), CALP2, [value tests](../../tests/integration/dateEditValue.test.ts), DAYI2 and DAYI3 |
-| A missing time isn't filled in                            | [Date and time tests](../../apps/storybook-ui/stories/__tests__/visual/date-time-field.test.tsx), DTM3                                                                            |
-| The date and the time are one edit                        | [Date and time tests](../../apps/storybook-ui/stories/__tests__/visual/date-time-field.test.tsx), DTM2                                                                            |
-| An unfinished value stays and stops the form              | [Form tests](../../apps/storybook-ui/stories/__tests__/visual/segmented-form.test.tsx), SFM1 and SFM2                                                                             |
-| The old value isn't sent while a new one is being checked | [Form tests](../../apps/storybook-ui/stories/__tests__/visual/segmented-form.test.tsx), SFM3                                                                                      |
-| A late answer after a cancel changes nothing              | [Date tests](../../apps/storybook-ui/stories/__tests__/visual/date-field.test.tsx), DTF4                                                                                          |
-| A period can't include a day that is taken                | [Period tests](../../apps/storybook-ui/stories/__tests__/visual/date-range-field.test.tsx), DRF3                                                                                  |
-| Wrong text from the app isn't turned into another date    | [Calendar adapter tests](../../apps/storybook-ui/stories/__tests__/visual/calendar-adapter.test.tsx), CALP9                                                                       |
-| The calendar library stays behind our calendar            | [Popover kit tests](../../tests/integration/popupKit.test.ts), DAYI1                                                                                                              |
+| Rule                                                                       | Checked by                                                                                                                                                                        |
+| -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A time zone never changes the chosen day                                   | [Calendar tests](../../apps/storybook-ui/stories/__tests__/visual/calendar-public.test.tsx), CALP2, [value tests](../../tests/integration/dateEditValue.test.ts), DAYI2 and DAYI3 |
+| A missing time isn't filled in                                             | [Date and time tests](../../apps/storybook-ui/stories/__tests__/visual/date-time-field.test.tsx), DTM3                                                                            |
+| The date and the time are one edit                                         | [Date and time tests](../../apps/storybook-ui/stories/__tests__/visual/date-time-field.test.tsx), DTM2                                                                            |
+| An unfinished value stays and stops the form                               | [Form tests](../../apps/storybook-ui/stories/__tests__/visual/segmented-form.test.tsx), SFM1 and SFM2                                                                             |
+| The old value isn't sent while a new one is being checked                  | [Form tests](../../apps/storybook-ui/stories/__tests__/visual/segmented-form.test.tsx), SFM3                                                                                      |
+| A late answer after a cancel changes nothing                               | [Date tests](../../apps/storybook-ui/stories/__tests__/visual/date-field.test.tsx), DTF4                                                                                          |
+| A period can't include a day that is taken                                 | [Period tests](../../apps/storybook-ui/stories/__tests__/visual/date-range-field.test.tsx), DRF3                                                                                  |
+| Wrong text from the app isn't turned into another date                     | [Calendar adapter tests](../../apps/storybook-ui/stories/__tests__/visual/calendar-adapter.test.tsx), CALP9                                                                       |
+| A table without plugins loads neither the calendar nor the list of options | `pnpm run check:tree-shaking`                                                                                                                                                     |
+| The calendar library stays behind our calendar                             | [Popover kit tests](../../tests/integration/popupKit.test.ts), DAYI1                                                                                                              |
 
 ## Behaviour
 

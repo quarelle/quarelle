@@ -55,7 +55,7 @@ import { Spinner } from '@quarelle/ui'
 
 Для динамических сообщений оставляйте область статуса на странице и обновляйте текст внутри неё.
 
-[Истории](../../../apps/storybook-ui/stories/UI.Spinner.stories.tsx) · [Решение](../../decisions/0334-public-spinner.md) · [Проверки](../../../apps/storybook-ui/stories/__tests__/visual/spinner-ui.test.tsx)
+[Истории](../../../apps/storybook-ui/stories/UI.Spinner.stories.tsx) · [Решение](../../handbook/principles-and-tokens.md) · [Проверки](../../../apps/storybook-ui/stories/__tests__/visual/spinner-ui.test.tsx)
 
 ## API
 

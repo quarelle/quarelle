@@ -206,4 +206,4 @@ import { TextArea } from '@quarelle/ui'
 
 [Свойства TextArea и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/textarea/#props)
 
-[TextAreaPopoverProps](../../../libs/ui/field/src/text-area-popover/TextAreaPopover.tsx) · [ADR 0335](../../decisions/0335-text-area-popover.md) · [TextAreaProps](../../../libs/ui/field/src/text-area/TextArea.tsx) · [Истории](../../../apps/storybook-ui/stories/UI.TextArea.stories.tsx) · [Docs](../../../apps/storybook-ui/stories/UI.TextArea.mdx) · [ADR 0288](../../decisions/0288-public-text-area.md)
+[TextAreaPopoverProps](../../../libs/ui/field/src/text-area-popover/TextAreaPopover.tsx) · [Principles and tokens](../../handbook/principles-and-tokens.md) · [TextAreaProps](../../../libs/ui/field/src/text-area/TextArea.tsx) · [Истории](../../../apps/storybook-ui/stories/UI.TextArea.stories.tsx) · [Docs](../../../apps/storybook-ui/stories/UI.TextArea.mdx) · [Text and number fields](../../handbook/text-and-number-fields.md)

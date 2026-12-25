@@ -253,4 +253,4 @@ import { Field } from '@quarelle/ui'
 
 ## Реализация и проверки
 
-[Компоненты](../../../libs/ui/field/src/control/Field.tsx) · [Истории](../../../apps/storybook-ui/stories/UI.Field.stories.tsx) · [Проверки](../../../tools/storybook/stories/__tests__/visual/popup-kit.test.tsx) · [ADR 0271](../../decisions/0271-public-field.md) · [ADR 0272](../../decisions/0272-field-composition.md)
+[Компоненты](../../../libs/ui/field/src/control/Field.tsx) · [Истории](../../../apps/storybook-ui/stories/UI.Field.stories.tsx) · [Проверки](../../../tools/storybook/stories/__tests__/visual/popup-kit.test.tsx) · [Text and number fields](../../handbook/text-and-number-fields.md)

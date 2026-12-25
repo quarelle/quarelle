@@ -176,11 +176,11 @@ export function ReportFile() {
 
 [RadioGroup и RadioGroup.Item](../../../libs/ui/radio/src/Radio.tsx) используют общее состояние и клавиатурную навигацию Base UI. Фильтры дат и булевых значений сохраняют свои строки PopupItem. Тематические переменные подключаются на группе.
 
-**Миграция по [ADR 0380](../../decisions/0380-group-key-serialization.md).** Обычный строковый JSX сохранён. Если раньше вы использовали `RadioGroup<number>` или `RadioGroup<'pdf' | 'csv'>`, оберните пункты в функцию `Item => …` и замените `RadioGroup.Item` на `Item`. Вместо объекта передавайте его идентификатор. Для числовой группы с именем добавьте `getFormValue={String}`. Для строкового объединения он необязателен. `RadioGroupItemProps<K>` принимает тот же тип ключа, что и группа.
+**Миграция по [Lists and selection](../../handbook/lists-and-selection.md).** Обычный строковый JSX сохранён. Если раньше вы использовали `RadioGroup<number>` или `RadioGroup<'pdf' | 'csv'>`, оберните пункты в функцию `Item => …` и замените `RadioGroup.Item` на `Item`. Вместо объекта передавайте его идентификатор. Для числовой группы с именем добавьте `getFormValue={String}`. Для строкового объединения он необязателен. `RadioGroupItemProps<K>` принимает тот же тип ключа, что и группа.
 
-По [ADR 0293](../../decisions/0293-radio-group-item.md) удалите Radio из импорта /ui, замените Radio на RadioGroup.Item в JSX и RadioProps на RadioGroupItemProps в типах.
+По [Lists and selection](../../handbook/lists-and-selection.md) удалите Radio из импорта /ui, замените Radio на RadioGroup.Item в JSX и RadioProps на RadioGroupItemProps в типах.
 
-[Истории](../../../apps/storybook-ui/stories/UI.RadioGroup.stories.tsx) · [Проверки](../../../apps/storybook-ui/stories/__tests__/visual/radio.test.tsx) · [ADR 0183](../../decisions/0183-popup-kit.md) · [ADR 0262](../../decisions/0262-radio-group.md)
+[Истории](../../../apps/storybook-ui/stories/UI.RadioGroup.stories.tsx) · [Проверки](../../../apps/storybook-ui/stories/__tests__/visual/radio.test.tsx) · [Buttons and feedback](../../handbook/buttons-and-feedback.md) · [Lists and selection](../../handbook/lists-and-selection.md)
 
 ## API
 

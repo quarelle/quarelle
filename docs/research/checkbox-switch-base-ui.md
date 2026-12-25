@@ -66,7 +66,7 @@
 
 ## Почему сохранить CheckboxView
 
-Булева ячейка `src/lib/grid/cellContent.tsx` напрямую рисует статическое значение с локализованным именем. У CheckboxGroup `src/lib/ui/Checkbox/CheckboxGroup.tsx` имя также включает состояние. Переход на Base UI readOnly добавил бы фокусируемый контрол и скрытый input. Это расходится с [ADR 0260](../decisions/0260-checkbox-readonly.md).
+Булева ячейка `src/lib/grid/cellContent.tsx` напрямую рисует статическое значение с локализованным именем. У CheckboxGroup `src/lib/ui/Checkbox/CheckboxGroup.tsx` имя также включает состояние. Переход на Base UI readOnly добавил бы фокусируемый контрол и скрытый input. Это расходится с [ADR 0260](../handbook/lists-and-selection.md).
 
 У самостоятельного Checkbox с одной и той же подписью «Уведомления» все три статических значения имеют одинаковое доступное имя. У интерактивного флажка есть [aria-checked, включая mixed](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/). Для изображения состояние сообщает текст, как требует [гайд](../ui-kit/components/Checkbox.md). Это ограничение контракта. Автоматическое дополнение уже готового имени может продублировать состояние. Не менять семантику при техническом исправлении ref.
 

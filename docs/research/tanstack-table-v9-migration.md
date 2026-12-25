@@ -311,8 +311,8 @@ dist/index.cjs`, `exports["."].require`. Если наш CJS-бандл во в�
 - **dnd-kit** ([ADR 0006](../handbook/drag-and-drop.md)) — независим (его
   апгрейд — отдельный пункт roadmap).
 - **Тема/CSS-переменные** ([ADR 0018](../decisions/0018-external-theming.md),
-  [0019](../decisions/0019-token-architecture.md)), **UI-примитивы Base UI**
-  ([ADR 0017](../decisions/0017-ui-components.md)), **иконки**, **a11y/клавиатура**
+  [0019](../handbook/principles-and-tokens.md)), **UI-примитивы Base UI**
+  ([ADR 0017](../handbook/principles-and-tokens.md)), **иконки**, **a11y/клавиатура**
   ([ADR 0020](../handbook/accessibility.md)/[0021](../handbook/keyboard.md)) —
   наш слой поверх таблицы, от версии ядра не зависят напрямую.
 

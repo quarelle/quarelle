@@ -252,4 +252,4 @@ function Meeting() {
 
 [Свойства Calendar и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/calendar/#props)
 
-[Истории](../../../apps/storybook-ui/stories/UI.Calendar.stories.tsx) · [Решение](../../decisions/0317-public-calendar.md) · [Границы и фокус](../../decisions/0368-calendar-date-adapter.md)
+[Истории](../../../apps/storybook-ui/stories/UI.Calendar.stories.tsx) · [Решение](../../handbook/dates-and-time.md)

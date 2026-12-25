@@ -1,6 +1,6 @@
 # Загрузка справочника в редакторе и фильтре
 
-Реализовано по [ADR 0463](../decisions/0463-lookup-loader-boundary.md).
+Реализовано по [ADR 0463](../handbook/lists-and-selection.md).
 
 ## Как работает колонка
 

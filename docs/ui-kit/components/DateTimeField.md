@@ -295,4 +295,4 @@ function Meeting() {
 
 [Свойства DateTimeField и значения по умолчанию](https://quarelle.github.io/ru/api/ui/functions/datetimefield/#props)
 
-[Истории](../../../apps/storybook-ui/stories/UI.DateTimeField.stories.tsx) · [Решение](../../decisions/0320-date-time-field.md)
+[Истории](../../../apps/storybook-ui/stories/UI.DateTimeField.stories.tsx) · [Решение](../../handbook/dates-and-time.md)

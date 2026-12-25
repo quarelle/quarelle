@@ -97,11 +97,11 @@ Default выделяет ссылку среди обычного текста. 
 
 ## Как изменить и проверить
 
-- В [Label overflow](../../../apps/storybook-ui/stories/UI.TextLink.stories.tsx) проверьте перенос фразы и адреса при 200 px, переход по Tab и отсутствие горизонтальной прокрутки по [ADR 0355](../../decisions/0355-text-link-wrapping.md).
+- В [Label overflow](../../../apps/storybook-ui/stories/UI.TextLink.stories.tsx) проверьте перенос фразы и адреса при 200 px, переход по Tab и отсутствие горизонтальной прокрутки по [Long text and narrow spaces](../../handbook/long-text-and-narrow-spaces.md).
 
 Ссылка сохраняет гарнитуру, кегль и высоту строки абзаца. Насыщенность задают `--qrl-comp-link-font-weight` для Default и `--qrl-comp-link-muted-font-weight` для Muted. См. [миграцию темы](../reference/typography.md#миграция-темы).
 
-- [TextLink.tsx](../../../libs/ui/text-link/src/TextLink.tsx) и [стили](../../../libs/ui/text-link/src/TextLink.module.css) следуют [ADR 0242](../../decisions/0242-text-links.md). Сайт применяет те же стили к статическим ссылкам [статей](../../../apps/docs/src/components/MarkdownContent.astro) и [футера](../../../apps/docs/src/components/Footer.astro).
+- [TextLink.tsx](../../../libs/ui/text-link/src/TextLink.tsx) и [стили](../../../libs/ui/text-link/src/TextLink.module.css) следуют [Buttons and feedback](../../handbook/buttons-and-feedback.md). Сайт применяет те же стили к статическим ссылкам [статей](../../../apps/docs/src/components/MarkdownContent.astro) и [футера](../../../apps/docs/src/components/Footer.astro).
 - Обычная ссылка использует `--qrl-comp-link-color` и `--qrl-comp-link-hover-color`. Для приглушённой ссылки проверьте `--qrl-comp-link-muted-color` и `--qrl-comp-segments-selected-color`. Сохраните видимость подчёркивания при фокусе в обеих темах.
 - В [UI.TextLink.stories.tsx](../../../apps/storybook-ui/stories/UI.TextLink.stories.tsx) измените в Playground подпись, адрес и оформление. В Variants сравните Default и Muted отдельно и внутри одного предложения. Проверьте обе ссылки при наведении и переходе по Tab и Shift+Tab. Проверьте адрес и открытие в новой вкладке.
 

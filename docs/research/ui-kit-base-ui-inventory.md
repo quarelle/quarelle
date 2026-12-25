@@ -6,7 +6,7 @@
 
 Итог на 18 декабря 2026 года — [повторное ревью 44 компонентов, стандартов и паттернов](ui-kit-decisions-review.md). Приоритетные исправления перенесены в [план](../roadmap.md).
 
-> Срез до [рефакторинга по ADR 0365](../decisions/0365-shared-option-rows.md). Теперь три компонента используют общую проверку доступности и OptionRow `src/lib/ui/ListBox/OptionRow.tsx`. Сводка перенесена в selection. Измерения ниже относятся к исходному варианту.
+> Срез до [рефакторинга по ADR 0365](../handbook/lists-and-selection.md). Теперь три компонента используют общую проверку доступности и OptionRow `src/lib/ui/ListBox/OptionRow.tsx`. Сводка перенесена в selection. Измерения ниже относятся к исходному варианту.
 
 Срез на 17 декабря 2026 года. Первый этап аудита стоимости поддержки.
 
@@ -75,9 +75,9 @@
 | [React Aria ComboBox](https://react-aria.adobe.com/ComboBox)                       | Повторно использует [ListBox](https://react-aria.adobe.com/ListBox) и модель коллекций      | Поддерживает динамические коллекции. Это аналог разделения ответственности, совместимость с нашим виртуализатором не проверяли     |
 | [MUI Autocomplete](https://mui.com/material-ui/react-autocomplete/#virtualization) | Поле управляет поиском и выбором                                                            | Пример на 10 000 пунктов использует внешний react-window. Подключение виртуализатора остаётся отдельной задачей                    |
 
-**Что можно проверить отдельно.** Для публичного Combobox сравнить два владельца активного пункта на одной выдаче. Текущий вариант использует useListBoxRows. В опытном варианте активный пункт и выбор ведёт Base UI, а прокрутку выполняет TanStack Virtual. В выборе страны `src/lib/ui/Field/PhoneCountry.tsx` уже есть пример применения Base UI Combobox, но он не покрывает весь контракт [ADR 0302](../decisions/0302-public-combobox.md).
+**Что можно проверить отдельно.** Для публичного Combobox сравнить два владельца активного пункта на одной выдаче. Текущий вариант использует useListBoxRows. В опытном варианте активный пункт и выбор ведёт Base UI, а прокрутку выполняет TanStack Virtual. В выборе страны `src/lib/ui/Field/PhoneCountry.tsx` уже есть пример применения Base UI Combobox, но он не покрывает весь контракт [ADR 0302](../handbook/lists-and-selection.md).
 
-**Почему не заменять сразу все три.** [Base UI Select](https://base-ui.com/react/components/select) уже используется в Calendar `src/lib/ui/Calendar/Calendar.tsx#L137`. Он поддерживает одиночный и множественный выбор. В [нашем Select](../decisions/0297-public-select.md) отдельный поиск находится внутри панели. В Select.Root версии 1.8.0 нет того же параметра virtualized, что у Combobox. Для самостоятельного [ListBox](../decisions/0294-public-list-box.md) в пакете нет отдельного одноимённого примитива. Режим inline у Combobox убирает собственную панель, но ещё нужно доказать сохранение одного Tab, фокуса списка и стрелок без изменения выбора.
+**Почему не заменять сразу все три.** [Base UI Select](https://base-ui.com/react/components/select) уже используется в Calendar `src/lib/ui/Calendar/Calendar.tsx#L137`. Он поддерживает одиночный и множественный выбор. В [нашем Select](../handbook/lists-and-selection.md) отдельный поиск находится внутри панели. В Select.Root версии 1.8.0 нет того же параметра virtualized, что у Combobox. Для самостоятельного [ListBox](../handbook/lists-and-selection.md) в пакете нет отдельного одноимённого примитива. Режим inline у Combobox убирает собственную панель, но ещё нужно доказать сохранение одного Tab, фокуса списка и стрелок без изменения выбора.
 
 **Внутренняя связанность.** Combobox импортирует useSelectionSummary `src/lib/ui/selection/useSelectionSummary.tsx#L61` из реализации соседнего публичного компонента. Это общая функция, а не дублирование. При работе над изоляцией проверить перенос в selection и стоимость импорта до и после.
 
@@ -85,8 +85,8 @@
 
 В [аудите Form, Field и FieldError](form-field-base-ui.md) проверили замену формы, регистрацию полей и стоимость обеих реализаций. Рекомендуется сохранить текущую связку. Приоритетные исправления касаются потери ввода, проверки формы, фокуса и переполнения сообщения.
 
-- CheckboxGroup `src/lib/ui/Checkbox/CheckboxGroup.tsx` и [Base UI Checkbox Group](https://base-ui.com/react/components/checkbox-group) управляют группой значений. У Base UI 1.8.0 массив строк. У Tessera также числа и boolean, сериализация через getFormValue и общие границы выбора. Адаптер должен различать число 1 и строку «1» до сериализации. Причина собственной модели записана в [ADR 0292](../decisions/0292-public-checkbox-group.md).
-- [Base UI Form](https://base-ui.com/react/components/form) и [Field](https://base-ui.com/react/components/field) покрывают валидацию и показ ошибок. В Field Tessera `src/lib/ui/Field/Field.tsx` useRender управляет созданием элемента. Проверка формы `src/lib/ui/Form/validation.ts#L24` сначала завершает правку составных полей, затем проверяет валидность и переносит фокус со скрытой цели на видимый контрол. Проверить requestSubmit без blur, форму с несколькими ошибками, сброс и отсутствие двух сообщений. Сравнивать надо всю связку по [ADR 0362](../decisions/0362-form-validation.md).
+- CheckboxGroup `src/lib/ui/Checkbox/CheckboxGroup.tsx` и [Base UI Checkbox Group](https://base-ui.com/react/components/checkbox-group) управляют группой значений. У Base UI 1.8.0 массив строк. У Tessera также числа и boolean, сериализация через getFormValue и общие границы выбора. Адаптер должен различать число 1 и строку «1» до сериализации. Причина собственной модели записана в [ADR 0292](../handbook/lists-and-selection.md).
+- [Base UI Form](https://base-ui.com/react/components/form) и [Field](https://base-ui.com/react/components/field) покрывают валидацию и показ ошибок. В Field Tessera `src/lib/ui/Field/Field.tsx` useRender управляет созданием элемента. Проверка формы `src/lib/ui/Form/validation.ts#L24` сначала завершает правку составных полей, затем проверяет валидность и переносит фокус со скрытой цели на видимый контрол. Проверить requestSubmit без blur, форму с несколькими ошибками, сброс и отсутствие двух сообщений. Сравнивать надо всю связку по [ADR 0362](../handbook/text-and-number-fields.md).
 
 ### 3. Числа
 
@@ -101,23 +101,23 @@
 
 ### 4. Текст и телефон
 
-[Аудит TextField, TextArea и PhoneField](text-fields-base-ui.md) охватывает общий редактор, выбор страны, сброс, откат внутри Popover и стоимость подключения Base UI Field. Общая обработка сброса, управление номером и последовательность Escape закреплены в [ADR 0367](../decisions/0367-text-field-form-edit.md).
+[Аудит TextField, TextArea и PhoneField](text-fields-base-ui.md) охватывает общий редактор, выбор страны, сброс, откат внутри Popover и стоимость подключения Base UI Field. Общая обработка сброса, управление номером и последовательность Escape закреплены в [ADR 0367](../handbook/text-and-number-fields.md).
 
 ### 5. Calendar
 
-[Аудит Calendar, DayPicker, Base UI и React Aria](calendar-base-ui.md) показал, что сетка и выбор уже делегированы DayPicker. По [ADR 0368](../decisions/0368-calendar-date-adapter.md) выделен адаптер дат, исправлены границы, проверка строк, фокус и язык, ускорена проверка интервалов. Поля даты и времени требуют отдельной проверки редакторов.
+[Аудит Calendar, DayPicker, Base UI и React Aria](calendar-base-ui.md) показал, что сетка и выбор уже делегированы DayPicker. По [ADR 0368](../handbook/dates-and-time.md) выделен адаптер дат, исправлены границы, проверка строк, фокус и язык, ускорена проверка интервалов. Поля даты и времени требуют отдельной проверки редакторов.
 
 ### 6. Время, дата и дата со временем
 
-[Аудит TimeField, DateField и DateTimeField](date-time-fields-base-ui.md) охватывает сброс, отложенное подтверждение, управляемое значение и доступность времени. По [ADR 0369](../decisions/0369-segment-edit.md) три поля используют общую обработку правки и сброса. Импорт DateField больше не включает редактор времени.
+[Аудит TimeField, DateField и DateTimeField](date-time-fields-base-ui.md) охватывает сброс, отложенное подтверждение, управляемое значение и доступность времени. По [ADR 0369](../handbook/dates-and-time.md) три поля используют общую обработку правки и сброса. Импорт DateField больше не включает редактор времени.
 
 ### 7. Диапазоны дат и времени
 
-[Аудит DateRangeField и DateTimeRangeField](date-range-fields-base-ui.md) охватывает принятие периода, сброс, доступность, выбор недостающей границы и стоимость проверки длинных интервалов. По [ADR 0370](../decisions/0370-range-field-edit.md) поля периода используют общий механизм принятия правки и сброса. Отдельный DateRangeField не включает часы.
+[Аудит DateRangeField и DateTimeRangeField](date-range-fields-base-ui.md) охватывает принятие периода, сброс, доступность, выбор недостающей границы и стоимость проверки длинных интервалов. По [ADR 0370](../handbook/dates-and-time.md) поля периода используют общий механизм принятия правки и сброса. Отдельный DateRangeField не включает часы.
 
 ### 8. Popover и PopupSurface
 
-[Аудит Popover и PopupSurface](popover-base-ui.md) сравнивает управление фокусом с Base UI, проверяет сохранность ввода при смене секций и разделяет общую поверхность и логику поиска. Сохранение Body при смене секций, ограничения высоты и возврат фокуса закреплены в [ADR 0371](../decisions/0371-popover-continuity.md).
+[Аудит Popover и PopupSurface](popover-base-ui.md) сравнивает управление фокусом с Base UI, проверяет сохранность ввода при смене секций и разделяет общую поверхность и логику поиска. Сохранение Body при смене секций, ограничения высоты и возврат фокуса закреплены в [ADR 0371](../handbook/popovers-and-tooltips.md).
 
 ### 9. Menu и Menu.Section
 
@@ -137,7 +137,7 @@
 
 ### 13. Radio, RadioGroup и Segments
 
-[Аудит одиночного выбора](radio-segments-base-ui.md) сопоставляет сброс, обязательность, фокус и типы значений с Base UI. Исправлены сброс и проверка RadioGroup в Form, сохранение фокуса при смене подписи и общая навигация по Tab в обеих группах. По [ADR 0380](../decisions/0380-group-key-serialization.md) RadioGroup и CheckboxGroup используют общие типы ключей и правила сериализации.
+[Аудит одиночного выбора](radio-segments-base-ui.md) сопоставляет сброс, обязательность, фокус и типы значений с Base UI. Исправлены сброс и проверка RadioGroup в Form, сохранение фокуса при смене подписи и общая навигация по Tab в обеих группах. По [ADR 0380](../handbook/lists-and-selection.md) RadioGroup и CheckboxGroup используют общие типы ключей и правила сериализации.
 
 ### 14. Tag и TagGroup
 

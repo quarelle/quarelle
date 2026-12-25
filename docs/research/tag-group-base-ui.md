@@ -6,7 +6,7 @@
 
 Tag и TagGroup `src/lib/ui/Tag/Tag.tsx` сохранили публичный API. useTagNavigation `src/lib/ui/Tag/useTagNavigation.ts` определяет цель по ключу и прежнему порядку после обновления DOM и замера подписей. Встроенная группа Combobox `src/lib/ui/Combobox/Combobox.tsx` возвращает фокус в поиск, когда удалять больше нечего. При удержании Enter повтор не активирует соседнюю кнопку или результат поиска.
 
-[Базовый контракт](../decisions/0301-public-tag.md) дополнен правилами [обрезки](../decisions/0352-tag-label-focus.md), [перехода из поиска](../decisions/0353-combobox-selected-labels.md) и [движения](../decisions/0310-tag-group-motion.md). Цель восстановления — сохранить понятное положение клавиатурного фокуса после удаления активного элемента по [рекомендациям WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/).
+[Базовый контракт](../handbook/lists-and-selection.md) дополнен правилами [обрезки](../handbook/lists-and-selection.md), [перехода из поиска](../handbook/lists-and-selection.md) и [движения](../handbook/lists-and-selection.md). Цель восстановления — сохранить понятное положение клавиатурного фокуса после удаления активного элемента по [рекомендациям WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/).
 
 ## Что сравнивали
 

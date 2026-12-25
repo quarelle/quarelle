@@ -2,7 +2,7 @@
 
 Статус: Принято (2026-09-04; дополнено 2026-09-05 — самодостаточная палитра light+dark + фикс шиппинга)
 
-> **Архитектура токенов вынесена в [ADR 0019](0019-token-architecture.md)
+> **Архитектура токенов вынесена в [ADR 0019](../handbook/principles-and-tokens.md)
 > (2026-09-05):** введена трёхуровневая система `--qrl-ref/sys/comp`; component-токены
 > называются `--qrl-comp-*`. Этот ADR отвечает за механику слоя, шиппинг (глобальный
 > импорт вместо `@import` в модуль) и контракт colorMode; уровни, префикс и мост к
@@ -100,7 +100,7 @@ semantic → component; см. ADR 0019); значения собираются �
   (`:where(.data-grid-theme.dark), :where(.dark .data-grid-theme)`). Апстрим-палитра
   потребителя, если задана, по-прежнему побеждает (мост к shadcn). Конкретная
   трёхуровневая реализация этой цепочки (`--qrl-comp-*` → `--qrl-sys-*` → `--qrl-ref-*`,
-  мост к shadcn в semantic) описана в [ADR 0019](0019-token-architecture.md).
+  мост к shadcn в semantic) описана в [ADR 0019](../handbook/principles-and-tokens.md).
 - Дженерик-имена (`--foreground`/`--card`…) в глобальный скоуп НЕ выносятся — грид
   не засоряет документ и не мешает чужому UI-фреймворку. `:where()` держит нулевую
   специфичность, поэтому реальная `.dark {…}`/`:root {…}` палитра потребителя
@@ -151,5 +151,5 @@ ID-префиксом `TH<n>:` в
 | PL3  | Каждый цвет борда снабжён свотчем-квадратом и подписью-значением                                                                                                                                     | ✔ `theming-palette.test.tsx`                  |
 
 См. [architecture/theming-and-overrides.md](../architecture/theming-and-overrides.md)
-про слой токенов и [ADR 0017](0017-ui-components.md) про UI-компоненты, которые
+про слой токенов и [ADR 0017](../handbook/principles-and-tokens.md) про UI-компоненты, которые
 эти токены потребляют.

@@ -29,8 +29,8 @@ import {
 } from '../../../../../libs/grid/rendering/src/icons'
 
 // Every UI-component requirement is its own named test, prefixed with its spec ID
-// (IB/TT/SW/SK/LP/IC/BU<n> from the requirements tables in
-// docs/decisions/0017-ui-components.md). So `npm test` reports — and fails —
+// (IB/TT/SW/SK/LP/IC/BU<n>, listed in
+// tools/testing/migrated-records.json). So `npm test` reports — and fails —
 // each requirement individually, and the test name points straight at the
 // requirement it guards (see the naming rule in
 // docs/handbook/how-we-test.md).

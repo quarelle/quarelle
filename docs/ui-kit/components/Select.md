@@ -301,4 +301,4 @@ function Warehouse() {
 
 SelectTrigger отвечает за кнопку, Base UI Popover за открытие и портал с ThemePortal, ListBoxView за перемещение между пунктами и виртуализацию. Ограничения проверяет общая модель выбора.
 
-[Компонент](../../../libs/ui/select/src/Select.tsx) · [Истории](../../../apps/storybook-ui/stories/UI.Select.stories.tsx) · [Тесты](../../../apps/storybook-ui/stories/__tests__/visual/select.test.tsx) · [ADR 0297](../../decisions/0297-public-select.md)
+[Компонент](../../../libs/ui/select/src/Select.tsx) · [Истории](../../../apps/storybook-ui/stories/UI.Select.stories.tsx) · [Тесты](../../../apps/storybook-ui/stories/__tests__/visual/select.test.tsx) · [Lists and selection](../../handbook/lists-and-selection.md)

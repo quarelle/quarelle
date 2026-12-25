@@ -284,10 +284,10 @@ Tab переводит фокус на список. Стрелки вверх �
 
 ## Переход с Checklist
 
-По [ADR 0295](../../decisions/0295-list-box-grid.md) прежние экспорты удалены. Замените Checklist на ListBox с multiple и virtualized, ChecklistOption и ChecklistProps на ListBoxOption и ListBoxProps. Вместо isSelected и onToggle передайте весь массив ключей в value и принимайте новый массив в onValueChange. Для тестов используйте роль listbox и имя списка вместо testId. У строк проверяйте option и aria-selected.
+По [Lists and selection](../../handbook/lists-and-selection.md) прежние экспорты удалены. Замените Checklist на ListBox с multiple и virtualized, ChecklistOption и ChecklistProps на ListBoxOption и ListBoxProps. Вместо isSelected и onToggle передайте весь массив ключей в value и принимайте новый массив в onValueChange. Для тестов используйте роль listbox и имя списка вместо testId. У строк проверяйте option и aria-selected.
 
 ChecklistSkeleton и ChecklistSkeletonProps заменяются на ListBoxSkeleton и ListBoxSkeletonProps. В фильтре и редакторе грида components.Checkbox больше не меняет отметки списка. Остальные флажки сохраняют подмену.
 
 ## Реализация и проверки
 
-[Компонент](../../../libs/ui/list-box/src/ListBox.tsx) · [Истории](../../../apps/storybook-ui/stories/UI.ListBox.stories.tsx) · [Тесты](../../../apps/storybook-ui/stories/__tests__/visual/listBox.test.tsx) · [ADR 0294](../../decisions/0294-public-list-box.md)
+[Компонент](../../../libs/ui/list-box/src/ListBox.tsx) · [Истории](../../../apps/storybook-ui/stories/UI.ListBox.stories.tsx) · [Тесты](../../../apps/storybook-ui/stories/__tests__/visual/listBox.test.tsx) · [Lists and selection](../../handbook/lists-and-selection.md)

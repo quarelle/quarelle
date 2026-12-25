@@ -57,7 +57,7 @@ Checklist `src/lib/ui/Checklist/Checklist.tsx` — группа с настоя�
 
 ### Предлагаемый порядок миграции
 
-1. Сравнить в Common CheckboxGroup на основе Checklist и видимый ListBox на одинаковых данных. Для формы проверить обычный обход флажков по Tab. Виртуализация применяется к ListBox в обоих режимах выбора. У CheckboxGroup флажки остаются независимыми. См. [ADR 0291](../decisions/0291-selection-prototypes.md).
+1. Сравнить в Common CheckboxGroup на основе Checklist и видимый ListBox на одинаковых данных. Для формы проверить обычный обход флажков по Tab. Виртуализация применяется к ListBox в обоих режимах выбора. У CheckboxGroup флажки остаются независимыми. См. [ADR 0291](../handbook/lists-and-selection.md).
 2. Оценить миграцию Checklist на ListBox multiple отдельно от разработки CheckboxGroup. Согласовать удаление ChecklistOption, ChecklistProps, ChecklistSkeleton и ChecklistSkeletonProps вместе с заменами и руководством по миграции. Сохранить подмену Checkbox по ADR 0243, поведение ADR 0266, композицию ADR 0267 и загрузку ADR 0270. В фильтре сохранить выбор вне выдачи и действия только над видимыми значениями. В редакторе сохранить черновик, Enter, выход и отмену по Escape.
 3. Проверить Select с multiple и searchable независимо и вместе. Сравнить с оператором и размером страницы, проверить первый клик при ленивой загрузке. Далее проверить Combobox, Autocomplete и отдельно Menu. RadioGroup уже публичный. SelectTrigger остаётся внутренним.
 4. Для каждого этапа согласовать контракт до ADR. После проверки прототипа подготовить экспорт /ui, гайд, локализованные Docs, Variants, API и тесты. Новые зависимости пока не требуются.

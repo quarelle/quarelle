@@ -2,7 +2,7 @@
 
 - **Слой:** L1, L3 и L4, иконки грида. Ядро задаёт контракт подмены, владельцы действий поставляют стандартные значки.
 
-Статус — принято. Уточняет [ADR 0017](0017-ui-components.md) и [ADR 0459](0459-plugin-icon-ownership.md).
+Статус — принято. Уточняет [ADR 0017](../handbook/principles-and-tokens.md) и [ADR 0459](0459-plugin-icon-ownership.md).
 
 В [MUI X](https://mui.com/x/react-data-grid/components/#icons) иконки заменяются через слоты, в [Material React Table](https://www.material-react-table.com/docs/guides/customize-icons) через частичный словарь. Сохраняем частичный словарь. Требование к проверке каждой роли вводим в этом проекте.
 

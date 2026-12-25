@@ -4,7 +4,7 @@
 
 ## Совместимость существующих имён
 
-[RadioGroup.Item](../components/RadioGroup.md) и [CheckboxGroup.Item](../components/CheckboxGroup.md) получают состояние от соответствующей группы. Самостоятельный Checkbox принимает checked. При переходе на [ADR 0293](../../decisions/0293-radio-group-item.md) замените Radio на RadioGroup.Item и RadioProps на RadioGroupItemProps. Изменения путей импорта и добавление псевдонимов согласовывайте отдельно с планом миграции.
+[RadioGroup.Item](../components/RadioGroup.md) и [CheckboxGroup.Item](../components/CheckboxGroup.md) получают состояние от соответствующей группы. Самостоятельный Checkbox принимает checked. При переходе на [Lists and selection](../../handbook/lists-and-selection.md) замените Radio на RadioGroup.Item и RadioProps на RadioGroupItemProps. Изменения путей импорта и добавление псевдонимов согласовывайте отдельно с планом миграции.
 
 ## Наполнение поповеров
 
@@ -45,7 +45,7 @@
 
 ### Field и SelectTrigger
 
-[ADR 0360](../../decisions/0360-ui-composition-types.md) уточняет типы без изменения разметки. Перенесите текст из `Field.children` в `value` или `defaultValue`, соседнее содержимое в `start` и `end`. У `FieldError` оставьте сообщение в `children`.
+[Text and number fields](../../handbook/text-and-number-fields.md) уточняет типы без изменения разметки. Перенесите текст из `Field.children` в `value` или `defaultValue`, соседнее содержимое в `start` и `end`. У `FieldError` оставьте сообщение в `children`.
 
 Для Outline уберите `start`. Если оформление выбирается динамически, передавайте вариант и значок вместе. Без значка можно по-прежнему передать переменный `variant`.
 
@@ -103,11 +103,11 @@ return <SelectTrigger {...appearance}>{language}</SelectTrigger>
 | Spinner            | size, label                                                                            | Индикатор неопределённой длительности.                                                                                                   |
 | CellIssue          | label, title, reason, действия                                                         | Сохранить причины и команды для конкретной проблемы ячейки.                                                                              |
 
-[ADR 0267](../../decisions/0267-ui-composition.md) · [Button](../components/Button.md) · [ListBox](../components/ListBox.md)
+[Buttons and feedback](../../handbook/buttons-and-feedback.md) · [Button](../components/Button.md) · [ListBox](../components/ListBox.md)
 
 ## Ключи групп выбора
 
-[RadioGroup](../components/RadioGroup.md) и [CheckboxGroup](../components/CheckboxGroup.md) используют [один контракт](../../decisions/0380-group-key-serialization.md).
+[RadioGroup](../components/RadioGroup.md) и [CheckboxGroup](../components/CheckboxGroup.md) используют [один контракт](../../handbook/lists-and-selection.md).
 
 | Тип ключа                        | Как объявить пункт                         | getFormValue при наличии name |
 | -------------------------------- | ------------------------------------------ | ----------------------------- |

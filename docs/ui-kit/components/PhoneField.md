@@ -191,4 +191,4 @@ import { PhoneField } from '@quarelle/ui'
 
 [Свойства PhoneField и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/phonefield/#props)
 
-[PhoneFieldProps](../../../libs/ui/field/src/phone/PhoneField.tsx) · [Истории](../../../apps/storybook-ui/stories/UI.PhoneField.stories.tsx) · [Docs](../../../apps/storybook-ui/stories/UI.PhoneField.mdx) · [ADR 0290](../../decisions/0290-public-phone-field.md)
+[PhoneFieldProps](../../../libs/ui/field/src/phone/PhoneField.tsx) · [Истории](../../../apps/storybook-ui/stories/UI.PhoneField.stories.tsx) · [Docs](../../../apps/storybook-ui/stories/UI.PhoneField.mdx) · [Text and number fields](../../handbook/text-and-number-fields.md)

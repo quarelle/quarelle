@@ -355,4 +355,4 @@ function Booking() {
 
 Приложение хранит CalendarRange. Пустое значение — `{ from: null, to: null }`. Обе даты локальные, без преобразования в UTC. Для одного дня используйте [DateField](DateField.md). Для календаря без поля — [Calendar](Calendar.md).
 
-[Истории и API](../../../apps/storybook-ui/stories/UI.DateRangeField.stories.tsx) · [Решение](../../decisions/0321-date-range-field.md)
+[Истории и API](../../../apps/storybook-ui/stories/UI.DateRangeField.stories.tsx) · [Решение](../../handbook/dates-and-time.md)

@@ -285,4 +285,4 @@ import { NumberField } from '@quarelle/ui'
 
 Управляемое поле получает `value` и `onValueChange`, неуправляемое — `defaultValue`. Для сохранения отдельного поля используйте `onValueCommitted`. При передаче `name` форма отправляет десятичную запись с точкой, для пустого поля — пустую строку. Для серверного рендера явно задайте `locale` и `lang`.
 
-[Истории](../../../apps/storybook-ui/stories/UI.NumberField.stories.tsx) · [Docs и API](../../../apps/storybook-ui/stories/UI.NumberField.mdx) · [Единицы](../../decisions/0283-numeric-field-units.md) · [Проценты](../../decisions/0282-numeric-field-percent.md) · [Контракт](../../decisions/0279-public-numeric-fields.md)
+[Истории](../../../apps/storybook-ui/stories/UI.NumberField.stories.tsx) · [Docs и API](../../../apps/storybook-ui/stories/UI.NumberField.mdx) · [Решение](../../handbook/text-and-number-fields.md)

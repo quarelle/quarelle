@@ -222,9 +222,9 @@ return (
 
 Размер видимой подписи задаёт `--qrl-comp-choice-label-font-size`. По умолчанию это 13 px при корневых 16 px. Размер текста в ячейках таблицы на подпись не влияет. См. [миграцию темы](../reference/typography.md#миграция-темы).
 
-[Истории и примеры](../../../apps/storybook-ui/stories/UI.CheckboxGroup.stories.tsx) · [Справочник свойств](../../../apps/storybook-ui/stories/UI.CheckboxGroup.docs.tsx) · [Контракт](../../decisions/0292-public-checkbox-group.md)
+[Истории и примеры](../../../apps/storybook-ui/stories/UI.CheckboxGroup.stories.tsx) · [Справочник свойств](../../../apps/storybook-ui/stories/UI.CheckboxGroup.docs.tsx) · [Контракт](../../handbook/lists-and-selection.md)
 
-Ключи уникальны внутри группы. `CheckboxGroup.Item` принимает строки. Для чисел, логических значений, смешанных ключей и узких типов вроде `'email' | 'sms'` передайте функцию и используйте её `Item`. Это [изменение API](../../decisions/0366-checkbox-group-keys-and-reset.md) позволяет TypeScript проверять ключи до вызова обработчика. При отправке формы не допускайте совпадений сериализованных значений.
+Ключи уникальны внутри группы. `CheckboxGroup.Item` принимает строки. Для чисел, логических значений, смешанных ключей и узких типов вроде `'email' | 'sms'` передайте функцию и используйте её `Item`. Это [изменение API](../../handbook/lists-and-selection.md) позволяет TypeScript проверять ключи до вызова обработчика. При отправке формы не допускайте совпадений сериализованных значений.
 
 ```tsx
 <CheckboxGroup<number | string>

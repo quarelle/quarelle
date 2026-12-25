@@ -360,4 +360,4 @@ function Booking() {
 
 Приложение хранит DateTimeRange. Пустое значение — `{ from: null, to: null }`. Обе даты локальные, без преобразования в UTC. Для одного момента используйте [DateTimeField](DateTimeField.md). Для периода без времени — [DateRangeField](DateRangeField.md). Для календаря без поля — [Calendar](Calendar.md).
 
-[Истории и API](../../../apps/storybook-ui/stories/UI.DateTimeRangeField.stories.tsx) · [Решение](../../decisions/0322-date-time-range-field.md)
+[Истории и API](../../../apps/storybook-ui/stories/UI.DateTimeRangeField.stories.tsx) · [Решение](../../handbook/dates-and-time.md)

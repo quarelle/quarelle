@@ -25,11 +25,11 @@
 
 ## Промежуточный замер после ADR 0398
 
-[ADR 0398](../decisions/0398-ui-grid-theme-split.md) разделяет общую тему и 156 компонентных переменных таблицы. Внутренний uiKit теперь подключает тему самостоятельно. CSS этого входа занимает 109 188 байт (17 984 gzip). У публичного пакета остаётся общий файл. Размеры ниже относятся к исходному аудиту.
+[ADR 0398](../handbook/principles-and-tokens.md) разделяет общую тему и 156 компонентных переменных таблицы. Внутренний uiKit теперь подключает тему самостоятельно. CSS этого входа занимает 109 188 байт (17 984 gzip). У публичного пакета остаётся общий файл. Размеры ниже относятся к исходному аудиту.
 
 При импорте одной кнопки Vite удалял модуль реэкспортов вместе с подключением темы. Запись src/uiKit.ts в sideEffects и новая проверка check:styles закрепляют высоту 32 px, тёмную тему кнопки и её подсказки, отсутствие переменной высоты строки таблицы. Миграция токенов описана в ADR 0401.
 
-[ADR 0399](../decisions/0399-portal-theme-scope.md) вводит общую область .qrl-theme для позиционера и поверхности. Класс .data-grid-theme дополнительно передаёт DataGrid. Совместимость CSS со старыми областями сохраняется.
+[ADR 0399](../handbook/popovers-and-tooltips.md) вводит общую область .qrl-theme для позиционера и поверхности. Класс .data-grid-theme дополнительно передаёт DataGrid. Совместимость CSS со старыми областями сохраняется.
 
 ## Исходный аудит до ADR 0398
 
@@ -81,11 +81,11 @@ PopupSurface `src/lib/ui/Popup/PopupSurface.tsx` и Tooltip `src/lib/ui/Tooltip/
 | --qrl-comp-loader-bar             | Первый оттенок Spinner и активный Bubble через промежуточные токены | Общая семантическая основа, отдельные настройки свечения и контролов |
 | --qrl-comp-loader-duration        | Длительность индикатора через pending-glow-duration                 | Независимая длительность UI с прежним значением по умолчанию         |
 
-По [ADR 0401](../decisions/0401-grid-and-ui-tokens.md) зависимости из таблицы устранены. [Миграция](../architecture/theming-and-overrides.md#миграция-токенов-таблицы) описывает сохранение прежних связей. Помимо прямого использования в StatusSummaryButton ширину получают через CSS Modules настройки вида и справка по клавиатуре. Оба общих правила панелей таблицы перенесены в Grid UI.
+По [ADR 0401](../handbook/principles-and-tokens.md) зависимости из таблицы устранены. [Миграция](../architecture/theming-and-overrides.md#миграция-токенов-таблицы) описывает сохранение прежних связей. Помимо прямого использования в StatusSummaryButton ширину получают через CSS Modules настройки вида и справка по клавиатуре. Оба общих правила панелей таблицы перенесены в Grid UI.
 
 ### P2. Взаимные селекторы и область действия
 
-- По [ADR 0400](../decisions/0400-scoped-search-and-spinner.md) Grid UI `src/lib/grid/DataGrid/DataGrid.module.css` приостанавливает индикаторы ожидания внутри своих прокручиваемых контейнеров. Самостоятельный Spinner продолжает работать.
+- По [ADR 0400](../handbook/principles-and-tokens.md) Grid UI `src/lib/grid/DataGrid/DataGrid.module.css` приостанавливает индикаторы ожидания внутри своих прокручиваемых контейнеров. Самостоятельный Spinner продолжает работать.
 - Popup.module.css `src/lib/ui/Popup/Popup.module.css` ограничивает размеры и прокрутку локальным классом PopupSearchResults. Атрибут data-popup-search-results сохранён для восстановления прокрутки.
 - CellWrapperContent `src/lib/grid/CellWrapperContent/CellWrapperContent.module.css` и buttonVisibility `src/lib/grid/controls/cellControls/buttonVisibility.css` используют data-grid__icon-button. Сохранить публичные классы Button и IconButton как совместимые метки. Имя локальной анимации data-grid-skeleton-wave после хеширования не требует DOM таблицы.
 

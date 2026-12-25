@@ -126,6 +126,6 @@ Tab входит в группу один раз. Стрелки влево и �
 
 Сохранением управляет приложение. См. [границы ответственности](../async-states.md#границы-ответственности).
 
-[Истории](../../../apps/storybook-ui/stories/UI.Tag.stories.tsx) · [Реализация](../../../libs/ui/tag/src/Tag.tsx) · [Тесты](../../../apps/storybook-ui/stories/__tests__/visual/tag.test.tsx) · [Навигация](../../../apps/storybook-ui/stories/__tests__/visual/tag-navigation.test.tsx) · [ADR 0301](../../decisions/0301-public-tag.md) · [ADR 0310](../../decisions/0310-tag-group-motion.md)
+[Истории](../../../apps/storybook-ui/stories/UI.Tag.stories.tsx) · [Реализация](../../../libs/ui/tag/src/Tag.tsx) · [Тесты](../../../apps/storybook-ui/stories/__tests__/visual/tag.test.tsx) · [Навигация](../../../apps/storybook-ui/stories/__tests__/visual/tag-navigation.test.tsx) · [Lists and selection](../../handbook/lists-and-selection.md)
 
 Группа управляет фокусом. Список хранит приложение. В гриде отдельная роль подмены для тегов не предусмотрена. Для выбора из списка используйте [ListBox](ListBox.md). Геометрия капсулы описана в [правилах скруглений](../rounding.md), подписи — в [типографике](../typography.md).

@@ -122,7 +122,7 @@ function Settings() {
 
 Разделы Panel должны быть прямыми дочерними элементами с уникальными идентификаторами. Item можно поместить глубже. Переход на отсутствующий раздел или предка недоступен. Если раздел перестал существовать, стек показывает последний доступный уровень пути.
 
-[Истории](../../../apps/storybook-ui/stories/UI.PanelStack.stories.tsx) · [Решение](../../decisions/0329-panel-stack.md) · [Проверки](../../../apps/storybook-ui/stories/__tests__/visual/panel-stack.test.tsx)
+[Истории](../../../apps/storybook-ui/stories/UI.PanelStack.stories.tsx) · [Решение](../../handbook/popovers-and-tooltips.md) · [Проверки](../../../apps/storybook-ui/stories/__tests__/visual/panel-stack.test.tsx)
 
 ## API
 

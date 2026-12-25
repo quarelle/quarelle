@@ -44,7 +44,7 @@ function LanguageSection() {
 
 За смену уровня, загрузку раздела и восстановление фокуса после замены содержимого отвечает панель. Для строки с несколькими независимыми кнопками используйте [ListItem](ListItem.md), для команд меню — [Menu](Menu.md).
 
-[Истории](../../../apps/storybook-ui/stories/UI.NavigationItem.stories.tsx) · [Решение](../../decisions/0328-navigation-item.md) · [Проверки](../../../apps/storybook-ui/stories/__tests__/visual/navigation-item.test.tsx)
+[Истории](../../../apps/storybook-ui/stories/UI.NavigationItem.stories.tsx) · [Решение](../../handbook/lists-and-selection.md) · [Проверки](../../../apps/storybook-ui/stories/__tests__/visual/navigation-item.test.tsx)
 
 ## Поведение
 

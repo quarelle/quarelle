@@ -1,6 +1,6 @@
 # ADR 0397 — Контекст Alert и граница реестра DataGrid
 
-- **Статус:** Принято. Дополняет [0389](0389-role-delegation.md) и [0396](0396-collection-status-contexts.md).
+- **Статус:** Принято. Дополняет [0389](../handbook/popovers-and-tooltips.md) и [0396](../handbook/lists-and-selection.md).
 - **Слой:** UI.
 
 ## Контекст

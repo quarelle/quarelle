@@ -9,7 +9,7 @@
   выносится. Страж — модульный тест рядом со стражами темы. Палитра историй `src/styles/global.css`
   в пакет не входит.
 - **Изменяет:**
-  - [ADR 0019](0019-token-architecture.md) — T-R4: `--ring` переходит в список осознанно не
+  - [ADR 0019](../handbook/principles-and-tokens.md) — T-R4: `--ring` переходит в список осознанно не
     мостящихся имён.
   - [ADR 0084](../handbook/how-we-test.md) — порог Opera 98: значения токенов записаны `oklch()`.
   - [ADR 0089](0089-contrast-matrix.md) — CX6: вторая палитра матрицы — стандартная тема shadcn, а
@@ -18,7 +18,7 @@
   - [ADR 0003](../handbook/what-quarelle-is.md) — Tailwind только в сборке Storybook.
   - [ADR 0088](0088-increased-contrast.md) — рычаги повышенного контраста, остаются как есть.
   - [ADR 0178](0178-drafts.md) — роль несохранённого.
-  - [ADR 0183](0183-popup-kit.md) — PK29, бабл несохранённого; PN4 задаёт его правилом.
+  - [ADR 0183](../handbook/buttons-and-feedback.md) — PK29, бабл несохранённого; PN4 задаёт его правилом.
 
 ## Контекст
 

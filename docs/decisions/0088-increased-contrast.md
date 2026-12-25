@@ -8,7 +8,7 @@
 - **Связано:**
   - [ADR 0087](../handbook/accessibility.md) — высокая контрастность Windows (`forced-colors`);
     в границах ADR 0087 этот режим вынесен в отдельное решение.
-  - [ADR 0018](0018-external-theming.md), [ADR 0019](0019-token-architecture.md) — тема,
+  - [ADR 0018](0018-external-theming.md), [ADR 0019](../handbook/principles-and-tokens.md) — тема,
     три уровня токенов, мост к палитре shadcn.
   - [ADR 0084](../handbook/how-we-test.md) — аудит доступности по движкам.
 

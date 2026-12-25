@@ -237,4 +237,4 @@ import { TextField } from '@quarelle/ui'
 
 [Свойства TextField и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/textfield/#props)
 
-[TextFieldProps](../../../libs/ui/field/src/TextField.tsx) · [Истории](../../../apps/storybook-ui/stories/UI.TextField.stories.tsx) · [Docs](../../../apps/storybook-ui/stories/UI.TextField.mdx) · [ADR 0286](../../decisions/0286-public-text-field.md)
+[TextFieldProps](../../../libs/ui/field/src/TextField.tsx) · [Истории](../../../apps/storybook-ui/stories/UI.TextField.stories.tsx) · [Docs](../../../apps/storybook-ui/stories/UI.TextField.mdx) · [Text and number fields](../../handbook/text-and-number-fields.md)

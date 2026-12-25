@@ -47,11 +47,11 @@
 | 28        | 33,6                     | −0,8                                              |
 | 32        | 38,4                     | −3,2                                              |
 
-До изменения во всех трёх списках пункт сохранял высоту 32 px по [ADR 0311 R9](../decisions/0311-async-collections.md). При 28 px прокрутка достигает последней записи. При 32 px блоки текста соседних пунктов перекрываются на 4,4 px с учётом зазора 2 px. Это измерение границ блоков, видимое наложение самих букв зависит от гарнитуры. В ListBox и Select End и Home переводят активность на последний и первый пункты. В Combobox при End в поле активным остался первый пункт.
+До изменения во всех трёх списках пункт сохранял высоту 32 px по [ADR 0311 R9](../handbook/lists-and-selection.md). При 28 px прокрутка достигает последней записи. При 32 px блоки текста соседних пунктов перекрываются на 4,4 px с учётом зазора 2 px. Это измерение границ блоков, видимое наложение самих букв зависит от гарнитуры. В ListBox и Select End и Home переводят активность на последний и первый пункты. В Combobox при End в поле активным остался первый пункт.
 
 [React Aria](https://react-aria.adobe.com/Virtualizer) разделяет списки с одинаковой и переменной высотой строк. [Ant Design](https://ant.design/components/select/) связывает ошибки прокрутки с расхождением высот пункта и виртуализатора. [TanStack Virtual](https://tanstack.com/virtual/latest/docs/api/virtualizer) позволяет сбросить сохранённые измерения. Источники не задают формулу отступов Tessera.
 
-По [ADR 0342](../decisions/0342-list-option-height.md) пункт растёт вместе с текстом. На тех же данных при переходе с 18 на 22 и 32 px первым полностью видимым пунктом во всех трёх списках оставался «Склад 4707». При кегле 28 px высота пункта составила около 41,6 px. Высота окна осталась прежней.
+По [ADR 0342](../handbook/lists-and-selection.md) пункт растёт вместе с текстом. На тех же данных при переходе с 18 на 22 и 32 px первым полностью видимым пунктом во всех трёх списках оставался «Склад 4707». При кегле 28 px высота пункта составила около 41,6 px. Высота окна осталась прежней.
 
 ## Длинные переводы действий
 
@@ -76,13 +76,13 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 
 ### Порядок исправлений
 
-1. По [ADR 0343](../decisions/0343-button-label-wrapping.md) Button и кнопка-ссылка переносят текст внутри доступной ширины. В Popover → Form та же немецкая команда занимает 256 × 42 px, сохраняя по 12 px с обеих сторон. В Button → Long label на русском и английском размер 184 × 42 px сохраняется при ожидании.
-2. По [ADR 0344](../decisions/0344-alert-reflow.md) встроенная плашка переносит действие под сообщение, когда полный заголовок и кнопки перестают помещаться вместе с видимой частью описания.
+1. По [ADR 0343](../handbook/buttons-and-feedback.md) Button и кнопка-ссылка переносят текст внутри доступной ширины. В Popover → Form та же немецкая команда занимает 256 × 42 px, сохраняя по 12 px с обеих сторон. В Button → Long label на русском и английском размер 184 × 42 px сохраняется при ожидании.
+2. По [ADR 0344](../handbook/buttons-and-feedback.md) встроенная плашка переносит действие под сообщение, когда полный заголовок и кнопки перестают помещаться вместе с видимой частью описания.
 3. Сохранить перенос пунктов меню. Для сегментов отдельно проверить различимость вариантов с одинаковым началом. Подписи полей и сообщения требуют собственных сценариев.
 
 ## Длинные переводы в Alert
 
-16 декабря 2026 года, после [изменения Button](../decisions/0343-button-label-wrapping.md). Проверяли видимость заголовка, доступ к причине, действию и закрытию при ограничении ширины плашки. В Chromium на десктопе открывали Alert → Layout на русском и английском. В DOM по отдельности и вместе подставляли длинный заголовок и команду. Ширину меняли у плашки, сохраняя исходные отступы.
+16 декабря 2026 года, после [изменения Button](../handbook/buttons-and-feedback.md). Проверяли видимость заголовка, доступ к причине, действию и закрытию при ограничении ширины плашки. В Chromium на десктопе открывали Alert → Layout на русском и английском. В DOM по отдельности и вместе подставляли длинный заголовок и команду. Ширину меняли у плашки, сохраняя исходные отступы.
 
 Для русского текста использовали «Не удалось подключиться к серверу данных» и «Повторить подключение к серверу данных». Для английского — «Unable to connect to the data server» и «Retry the connection to the data server».
 
@@ -111,7 +111,7 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 
 Во всех четырёх случаях последняя строка активировала параметр. Горизонтального переполнения не было. Флажок и радиокнопка сохранили размер 16 × 16 px, переключатель — 32 × 18 px. Причина смещения — центрирование относительно высоты всей подписи.
 
-После [ADR 0345](../decisions/0345-choice-label-alignment.md) повторный замер тех же строк дал 0 px во всех четырёх случаях. Проверки CLA1 и CLA2 охватывают изменение кегля и ширины, нажатие по последней строке, Tab и пробел.
+После [ADR 0345](../handbook/lists-and-selection.md) повторный замер тех же строк дал 0 px во всех четырёх случаях. Проверки CLA1 и CLA2 охватывают изменение кегля и ширины, нажатие по последней строке, Tab и пробел.
 
 ## Названия пунктов списков и меню
 
@@ -123,7 +123,7 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 
 16 декабря 2026 года. [Fluent Field](https://fluent2.microsoft.design/components/web/react/core/field/usage/) размещает подпись над полем по умолчанию. [Fluent Label](https://fluent2.microsoft.design/components/web/react/core/label/usage) допускает перенос на следующую строку. [Carbon](https://carbondesignsystem.com/components/text-input/usage/) разделяет однострочный ввод и многострочный текст, для которого описывает счётчик длины. В Tessera счётчик доступен в обоих случаях. Эти рекомендации не определяют поведение числового значения с единицей или сегментов даты.
 
-В Chromium подставили в подпись одно слово без пробелов, оставив значение прежним. При ширине 184 px в NumberField и DecimalField содержимое занимало 278 px. В TextField и TextArea при ширине 200 px росла только высота подписи. Для числовых полей применили тот же перенос внутри слова. Проверка [NUMF40](../decisions/0284-field-overflow.md) сравнивает ширину до и после расширения контейнера и сохранность числа.
+В Chromium подставили в подпись одно слово без пробелов, оставив значение прежним. При ширине 184 px в NumberField и DecimalField содержимое занимало 278 px. В TextField и TextArea при ширине 200 px росла только высота подписи. Для числовых полей применили тот же перенос внутри слова. Проверка [NUMF40](../handbook/long-text-and-narrow-spaces.md) сравнивает ширину до и после расширения контейнера и сохранность числа.
 
 ## Сегменты выбора и навигации
 
@@ -143,7 +143,7 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 
 Для этой группы достаточно назвать её «Отчёты по месяцам», а варианты — «Январь», «Февраль», «Март». Если различие по-прежнему скрыто, для выбора подходят радиокнопки с переносом, для навигации — список обычных ссылок. Смена языка не должна автоматически менять роль элемента.
 
-После [ADR 0346](../decisions/0346-intrinsic-segment-width.md) в истории Label overflow при свободной ширине пункт выбора занял 137 px на русском и 161 px на английском. При ограничении группы до 240 px оба пункта заняли по 117 px. Сократилась только подпись формата Excel. В навигации полные названия также поместились в свободной группе, а при ограничении их можно прочитать по наведению и с клавиатуры.
+После [ADR 0346](../handbook/lists-and-selection.md) в истории Label overflow при свободной ширине пункт выбора занял 137 px на русском и 161 px на английском. При ограничении группы до 240 px оба пункта заняли по 117 px. Сократилась только подпись формата Excel. В навигации полные названия также поместились в свободной группе, а при ограничении их можно прочитать по наведению и с клавиатуры.
 
 ## Длинные переводы по семействам
 
@@ -151,7 +151,7 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 
 | Группа и охват Tessera                                                                                                                                                         | На что опираемся                                                                                                                                                                                                                                                             | Что проверено и что осталось                                                                                                                                                                                                                                                                   |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Действия](../ui-kit/patterns/actions.md) · Button, IconButton, TextLink                                                                                                       | [Carbon Button](https://carbondesignsystem.com/components/button/usage/) рекомендует перенос внутри кнопки и не рекомендует усечение. [Primer](https://primer.style/accessibility/patterns/truncation/) предлагает проверить перенос и видимость фокуса.                     | Перенос подписи внедрён по [ADR 0343](../decisions/0343-button-label-wrapping.md). Проверить также ссылку в абзаце и доступное имя кнопки без текста.                                                                                                                                          |
+| [Действия](../ui-kit/patterns/actions.md) · Button, IconButton, TextLink                                                                                                       | [Carbon Button](https://carbondesignsystem.com/components/button/usage/) рекомендует перенос внутри кнопки и не рекомендует усечение. [Primer](https://primer.style/accessibility/patterns/truncation/) предлагает проверить перенос и видимость фокуса.                     | Перенос подписи внедрён по [ADR 0343](../handbook/buttons-and-feedback.md). Проверить также ссылку в абзаце и доступное имя кнопки без текста.                                                                                                                                                 |
 | [Выбор](../ui-kit/patterns/selection.md) · Checkbox и группа, Radio и группа, Switch, Segments, SegmentedLinks, Select, SelectTrigger, Combobox, Tag и группа                  | [Carbon Radio](https://carbondesignsystem.com/components/radio-button/usage/) допускает перенос подписи. [Fluent Dropdown](https://fluent2.microsoft.design/components/web/react/core/dropdown/usage/) допускает сводку при множественном выборе.                            | В стилях одиночных параметров разрешён перенос, у тегов и сегментов есть усечение. Проверить одинаковые начала и доступ к отличающимся окончаниям. Горизонтальные [вкладки Carbon](https://carbondesignsystem.com/components/tabs/usage/) со своей прокруткой лишь частичный аналог сегментов. |
 | [Поля](../ui-kit/patterns/fields.md) · Field, FieldError, TextField, TextArea, TextAreaPopover, PhoneField, NumberField, DecimalField, Calendar, поля даты, времени и периодов | [Fluent Label](https://fluent2.microsoft.design/components/web/react/core/label/usage/) переносит подписи. [Carbon Date Picker](https://carbondesignsystem.com/components/date-picker/usage/) объясняет, почему формат должен оставаться доступен после ввода.               | В FieldLayout подпись допускает перенос, счётчик однострочный. Проверить заполнение с длинными единицами, месяцами и сообщением об ошибке.                                                                                                                                                     |
 | [Коллекции](../ui-kit/patterns/collections.md) · ListBox, ListBoxSkeleton, ListItem                                                                                            | [Primer](https://primer.style/accessibility/patterns/truncation/) предлагает оценивать, какая часть значения теряется. [Измерения строк](#шрифт-в-виртуализированных-списках) ограничивают выбор стратегии для однострочного списка.                                         | Проверка высоты уже есть. Отдельно нужны строки с похожими названиями, дополнительным значением и действиями.                                                                                                                                                                                  |
@@ -195,7 +195,7 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 | Значение readOnly при повышенном контрасте    | 9,29∶1       | 10,54∶1     |
 | Заполнитель readOnly при повышенном контрасте | 8,45∶1       | 9,66∶1      |
 
-До исправления на рамке перемножались непрозрачность границы 55% и непрозрачность чтения 65%. В светлой теме это давало 2,38∶1 у поля и 2,17∶1 у пустого Radio на снимке. Как и [Carbon](https://www.carbondesignsystem.com/building-blocks/core/components/text-input/guidelines), разделяем чтение и блокировку. В Tessera сохранили приглушение значения в обычной теме, усилили исходный цвет границы и заполнителя. При повышенном контрасте изменили только непрозрачность полей, поскольку 6,29∶1 ниже цели 7∶1. [ADR 0339](../decisions/0339-independent-state-opacity.md) закрепляет настройки.
+До исправления на рамке перемножались непрозрачность границы 55% и непрозрачность чтения 65%. В светлой теме это давало 2,38∶1 у поля и 2,17∶1 у пустого Radio на снимке. Как и [Carbon](https://www.carbondesignsystem.com/building-blocks/core/components/text-input/guidelines), разделяем чтение и блокировку. В Tessera сохранили приглушение значения в обычной теме, усилили исходный цвет границы и заполнителя. При повышенном контрасте изменили только непрозрачность полей, поскольку 6,29∶1 ниже цели 7∶1. [ADR 0339](../handbook/principles-and-tokens.md) закрепляет настройки.
 
 До исправления при эмуляции forced-colors в обеих системных палитрах сравнили область контрола с запасом 5 px до и после клавиатурного фокуса. У отмеченного Checkbox и включённого Switch, включая Switch в режиме чтения, не изменилось ни одного пикселя. [Браузер снимает тень](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/forced-colors), а постоянная обводка Switch присутствует и без фокуса. [HC21](../handbook/accessibility.md) проверяет отдельный внешний контур при переходах в обе стороны. В обеих палитрах Chromium контур виден, граница дорожки сохраняется.
 
@@ -219,7 +219,7 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 
 ## Сочетания состояний
 
-[React Aria](https://react-aria.adobe.com/Button#pending) сохраняет возможность фокуса во время ожидания и запрещает повтор. [Fluent](https://fluent2.microsoft.design/components/web/react/core/button/usage) рекомендует объяснять недоступность действия. [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/) разделяет фокус и выбор, допускает фокус недоступного элемента в зависимости от контекста. В Tessera [ADR 0315](../decisions/0315-busy-content.md) дополнительно разделяет доступную фоновую команду и блокировку повтора.
+[React Aria](https://react-aria.adobe.com/Button#pending) сохраняет возможность фокуса во время ожидания и запрещает повтор. [Fluent](https://fluent2.microsoft.design/components/web/react/core/button/usage) рекомендует объяснять недоступность действия. [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/) разделяет фокус и выбор, допускает фокус недоступного элемента в зависимости от контекста. В Tessera [ADR 0315](../handbook/buttons-and-feedback.md) дополнительно разделяет доступную фоновую команду и блокировку повтора.
 
 В [матрице состояний](../../apps/storybook-ui/stories/standards/states.stories.tsx) проверяем три независимых конфликта. Для Button сравниваем количество выполненных команд мышью и с клавиатуры, в том числе при снятии блокировки с недоступного действия. Для TextField проверяем внешнее сообщение об ошибке, связь с полем и обход по Tab. Для ListBox проверяем перемещение текущего пункта отдельно от отметки и сохранение недоступного выбранного значения.
 
@@ -246,7 +246,7 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 
 ## Длинное название процесса у Spinner
 
-[Fluent Spinner](https://fluent2.microsoft.design/components/web/react/core/spinner/usage) связывает видимую подпись с индикатором. [Bootstrap](https://getbootstrap.com/docs/5.3/components/spinners/) использует статус с визуально скрытым текстом. В Tessera по [ADR 0334](../decisions/0334-public-spinner.md) самостоятельный Spinner получает имя через `label`. При видимом сообщении роль статуса получает общий контейнер, сам индикатор декоративный. Для обновлений текста применим [приём W3C ARIA22](https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA22).
+[Fluent Spinner](https://fluent2.microsoft.design/components/web/react/core/spinner/usage) связывает видимую подпись с индикатором. [Bootstrap](https://getbootstrap.com/docs/5.3/components/spinners/) использует статус с визуально скрытым текстом. В Tessera по [ADR 0334](../handbook/principles-and-tokens.md) самостоятельный Spinner получает имя через `label`. При видимом сообщении роль статуса получает общий контейнер, сам индикатор декоративный. Для обновлений текста применим [приём W3C ARIA22](https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA22).
 
 В Chromium при 440 px сообщение с именем файла занимало одну строку, при 180 px — три в обеих локалях. Диаметр остался 16 px. В дереве доступности у каждого сообщения один статус с полным текстом. Озвучивание смены статуса требует отдельной проверки со скринридером.
 
@@ -254,13 +254,13 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 
 [Radix Themes](https://github.com/radix-ui/themes/blob/main/packages/radix-ui-themes/src/components/badge.css) и [shadcn/ui](https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/badge.tsx) исключают сжатие Badge в гибкой строке. [Ant Design](https://ant.design/components/badge/) и [MUI](https://mui.com/material-ui/react-badge/#maximum-value) позволяют задать верхний порог. Порог сам по себе не гарантирует, что фону хватит места для локализованного числа.
 
-В Chromium при ширине строки 144 px и зазоре 8 px фон «1,3 тыс.» сжался с 48 до 26 px, а текст занимал 40 px. Для «1.3K» фон сжался с 30 до 19 px при ширине текста 22 px. [ADR 0357](../decisions/0357-bubble-intrinsic-width.md) сохраняет ширину индикатора независимо от формата.
+В Chromium при ширине строки 144 px и зазоре 8 px фон «1,3 тыс.» сжался с 48 до 26 px, а текст занимал 40 px. Для «1.3K» фон сжался с 30 до 19 px при ширине текста 22 px. [ADR 0357](../handbook/buttons-and-feedback.md) сохраняет ширину индикатора независимо от формата.
 
 ## Локализация календаря
 
 [Angular Material](https://github.com/angular/components/blob/main/src/material/datepicker/datepicker-content.scss) задаёт ширину настольного календаря независимо от месяца. [MUI X](https://mui.com/x/react-date-pickers/adapters-locale/#custom-start-of-week) берёт начало недели из локали адаптера. Эти решения не определяют, когда сокращать подпись в кнопке месяца Tessera.
 
-В Chromium при стороне дня 32 px ширина сетки менялась с 224 px в мае до 236 px в сентябре на русском и 245 px на американском английском. Для стабильной навигации выбрана ширина семи дней с сокращением месяца только при нехватке места по [ADR 0356](../decisions/0356-calendar-month-width.md).
+В Chromium при стороне дня 32 px ширина сетки менялась с 224 px в мае до 236 px в сентябре на русском и 245 px на американском английском. Для стабильной навигации выбрана ширина семи дней с сокращением месяца только при нехватке места по [ADR 0356](../handbook/dates-and-time.md).
 
 ## Длинные имена и подсказки IconButton
 
@@ -272,7 +272,7 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 
 [Carbon](https://carbondesignsystem.com/components/link/usage/) рекомендует короткие и понятные названия с учётом возможного переноса. [W3C C33](https://www.w3.org/WAI/WCAG22/Techniques/css/C33) предлагает разрывать длинные адреса, если иначе потребуется горизонтальная прокрутка. Carbon не определяет алгоритм разрыва внутри слова.
 
-В Chromium при ширине абзаца 180 px фраза укладывалась в пять строк. Имя файла без пробелов увеличивало ширину содержимого до 506 px в Default и 502 px в Muted. В отдельной проверке при 160 px адрес лицензии MIT занимал 289 и 286 px соответственно. Для обоих вариантов и статических ссылок сайта принято общее правило [ADR 0355](../decisions/0355-text-link-wrapping.md).
+В Chromium при ширине абзаца 180 px фраза укладывалась в пять строк. Имя файла без пробелов увеличивало ширину содержимого до 506 px в Default и 502 px в Muted. В отдельной проверке при 160 px адрес лицензии MIT занимал 289 и 286 px соответственно. Для обоих вариантов и статических ссылок сайта принято общее правило [ADR 0355](../handbook/long-text-and-narrow-spaces.md).
 
 ## Длинное значение SelectTrigger
 
@@ -314,13 +314,13 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 
 [Primer NavList](https://primer.style/view-components/lookbook/inspect/primer/beta/nav_list/truncate/) рекомендует редко сокращать подписи и сохранять доступ к полному тексту. В [Fluent Drawer](https://fluent2.microsoft.design/components/web/react/core/drawer/usage) при малом доступном пространстве заголовок прокручивается вместе с содержимым. Первый пример относится к навигации, второй к компоновке. Они не определяют восстановление позиции при возврате в стек.
 
-В Chromium при ширине 220 px название перехода с текущим значением переносится на четыре строки на русском и три на английском. В отдельной панели 210 × 96 px после переноса тестового заголовка оставалось 13 px на содержимое. [ADR 0349](../decisions/0349-panel-stack-critical-height.md) сохраняет полный текст и применяет тот же порог высоты, что и у обычной панели.
+В Chromium при ширине 220 px название перехода с текущим значением переносится на четыре строки на русском и три на английском. В отдельной панели 210 × 96 px после переноса тестового заголовка оставалось 13 px на содержимое. [ADR 0349](../handbook/popovers-and-tooltips.md) сохраняет полный текст и применяет тот же порог высоты, что и у обычной панели.
 
 ## Заголовок и действия панели
 
 [Fluent Popover](https://fluent2.microsoft.design/components/web/react/core/popover/usage) рекомендует ограничить прокрутку одной осью. [Primer Popover](https://primer.style/product/components/popover/) позволяет выбрать поведение переполнения. Ни один из этих источников не задаёт порог смены области прокрутки. Близкий пример для составной панели — [Fluent Dialog](https://fluent2.microsoft.design/components/web/react/core/dialog/usage), где при прокрутке содержимого заголовок и действия остаются видимыми. Это сравнение раскладки, без переноса модальности.
 
-В Chromium при ширине 240 px и пределе высоты 180 px с длинными русскими подписями и шрифтом 13 px на содержимое оставалось 40 px. При 20 px прокручивалось и содержимое, и ещё 80 px всей панели. Поэтому [ADR 0348](../decisions/0348-popover-critical-height.md) учитывает высоту секций после переноса и резервирует одну строку.
+В Chromium при ширине 240 px и пределе высоты 180 px с длинными русскими подписями и шрифтом 13 px на содержимое оставалось 40 px. При 20 px прокручивалось и содержимое, и ещё 80 px всей панели. Поэтому [ADR 0348](../handbook/popovers-and-tooltips.md) учитывает высоту секций после переноса и резервирует одну строку.
 
 ## Геометрия и плотность
 
@@ -332,19 +332,19 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 
 ### Независимость настройки размеров
 
-[Fluent](https://fluent2.microsoft.design/design-tokens) разделяет базовые величины и их смысловые роли. [Ant Design](https://ant.design/docs/react/customize-theme/) явно отделяет локальную настройку компонента. В Tessera [ADR 0337](../decisions/0337-independent-control-geometry.md) вводит общие роли ряда и собственные параметры каждой семьи.
+[Fluent](https://fluent2.microsoft.design/design-tokens) разделяет базовые величины и их смысловые роли. [Ant Design](https://ant.design/docs/react/customize-theme/) явно отделяет локальную настройку компонента. В Tessera [ADR 0337](../handbook/principles-and-tokens.md) вводит общие роли ряда и собственные параметры каждой семьи.
 
 При настройке Button на 40 px вместо 32 px в Chromium до изменения Field и SelectTrigger вырастали до 40 px, после остались по 32 px. При увеличении Checkbox с 16 до 22 px Radio прежде становился 22 px, теперь сохраняет 16 px. При общей настройке через корень темы весь ряд по-прежнему можно увеличить вместе. [Миграция темы](../ui-kit/reference/geometry.md#миграция-настроек-ряда) и [браузерные проверки](../../apps/storybook-ui/stories/__tests__/visual/field-geometry.test.tsx).
 
 ### Независимость радиусов
 
-[Fluent](https://fluent2.microsoft.design/shapes) различает форму элементов по размеру и назначению. [Atlassian](https://atlassian.design/foundations/radius/) согласует углы фокуса с владельцем. [Ant Design](https://ant.design/docs/react/customize-theme/) отделяет настройки отдельных компонентов. Ограничение добавки к радиусу — решение Tessera для прямых и малых углов, принятое в [ADR 0338](../decisions/0338-independent-control-radii.md).
+[Fluent](https://fluent2.microsoft.design/shapes) различает форму элементов по размеру и назначению. [Atlassian](https://atlassian.design/foundations/radius/) согласует углы фокуса с владельцем. [Ant Design](https://ant.design/docs/react/customize-theme/) отделяет настройки отдельных компонентов. Ограничение добавки к радиусу — решение Tessera для прямых и малых углов, принятое в [ADR 0338](../handbook/principles-and-tokens.md).
 
 В Chromium в историях Variants переопределение `--qrl-comp-button-radius-square` с 8 до 0 px меняло радиусы пункта, дорожки и уведомления с 8 / 10 / 12 до 0 / 2 / 0 px. После разделения кнопка меняется отдельно. При общем нулевом радиусе все три контура прямые. У вложенных действий сохраняется их собственная форма. См. [миграцию радиусов](../ui-kit/reference/rounding.md#миграция-радиусов).
 
 ### Независимость непрозрачности
 
-[Fluent](https://fluent2.microsoft.design/design-tokens) разделяет базовые значения и смысловые роли. [Ant Design](https://ant.design/docs/react/customize-theme/) позволяет настроить отдельный компонент независимо от остальных. В Tessera [ADR 0339](../decisions/0339-independent-state-opacity.md) применяет это разделение к двум состояниям. Коэффициенты 0,65 и 0,5 сохранены из темы Tessera. Сами коэффициенты не доказывают [контраст текста](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
+[Fluent](https://fluent2.microsoft.design/design-tokens) разделяет базовые значения и смысловые роли. [Ant Design](https://ant.design/docs/react/customize-theme/) позволяет настроить отдельный компонент независимо от остальных. В Tessera [ADR 0339](../handbook/principles-and-tokens.md) применяет это разделение к двум состояниям. Коэффициенты 0,65 и 0,5 сохранены из темы Tessera. Сами коэффициенты не доказывают [контраст текста](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
 
 В Chromium до изменения локальная настройка чтения Checkbox 0,78 меняла также Radio, Switch, Field, TimeField и DateField. После изменения эти контролы сохраняют 0,65. Общая настройка 0,83 меняет их вместе, оставляя локальные 0,78 у Checkbox и 0,9 у его пустой рамки. При общей недоступности 0,38 настройка поля 0,44 не затронула остальные семейства. [Таблица миграции](../ui-kit/reference/states.md) и [проверки вложенной непрозрачности](../../apps/storybook-grid/stories/__tests__/visual/state-opacity.test.tsx).
 
@@ -356,7 +356,7 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 
 ### Поля и выбор с поиском
 
-[MUI Autocomplete](https://mui.com/material-ui/react-autocomplete/#limit-tags) ограничивает число видимых тегов до фокуса. [Ant Design Select](https://ant.design/components/select/) позволяет оформить сводку скрытых значений. В Tessera [ADR 0303](../decisions/0303-selection-overflow-tooltip.md) сохраняет раскрытие тегов по фокусу и добавляет просмотр удержанием без ввода. Проверены 15 выбранных складов и пустая выдача с названиями из selectedOptions.
+[MUI Autocomplete](https://mui.com/material-ui/react-autocomplete/#limit-tags) ограничивает число видимых тегов до фокуса. [Ant Design Select](https://ant.design/components/select/) позволяет оформить сводку скрытых значений. В Tessera [ADR 0303](../handbook/lists-and-selection.md) сохраняет раскрытие тегов по фокусу и добавляет просмотр удержанием без ввода. Проверены 15 выбранных складов и пустая выдача с названиями из selectedOptions.
 
 В Chromium с эмуляцией касаний проверены TextField, NumberField, DecimalField, PhoneField и TextArea. Касание оставляет значение в нативном контроле. У TextField в режиме чтения сохраняется фокус, недоступное поле его не получает. Это соответствует [различию состояний в HTML](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/readonly#attribute_interactions). Эмуляция не подтверждает работу системного меню iOS и Android.
 
@@ -364,11 +364,11 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 
 ## Контраст фоновых команд
 
-[WCAG 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) и [1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) допускают исключение для неактивных контролов. В [React Aria](https://react-spectrum.adobe.com/react-aria/Button.html) есть отдельное состояние ожидания. В Tessera [ADR 0315](../decisions/0315-busy-content.md) различает блокировку и фоновую работу.
+[WCAG 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) и [1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) допускают исключение для неактивных контролов. В [React Aria](https://react-spectrum.adobe.com/react-aria/Button.html) есть отдельное состояние ожидания. В Tessera [ADR 0315](../handbook/buttons-and-feedback.md) различает блокировку и фоновую работу.
 
 [CX23–CX24](../../apps/storybook-grid/stories/__tests__/visual/busy-contrast.test.tsx) проверяют реакцию аудита на заведомо нечитаемый текст и доступные Button, IconButton и SelectTrigger в двух палитрах, двух темах и двух режимах контраста. В покое у SelectTrigger остаётся видимое значение. Четыре оттенка индикатора проверяются по пикселям, видимые подписи и иконки при наведении и клавиатурном фокусе — по стилям. Проверены стандартные варианты на поверхности темы.
 
-[IR28](../../apps/storybook-grid/stories/__tests__/visual/pending-arc-fills.test.tsx) выявил отдельную проблему на выбранной строке грида. В светлой теме на заливке `#d8d8d8` контраст голубого участка спиннера вырос с 2,82∶1 до 3,19∶1 после [коррекции оттенка](../decisions/0315-busy-content.md). [DCMP30](../../apps/storybook-grid/stories/__tests__/visual/palette-roles.test.tsx) проверяет переопределение каждого из четырёх цветов в обеих темах.
+[IR28](../../apps/storybook-grid/stories/__tests__/visual/pending-arc-fills.test.tsx) выявил отдельную проблему на выбранной строке грида. В светлой теме на заливке `#d8d8d8` контраст голубого участка спиннера вырос с 2,82∶1 до 3,19∶1 после [коррекции оттенка](../handbook/buttons-and-feedback.md). [DCMP30](../../apps/storybook-grid/stories/__tests__/visual/palette-roles.test.tsx) проверяет переопределение каждого из четырёх цветов в обеих темах.
 
 ## Тексты и локализация
 
@@ -398,8 +398,8 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 [Fluent 2](https://fluent2.microsoft.design/shapes) уменьшает радиус у небольших элементов.
 [SwiftUI](https://developer.apple.com/documentation/swiftui/geometryproxy/concentriccornerradii) позволяет вычислить внутренние углы относительно контейнера.
 Первый подход сохраняет единую форму элементов одного размера, второй совмещает центры дуг при изменении отступа.
-В Tessera [компактная кнопка](../decisions/0274-ui-rounding.md) сохраняет форму при повторном использовании.
-У [дорожки и плашки](../decisions/0338-independent-control-radii.md) радиус зависит от исходной роли.
+В Tessera [компактная кнопка](../handbook/principles-and-tokens.md) сохраняет форму при повторном использовании.
+У [дорожки и плашки](../handbook/principles-and-tokens.md) радиус зависит от исходной роли.
 
 В [Nested corners](../../apps/storybook-ui/stories/standards/rounding.stories.tsx) проверены светлая и тёмная темы в Chromium, выбор формата, шаг и сброс. Измерения в CSS-пикселях.
 
@@ -441,7 +441,7 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 
 В [Layers](../../apps/storybook-ui/stories/standards/elevation.stories.tsx) проверили чертёж под кнопками, панель масштаба и подсказку над ней. В светлой теме фон панели белый, в тёмной светлее подложки. В Chromium обнаружены два расхождения со [стандартом](../ui-kit/elevation.md).
 
-1. До исправления стиль открытого триггера `src/lib/ui/theme/theme.css` заменял непрозрачный фон Overlay на цвет с альфа-каналом 0,08 в обеих темах. Теперь общий стиль кнопок `src/lib/ui/buttonStates/appearance.module.css` сохраняет подложку и выводит подсветку на том же слое, что и при наведении. [UB13](../decisions/0098-button-system.md) проверяет открытие и закрытие Popover у Button и IconButton после ухода указателя.
+1. До исправления стиль открытого триггера `src/lib/ui/theme/theme.css` заменял непрозрачный фон Overlay на цвет с альфа-каналом 0,08 в обеих темах. Теперь общий стиль кнопок `src/lib/ui/buttonStates/appearance.module.css` сохраняет подложку и выводит подсветку на том же слое, что и при наведении. [UB13](../handbook/buttons-and-feedback.md) проверяет открытие и закрытие Popover у Button и IconButton после ухода указателя.
 2. При [системной замене цветов](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/forced-colors) тень исчезала, фон сливался с окружением. [Popover](https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-popover/library/src/components/PopoverSurface/usePopoverSurfaceStyles.styles.ts) и [Tooltip](https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-tooltip/library/src/components/Tooltip/useTooltipStyles.styles.ts) во Fluent резервируют место под прозрачную рамку. В Tessera Alert `src/lib/ui/Alert/Alert.module.css` уже использует системный контур. Такое решение сохраняет размеры панели и подсказки. У Overlay граница остаётся внутри кнопки, фокус снаружи.
 
 В Chromium подложка за текстом скрывала подпись открытого триггера и значение Select. Теперь открытые кнопки кита используют системную пару выделения поверх непрозрачной основы. [HC22 и HC23](../handbook/accessibility.md) проверяют границы, стрелку, фокус и пиксели под текстом. В двух системных палитрах дополнительно проверены меню и список выбора.
@@ -457,7 +457,7 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 ### Выбор контракта
 
 - [MUI Button](https://mui.com/material-ui/api/button/) отводит значкам позиции `startIcon` и `endIcon`. В Tessera Button `src/lib/ui/Button/Button.tsx` принимает также текст и счётчики. Короткие имена `start` и `end` сохраняют смысл и для этих дополнений. Отдельная область `actions` у ListItem позволяет нажать кнопку независимо от основной строки.
-- [Radix Dropdown Menu](https://www.radix-ui.com/primitives/docs/components/dropdown-menu) связывает команды, флажки и радиогруппы с общим меню через вложенные части. В Tessera тот же критерий применим к Menu, Popover, PanelStack и пунктам групп выбора. [RadioGroup.Item](../decisions/0293-radio-group-item.md) зависит от группы. Самостоятельный Checkbox имеет собственное состояние выбора, поэтому отдельный CheckboxGroup.Item оправдан.
+- [Radix Dropdown Menu](https://www.radix-ui.com/primitives/docs/components/dropdown-menu) связывает команды, флажки и радиогруппы с общим меню через вложенные части. В Tessera тот же критерий применим к Menu, Popover, PanelStack и пунктам групп выбора. [RadioGroup.Item](../handbook/lists-and-selection.md) зависит от группы. Самостоятельный Checkbox имеет собственное состояние выбора, поэтому отдельный CheckboxGroup.Item оправдан.
 - [React Aria Select](https://react-aria.adobe.com/Select) поддерживает коллекции данных и составную разметку с ListBox. В Tessera ListBox, Select и Combobox сами размещают и виртуализируют варианты. После [ADR 0402](../handbook/columns-and-data-types.md) дополнения возвращает `getOptionContent`. У TagGroup набор `items` содержит уже выбранные значения. Переименование обоих массивов в один термин не добавит взаимозаменяемости.
 
 Эти аналоги помогают выбрать форму API. Поведение пустых значений проверяли по [правилу Tessera](../ui-kit/composition.md#кто-собирает-состояние) и фактической раскладке.
@@ -486,7 +486,7 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 - `<Field>Текст</Field>` приводит к ошибке React. Field `src/lib/ui/Field/Field.tsx` наследует children от типа атрибутов input. Теперь children исключены, передача render и ref проверена в браузере.
 - `<SelectTrigger variant="outline" start={<span>А</span>}>Язык</SelectTrigger>` выводит только подпись и шеврон. Значок предусмотрен в Ghost. В [истории](../../apps/storybook-ui/stories/UI.SelectTrigger.stories.tsx) вариант и значок теперь передаются вместе.
 
-17 декабря 2026 года. [React](https://react.dev/reference/react-dom/components/input) исключает children у input. [Mantine Input](https://mantine.dev/core/input/) размещает дополнения через отдельные свойства. [MUI Button](https://mui.com/material-ui/api/button/) задаёт значок через startIcon без ограничения по варианту. В Tessera только Ghost отводит под него место, поэтому [ADR 0360](../decisions/0360-ui-composition-types.md) связывает start с вариантом. Оба ошибочных вызова проверяются при компиляции.
+17 декабря 2026 года. [React](https://react.dev/reference/react-dom/components/input) исключает children у input. [Mantine Input](https://mantine.dev/core/input/) размещает дополнения через отдельные свойства. [MUI Button](https://mui.com/material-ui/api/button/) задаёт значок через startIcon без ограничения по варианту. В Tessera только Ghost отводит под него место, поэтому [ADR 0360](../handbook/text-and-number-fields.md) связывает start с вариантом. Оба ошибочных вызова проверяются при компиляции.
 
 ## Асинхронные состояния
 
@@ -494,10 +494,10 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 
 ### Границы ожидания
 
-- [React Aria Button](https://react-aria.adobe.com/Button) сохраняет возможность фокусировки при isPending и блокирует активацию. [MUI Button](https://mui.com/material-ui/react-button/#loading) блокирует взаимодействие при loading. В Tessera [pending](../decisions/0314-pending-spinners.md) защищает от повтора. Отдельный сценарий [aria-busy](../decisions/0315-busy-content.md) сохраняет доступ к действию. Возврат подписи по наведению и фокусу специфичен для Tessera.
-- [React Aria ListBox](https://react-aria.adobe.com/ListBox) выделяет дозагрузку в конце коллекции и задаёт порог относительно высоты области. У нас порог равен двум строкам. [Поиск и загрузка](../decisions/0311-async-collections.md) общие для ListBox, Select и Combobox. Сохранение выбора у последних двух блокирует изменение значения, поиск остаётся доступным.
+- [React Aria Button](https://react-aria.adobe.com/Button) сохраняет возможность фокусировки при isPending и блокирует активацию. [MUI Button](https://mui.com/material-ui/react-button/#loading) блокирует взаимодействие при loading. В Tessera [pending](../handbook/buttons-and-feedback.md) защищает от повтора. Отдельный сценарий [aria-busy](../handbook/buttons-and-feedback.md) сохраняет доступ к действию. Возврат подписи по наведению и фокусу специфичен для Tessera.
+- [React Aria ListBox](https://react-aria.adobe.com/ListBox) выделяет дозагрузку в конце коллекции и задаёт порог относительно высоты области. У нас порог равен двум строкам. [Поиск и загрузка](../handbook/lists-and-selection.md) общие для ListBox, Select и Combobox. Сохранение выбора у последних двух блокирует изменение значения, поиск остаётся доступным.
 - [MUI DateCalendar](https://mui.com/x/react-date-pickers/date-calendar/#dynamic-data) позволяет заменить дни скелетом. В Tessera loading сохраняет сетку и переходы по месяцам, блокирует выбор дня. У полей дат pending относится к сохранению значения. Раздельные состояния нужны, чтобы запрос доступности не останавливал навигацию.
-- У синхронных контролов выбора и удаления тегов результат сразу виден пользователю. Загрузкой связанного представления и откатом управляет приложение по [ADR 0313](../decisions/0313-synchronous-selection.md). Для проверки текста и чисел важно различать проверку текущей версии значения и блокирующее сохранение. Само наличие запроса не обосновывает новый пропс.
+- У синхронных контролов выбора и удаления тегов результат сразу виден пользователю. Загрузкой связанного представления и откатом управляет приложение по [ADR 0313](../handbook/buttons-and-feedback.md). Для проверки текста и чисел важно различать проверку текущей версии значения и блокирующее сохранение. Само наличие запроса не обосновывает новый пропс.
 
 ### Фокус на границе запроса
 
@@ -553,7 +553,7 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 
 [MUI X 7.29.4](https://github.com/mui/mui-x/blob/v7.29.4/packages/x-date-pickers/src/internals/hooks/usePicker/usePickerValue.ts#L303-L322) сравнивает управляемое значение с редактируемым и при независимом изменении обновляет также исходное значение для отмены. [React Aria NumberField](https://github.com/adobe/react-spectrum/blob/main/packages/react-stately/src/numberfield/useNumberFieldState.ts#L184-L196) заново форматирует строку при изменении числового значения. Эти механизмы не задают поведение вложенного текстового редактора и буфера цифр в Tessera.
 
-Правило [Fields](../ui-kit/patterns/fields.md#внешнее-изменение-значения) — при независимой замене принять новое значение за исходное без обратного события, сбросить незавершённый набор и сохранить фокус. Синхронный ответ на собственный ввод продолжает правку, включая преобразование строки по [ADR 0285](../decisions/0285-text-field-prototype.md). Передача идентичного значения без других признаков не позволяет полю определить смену записи. Выбор между конфликтующими версиями данных остаётся у приложения.
+Правило [Fields](../ui-kit/patterns/fields.md#внешнее-изменение-значения) — при независимой замене принять новое значение за исходное без обратного события, сбросить незавершённый набор и сохранить фокус. Синхронный ответ на собственный ввод продолжает правку, включая преобразование строки по [ADR 0285](../handbook/text-and-number-fields.md). Передача идентичного значения без других признаков не позволяет полю определить смену записи. Выбор между конфликтующими версиями данных остаётся у приложения.
 
 После исправления повторили те же сценарии. В открытом TextAreaPopover внешнее значение «server» сохранилось после Escape и выхода без обратного события. Все пять полей даты и времени после замены обработали цифру 2 так же, как при чистом вводе. В TimeField повторная передача 10:15 после 17:45 не восстановила старую сессию.
 
@@ -573,7 +573,7 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 
 ### Внешняя ошибка и отправка
 
-До исправления при допустимом значении и переданном `error` TextField, TextArea и PhoneField блокируют отправку через Form. DateField, TimeField, DateTimeField и оба поля диапазона показывают сообщение и `aria-invalid`, но Form вызывает `onSubmit`. [ADR 0362](../decisions/0362-form-validation.md) опирается на ограничения HTML. У сегментированных полей нет соответствующего участника проверки. Участие этих полей в проверке закреплено в [ADR 0364](../decisions/0364-segmented-form-validation.md). Актуальность серверного ответа и снятие переданного сообщения контролирует приложение.
+До исправления при допустимом значении и переданном `error` TextField, TextArea и PhoneField блокируют отправку через Form. DateField, TimeField, DateTimeField и оба поля диапазона показывают сообщение и `aria-invalid`, но Form вызывает `onSubmit`. [ADR 0362](../handbook/text-and-number-fields.md) опирается на ограничения HTML. У сегментированных полей нет соответствующего участника проверки. Участие этих полей в проверке закреплено в [ADR 0364](../handbook/dates-and-time.md). Актуальность серверного ответа и снятие переданного сообщения контролирует приложение.
 
 [React Aria](https://react-aria.adobe.com/forms) по умолчанию показывает ошибки при подтверждении или отправке и отдельно снимает серверные сообщения при изменении значения. [Base UI](https://base-ui.com/react/components/field) по умолчанию ждёт отправки и затем проверяет каждое изменение, также доступны проверка при выходе и при вводе. В Tessera перепроверка при вводе заканчивается после исправления ошибки.
 
@@ -611,7 +611,7 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 
 ### Что есть в Tessera
 
-По [ADR 0098](../decisions/0098-button-system.md) Button, кнопка-ссылка и IconButton используют общее оформление `src/lib/ui/buttonStates/appearance.module.css`. У Button и ссылки по умолчанию Outline, у IconButton — Ghost. В [Form](../../apps/storybook-ui/stories/UI.Form.stories.tsx) выделена отправка, в [Popover](../../apps/storybook-ui/stories/UI.Popover.stories.tsx) — сохранение. У сброса и отмены нет рамки. В [Alert](../../apps/storybook-ui/stories/UI.Alert.stories.tsx) подтверждение сброса сочетает рамку с опасным тоном. В [Field](../../apps/storybook-ui/stories/UI.Field.stories.tsx) уменьшение и увеличение равнозначны, обе кнопки без рамки.
+По [ADR 0098](../handbook/buttons-and-feedback.md) Button, кнопка-ссылка и IconButton используют общее оформление `src/lib/ui/buttonStates/appearance.module.css`. У Button и ссылки по умолчанию Outline, у IconButton — Ghost. В [Form](../../apps/storybook-ui/stories/UI.Form.stories.tsx) выделена отправка, в [Popover](../../apps/storybook-ui/stories/UI.Popover.stories.tsx) — сохранение. У сброса и отмены нет рамки. В [Alert](../../apps/storybook-ui/stories/UI.Alert.stories.tsx) подтверждение сброса сочетает рамку с опасным тоном. В [Field](../../apps/storybook-ui/stories/UI.Field.stories.tsx) уменьшение и увеличение равнозначны, обе кнопки без рамки.
 
 ### Правило и примеры
 
@@ -663,7 +663,7 @@ Chromium в Docker, Storybook, окно 1100 × 740 px. До изменения 
 
 В [Actions](../ui-kit/patterns/actions.md#последствия-и-подтверждение) разделили запрос подтверждения и выполнение. В Chromium на русском и английском языках проверили Button, IconButton и Menu. Первый вызов открывает встроенный запрос с фокусом на безопасной кнопке. После подтверждения индикатор появляется на текстовой кнопке. Alert объясняет потерю правок и позволяет повторить пример. Повтор демонстрации не восстанавливает данные.
 
-По [ADR 0332](../decisions/0332-public-alert.md) Alert позволяет ответить в контексте страницы. Он не блокирует соседние действия и не управляет фокусом модального окна. Если продолжать без решения нельзя, нужен модальный диалог приложения. [Рекомендация WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) про начальный фокус на безопасной команде относится к модальному подтверждению. Переносить фокус на каждое встроенное сообщение не требуется.
+По [ADR 0332](../handbook/buttons-and-feedback.md) Alert позволяет ответить в контексте страницы. Он не блокирует соседние действия и не управляет фокусом модального окна. Если продолжать без решения нельзя, нужен модальный диалог приложения. [Рекомендация WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) про начальный фокус на безопасной команде относится к модальному подтверждению. Переносить фокус на каждое встроенное сообщение не требуется.
 
 ## Остальные Standards
 

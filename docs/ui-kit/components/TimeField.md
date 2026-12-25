@@ -224,4 +224,4 @@ function Meeting() {
 
 [Свойства TimeField и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/timefield/#props)
 
-[Истории](../../../apps/storybook-ui/stories/UI.TimeField.stories.tsx) · [Решение](../../decisions/0316-public-time-field.md)
+[Истории](../../../apps/storybook-ui/stories/UI.TimeField.stories.tsx) · [Решение](../../handbook/dates-and-time.md)

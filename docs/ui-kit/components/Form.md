@@ -91,4 +91,4 @@ export function InviteForm({ invite }: { invite: (data: FormData) => void }) {
 
 Form проверяет ограничения HTML. Свойство `Field.invalid` и сообщение `FieldError` сами по себе не блокируют отправку. Для собственной проверки передайте текст ошибки в `input.setCustomValidity(message)` и очистите его через `input.setCustomValidity('')` после исправления. Для собственных контролов обеспечьте вывод сообщения и участие в проверке. При использовании обычного HTML-инпута без встроенного сообщения предусмотрите текст ошибки в приложении. Если нужны стандартные сообщения браузера, используйте обычный элемент form. За серверную проверку и ожидание ответа отвечает приложение.
 
-[Истории](../../../apps/storybook-ui/stories/UI.Form.stories.tsx) · [Решение и проверки](../../decisions/0362-form-validation.md)
+[Истории](../../../apps/storybook-ui/stories/UI.Form.stories.tsx) · [Решение и проверки](../../handbook/text-and-number-fields.md)

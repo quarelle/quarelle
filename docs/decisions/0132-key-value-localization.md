@@ -13,7 +13,7 @@
     разрешитель подписей — свой, на `Intl`.
   - [ADR 0020](../handbook/accessibility.md), [ADR 0032](../handbook/accessibility.md) — объявления
     скринридеру берут тексты из подписей.
-  - [ADR 0083](0083-text-overflow.md) — короткие формы счётчиков нижней панели из
+  - [ADR 0083](../handbook/long-text-and-narrow-spaces.md) — короткие формы счётчиков нижней панели из
     `localization` (TX8).
   - [ADR 0047](../handbook/filtering-and-search.md) — локаль календаря `dateLocale` остаётся отдельной (с ADR 0175 — опция таблицы)
     отдельным аргументом плагина фильтрации.

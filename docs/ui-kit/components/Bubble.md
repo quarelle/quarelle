@@ -149,17 +149,17 @@ export function BalanceChange({ delta }: { delta: number }) {
 
 ## Как изменить и проверить
 
-При переходе на [новый тип BubbleProps](../../decisions/0381-ui-kit-edit-and-focus-continuity.md) замените `<Bubble size="dot">{count}</Bubble>` на `<Bubble size="dot" />` для состояния или `<Bubble>{count}</Bubble>` для количества. Если вид зависит от условия, выбирайте между этими двумя вариантами целиком. В JavaScript точка игнорирует содержимое.
+При переходе на [новый тип BubbleProps](../../handbook/lists-and-selection.md) замените `<Bubble size="dot">{count}</Bubble>` на `<Bubble size="dot" />` для состояния или `<Bubble>{count}</Bubble>` для количества. Если вид зависит от условия, выбирайте между этими двумя вариантами целиком. В JavaScript точка игнорирует содержимое.
 
 Для подмены индикатора в приложении доступен тип `BubbleProps` из `@quarelle/ui`.
 
 В [Bubble.module.css](../../../libs/ui/bubble/src/Bubble.module.css) проверьте цвета тонов и
 `--qrl-comp-bubble-font-size`. При подмене роли сохраните `ref`, класс, стиль, атрибуты
 и содержимое на корневом элементе ([ADR 0243](../../decisions/0243-design-system-components.md)).
-За положение на кнопке отвечает [IconButton](../../decisions/0253-icon-button-bubble-position.md).
+За положение на кнопке отвечает [IconButton](../../handbook/buttons-and-feedback.md).
 
 В [UI.Bubble.stories.tsx](../../../apps/storybook-ui/stories/UI.Bubble.stories.tsx) проверьте, что при
-выборе точки поля `value` и `max` скрыты. В Compact сравните оба языка и смените знак. В Limit проверьте границы 99 и 999. В Overflow проверьте [ширину индикатора](../../decisions/0357-bubble-intrinsic-width.md). В Dot переключите фильтр с клавиатуры. В Count пройдите
+выборе точки поля `value` и `max` скрыты. В Compact сравните оба языка и смените знак. В Limit проверьте границы 99 и 999. В Overflow проверьте [ширину индикатора](../../handbook/buttons-and-feedback.md). В Dot переключите фильтр с клавиатуры. В Count пройдите
 порог в обе стороны и проверьте подсказку. В Variants сравните точку и оба числа в четырёх
 тонах на светлом и тёмном фоне.
 

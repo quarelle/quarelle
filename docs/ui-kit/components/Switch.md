@@ -111,7 +111,7 @@ return (
 
 [Switch](../../../libs/ui/switch/src/Switch.tsx) объединяет корень и бегунок Base UI. Компонент доступен вне грида. Функция `className` получает текущее состояние. Появление и исчезновение подписи сохраняют фокус и значение.
 
-[Истории](../../../apps/storybook-ui/stories/UI.Switch.stories.tsx) · [Тесты](../../../apps/storybook-grid/stories/__tests__/visual/ui-components.test.tsx) · [ADR 0017](../../decisions/0017-ui-components.md) · [Editing, drafts and undo](../../handbook/editing-drafts-and-undo.md) · [ADR 0264](../../decisions/0264-switch-label.md)
+[Истории](../../../apps/storybook-ui/stories/UI.Switch.stories.tsx) · [Тесты](../../../apps/storybook-grid/stories/__tests__/visual/ui-components.test.tsx) · [Principles and tokens](../../handbook/principles-and-tokens.md) · [Editing, drafts and undo](../../handbook/editing-drafts-and-undo.md) · [Lists and selection](../../handbook/lists-and-selection.md)
 
 ## API
 

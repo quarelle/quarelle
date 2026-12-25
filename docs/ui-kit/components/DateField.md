@@ -280,4 +280,4 @@ function Meeting() {
 
 [Свойства DateField и значения по умолчанию](https://quarelle.github.io/ru/api/ui/functions/datefield/#props)
 
-[Истории](../../../apps/storybook-ui/stories/UI.DateField.stories.tsx) · [Решение](../../decisions/0318-date-field.md)
+[Истории](../../../apps/storybook-ui/stories/UI.DateField.stories.tsx) · [Решение](../../handbook/dates-and-time.md)

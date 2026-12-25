@@ -2,7 +2,7 @@
 
 - **Слой:** L1 и сборка. Типы токенов грида и UI Kit генерируются из источников тем для API и документации.
 
-Статус — принято. Уточняет [ADR 0019](0019-token-architecture.md) и [ADR 0410](0410-component-theme-sources.md).
+Статус — принято. Уточняет [ADR 0019](../handbook/principles-and-tokens.md) и [ADR 0410](0410-component-theme-sources.md).
 
 [AG Grid](https://www.ag-grid.com/react-data-grid/theming-parameters/) даёт подсказки для параметров темы, [Chakra UI](https://chakra-ui.com/docs/theming/overview) генерирует типы из конфигурации. В Quarelle источником служат декларации CSS. Генератор запускается в репозитории. Потребителю достаточно типов из npm.
 

@@ -135,7 +135,7 @@ function Confirmation() {
 }
 ```
 
-[Истории](../../../apps/storybook-ui/stories/UI.Alert.stories.tsx) · [Решение](../../decisions/0332-public-alert.md) · [Проверки](../../../apps/storybook-ui/stories/__tests__/visual/alert.test.tsx)
+[Истории](../../../apps/storybook-ui/stories/UI.Alert.stories.tsx) · [Решение](../../handbook/buttons-and-feedback.md) · [Проверки](../../../apps/storybook-ui/stories/__tests__/visual/alert.test.tsx)
 
 ## API
 

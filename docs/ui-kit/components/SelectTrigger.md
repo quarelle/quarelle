@@ -131,6 +131,6 @@ import { SelectTrigger } from '@quarelle/ui'
 
 ## Разработка
 
-[Истории](../../../apps/storybook-ui/stories/UI.SelectTrigger.stories.tsx) · [ADR 0304](../../decisions/0304-public-select-trigger.md) · [Реализация](../../../libs/ui/select-trigger/src/SelectTrigger.tsx)
+[Истории](../../../apps/storybook-ui/stories/UI.SelectTrigger.stories.tsx) · [Buttons and feedback](../../handbook/buttons-and-feedback.md) · [Реализация](../../../libs/ui/select-trigger/src/SelectTrigger.tsx)
 
 Проверяйте клавиатуру с реальным списком. В Pending проверьте блокировку до click и возврат рамки после снятия ожидания. В Busy выберите другой язык. В Overflow проверьте наведение, Tab и удержание без открытия списка. Сохраняйте доступное имя при обрезке и положение шеврона при смене ширины.

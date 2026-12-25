@@ -94,7 +94,7 @@ function ProductSearch({ input, start, end }: UiRoleProps['SearchField']) {
 
 ### Enter и Form
 
-По [HTML](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#implicit-submission) Enter может активировать кнопку отправки формы. Form `src/lib/ui/Form/Form.tsx` проверяет поля на событии submit по [ADR 0362](../decisions/0362-form-validation.md). Одна команда должна запускать только одного обработчика.
+По [HTML](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#implicit-submission) Enter может активировать кнопку отправки формы. Form `src/lib/ui/Form/Form.tsx` проверяет поля на событии submit по [ADR 0362](../handbook/text-and-number-fields.md). Одна команда должна запускать только одного обработчика.
 
 | Сценарий                         | Ввод                             | Enter                                                                                    |
 | -------------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------- |

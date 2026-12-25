@@ -221,7 +221,7 @@ function Booking({ slots }: { slots: string[] }) {
 }
 ```
 
-[Решение о фокусе и размерах](../../decisions/0371-popover-continuity.md) · [Истории](../../../apps/storybook-ui/stories/UI.Popover.stories.tsx) · [Решение](../../decisions/0324-public-popover.md)
+[Решение о фокусе и размерах](../../handbook/popovers-and-tooltips.md) · [Истории](../../../apps/storybook-ui/stories/UI.Popover.stories.tsx)
 
 ## API
 

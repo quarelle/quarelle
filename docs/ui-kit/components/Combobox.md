@@ -321,6 +321,6 @@ function Warehouse() {
 
 ## Оформление и реализация
 
-[Истории](../../../apps/storybook-ui/stories/UI.Combobox.stories.tsx) · [Реализация](../../../libs/ui/combobox/src/Combobox.tsx) · [Тесты](../../../apps/storybook-ui/stories/__tests__/visual/combobox.test.tsx) · [ADR 0302](../../decisions/0302-public-combobox.md)
+[Истории](../../../apps/storybook-ui/stories/UI.Combobox.stories.tsx) · [Реализация](../../../libs/ui/combobox/src/Combobox.tsx) · [Тесты](../../../apps/storybook-ui/stories/__tests__/visual/combobox.test.tsx) · [Lists and selection](../../handbook/lists-and-selection.md)
 
 Поиск по переданным вариантам выполняется локально. Если ввод нужен только после открытия списка, подойдёт [Select](Select.md). Для отображения выбранных значений используется [TagGroup](Tag.md). Отдельной роли в гриде нет.

@@ -1,6 +1,6 @@
 # ADR 0391 — Контексты Button и IconButton
 
-- **Статус:** Принято. Дополняет [0243](0243-design-system-components.md) и [0390](0390-skeleton-role-context.md).
+- **Статус:** Принято. Дополняет [0243](0243-design-system-components.md) и [0390](../handbook/principles-and-tokens.md).
 - **Слой:** UI.
 
 ## Контекст
