@@ -33,7 +33,7 @@ Chapters without a link are not written yet. The outline may change as we work t
 
 ### 4. Working with data
 
-- Sorting
+- [Sorting](sorting.md)
 - Filtering and search
 - Grouping, trees and totals
 - Selection and clipboard
