@@ -78,7 +78,7 @@ Every record gets one outcome: **told** in a chapter, **merged** as a detail, or
 4. Add the missing tests and write the chapter.
 5. Note each record's outcome, update references to it, then delete it.
 
-Before the first deletion, the Git tag `adr-archive` will mark the last commit with all the records. A table will map old numbers to chapters.
+Git history keeps the deleted records. A table will map old numbers to chapters.
 
 ### Until the move is finished
 
