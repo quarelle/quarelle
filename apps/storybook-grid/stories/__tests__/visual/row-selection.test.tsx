@@ -312,19 +312,18 @@ describe('Row Selection — appearance', () => {
 
 describe('Row Selection — sub-rows', () => {
   test('RS16: without `enableSubRowSelection` child rows get no checkbox', async () => {
-    // Baseline: with sub-row selection ON every node (parents + children) has a
-    // checkbox…
+    // Tree 4×3: a parent row, then its three children. Every row by its own checkbox.
+    const withCheckbox = (container: HTMLElement) =>
+      rowsTopDown(container).map(row => rowCheckbox(row) !== null)
+    const tree = Array.from({ length: 4 }, () => [true, false, false, false])
+
+    // Baseline: with sub-row selection ON parents and children have a checkbox…
     const on = await renderSubRowSelection({ rowSelectionSubRows: true })
-    const onCount = on.querySelectorAll(`${BODY_ROW} ${CHECKBOX}`).length
+    expect(withCheckbox(on)).toEqual(tree.flat().map(() => true))
 
-    // …OFF: only parents keep a checkbox, so fewer checkboxes than rows.
+    // …OFF: only parents keep it.
     const off = await renderSubRowSelection({ rowSelectionSubRows: false })
-    const offCount = off.querySelectorAll(`${BODY_ROW} ${CHECKBOX}`).length
-    const rowCount = rowsTopDown(off).length
-
-    expect(offCount).toBeGreaterThan(0)
-    expect(offCount).toBeLessThan(onCount)
-    expect(offCount).toBeLessThan(rowCount)
+    expect(withCheckbox(off)).toEqual(tree.flat())
   })
 
   test('RS17: selecting a parent cascades selection to its children', async () => {

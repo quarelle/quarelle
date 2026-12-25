@@ -259,6 +259,7 @@ describe('Button spinners', () => {
   test('IR6: keyboard focus reveals the action and preserves its regular focus ring', async () => {
     await render(
       <Theme>
+        <Button data-label="Idle">Idle</Button>
         <Button aria-busy data-label="Load">
           Load
         </Button>
@@ -266,16 +267,35 @@ describe('Button spinners', () => {
       </Theme>,
     )
     const button = byLabel('Load')
+    const spinner = () => pendingIndicatorOf(button)!
+    const content = () =>
+      Array.from(button.children).filter(el => el !== spinner())
+    const opacityOf = (el: Element) => Number(getComputedStyle(el).opacity)
+    const expectShown = async (shown: 'content' | 'spinner') => {
+      const visible = Number(shown === 'content')
+      await expect
+        .poll(() => content().map(opacityOf))
+        .toEqual(content().map(() => visible))
+      await expect.poll(() => opacityOf(spinner())).toBe(1 - visible)
+    }
+    expect(content().length).toBeGreaterThan(0)
+    await expectShown('spinner')
+    expect(getComputedStyle(button).boxShadow).toBe('none')
+
+    // Кольцо обычной кнопки в фокусе — образец для ожидающей.
+    await userEvent.tab()
+    expect(document.activeElement).toBe(byLabel('Idle'))
+    const ring = getComputedStyle(byLabel('Idle')).boxShadow
+    expect(ring).toContain(token(button, '--qrl-comp-focus-ring'))
+
     await userEvent.tab()
     expect(document.activeElement).toBe(button)
-    expect(getComputedStyle(button).boxShadow).not.toBe('none')
-    await expect
-      .poll(() => getComputedStyle(pendingIndicatorOf(button)!).opacity)
-      .toBe('0')
+    await expect.poll(() => getComputedStyle(button).boxShadow).toBe(ring)
+    await expectShown('content')
+
     await userEvent.tab()
-    await expect
-      .poll(() => getComputedStyle(pendingIndicatorOf(button)!).opacity)
-      .toBe('1')
+    await expectShown('spinner')
+    expect(getComputedStyle(button).boxShadow).toBe('none')
   })
 })
 const Shapes = ({

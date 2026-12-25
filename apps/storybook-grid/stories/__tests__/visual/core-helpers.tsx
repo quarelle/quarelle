@@ -35,6 +35,9 @@ export const waitForGrid = () =>
 export const bodyCellsOf = (row: HTMLElement) =>
   Array.from(row.querySelectorAll<HTMLElement>(SEL.bodyCell))
 
+export const footerCells = () =>
+  Array.from(document.querySelectorAll<HTMLElement>('.data-grid__footer-cell'))
+
 interface ColumnSpec {
   id: string
   header: string

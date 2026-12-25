@@ -156,6 +156,25 @@ const dragColumnOnto = async (source: HTMLElement, target: HTMLElement) => {
   firePointer('pointerup', document, tx + 1, hy)
 }
 
+/** Let the virtualizer draw the window for the new scroll position. */
+const settleScroll = async () => {
+  for (let i = 0; i < 6; i++) {
+    // eslint-disable-next-line no-await-in-loop
+    await nextFrame()
+  }
+}
+
+/** Header cells whose centre stays outside the auto-scroll zones (20% of the scroller). */
+const midCells = (container: HTMLElement) => {
+  const { left, right } = scrollerOf(container).getBoundingClientRect()
+  const edge = (right - left) * 0.22
+  return renderedCells(container).filter(cell => {
+    const rect = cell.getBoundingClientRect()
+    const centre = rect.left + rect.width / 2
+    return centre > left + edge && centre < right - edge
+  })
+}
+
 // --- Setup guard --------------------------------------------------------------
 // Not a requirement itself; it protects the auto-scroll requirements (D26–D28)
 // from silently passing when the grid doesn't actually overflow.
@@ -337,52 +356,72 @@ describe('Column Dragging — requirements', () => {
       .toBe(true)
   })
 
-  test('D26: dragging near the right edge auto-scrolls horizontally', async () => {
-    const container = await renderColumnDragging()
-    const scroller = scrollerOf(container)
+  test.each(['left', 'right'] as const)(
+    'D26: dragging near the %s edge auto-scrolls horizontally',
+    async edge => {
+      const container = await renderColumnDragging()
+      const scroller = scrollerOf(container)
 
-    scroller.scrollLeft = 0
-    scroller.scrollTop = 0
-    await nextFrame()
-    const handle =
-      renderedCells(container)[1].querySelector<HTMLElement>(HANDLE)!
-    const { hy } = await beginColumnDrag(handle)
-    const cr = scroller.getBoundingClientRect()
-    // Hold inside the right threshold; dnd-kit keeps scrolling per frame.
-    firePointer(
-      'pointermove',
-      document,
-      cr.right - cr.width * 0.05,
-      cr.top + cr.height / 2,
-    )
-    try {
-      await expect
-        .poll(() => scroller.scrollLeft, { timeout: 2000 })
-        .toBeGreaterThan(0)
-    } finally {
-      firePointer('pointerup', document, cr.right - cr.width * 0.05, hy)
-    }
-    await nextFrame()
-  })
-
-  test('D27: a column reorders correctly after a horizontal scroll', async () => {
-    const container = await renderColumnDragging()
-    const scroller = scrollerOf(container)
-
-    scroller.scrollLeft = Math.min(
-      1200,
-      scroller.scrollWidth - scroller.clientWidth,
-    )
-    for (let i = 0; i < 6; i++) {
-      // eslint-disable-next-line no-await-in-loop
+      scroller.scrollLeft = 600
+      await settleScroll()
+      const start = scroller.scrollLeft
+      expect(start).toBeGreaterThan(300)
+      const handle = midCells(container)[1].querySelector<HTMLElement>(HANDLE)!
+      const { hy } = await beginColumnDrag(handle)
+      const { left, right } = scroller.getBoundingClientRect()
+      // Hold inside the edge threshold; dnd-kit keeps scrolling per frame.
+      const x = edge === 'left' ? left + 8 : right - 8
+      firePointer('pointermove', document, x, hy)
+      const travelled = () =>
+        (scroller.scrollLeft - start) * (edge === 'left' ? -1 : 1)
+      try {
+        await expect.poll(travelled, { timeout: 2000 }).toBeGreaterThan(100)
+      } finally {
+        firePointer('pointerup', document, x, hy)
+      }
       await nextFrame()
-    }
+    },
+  )
 
-    // Честно: source (столбец из середины после скролла) реально уходит за target
-    // по data-column-id. expectMovedPast читает порядок на пред-драг скролле.
-    const { source, target } = pickSourceTarget(container)
-    await expectMovedPast(container, source, target)
-  })
+  test.each(['right', 'left'] as const)(
+    'D27: a column reorders correctly after a horizontal scroll, dragged %s',
+    async direction => {
+      const container = await renderColumnDragging()
+      const scroller = scrollerOf(container)
+
+      scroller.scrollLeft = 600
+      await settleScroll()
+      const preScroll = scroller.scrollLeft
+      expect(preScroll).toBeGreaterThan(300)
+
+      const middle = midCells(container)
+      expect(middle.length).toBeGreaterThan(1)
+      const [source, target] =
+        direction === 'right'
+          ? [middle[0], middle.at(-1)!]
+          : [middle.at(-1)!, middle[0]]
+      const sourceId = source.getAttribute('data-column-id')
+      const targetId = target.getAttribute('data-column-id')
+
+      // Порядок по data-column-id: столбец встаёт ровно на место цели, соседи — как были.
+      // Только участок между ними: по краям окно виртуализации меняется само.
+      const before = columnIdOrder(container)
+      const ends = [before.indexOf(sourceId), before.indexOf(targetId)]
+      const between = before.slice(Math.min(...ends), Math.max(...ends) + 1)
+      const others = between.filter(id => id !== sourceId)
+      const expected =
+        ends[0] < ends[1] ? [...others, sourceId] : [sourceId, ...others]
+      const placed = () => {
+        const after = columnIdOrder(container)
+        const from = after.indexOf(expected[0])
+        return after.slice(from, from + expected.length)
+      }
+      await dragColumnOnto(source, target)
+      scroller.scrollLeft = preScroll
+
+      await expect.poll(placed).toEqual(expected)
+    },
+  )
 
   test('D28: dragging near the bottom edge never scrolls vertically', async () => {
     const container = await renderColumnDragging()

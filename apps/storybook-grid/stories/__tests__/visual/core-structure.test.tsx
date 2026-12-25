@@ -4,6 +4,7 @@ import { bodyRows, headCells, renderGrid } from '../helpers'
 import {
   bodyCellsOf,
   buildColumns,
+  footerCells,
   headCellsLeftRight,
   rowsTopDown,
   textOf,
@@ -54,17 +55,23 @@ describe('Ядро на TanStack — структура и порядок', () =
   })
 
   test('R3: порядок строк (data-index/aria-rowindex) совпадает с порядком data', async () => {
-    const dataCount = 5
-    renderGrid({ columnCount: 3, dataCount })
+    // Значения не по алфавиту: чужой порядок строк виден по тексту, а не только по номерам.
+    const names = ['delta', 'alpha', 'echo', 'bravo', 'charlie']
+    renderGrid({
+      columnsOverride: buildColumns([{ id: 'name', header: 'Name' }]),
+      dataOverride: names.map(name => ({ id: `id-${name}`, name })),
+    })
     await waitForGrid()
 
-    const rows = rowsTopDown()
     // data-index идёт 0..n-1 (порядок массива data), а aria-rowindex — 1-based по
     // ARIA и учитывает строку заголовка: первая строка данных = 2 (заголовок = 1).
-    rows.forEach((row, i) => {
-      expect(row.getAttribute('data-index')).toBe(String(i))
-      expect(row.getAttribute('aria-rowindex')).toBe(String(i + 2))
-    })
+    expect(
+      rowsTopDown().map(row => [
+        textOf(bodyCellsOf(row)[0]),
+        row.getAttribute('data-index'),
+        row.getAttribute('aria-rowindex'),
+      ]),
+    ).toEqual(names.map((name, i) => [name, String(i), String(i + 2)]))
   })
 
   test('R4: i-я ячейка тела выровнена по ширине и позиции с i-м заголовком', async () => {
@@ -115,23 +122,32 @@ describe('Ядро на TanStack — структура и порядок', () =
     expect(textOf(firstRowCells[0])).toBe('cell:Hello')
   })
 
-  test('R19: каждая ячейка несёт data-column-id, согласованный между шапкой и телом', async () => {
-    renderGrid({ columnCount: 3, dataCount: 3 })
+  test('R19: каждая ячейка несёт data-column-id, согласованный между шапкой, телом и футером', async () => {
+    const ids = ['charlie', 'alpha', 'bravo']
+    renderGrid({
+      columnsOverride: buildColumns(
+        ids.map(id => ({ id, header: `Header ${id}` })),
+      ),
+      dataOverride: [
+        { charlie: 1, alpha: 2, bravo: 3 },
+        { charlie: 4, alpha: 5, bravo: 6 },
+      ],
+      enableFooter: true,
+    })
     await waitForGrid()
 
-    const heads = headCellsLeftRight()
-    // Каждый заголовок несёт непустой логический id столбца, и id уникальны.
-    const headIds = heads.map(h => h.getAttribute('data-column-id'))
-    headIds.forEach(id => expect(id).toBeTruthy())
-    expect(new Set(headIds).size).toBe(headIds.length)
-
-    // i-я ячейка первой строки (слева направо) несёт тот же data-column-id, что и
-    // i-й заголовок — идентификация столбца согласована между шапкой и телом.
-    const firstRowCells = bodyCellsOf(rowsTopDown()[0]).sort(
-      (a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left,
-    )
-    expect(firstRowCells.map(c => c.getAttribute('data-column-id'))).toEqual(
-      headIds,
-    )
+    const idsOf = (cells: HTMLElement[]) =>
+      cells
+        .sort(
+          (a, b) =>
+            a.getBoundingClientRect().left - b.getBoundingClientRect().left,
+        )
+        .map(cell => cell.getAttribute('data-column-id'))
+    expect(idsOf(headCellsLeftRight())).toEqual(ids)
+    expect(rowsTopDown().map(row => idsOf(bodyCellsOf(row)))).toEqual([
+      ids,
+      ids,
+    ])
+    expect(idsOf(footerCells())).toEqual(ids)
   })
 })

@@ -196,9 +196,24 @@ describe('Column Sorting — setup guard', () => {
 
 describe('Column Sorting — requirements', () => {
   test('CS1: the plugin is inert without `enableColumnSorting`', async () => {
-    const container = await renderColumnSorting({ enableColumnSorting: false })
+    // Neither ascending nor descending, so any sort would change the order.
+    const countries = ['Peru', 'Chad', 'Spain', 'Albania', 'Japan']
+    const container = await renderColumnSorting({
+      enableColumnSorting: false,
+      dataOverride: countries.map((country, i) => ({ id: `r${i}`, country })),
+    })
+    const cell = firstDataCell(container)
+    expect(cell.getAttribute('data-column-id')).toBe('country')
+    const values = () => columnValues(container, colIndexOf(cell))
+    expect(values()).toEqual(countries)
+
     // Feature off → getCanSort() is false → no toggle rendered anywhere.
+    await userEvent.click(cell)
     expect(container.querySelector(SORT_BUTTON)).toBeNull()
+    expect(renderedDataCells(container).map(ariaSortOf)).toEqual(
+      renderedDataCells(container).map(() => null),
+    )
+    expect(values()).toEqual(countries)
   })
 
   test('CS2: each sortable data column gets a sort button in its header', async () => {

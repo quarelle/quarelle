@@ -208,18 +208,22 @@ describe('Column Resizing — requirements', () => {
   })
 
   test('CR6: dragging the grip right widens the column live', async () => {
-    const container = await renderColumnResizing()
+    const onColumnResizeEnd = vi.fn()
+    const container = await renderColumnResizing({ onColumnResizeEnd })
     const cell = firstDataCell(container)
     const before = widthOf(cell)
 
-    // Press and move right without releasing — width grows mid-drag ('onChange').
+    // Press and move without releasing — the width follows the pointer ('onChange').
     const grip = await revealGrip(cell)
     const { x0, y } = await beginResize(grip)
-    fireMouse('mousemove', document, x0 + 160, y)
-    await expect
-      .poll(() => widthOf(firstDataCell(container)))
-      .toBeGreaterThan(before)
-    fireMouse('mouseup', document, x0 + 160, y)
+    for (const dx of [160, 60]) {
+      fireMouse('mousemove', document, x0 + dx, y)
+      await expect
+        .poll(() => Math.round(widthOf(firstDataCell(container)) - before))
+        .toBe(dx)
+    }
+    expect(onColumnResizeEnd).not.toHaveBeenCalled()
+    fireMouse('mouseup', document, x0 + 60, y)
   })
 
   test('CR7: while resizing the grip is active and the header is marked resizing', async () => {
@@ -353,26 +357,21 @@ describe('Column Resizing — requirements', () => {
   })
 
   test('CR12: a column cannot shrink below its minSize', async () => {
-    const container = await renderColumnResizing()
-    const cell = firstDataCell(container)
-
-    // Grow it first so there is room to shrink back down.
-    let grip = await revealGrip(cell)
-    await resizeBy(grip, 200)
-    const grown = widthOf(firstDataCell(container))
+    // The fixture column `name` is 200 px wide with `minSize: 80`.
+    const { container } = await render(<ResizeHeadersGrid />)
+    const cell = () =>
+      container.querySelector<HTMLElement>(
+        `${HEAD_CELL}[data-column-id='name']`,
+      )!
+    await expect.poll(() => cell() && Math.round(widthOf(cell()))).toBe(200)
 
     // Shove far left — the width clamps at the column's floor, not below it.
-    grip = gripOf(firstDataCell(container))
-    await resizeBy(grip, -2000)
-    const clamped = widthOf(firstDataCell(container))
-    expect(clamped).toBeLessThan(grown)
-    expect(clamped).toBeGreaterThan(0)
+    await resizeBy(await revealGrip(cell()), -2000)
+    await expect.poll(() => Math.round(widthOf(cell()))).toBe(80)
 
     // A second extreme leftward drag can't push it any narrower.
-    await resizeBy(gripOf(firstDataCell(container)), -2000)
-    expect(Math.abs(widthOf(firstDataCell(container)) - clamped)).toBeLessThan(
-      1,
-    )
+    await resizeBy(gripOf(cell()), -2000)
+    expect(Math.round(widthOf(cell()))).toBe(80)
   })
 
   test('CR13: resizing one column does not change its siblings', async () => {

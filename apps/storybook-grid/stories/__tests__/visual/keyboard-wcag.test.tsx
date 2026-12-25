@@ -1,6 +1,6 @@
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 
 import { ENGLISH_LABELS } from '../../../../../libs/grid/engine/src/localization'
 import { ROW_EXPANDING_COLUMN_ID } from '@quarelle/plugins'
@@ -233,7 +233,13 @@ describe('WCAG 2.1.1 (Keyboard)', () => {
   })
 
   test('KB2: ширина колонки меняется с клавиатуры через фокусируемый separator', async () => {
-    await render(<composed.KeyboardPlayground enableColumnSizing />)
+    const onColumnResizeEnd = vi.fn()
+    await render(
+      <composed.KeyboardPlayground
+        enableColumnSizing
+        onColumnResizeEnd={onColumnResizeEnd}
+      />,
+    )
     await expect
       .poll(() => document.querySelector(`${HEAD_CELL} [role="separator"]`))
       .toBeTruthy()
@@ -249,10 +255,30 @@ describe('WCAG 2.1.1 (Keyboard)', () => {
       columnSizingLabels(ENGLISH_LABELS).resizeColumn,
     )
     const min = Number(separator.getAttribute('aria-valuemin'))
-    const max = Number(separator.getAttribute('aria-valuemax') ?? Infinity)
+    const max = Number(separator.getAttribute('aria-valuemax'))
     const initial = valueNow()
     const initialWidth = width()
-    const grown = Math.min(initial + 10, max)
+    expect(min).toBeGreaterThan(0)
+    expect(initial).toBeGreaterThanOrEqual(min)
+    // Места хватает на все шаги ниже: предел не прячет неверный шаг.
+    expect(max).toBeGreaterThan(initial + 60)
+
+    /** Клавиша меняет значение, ширину на экране и зовёт колбэк мыши. */
+    const expectWidth = async (key: string, expected: number) => {
+      onColumnResizeEnd.mockClear()
+      await press(key)
+      await expect.poll(valueNow, { message: key }).toBe(expected)
+      await expect
+        .poll(() => Math.round(width() - initialWidth), { message: key })
+        .toBe(expected - initial)
+      await expect
+        .poll(() => onColumnResizeEnd.mock.calls.at(-1)?.[0], { message: key })
+        .toMatchObject({
+          id: cell.getAttribute('data-column-id'),
+          width: expected,
+        })
+      expect(active(), key).toBe(separator)
+    }
 
     // Ячейка заголовка → режим действия (F2) → Tab до ручки.
     cell.focus()
@@ -262,18 +288,13 @@ describe('WCAG 2.1.1 (Keyboard)', () => {
     }
     expect(active()).toBe(separator)
 
-    await press('{ArrowRight}')
-    await expect.poll(valueNow).toBe(grown)
-    await expect
-      .poll(() => Math.round(width() - initialWidth))
-      .toBe(grown - initial)
-
-    await press('{Shift>}{ArrowLeft}{/Shift}')
-    await expect.poll(valueNow).toBe(Math.max(grown - 50, min))
-
-    await press('{Home}')
-    await expect.poll(valueNow).toBe(initial)
-    expect(active()).toBe(separator)
+    await expectWidth('{ArrowRight}', initial + 10)
+    await expectWidth('{Shift>}{ArrowRight}{/Shift}', initial + 60)
+    await expectWidth('{ArrowLeft}', initial + 50)
+    await expectWidth('{Home}', initial)
+    // У нижнего предела ширина не идёт дальше `aria-valuemin`.
+    await press('{Shift>}{ArrowLeft}{/Shift}'.repeat(5))
+    await expect.poll(valueNow).toBe(min)
   })
 
   test('KB3: Alt+Shift+←/→ на заголовке переставляют колонку, фокус следует за ней', async () => {

@@ -11,6 +11,7 @@ import { pinViaPopover, withWideViewport } from './column-pinning-helpers'
 import { tableLabels } from '../labels'
 import { HeaderGroupsDraggingGrid } from './columns-fixtures'
 import { columnDraggingLabels } from '../../../../../libs/plugins/features/column-dragging/src/labels'
+import { rowDraggingLabels } from '../../../../../libs/plugins/features/row-dragging/src/labels'
 import { columnPinningLabels } from '../../../../../libs/plugins/features/column-pinning/src/labels'
 
 // Перетаскивание под вложенной шапкой (ADR 0052): ND1–ND5, ND7, ND10, ND12–ND13,
@@ -259,25 +260,38 @@ describe('DnD under nested headers', () => {
     })
   })
 
-  test('ND10: rowDragging under nested headers — a row is dragged with the mouse and the plugin is not inert', async () => {
+  test('ND10: rowDragging under nested headers — a row moves with the mouse and with the handle menu', async () => {
     await withWideViewport(async () => {
-      await mount({ enableRowDragging: true, enableColumnDragging: false })
+      // Высокая таблица: третья строка — вне зоны автопрокрутки у нижнего края.
+      await mount({
+        enableRowDragging: true,
+        enableColumnDragging: false,
+        containerHeight: '700',
+        height: '600',
+        maxHeight: '600',
+      })
       const rowIds = () =>
         [...document.querySelectorAll<HTMLElement>(BODY_ROW)]
           .sort((a, b) => box(a).top - box(b).top)
           .map(row => row.getAttribute('data-row-id'))
-      const [first, , third] = rowIds()
-      const row = document.querySelector<HTMLElement>(
-        `${BODY_ROW}[data-row-id='${first}']`,
-      )!
-      await userEvent.hover(row)
-      const handle = row.querySelector<HTMLElement>(HANDLE)!
-      const from = center(handle)
-      const target = document.querySelector(
-        `${BODY_ROW}[data-row-id='${third}']`,
-      )!
-      await realDrag(from, { x: from.x, y: box(target).bottom - 4 })
-      await expect.poll(() => rowIds().indexOf(first)).toBeGreaterThan(0)
+      const rowOf = (id: string | null) =>
+        document.querySelector<HTMLElement>(`${BODY_ROW}[data-row-id='${id}']`)!
+      // Начало списка: конец окна виртуализации меняется сам.
+      const top = () => rowIds().slice(0, 5)
+      const [first, second, third, ...rest] = top()
+      await userEvent.hover(rowOf(first))
+      const from = center(rowOf(first).querySelector(HANDLE)!)
+      await realDrag(from, { x: from.x, y: box(rowOf(third)).bottom - 4 })
+      await expect.poll(top).toEqual([second, third, first, ...rest])
+
+      // Меню ручки — тот же перенос без протяжки.
+      await userEvent.hover(rowOf(second))
+      await userEvent.click(rowOf(second).querySelector(HANDLE)!)
+      await expect.poll(menu).toBeTruthy()
+      await userEvent.click(
+        menuItem(rowDraggingLabels(ENGLISH_LABELS).moveDown),
+      )
+      await expect.poll(top).toEqual([third, second, first, ...rest])
     })
   })
 

@@ -72,6 +72,25 @@ const movedBelow = (
   return si !== -1 && ti !== -1 && si > ti
 }
 
+/** Let the virtualizer draw the window for the new scroll position. */
+const settleScroll = async () => {
+  for (let i = 0; i < 6; i++) {
+    // eslint-disable-next-line no-await-in-loop
+    await nextFrame()
+  }
+}
+
+/** Rows whose centre stays outside the auto-scroll zones (20% of the scroller). */
+const midRows = (container: HTMLElement) => {
+  const { top, bottom } = scrollerOf(container).getBoundingClientRect()
+  const edge = (bottom - top) * 0.22
+  return sortedRows(container).filter(row => {
+    const rect = row.getBoundingClientRect()
+    const centre = rect.top + rect.height / 2
+    return centre > top + edge && centre < bottom - edge
+  })
+}
+
 // --- Setup guard --------------------------------------------------------------
 // Not a requirement itself; it protects the auto-scroll requirements (D12–D14)
 // from silently passing when the grid doesn't actually overflow.
@@ -192,6 +211,10 @@ describe('Row Dragging — requirements', () => {
     const rows = sortedRows(container)
     const handle = rows[0].querySelector<HTMLElement>(HANDLE)!
     const target = rows[3]
+    const firstCell = rows[0].querySelector<HTMLElement>(USER_CELL)!
+    const text = firstCell.textContent!.trim()
+    const cell = firstCell.getBoundingClientRect()
+    expect(text).not.toBe('')
 
     const { hx } = await beginDrag(handle)
     const tr = target.getBoundingClientRect()
@@ -203,6 +226,14 @@ describe('Row Dragging — requirements', () => {
       await expect
         .poll(() => container.querySelector(OVERLAY) !== null)
         .toBe(true)
+      const cloud = container.querySelector<HTMLElement>(OVERLAY)!
+      const box = cloud.getBoundingClientRect()
+      // The cloud is a card for the first text cell, not a copy of the whole row.
+      expect(cloud.textContent?.trim()).toBe(text)
+      expect(box.height).toBeCloseTo(cell.height, 0)
+      expect(box.width).toBeCloseTo(cell.width, 0)
+      // It follows the pointer down to the target row.
+      expect(Math.abs(box.top + box.height / 2 - ty)).toBeLessThan(cell.height)
     } finally {
       firePointer('pointerup', document, hx, ty)
     }
@@ -298,64 +329,71 @@ describe('Row Dragging — requirements', () => {
       .toBe(true)
   })
 
-  test('D12: dragging near the bottom edge auto-scrolls vertically', async () => {
-    const container = await renderRowDragging()
-    const scroller = scrollerOf(container)
+  test.each(['top', 'bottom'] as const)(
+    'D12: dragging near the %s edge auto-scrolls vertically',
+    async edge => {
+      const container = await renderRowDragging()
+      const scroller = scrollerOf(container)
 
-    scroller.scrollTop = 0
-    await nextFrame()
-    const handle = sortedRows(container)[0].querySelector<HTMLElement>(HANDLE)!
-    const { hx, hy } = await beginDrag(handle)
-    const cr = scroller.getBoundingClientRect()
-    // Hold inside the bottom threshold; dnd-kit keeps scrolling per frame.
-    firePointer(
-      'pointermove',
-      document,
-      cr.left + cr.width / 2,
-      cr.bottom - cr.height * 0.05,
-    )
-    try {
-      await expect
-        .poll(() => scroller.scrollTop, { timeout: 2000 })
-        .toBeGreaterThan(0)
-    } finally {
-      firePointer('pointerup', document, hx, hy)
-    }
-    await nextFrame()
-  })
-
-  test('D13: a row reorders correctly after a vertical scroll', async () => {
-    const container = await renderRowDragging()
-    const scroller = scrollerOf(container)
-
-    scroller.scrollTop = Math.min(
-      1500,
-      scroller.scrollHeight - scroller.clientHeight,
-    )
-    for (let i = 0; i < 6; i++) {
-      // eslint-disable-next-line no-await-in-loop
+      scroller.scrollTop = 600
+      await settleScroll()
+      const start = scroller.scrollTop
+      expect(start).toBeGreaterThan(300)
+      const handle = midRows(container)[1].querySelector<HTMLElement>(HANDLE)!
+      const { hx } = await beginDrag(handle)
+      const { top, bottom } = scroller.getBoundingClientRect()
+      // Hold inside the edge threshold; dnd-kit keeps scrolling per frame.
+      const y = edge === 'top' ? top + 8 : bottom - 8
+      firePointer('pointermove', document, hx, y)
+      const travelled = () =>
+        (scroller.scrollTop - start) * (edge === 'top' ? -1 : 1)
+      try {
+        await expect.poll(travelled, { timeout: 2000 }).toBeGreaterThan(100)
+      } finally {
+        firePointer('pointerup', document, hx, y)
+      }
       await nextFrame()
-    }
+    },
+  )
 
-    const preScroll = scroller.scrollTop
-    const rows = sortedRows(container)
-    const source = rows[1]
-    const target = rows[4]
-    const sourceId = source.getAttribute('data-row-id')
-    const targetId = target.getAttribute('data-row-id')
+  test.each(['down', 'up'] as const)(
+    'D13: a row reorders correctly after a vertical scroll, dragged %s',
+    async direction => {
+      const container = await renderRowDragging()
+      const scroller = scrollerOf(container)
 
-    const before = rowIdOrder(container)
-    expect(before.indexOf(sourceId)).toBeLessThan(before.indexOf(targetId))
+      scroller.scrollTop = 900
+      await settleScroll()
+      const preScroll = scroller.scrollTop
+      expect(preScroll).toBeGreaterThan(300)
 
-    // Mid-container target (no edge → no auto-scroll): the reorder is what moves.
-    await dragRowOnto(source, target)
-    scroller.scrollTop = preScroll
+      // Mid-container rows (no edge → no auto-scroll): the reorder is what moves.
+      const middle = midRows(container)
+      expect(middle.length).toBeGreaterThan(2)
+      const [source, target] =
+        direction === 'down' ? [middle[0], middle[2]] : [middle[2], middle[0]]
+      const sourceId = source.getAttribute('data-row-id')
+      const targetId = target.getAttribute('data-row-id')
 
-    // Честно по data-row-id (после вертикального скролла): строка ушла ниже цели.
-    await expect
-      .poll(() => movedBelow(container, sourceId, targetId))
-      .toBe(true)
-  })
+      // Порядок по data-row-id: строка встаёт ровно на место цели, соседи — в прежнем порядке.
+      // Только участок между ними: по краям окно виртуализации меняется само.
+      const before = rowIdOrder(container)
+      const ends = [before.indexOf(sourceId), before.indexOf(targetId)]
+      const between = before.slice(Math.min(...ends), Math.max(...ends) + 1)
+      const others = between.filter(id => id !== sourceId)
+      const expected =
+        ends[0] < ends[1] ? [...others, sourceId] : [sourceId, ...others]
+      const placed = () => {
+        const after = rowIdOrder(container)
+        const from = after.indexOf(expected[0])
+        return after.slice(from, from + expected.length)
+      }
+      await dragRowOnto(source, target)
+      scroller.scrollTop = preScroll
+
+      await expect.poll(placed).toEqual(expected)
+    },
+  )
 
   test('D14: dragging near the right edge never scrolls horizontally', async () => {
     const container = await renderRowDragging()

@@ -1,7 +1,21 @@
 import { describe, expect, test } from 'vitest'
 
 import { bodyRows, headCells, renderGrid } from '../helpers'
-import { bodyCellsOf, waitForGrid } from './core-helpers'
+import {
+  bodyCellsOf,
+  footerCells,
+  headCellsLeftRight,
+  rowsTopDown,
+  waitForGrid,
+} from './core-helpers'
+
+/** Значения атрибутов ячеек слева направо. */
+const attrsOf = (cells: HTMLElement[], ...names: string[]) =>
+  [...cells]
+    .sort(
+      (a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left,
+    )
+    .map(cell => names.map(name => cell.getAttribute(name)))
 
 // R10–R12: базовые роли и
 // атрибуты доступности. Каждое требование — отдельный именованный тест `R<n>`.
@@ -33,52 +47,67 @@ describe('Ядро на TanStack — роли и атрибуты', () => {
     renderGrid({ columnCount: 3, dataCount: 3, enableFooter: true })
     await waitForGrid()
 
-    expect(
-      headCells().every(h => h.getAttribute('aria-colindex') !== null),
-    ).toBe(true)
-    bodyCellsOf(bodyRows()[0]).forEach(cell => {
-      expect(cell.getAttribute('aria-colindex')).not.toBeNull()
-    })
-    document
-      .querySelectorAll<HTMLElement>('.data-grid__footer-cell')
-      .forEach(cell =>
-        expect(cell.getAttribute('aria-colindex')).not.toBeNull(),
-      )
-
-    bodyRows().forEach(row => {
-      expect(row.getAttribute('aria-rowindex')).not.toBeNull()
-      expect(row.getAttribute('data-index')).not.toBeNull()
+    // ARIA считает с 1; строка шапки — первая, поэтому первая строка данных — вторая.
+    const colIndexes = [['1'], ['2'], ['3']]
+    expect(attrsOf(headCells(), 'aria-colindex')).toEqual(colIndexes)
+    expect(attrsOf(footerCells(), 'aria-colindex')).toEqual(colIndexes)
+    const rows = rowsTopDown()
+    expect(rows).toHaveLength(3)
+    rows.forEach((row, i) => {
+      expect(attrsOf(bodyCellsOf(row), 'aria-colindex')).toEqual(colIndexes)
+      expect(row.getAttribute('aria-rowindex')).toBe(String(i + 2))
+      expect(row.getAttribute('data-index')).toBe(String(i))
     })
   })
 
-  test('R12: на строках/ячейках/заголовках есть базовые позиционные data-атрибуты', async () => {
+  test('R12: на строках/ячейках/заголовках верные позиционные data-атрибуты', async () => {
     renderGrid({ columnCount: 3, dataCount: 3 })
     await waitForGrid()
 
-    const rowAttrs = ['data-row-odd', 'data-last-row']
-    bodyRows().forEach(row => {
-      rowAttrs.forEach(attr => expect(row.getAttribute(attr)).not.toBeNull())
+    const rows = rowsTopDown()
+    expect(
+      rows.map(row => [
+        row.getAttribute('data-row-odd'),
+        row.getAttribute('data-last-row'),
+      ]),
+    ).toEqual([
+      ['false', 'false'],
+      ['true', 'false'],
+      ['false', 'true'],
+    ])
+
+    rows.forEach((row, i) => {
+      const cells = bodyCellsOf(row)
+      expect(
+        attrsOf(cells, 'data-first-cell-in-row', 'data-last-cell-in-row'),
+      ).toEqual([
+        ['true', 'false'],
+        ['false', 'false'],
+        ['false', 'true'],
+      ])
+      const edges = [String(i === 0), String(i === rows.length - 1)]
+      expect(
+        attrsOf(cells, 'data-cell-of-first-row', 'data-cell-of-last-row'),
+      ).toEqual([edges, edges, edges])
     })
 
-    const cellAttrs = [
-      'data-first-cell-in-row',
-      'data-last-cell-in-row',
-      'data-cell-of-first-row',
-      'data-cell-of-last-row',
-    ]
-    bodyCellsOf(bodyRows()[0]).forEach(cell => {
-      cellAttrs.forEach(attr => expect(cell.getAttribute(attr)).not.toBeNull())
-    })
-
-    const headAttrs = [
-      'data-first-header-in-row',
-      'data-last-header-in-row',
-      'data-first-headers-row',
-      'data-last-headers-row',
-      'data-header-full-height',
-    ]
-    headCells().forEach(cell => {
-      headAttrs.forEach(attr => expect(cell.getAttribute(attr)).not.toBeNull())
-    })
+    const heads = headCellsLeftRight()
+    expect(
+      attrsOf(heads, 'data-first-header-in-row', 'data-last-header-in-row'),
+    ).toEqual([
+      ['true', 'false'],
+      ['false', 'false'],
+      ['false', 'true'],
+    ])
+    // Одна строка шапки — она и первая, и последняя, и во всю высоту.
+    const single = ['true', 'true', 'true']
+    expect(
+      attrsOf(
+        heads,
+        'data-first-headers-row',
+        'data-last-headers-row',
+        'data-header-full-height',
+      ),
+    ).toEqual([single, single, single])
   })
 })
