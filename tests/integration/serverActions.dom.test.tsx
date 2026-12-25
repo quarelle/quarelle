@@ -5,7 +5,7 @@
  * и `revertOnReject`. SA7–SA8 — визуальные (`visual/server-actions.test.tsx`).
  * Запуск: npx vitest run --config vitest.node.config.ts
  */
-import { act } from 'react'
+import { act, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it } from 'vitest'
 
@@ -14,6 +14,7 @@ import {
   setSearchByUser,
 } from '../../libs/plugins/filtering/src/filtering'
 import {
+  cancelServerAction,
   declareRevertOnReject,
   readServerAction,
 } from '../../libs/grid/engine/src/actions/serverActions'
@@ -60,16 +61,27 @@ type Answer = 'pending' | 'sync'
 
 interface HostProps {
   server?: boolean
+  dataMode?: { pagination: 'server' }
+  rows?: typeof data
+  onPage?: (next: { pageIndex: number; pageSize: number }) => void
   sortingRevert?: boolean
   paginationRevert?: boolean
   answer: Answer
-  calls: { kind: string; signal: AbortSignal; deferred?: Deferred }[]
+  calls: {
+    kind: string
+    pageIndex: number
+    signal: AbortSignal
+    deferred?: Deferred
+  }[]
 }
 
 let captured: any
 
 const Host = ({
   server = true,
+  dataMode = undefined,
+  rows = data,
+  onPage,
   sortingRevert,
   paginationRevert,
   answer,
@@ -79,19 +91,21 @@ const Host = ({
     (kind: string) =>
     (...args: unknown[]): Promise<void> | void => {
       const { signal } = args.at(-1) as { signal: AbortSignal }
+      const { pageIndex } = captured.store.get().pagination
       if (answer === 'sync') {
-        calls.push({ kind, signal })
+        calls.push({ kind, pageIndex, signal })
         return
       }
-      const call = { kind, signal, deferred: deferred() }
+      const call = { kind, pageIndex, signal, deferred: deferred() }
       calls.push(call)
       return call.deferred.promise
     }
+  const [held, setHeld] = useState({ pageIndex: 0, pageSize: 25 })
   captured = useCreateTable({
     rowCount: 1000,
     columns: columns as never,
-    data,
-    dataMode: server ? 'server' : 'client',
+    data: rows,
+    dataMode: dataMode ?? (server ? 'server' : 'client'),
     plugins: [
       columnSorting({
         revertOnReject: sortingRevert,
@@ -101,6 +115,13 @@ const Host = ({
         initialPageSize: 25,
         revertOnReject: paginationRevert,
         onPageChange: reply('pagination'),
+        ...(onPage && {
+          pagination: held,
+          onPaginationChange: next => {
+            onPage(next)
+            setHeld(next)
+          },
+        }),
       }),
       columnFiltering({ onFilterChange: reply('filtering') }),
       quickSearch({ onSearchChange: reply('search') }),
@@ -202,6 +223,8 @@ describe('серверные действия (ADR 0116)', () => {
 
   it('SA2: колбэк получает `{ signal }`; его прерывает следующая смена любого из четырёх срезов и размонтирование; итог прерванного вызова игнорируется', async () => {
     const { calls } = mount({ answer: 'pending' })
+    // Откат прерванной страницы вернул бы сюда.
+    act(() => table().setPageIndex(2))
     sort()
     filter()
     search()
@@ -220,7 +243,7 @@ describe('серверные действия (ADR 0116)', () => {
     // Отказ прерванной страницы не откатывает и не отмечает; ожидание — у сортировки.
     const pendingStatus = status()
     await settle(() => calls[3].deferred!.reject(SERVER_ERROR))
-    expect(page().pageIndex).toBe(4)
+    expect(page().pageIndex).toBe(0)
     expect(status()).toBe(pendingStatus)
 
     unmount!()
@@ -407,5 +430,106 @@ describe('Снятие отметки отказа сменой цели (ADR 01
     }
     reconcileColumnMoves(columns)
     expect(Object.keys(columnFails)).toEqual(['a'])
+  })
+})
+
+describe('Server pages return to the first page', () => {
+  const PAGES_ONLY = { pagination: 'server' } as const
+  const actions = { sorting: sort, filtering: filter, search }
+  const openFourthPage = () => act(() => table().setPageIndex(3))
+
+  it.each(Object.entries(actions))(
+    'a %s action asks for the first page once and leaves onPageChange alone',
+    (kind, run) => {
+      const { calls } = mount({ answer: 'pending' })
+      openFourthPage()
+      run()
+      expect(calls).toMatchObject([{ kind, pageIndex: 0 }])
+      expect(page()).toEqual({ pageIndex: 0, pageSize: 25 })
+    },
+  )
+
+  it('clearing a search asks for the first page', async () => {
+    const { calls } = mount({ answer: 'pending' })
+    search()
+    await settle(() => calls[0].deferred!.resolve())
+    openFourthPage()
+    act(() => setSearchByUser(table(), ''))
+    expect(calls.at(-1)).toMatchObject({ kind: 'search', pageIndex: 0 })
+  })
+
+  it.each(Object.entries(actions))(
+    'a refused %s action returns to the page on screen, and a retry asks for the first page again',
+    async (_kind, run) => {
+      const { calls } = mount({ answer: 'pending' })
+      openFourthPage()
+      run()
+      await settle(() => calls[0].deferred!.reject(SERVER_ERROR))
+      expect(page().pageIndex).toBe(3)
+      act(() => status().failed!.retry!())
+      expect(calls[1].pageIndex).toBe(0)
+      await settle(() => calls[1].deferred!.resolve())
+      expect(page().pageIndex).toBe(0)
+    },
+  )
+
+  it('a refused sort returns the page even when refused page changes stay', async () => {
+    const { calls } = mount({ answer: 'pending', paginationRevert: false })
+    openFourthPage()
+    sort()
+    await settle(() => calls[0].deferred!.reject(SERVER_ERROR))
+    expect(sorting()).toEqual([])
+    expect(page().pageIndex).toBe(3)
+  })
+
+  it.each(Object.entries(actions))(
+    'a cancelled %s action returns to the page on screen',
+    (_kind, run) => {
+      mount({ answer: 'pending' })
+      openFourthPage()
+      run()
+      expect(page().pageIndex).toBe(0)
+      act(() => cancelServerAction(table(), 'api'))
+      expect(page().pageIndex).toBe(3)
+    },
+  )
+
+  it('a page change, a sort from the app and new data keep the page', () => {
+    const { calls, rerender } = mount({ answer: 'pending' })
+    openFourthPage()
+    act(() => table().setSorting([{ id: 'name', desc: true }]))
+    act(() => table().setGlobalFilter('Name'))
+    rerender({ rows: data.slice(0, 5) })
+    expect(calls).toEqual([])
+    expect(page().pageIndex).toBe(3)
+    goToPage(4)
+    expect(calls).toMatchObject([{ kind: 'pagination', pageIndex: 4 }])
+  })
+
+  it.each(Object.entries(actions))(
+    'a %s action in the browser keeps the page the server sent',
+    (_kind, run) => {
+      mount({ answer: 'sync', dataMode: PAGES_ONLY })
+      openFourthPage()
+      run()
+      expect(page().pageIndex).toBe(3)
+    },
+  )
+
+  it('an app that holds the page receives the first page before the request', () => {
+    const changes: number[] = []
+    const { calls } = mount({
+      answer: 'pending',
+      onPage: next => changes.push(next.pageIndex),
+    })
+    openFourthPage()
+    sort()
+    expect(changes).toEqual([3, 0])
+    // The held value reaches the store with the next render.
+    expect(calls).toMatchObject([{ kind: 'sorting', pageIndex: 3 }])
+    expect(page().pageIndex).toBe(0)
+    // Already on the first page: nothing to report.
+    filter()
+    expect(changes).toEqual([3, 0])
   })
 })

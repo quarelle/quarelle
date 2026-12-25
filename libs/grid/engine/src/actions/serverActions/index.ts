@@ -11,7 +11,7 @@ import {
   markLoadCancelled,
   registerPending,
 } from '../cancellation'
-import { dataModeOf } from '../../rows/dataMode'
+import { dataModeOf, isPaginationActive } from '../../rows/dataMode'
 import { reportAction } from '../../diagnostics/debugActions'
 import {
   reportFailure,
@@ -203,6 +203,23 @@ const isServer = (t: ServerTable, kind: ServerActionKind) => {
   }
 }
 
+/**
+ * Запрос новой выборки начинается с первой страницы, если страницы режет сервер. Действие уже
+ * серверное: клиентское новых строк не запросит, и номер разошёлся бы с ними. Страницы
+ * серверной модели строк сбрасывает модель пагинации.
+ */
+const startsFromFirstPage = (t: ServerTable, kind: ServerActionKind) =>
+  (kind === 'sorting' || kind === 'filtering' || kind === 'search') &&
+  isPaginationActive(t) &&
+  isServer(t, 'pagination')
+
+const goToFirstPage = (t: ServerTable) => {
+  const pagination = t.atoms.pagination?.get()
+  if (pagination && pagination.pageIndex !== 0) {
+    t.setPagination?.({ ...pagination, pageIndex: 0 } as never)
+  }
+}
+
 /** Срез действия считает сервер: серверный режим плагина или серверная модель строк. */
 export const isServerAction = (table: unknown, kind: ServerActionKind) =>
   isServer(table as ServerTable, kind)
@@ -281,7 +298,11 @@ const setAggregationsTo = (
   }
 }
 
-const revert = (t: ServerTable, snapshot: Snapshot, force = false) => {
+const revert = (
+  t: ServerTable,
+  snapshot: Snapshot,
+  { force, returnPage }: { force?: boolean; returnPage?: boolean } = {},
+) => {
   const { sorting, pagination } = snapshot
   const { atoms, store } = t
   setGroupingTo(t, snapshot)
@@ -290,7 +311,7 @@ const revert = (t: ServerTable, snapshot: Snapshot, force = false) => {
   }
   const restorePage = () => {
     if (
-      (force || revertsOnReject(t, 'pagination')) &&
+      (force || returnPage || revertsOnReject(t, 'pagination')) &&
       pagination !== undefined &&
       !samePage(atoms.pagination?.get(), pagination)
     ) {
@@ -481,6 +502,7 @@ export const runServerAction = (
   cancelPageRestore(t.store)
   const before = snapshotOf(t)
   apply()
+  if (startsFromFirstPage(t, kind)) goToFirstPage(t)
   const previous = chains.get(t.store)
   previous?.controller.abort()
   previous?.unregister()
@@ -543,7 +565,7 @@ export const runServerAction = (
       cause: request,
     })
     const attempted = snapshotOf(t)
-    revert(t, confirmed, true)
+    revert(t, confirmed, { force: true })
     restoreFilters(t, confirmed)
     // Отменённое условие остаётся черновиком, как отказанное (ADR 0154, §2; ADR 0178, §2).
     rejectSlices(attempted)
@@ -610,7 +632,8 @@ export const runServerAction = (
         cause,
         kinds,
       )
-    revert(t, confirmed)
+    // Страницу сменил грид, а не человек: она возвращается и без отката самой пагинации.
+    revert(t, confirmed, { returnPage: startsFromFirstPage(t, kind) })
     rejectSlices(attempted)
     writeServerAction(table, () => ({
       failed: { kind, attempt, error, cause, retry },

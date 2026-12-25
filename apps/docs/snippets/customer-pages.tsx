@@ -55,10 +55,7 @@ export function Customers({ firstPage, loadCustomers }: CustomersProps) {
     rowCount: result.total,
     plugins: [
       columnSorting({
-        onToggleColumnSort: (_id, _direction, context) => {
-          table.setPageIndex(0)
-          return load(context)
-        },
+        onToggleColumnSort: (_id, _direction, context) => load(context),
       }),
       pagination({
         initialPageSize: 20,

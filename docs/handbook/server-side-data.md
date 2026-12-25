@@ -60,6 +60,7 @@ There is also a less visible danger. If the table holds only a part of the recor
 | No more than two block requests run at once                            | [Server row model tests](../../tests/integration/serverRowModel.test.ts), SD7                          |
 | The block with the active cell or an open editor isn't dropped         | [Server row model tests](../../tests/integration/serverRowModel.dom.test.tsx), SD9                     |
 | After a failure, sorting and paging return to the last confirmed state | [Server action tests](../../apps/storybook-grid/stories/__tests__/visual/server-actions.test.tsx), SA7 |
+| A new sort, filter or search asks the server for the first page        | [Server action tests](../../tests/integration/serverActions.dom.test.tsx)                              |
 | Search text survives a failure                                         | [Server action tests](../../apps/storybook-grid/stories/__tests__/visual/server-actions.test.tsx), SA9 |
 | The table warns when the browser processes only part of the rows       | [Data mode tests](../../tests/integration/dataMode.dom.test.tsx), MD5                                  |
 | Export above the limit is refused, never cut short                     | [Server export tests](../../tests/integration/serverExport.dom.test.tsx), XV4 and XV5                  |

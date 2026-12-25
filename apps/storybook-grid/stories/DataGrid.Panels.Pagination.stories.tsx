@@ -139,12 +139,12 @@ const namesOf = (root: HTMLElement) =>
     row =>
       row.querySelector('[data-column-id="name"]')?.textContent?.trim() ?? '',
   )
-/** Вторая страница в порядке по имени — в том направлении, что ушло серверу. */
+/** Первая страница в порядке по имени — в том направлении, что ушло серверу. */
 const sortedByName = (root: HTMLElement) => {
   if (request.sort?.id !== 'name') return false
   // Окно виртуализации рисует начало страницы.
   const names = namesOf(root)
-  const expected = queryPage(1, SERVER_PAGE, request.sort).map(row => row.name)
+  const expected = queryPage(0, SERVER_PAGE, request.sort).map(row => row.name)
   return (
     names.length > 0 && names.join() === expected.slice(0, names.length).join()
   )
@@ -182,6 +182,8 @@ const SERVER: readonly DemoStoryStep[] = [
         request.sort = direction
           ? { id, desc: direction === 'desc' }
           : undefined
+        // Таблица уже на первой странице, отдельного `onPageChange` не будет.
+        request.pageIndex = 0
         refetch(app, log)
       },
     }),
@@ -207,8 +209,8 @@ const SERVER: readonly DemoStoryStep[] = [
       en: 'The user sorted by name',
     },
     hint: {
-      ru: 'Сортировка ушла серверу вместе с номером страницы. Пришла та же страница, строки упорядочены по имени.',
-      en: 'The sorting went to the server along with the page number. The same page arrived, with rows ordered by name.',
+      ru: 'Таблица вернулась на первую страницу, приложение запросило её в новом порядке. Строки упорядочены по имени.',
+      en: 'The table went back to the first page, and the app requested it in the new order. The rows are ordered by name.',
     },
     enter: stepAction(async (root, { signal }) => {
       await nextPage(root, signal)
@@ -280,10 +282,8 @@ export const PaginationServer: StoryObj<StoryProps> = {
       await stepDone(canvas)
       await expect(sortedByName(canvas)).toBe(true)
       await expect(consoleText()).toContain('onToggleColumnSort')
-      await expect(consoleText()).toContain(`page 2 of ${pages} by name`)
-      await expect(rangeText()).toBe(
-        `${SERVER_PAGE + 1}–${SERVER_PAGE * 2} of ${PAGE_SERVER_TOTAL}`,
-      )
+      await expect(consoleText()).toContain(`page 1 of ${pages} by name`)
+      await expect(rangeText()).toBe(`1–${SERVER_PAGE} of ${PAGE_SERVER_TOTAL}`)
       await settle()
     })
   },

@@ -1,6 +1,6 @@
 ---
 title: Large tables and server data
-revision: 1
+revision: 2
 ---
 
 import { Code } from '@astrojs/starlight/components'
@@ -55,8 +55,10 @@ Each control has a callback that can return a promise:
 Return the promise from the callbacks listed above. `onSortingChange` and the other callbacks that report a new state ignore it, so there is no progress and no error message.
 :::
 
-:::caution
-With server pages, a new sort, filter or search doesn't return to the first page. Call `table.setPageIndex(0)` before the request, as the example does for sorting. Otherwise people can see an empty page after filtering.
+When someone sorts, filters or searches on the server, the table goes to the first page before it calls your callback. `onPageChange` isn't called, so there is one request. If the request fails or is cancelled, the previous page returns.
+
+:::note
+If your app calls `table.setSorting` or `table.setGlobalFilter` itself, the page stays, for example when you restore a saved link. If your app also stores the page through `onPaginationChange`, that callback receives the first page before the request, but `table.store.get()` still has the old one until the next render. Use the value you received.
 :::
 
 ## Infinite scroll
