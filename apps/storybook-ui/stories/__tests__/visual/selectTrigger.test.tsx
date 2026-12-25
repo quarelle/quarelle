@@ -10,6 +10,10 @@ const { SelectTriggerBusy: Busy, SelectTriggerNarrow: Overflow } =
   composeStories(stories)
 
 test('Overflow keeps the selected name available in Outline and Ghost', async () => {
+  // Wide buttons must fit in full with any system font.
+  const { innerWidth, innerHeight } = window
+  await page.viewport(1000, 650)
+  onTestFinished(() => page.viewport(innerWidth, innerHeight))
   const view = await render(<Overflow />)
   const buttons = [...view.container.querySelectorAll('button')]
   expect(buttons).toHaveLength(4)
