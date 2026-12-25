@@ -6,7 +6,7 @@
 - **Изменяет:**
   - [ADR 0138](0138-server-side-row-model.md) — «Границы»: перетаскивание строк в SSRM
     больше не вне объёма; SD26: `rowDragging` в SSRM не инертен.
-  - [ADR 0022](0022-plugin-compatibility-contract.md) — осознанный контракт «активная
+  - [ADR 0022](../handbook/plugins.md) — осознанный контракт «активная
     группировка отключает RowDragging» не действует для серверной группировки.
 - **Связано:**
   - [ADR 0006](0006-dnd-with-dnd-kit.md), [ADR 0107](0107-row-motion.md) — перетаскивание и

@@ -7,12 +7,12 @@
   `loading: 'initial'`, условие колонки раскрытия истинно и без данных — скелет держит
   место дереву.
 - **Связано:**
-  - [ADR 0010](0010-invert-core-plugins-registry.md) — служебные колонки плагинов
+  - [ADR 0010](../handbook/packages-and-boundaries.md) — служебные колонки плагинов
     (`ServiceColumn`, `injectServiceColumns`).
-  - [ADR 0039](0039-reactive-plugin-arguments.md) — эффективное состояние и `narrow`:
+  - [ADR 0039](../handbook/plugins.md) — эффективное состояние и `narrow`:
     скрытие колонки — сужение среза видимости, а не его перезапись.
   - [ADR 0015](0015-row-expanding.md) — `rowExpanding`: колонка раскрытия.
-  - [ADR 0025](0025-row-actions.md), [ADR 0036](0036-plugin-contract-diagnostics-and-a11y.md)
+  - [ADR 0025](0025-row-actions.md), [ADR 0036](../handbook/plugins.md)
     — `rowActions` и диагностика `'noActions'`.
   - [ADR 0014](0014-row-selection.md), [ADR 0006](0006-dnd-with-dnd-kit.md) —
     `rowSelection` и `rowDragging`: колонки остаются всегда.
@@ -94,7 +94,7 @@ column: {
 ### 3. Скрытие — эффективное состояние видимости (SC3–SC7, SC9)
 
 Колонка остаётся в модели. Ядро сужает срез `columnVisibility` в эффективном состоянии
-([ADR 0039](0039-reactive-plugin-arguments.md), `narrow`): колонка, чей `presence`
+([ADR 0039](../handbook/plugins.md), `narrow`): колонка, чей `presence`
 ложен, получает `false`. Отсюда:
 
 - идентичность `columns` не меняется, модель не перестраивается; раскрытие, выбор и

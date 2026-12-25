@@ -4,7 +4,7 @@
 - **Дата:** 2026-10-04
 - **Изменено:** [ADR 0207](0207-one-head-layout.md) (2026-11-10) — §1, HS1: растянутый лист — ячейка высотой в свои строки шапки, а не `gridRow` сетки; раскладки grid нет.
 - **Связано:**
-  - [ADR 0026](0026-migrate-to-tanstack-v9.md) — миграция на v9; здесь используется
+  - [ADR 0026](../handbook/why-tanstack.md) — миграция на v9; здесь используется
     его вертикальный спан заголовков.
   - [ADR 0004](0004-core-on-tanstack-table.md) — ядро на TanStack Table, «компонуй,
     не форкай».
@@ -18,7 +18,7 @@
     навигация по шапке (KB5: сетка владельцев).
   - [ADR 0035](0035-toolbar-and-column-visibility.md) — меню «Колонки» и пункт
     «Скрыть колонку» (CV3, CV14; здесь — HS13).
-  - [ADR 0022](0022-plugin-compatibility-contract.md) — ColumnDragging под вложенной
+  - [ADR 0022](../handbook/plugins.md) — ColumnDragging под вложенной
     шапкой инертен; не меняется.
   - [ADR 0009](../handbook/how-we-test.md),
     [ADR 0043](../handbook/how-we-test.md) — покрытие тестами.

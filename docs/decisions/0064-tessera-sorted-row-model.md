@@ -7,7 +7,7 @@
     отсортированной модели, поведение — нет.
   - [ADR 0063](0063-option-label-sorting.md) — сортировка по подписи переходит на
     контракт `constructSortFn`.
-  - [ADR 0004](0004-core-on-tanstack-table.md), [ADR 0026](0026-migrate-to-tanstack-v9.md)
+  - [ADR 0004](0004-core-on-tanstack-table.md), [ADR 0026](../handbook/why-tanstack.md)
     — TanStack Table v9 и точки расширения фич.
 
 ## Контекст

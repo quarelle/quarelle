@@ -19,7 +19,7 @@
     штатной модели изменения размеров TanStack (`column.getCanResize`,
     `column.getIsResizing`, `column.getSize`, `column.resetSize`,
     `header.getResizeHandler`, срез `columnSizing` / `columnResizing`).
-  - [ADR 0026](0026-migrate-to-tanstack-v9.md) — affordance подписан на срез ресайза
+  - [ADR 0026](../handbook/why-tanstack.md) — affordance подписан на срез ресайза
     столбца через `useSelector` (TanStack Store), а не на глобальный ре-рендер.
   - [ADR 0009](../handbook/how-we-test.md) — покрытие
     визуальными + перформанс-тестами; требования (`CR<n>`) кодируются тестами, а
@@ -28,14 +28,14 @@
     общий с пиннингом и сортировкой контракт affordance в шапке: слот
     `rightHeaderSlot`, скрытие до наведения через `buttonVisibility.css`.
 
-> **Обновление ([ADR 0010](0010-invert-core-plugins-registry.md)).** Активация
+> **Обновление ([ADR 0010](../handbook/packages-and-boundaries.md)).** Активация
 > через флаг `enableColumnResizing` у `useCreateTable` заменена presence-based
 > композицией: плагин включается фабрикой `columnSizing()` в массиве `plugins`.
 > Упомянутые ниже `enable*` остаются TanStack-опциями, которые фабрика проставляет
 > сама (`RegistryEntry.options`). Тип хуков плагина выводится из набора `plugins`
 > (`InferPluginHooks`).
 >
-> **Механика ниже приведена к v9** ([ADR 0026](0026-migrate-to-tanstack-v9.md)): жизненный
+> **Механика ниже приведена к v9** ([ADR 0026](../handbook/why-tanstack.md)): жизненный
 > цикл фичи — `constructTableAPIs`/`assign*Prototype`, реактивность — `useSelector`
 > (TanStack Store, `table.atoms`); в v9 sizing/resizing разделены на две фичи, а срез
 > ресайза называется `columnResizing` (v8: `columnSizingInfo`).
@@ -216,7 +216,7 @@ hover-состояния и не давало случайных кликов/с
 Ширину служебной колонки (действия, drag-ручка, чекбокс, раскрытие) задаёт
 **плагин-владелец**, а не потребительский `columnSizing`. Плагин пишет её в
 авто-слайс размеров через `setColumnAutoSizing` в `setup`
-([ADR 0010](0010-invert-core-plugins-registry.md), generic-escape), а ядро в
+([ADR 0010](../handbook/packages-and-boundaries.md), generic-escape), а ядро в
 `useCreateState` сводит слои так, что авто-слайс идёт **последним** и побеждает и
 контролируемый, и внутренний `columnSizing` (`mergeColumnSizing` в `core/createState.ts`):
 
@@ -226,7 +226,7 @@ hover-состояния и не давало случайных кликов/с
 
 Это **осознанный контракт**, а не «кто кого» по случайности: служебной колонке
 ширину через `columnSizing` не задают — её меняет опция плагина (напр.
-`rowActions({ width })`). Поэтому и без dev-предупреждения ([ADR 0022](0022-plugin-compatibility-contract.md)):
+`rowActions({ width })`). Поэтому и без dev-предупреждения ([ADR 0022](../handbook/plugins.md)):
 это не инертность плагина и не конфликт, а граница ответственности. UI-ресайз
 служебной колонки тоже закрыт (CR14 — грипа нет).
 

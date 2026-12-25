@@ -12,7 +12,7 @@
   - [ADR 0012](0012-column-sorting.md) — плагин `columnSorting`: функция сортировки
     колонки с вариантами по умолчанию меняется.
   - [ADR 0016](0016-row-grouping.md) — строки-группы упорядочиваются той же функцией.
-  - [ADR 0010](0010-invert-core-plugins-registry.md) — tree-shaking: сортировка по
+  - [ADR 0010](../handbook/packages-and-boundaries.md) — tree-shaking: сортировка по
     подписи живёт в плагине, ядро даёт только поиск подписи.
 
 ## Контекст

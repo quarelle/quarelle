@@ -9,7 +9,7 @@
     серверный режим; здесь — видимость критериев.
   - [ADR 0047](0047-date-filtering.md), [ADR 0048](0048-option-filtering.md) — даты
     ищутся в показанном виде (DF18), у колонок с вариантами ищется подпись.
-  - [ADR 0039](0039-reactive-plugin-arguments.md) — эффективное состояние: сохранённый
+  - [ADR 0039](../handbook/plugins.md) — эффективное состояние: сохранённый
     поиск не стирается, когда искать временно не по чему.
   - [ADR 0017](0017-ui-components.md) — `Tooltip`, `IconButton`, иконки через `icons`.
   - [ADR 0009](../handbook/how-we-test.md),

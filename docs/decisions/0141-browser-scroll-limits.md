@@ -8,7 +8,7 @@
   - [ADR 0138](0138-server-side-row-model.md) — §5 «предел высоты», SD18 (снято этим ADR).
   - [ADR 0004](0004-core-on-tanstack-table.md) — R17, липкая шапка.
   - [ADR 0118](0118-column-footer.md) — футер вне области прокрутки отвергнут.
-  - [ADR 0036](0036-plugin-contract-diagnostics-and-a11y.md) — логгер грида.
+  - [ADR 0036](../handbook/plugins.md) — логгер грида.
 
 ## Контекст
 

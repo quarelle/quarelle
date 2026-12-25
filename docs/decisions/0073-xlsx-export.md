@@ -14,7 +14,7 @@
     вынесен за его рамки.
   - [ADR 0047](0047-date-filtering.md) — разбор дат и пояс `timeZone` (DF2, DF8).
   - [ADR 0061](0061-lazy-popover-loading.md) — ленивая загрузка модулей.
-  - [ADR 0003](0003-formalize-tech-stack.md) — новых зависимостей в `dist` нет.
+  - [ADR 0003](../handbook/what-quarelle-is.md) — новых зависимостей в `dist` нет.
 
 ## Контекст
 

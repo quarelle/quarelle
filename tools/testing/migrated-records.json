@@ -879,6 +879,1026 @@
     {
       "id": "SN78",
       "record": "0233"
+    },
+    {
+      "id": "IV2",
+      "record": "0010",
+      "coveredBy": ["IV4"]
+    },
+    {
+      "id": "IV4",
+      "record": "0010"
+    },
+    {
+      "id": "IV5",
+      "record": "0010"
+    },
+    {
+      "id": "IV6",
+      "record": "0010"
+    },
+    {
+      "id": "IV7",
+      "record": "0010"
+    },
+    {
+      "id": "IV8",
+      "record": "0010"
+    },
+    {
+      "id": "IV13",
+      "record": "0010"
+    },
+    {
+      "id": "IV14",
+      "record": "0010"
+    },
+    {
+      "id": "IV15",
+      "record": "0010"
+    },
+    {
+      "id": "IV10",
+      "record": "0010"
+    },
+    {
+      "id": "IV11",
+      "record": "0010"
+    },
+    {
+      "id": "IV12",
+      "record": "0010"
+    },
+    {
+      "id": "PC2",
+      "record": "0022"
+    },
+    {
+      "id": "PC4",
+      "record": "0022"
+    },
+    {
+      "id": "PC5",
+      "record": "0022"
+    },
+    {
+      "id": "PC6",
+      "record": "0022"
+    },
+    {
+      "id": "PC7",
+      "record": "0022"
+    },
+    {
+      "id": "PC8",
+      "record": "0022"
+    },
+    {
+      "id": "PC9",
+      "record": "0022"
+    },
+    {
+      "id": "PC10",
+      "record": "0022"
+    },
+    {
+      "id": "PC11",
+      "record": "0022"
+    },
+    {
+      "id": "PC12",
+      "record": "0022"
+    },
+    {
+      "id": "PC13",
+      "record": "0022"
+    },
+    {
+      "id": "PC14",
+      "record": "0022"
+    },
+    {
+      "id": "X1",
+      "record": "0023"
+    },
+    {
+      "id": "X2",
+      "record": "0023"
+    },
+    {
+      "id": "X3",
+      "record": "0023"
+    },
+    {
+      "id": "X4",
+      "record": "0023"
+    },
+    {
+      "id": "X5",
+      "record": "0023"
+    },
+    {
+      "id": "X6",
+      "record": "0023"
+    },
+    {
+      "id": "X11",
+      "record": "0023"
+    },
+    {
+      "id": "X12",
+      "record": "0023"
+    },
+    {
+      "id": "X13",
+      "record": "0023"
+    },
+    {
+      "id": "X14",
+      "record": "0023"
+    },
+    {
+      "id": "X15",
+      "record": "0023"
+    },
+    {
+      "id": "ST1",
+      "record": "0026"
+    },
+    {
+      "id": "H1",
+      "record": "0027"
+    },
+    {
+      "id": "H2",
+      "record": "0027"
+    },
+    {
+      "id": "H3",
+      "record": "0027"
+    },
+    {
+      "id": "H5",
+      "record": "0027"
+    },
+    {
+      "id": "H6",
+      "record": "0027"
+    },
+    {
+      "id": "H7",
+      "record": "0027"
+    },
+    {
+      "id": "DP1",
+      "record": "0028"
+    },
+    {
+      "id": "DP2",
+      "record": "0028",
+      "coveredBy": ["RX1", "RX2", "RX3"]
+    },
+    {
+      "id": "DP3",
+      "record": "0028"
+    },
+    {
+      "id": "DP4",
+      "record": "0028",
+      "coveredBy": ["DP3", "DP13"]
+    },
+    {
+      "id": "DP5",
+      "record": "0028"
+    },
+    {
+      "id": "DP6",
+      "record": "0028"
+    },
+    {
+      "id": "DP7",
+      "record": "0028"
+    },
+    {
+      "id": "DP8",
+      "record": "0028"
+    },
+    {
+      "id": "DP9",
+      "record": "0028"
+    },
+    {
+      "id": "DP10",
+      "record": "0028"
+    },
+    {
+      "id": "DP11",
+      "record": "0028"
+    },
+    {
+      "id": "DP12",
+      "record": "0028"
+    },
+    {
+      "id": "DP13",
+      "record": "0028"
+    },
+    {
+      "id": "DP14",
+      "record": "0028",
+      "coveredBy": ["RX1", "RX2", "RX3"]
+    },
+    {
+      "id": "DP15",
+      "record": "0028"
+    },
+    {
+      "id": "DP16",
+      "record": "0028"
+    },
+    {
+      "id": "DP17",
+      "record": "0028"
+    },
+    {
+      "id": "DP18",
+      "record": "0028"
+    },
+    {
+      "id": "DP19",
+      "record": "0028"
+    },
+    {
+      "id": "DP20",
+      "record": "0028"
+    },
+    {
+      "id": "CE1",
+      "record": "0028"
+    },
+    {
+      "id": "CE2",
+      "record": "0028"
+    },
+    {
+      "id": "CE3",
+      "record": "0028"
+    },
+    {
+      "id": "CE4",
+      "record": "0028"
+    },
+    {
+      "id": "CE5",
+      "record": "0028"
+    },
+    {
+      "id": "CE6",
+      "record": "0028"
+    },
+    {
+      "id": "PQ1",
+      "record": "0036"
+    },
+    {
+      "id": "PQ2",
+      "record": "0036"
+    },
+    {
+      "id": "PQ3",
+      "record": "0036"
+    },
+    {
+      "id": "PQ4",
+      "record": "0036"
+    },
+    {
+      "id": "PE1",
+      "record": "0037"
+    },
+    {
+      "id": "PE2",
+      "record": "0037"
+    },
+    {
+      "id": "PE3",
+      "record": "0037"
+    },
+    {
+      "id": "PE4",
+      "record": "0037"
+    },
+    {
+      "id": "PE5",
+      "record": "0037"
+    },
+    {
+      "id": "PE6",
+      "record": "0037"
+    },
+    {
+      "id": "PE7",
+      "record": "0037"
+    },
+    {
+      "id": "PE8",
+      "record": "0037"
+    },
+    {
+      "id": "PE9",
+      "record": "0037"
+    },
+    {
+      "id": "RX1",
+      "record": "0039"
+    },
+    {
+      "id": "RX2",
+      "record": "0039"
+    },
+    {
+      "id": "RX3",
+      "record": "0039"
+    },
+    {
+      "id": "RX4",
+      "record": "0039"
+    },
+    {
+      "id": "RX5",
+      "record": "0039"
+    },
+    {
+      "id": "RX6",
+      "record": "0039"
+    },
+    {
+      "id": "RX7",
+      "record": "0039"
+    },
+    {
+      "id": "RX8",
+      "record": "0039"
+    },
+    {
+      "id": "RX9",
+      "record": "0039"
+    },
+    {
+      "id": "RX10",
+      "record": "0039"
+    },
+    {
+      "id": "RX11",
+      "record": "0039"
+    },
+    {
+      "id": "RX12",
+      "record": "0039"
+    },
+    {
+      "id": "RX13",
+      "record": "0039"
+    },
+    {
+      "id": "RX25",
+      "record": "0039"
+    },
+    {
+      "id": "RX26",
+      "record": "0039"
+    },
+    {
+      "id": "RX27",
+      "record": "0039"
+    },
+    {
+      "id": "RX14",
+      "record": "0039"
+    },
+    {
+      "id": "RX15",
+      "record": "0039"
+    },
+    {
+      "id": "RX16",
+      "record": "0039"
+    },
+    {
+      "id": "RX17",
+      "record": "0039"
+    },
+    {
+      "id": "RX18",
+      "record": "0039"
+    },
+    {
+      "id": "RX19",
+      "record": "0039"
+    },
+    {
+      "id": "RX20",
+      "record": "0039"
+    },
+    {
+      "id": "RX21",
+      "record": "0039"
+    },
+    {
+      "id": "RX22",
+      "record": "0039"
+    },
+    {
+      "id": "RX23",
+      "record": "0039"
+    },
+    {
+      "id": "RX24",
+      "record": "0039"
+    },
+    {
+      "id": "RX28",
+      "record": "0039"
+    },
+    {
+      "id": "TA1",
+      "record": "0065"
+    },
+    {
+      "id": "TA2",
+      "record": "0065"
+    },
+    {
+      "id": "TA3",
+      "record": "0065"
+    },
+    {
+      "id": "EV1",
+      "record": "0091"
+    },
+    {
+      "id": "EV2",
+      "record": "0091"
+    },
+    {
+      "id": "EV3",
+      "record": "0091"
+    },
+    {
+      "id": "EV4",
+      "record": "0091"
+    },
+    {
+      "id": "EV5",
+      "record": "0091"
+    },
+    {
+      "id": "EV6",
+      "record": "0091"
+    },
+    {
+      "id": "EV7",
+      "record": "0091"
+    },
+    {
+      "id": "EV8",
+      "record": "0091"
+    },
+    {
+      "id": "EV9",
+      "record": "0091"
+    },
+    {
+      "id": "EV10",
+      "record": "0091"
+    },
+    {
+      "id": "EV11",
+      "record": "0091"
+    },
+    {
+      "id": "MP1",
+      "record": "0120"
+    },
+    {
+      "id": "MP2",
+      "record": "0120"
+    },
+    {
+      "id": "MP3",
+      "record": "0120"
+    },
+    {
+      "id": "MP4",
+      "record": "0120"
+    },
+    {
+      "id": "MP5",
+      "record": "0120"
+    },
+    {
+      "id": "MP6",
+      "record": "0120"
+    },
+    {
+      "id": "MP7",
+      "record": "0120"
+    },
+    {
+      "id": "MP8",
+      "record": "0120"
+    },
+    {
+      "id": "MP9",
+      "record": "0120"
+    },
+    {
+      "id": "MP10",
+      "record": "0120"
+    },
+    {
+      "id": "MP12",
+      "record": "0120"
+    },
+    {
+      "id": "MP13",
+      "record": "0120"
+    },
+    {
+      "id": "MP14",
+      "record": "0120"
+    },
+    {
+      "id": "MP15",
+      "record": "0120"
+    },
+    {
+      "id": "MP16",
+      "record": "0120"
+    },
+    {
+      "id": "MP17",
+      "record": "0120"
+    },
+    {
+      "id": "MP18",
+      "record": "0120"
+    },
+    {
+      "id": "MP19",
+      "record": "0120"
+    },
+    {
+      "id": "MP20",
+      "record": "0120"
+    },
+    {
+      "id": "OW1",
+      "record": "0140"
+    },
+    {
+      "id": "OW2",
+      "record": "0140"
+    },
+    {
+      "id": "OW3",
+      "record": "0140"
+    },
+    {
+      "id": "OW4",
+      "record": "0140"
+    },
+    {
+      "id": "VF1",
+      "record": "0143"
+    },
+    {
+      "id": "VF2",
+      "record": "0143"
+    },
+    {
+      "id": "VF3",
+      "record": "0143"
+    },
+    {
+      "id": "VF4",
+      "record": "0143"
+    },
+    {
+      "id": "LB1",
+      "record": "0163"
+    },
+    {
+      "id": "LB2",
+      "record": "0163"
+    },
+    {
+      "id": "LB5",
+      "record": "0163"
+    },
+    {
+      "id": "LB6",
+      "record": "0163"
+    },
+    {
+      "id": "LB7",
+      "record": "0163"
+    },
+    {
+      "id": "LB8",
+      "record": "0163"
+    },
+    {
+      "id": "LB9",
+      "record": "0163"
+    },
+    {
+      "id": "LB10",
+      "record": "0163"
+    },
+    {
+      "id": "CK1",
+      "record": "0164"
+    },
+    {
+      "id": "CK2",
+      "record": "0164"
+    },
+    {
+      "id": "CK3",
+      "record": "0164"
+    },
+    {
+      "id": "CK4",
+      "record": "0164"
+    },
+    {
+      "id": "SH1",
+      "record": "0166"
+    },
+    {
+      "id": "SH2",
+      "record": "0166"
+    },
+    {
+      "id": "SH3",
+      "record": "0166"
+    },
+    {
+      "id": "SH4",
+      "record": "0166"
+    },
+    {
+      "id": "PO1",
+      "record": "0167"
+    },
+    {
+      "id": "PO2",
+      "record": "0167"
+    },
+    {
+      "id": "PO3",
+      "record": "0167"
+    },
+    {
+      "id": "PO4",
+      "record": "0167"
+    },
+    {
+      "id": "PO5",
+      "record": "0167"
+    },
+    {
+      "id": "PO6",
+      "record": "0167"
+    },
+    {
+      "id": "DM1",
+      "record": "0168"
+    },
+    {
+      "id": "DM3",
+      "record": "0168"
+    },
+    {
+      "id": "DM4",
+      "record": "0168"
+    },
+    {
+      "id": "DM5",
+      "record": "0168"
+    },
+    {
+      "id": "DM6",
+      "record": "0168"
+    },
+    {
+      "id": "DM7",
+      "record": "0168"
+    },
+    {
+      "id": "DM8",
+      "record": "0168"
+    },
+    {
+      "id": "CH1",
+      "record": "0170"
+    },
+    {
+      "id": "CH2",
+      "record": "0170"
+    },
+    {
+      "id": "CH3",
+      "record": "0170"
+    },
+    {
+      "id": "CH4",
+      "record": "0170"
+    },
+    {
+      "id": "CH5",
+      "record": "0170"
+    },
+    {
+      "id": "CH6",
+      "record": "0170"
+    },
+    {
+      "id": "CH7",
+      "record": "0170"
+    },
+    {
+      "id": "CH8",
+      "record": "0170"
+    },
+    {
+      "id": "CH9",
+      "record": "0170"
+    },
+    {
+      "id": "CH11",
+      "record": "0170"
+    },
+    {
+      "id": "CH12",
+      "record": "0170"
+    },
+    {
+      "id": "CH14",
+      "record": "0170"
+    },
+    {
+      "id": "CH15",
+      "record": "0170"
+    },
+    {
+      "id": "EF1",
+      "record": "0171"
+    },
+    {
+      "id": "EF2",
+      "record": "0171"
+    },
+    {
+      "id": "EF3",
+      "record": "0171"
+    },
+    {
+      "id": "EF4",
+      "record": "0171"
+    },
+    {
+      "id": "EF5",
+      "record": "0171"
+    },
+    {
+      "id": "EF6",
+      "record": "0171"
+    },
+    {
+      "id": "EF7",
+      "record": "0171"
+    },
+    {
+      "id": "EF8",
+      "record": "0171"
+    },
+    {
+      "id": "EF9",
+      "record": "0171"
+    },
+    {
+      "id": "EF10",
+      "record": "0171"
+    },
+    {
+      "id": "EF11",
+      "record": "0171"
+    },
+    {
+      "id": "EF12",
+      "record": "0171"
+    },
+    {
+      "id": "BC1",
+      "record": "0173"
+    },
+    {
+      "id": "BC2",
+      "record": "0173"
+    },
+    {
+      "id": "BC3",
+      "record": "0173"
+    },
+    {
+      "id": "BC4",
+      "record": "0173"
+    },
+    {
+      "id": "BC5",
+      "record": "0173"
+    },
+    {
+      "id": "BC6",
+      "record": "0173"
+    },
+    {
+      "id": "BC7",
+      "record": "0173"
+    },
+    {
+      "id": "BC8",
+      "record": "0173"
+    },
+    {
+      "id": "BC9",
+      "record": "0173"
+    },
+    {
+      "id": "RP1",
+      "record": "0193"
+    },
+    {
+      "id": "RP2",
+      "record": "0193"
+    },
+    {
+      "id": "RP3",
+      "record": "0193"
+    },
+    {
+      "id": "RP4",
+      "record": "0193"
+    },
+    {
+      "id": "RP5",
+      "record": "0193"
+    },
+    {
+      "id": "RP6",
+      "record": "0193"
+    },
+    {
+      "id": "RP7",
+      "record": "0193"
+    },
+    {
+      "id": "RP8",
+      "record": "0193"
+    },
+    {
+      "id": "CD1",
+      "record": "0195"
+    },
+    {
+      "id": "CD2",
+      "record": "0195"
+    },
+    {
+      "id": "CD3",
+      "record": "0195"
+    },
+    {
+      "id": "CD4",
+      "record": "0195"
+    },
+    {
+      "id": "CD5",
+      "record": "0195"
+    },
+    {
+      "id": "CD6",
+      "record": "0195"
+    },
+    {
+      "id": "CD7",
+      "record": "0195"
+    },
+    {
+      "id": "CD9",
+      "record": "0195"
+    },
+    {
+      "id": "HR1",
+      "record": "0196"
+    },
+    {
+      "id": "HR2",
+      "record": "0196"
+    },
+    {
+      "id": "HR3",
+      "record": "0196"
+    },
+    {
+      "id": "HR4",
+      "record": "0196"
+    },
+    {
+      "id": "HR5",
+      "record": "0196"
+    },
+    {
+      "id": "HR6",
+      "record": "0196"
+    },
+    {
+      "id": "HR7",
+      "record": "0196"
+    },
+    {
+      "id": "HR8",
+      "record": "0196"
+    },
+    {
+      "id": "NBJ1",
+      "record": "0239"
+    },
+    {
+      "id": "NBJ2",
+      "record": "0239"
+    },
+    {
+      "id": "OAM1",
+      "record": "0382"
+    },
+    {
+      "id": "OAM2",
+      "record": "0382"
+    },
+    {
+      "id": "OAM3",
+      "record": "0382"
+    },
+    {
+      "id": "UIKB1",
+      "record": "0385"
+    },
+    {
+      "id": "UIKB2",
+      "record": "0385"
+    },
+    {
+      "id": "PKGREL1",
+      "record": "0422"
+    },
+    {
+      "id": "PKGOWN1",
+      "record": "0423"
+    },
+    {
+      "id": "PKGOWN2",
+      "record": "0423"
+    },
+    {
+      "id": "RTBOUND1",
+      "record": "0424"
+    },
+    {
+      "id": "RTBOUND2",
+      "record": "0424"
+    },
+    {
+      "id": "FRT1",
+      "record": "0425"
+    },
+    {
+      "id": "GRIDOWN1",
+      "record": "0426"
+    },
+    {
+      "id": "GRIDOWN2",
+      "record": "0426"
+    },
+    {
+      "id": "GTH1",
+      "record": "0428"
+    },
+    {
+      "id": "MDEP1",
+      "record": "0429"
     }
   ],
   "scenarios": [
@@ -926,6 +1946,96 @@
       "record": "0225",
       "id": "S1",
       "story": "GuideLanguage"
+    },
+    {
+      "record": "0028",
+      "id": "S1",
+      "story": "PluginApiCellButton"
+    },
+    {
+      "record": "0028",
+      "id": "S2",
+      "story": "PluginApiControlledState"
+    },
+    {
+      "record": "0028",
+      "id": "S3",
+      "story": "PluginApiServiceColumn"
+    },
+    {
+      "record": "0037",
+      "id": "S1",
+      "story": "PluginApiPluginCrash"
+    },
+    {
+      "record": "0039",
+      "id": "S1",
+      "story": "PluginApiReactiveArgs"
+    },
+    {
+      "record": "0039",
+      "id": "S2",
+      "story": "PluginApiRevokeEditing"
+    },
+    {
+      "record": "0120",
+      "id": "S1",
+      "story": "SortingExternalControls"
+    },
+    {
+      "record": "0120",
+      "id": "S2",
+      "story": "PaginationOwnPager"
+    },
+    {
+      "record": "0120",
+      "id": "S3",
+      "story": "FilteringExternalForm"
+    },
+    {
+      "record": "0120",
+      "id": "S4",
+      "story": "GroupingByApplication"
+    },
+    {
+      "record": "0120",
+      "id": "S5",
+      "story": "SelectionByRowClick"
+    },
+    {
+      "record": "0120",
+      "id": "S6",
+      "story": "ExportOwnButton"
+    },
+    {
+      "record": "0120",
+      "id": "S7",
+      "story": "CellSelectionByCommand"
+    },
+    {
+      "record": "0120",
+      "id": "S8",
+      "story": "SavedViewRestore"
+    },
+    {
+      "record": "0173",
+      "id": "S1",
+      "story": "PluginApiBodyAttributes"
+    },
+    {
+      "record": "0173",
+      "id": "S2",
+      "story": "PluginApiBodyEvents"
+    },
+    {
+      "record": "0173",
+      "id": "S3",
+      "story": "PluginApiBodyKeys"
+    },
+    {
+      "record": "0195",
+      "id": "S1",
+      "story": "PluginApiBodyMissingSlice"
     }
   ]
 }

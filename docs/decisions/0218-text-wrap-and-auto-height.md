@@ -17,7 +17,7 @@
   - [ADR 0083](0083-text-overflow.md), «Границы» — перенос текста в ячейках и шапке сделан здесь.
   - [ADR 0021](0021-keyboard-navigation.md), KN6 — PageUp/PageDown листают на высоту экрана в
     пикселях, а не в строках; при одной высоте строк итог прежний (RH6 в силе).
-  - [ADR 0143](0143-tanstack-virtual-fork.md), §3 — три правки вендора: пачка размеров
+  - [ADR 0143](../handbook/why-tanstack.md), §3 — три правки вендора: пачка размеров
     `resizeItems`, пересборка мест после замеров без ключей и оценок, опция
     `shouldAdjustScrollPositionOnItemSizeChange`.
 - **Связано:**
@@ -25,7 +25,7 @@
     высота строки.
   - [ADR 0075](0075-overflow-tooltip.md) — тултип обрезанного текста.
   - [ADR 0142](0142-scroll-stretching.md) — растянутая область выше 8 млн px.
-  - [ADR 0143](0143-tanstack-virtual-fork.md), [ADR 0145](0145-first-changed-row-hint.md),
+  - [ADR 0143](../handbook/why-tanstack.md), [ADR 0145](0145-first-changed-row-hint.md),
     [ADR 0210](0210-positions-by-shift.md) — форк TanStack Virtual, пересчёт позиций.
   - [ADR 0138](0138-server-side-row-model.md) — серверная модель строк.
   - [ADR 0060](0060-initial-loading-skeleton.md) — скелет первой загрузки.

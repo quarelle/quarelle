@@ -2,7 +2,7 @@
 
 - **Статус:** Принято
 - **Слой:** UI Kit и рендеринг грида (L4).
-- **Область:** публичный /ui и передача локали DataGrid. Уточняет [ADR 0166](0166-shared-layer-utils-and-kit.md).
+- **Область:** публичный /ui и передача локали DataGrid. Уточняет [ADR 0166](../handbook/packages-and-boundaries.md).
 
 ## Контекст
 

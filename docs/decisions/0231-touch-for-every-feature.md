@@ -19,7 +19,7 @@
   кит (`ui/IconButton`, `ui/Tooltip`); обрезанный текст — грид (`grid/OverflowTooltip`) и пункт
   плагина `contextMenu`; мультисортировка — плагин `columnSorting`; «Готово» и «Отмена» — плагин
   `cellEditing`; страж — модульный тест (`__tests__/touchRegistry`)
-  ([ADR 0163](0163-layer-boundaries-and-guards.md)).
+  ([ADR 0163](../handbook/packages-and-boundaries.md)).
 - **Изменяет:**
   - [ADR 0086](0086-touch-support.md) — вид под палец включает и признак ввода «касание», не только
     медиазапросы; сценарии касаний переезжают в разделы своих фич; TU1 — и при признаке «касание».

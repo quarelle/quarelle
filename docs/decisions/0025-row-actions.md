@@ -5,7 +5,7 @@
 - **Изменён:** 2026-10-25 — таблица «Сценарии»: S1 с гайдом (ADR 0117; решение
   пользователя).
 - **Связано:**
-  - [ADR 0010](0010-invert-core-plugins-registry.md) — presence-based композиция:
+  - [ADR 0010](../handbook/packages-and-boundaries.md) — presence-based композиция:
     плагин `rowActions` владеет служебной колонкой, её опциями и автосайзом; в ядре
     остаётся лишь id колонки (`ROW_ACTIONS_COLUMN_ID`) и предикаты, которые
     безусловно читает grid.
@@ -31,7 +31,7 @@
 авто-закрепление вправо.
 
 Исторически требования к этой колонке разошлись по соседним ADR (композиция
-служебных колонок — [0010](0010-invert-core-plugins-registry.md); пиннинг —
+служебных колонок — [0010](../handbook/packages-and-boundaries.md); пиннинг —
 [0011](0011-column-pinning.md); подача действий и кебаб —
 [0024](0024-slot-action-descriptor-and-menu.md)), и отдельного источника истины у
 неё не было. Этот ADR консолидирует поведение колонки действий: замыкающая
@@ -57,7 +57,7 @@ column: {
 }
 ```
 
-Presence-based ([ADR 0010](0010-invert-core-plugins-registry.md)): включается
+Presence-based ([ADR 0010](../handbook/packages-and-boundaries.md)): включается
 фабрикой `rowActions({ width, collapsedWidth })` в массиве `plugins`; вне набора —
 колонки нет (gate наличием фичи, `service-columns` R8).
 
@@ -89,7 +89,7 @@ Presence-based ([ADR 0010](0010-invert-core-plugins-registry.md)): включа�
 `actionRowSlot` в один ⋮ (иначе фиксированная ширина под ряд кнопок оставляла бы
 пустоту). Ширина применяется через generic-механизм ядра
 `table.setColumnAutoSizing` в хуке `setup` (обобщённый escape для императивного
-сетапа, [ADR 0010](0010-invert-core-plugins-registry.md)); `setup`
+сетапа, [ADR 0010](../handbook/packages-and-boundaries.md)); `setup`
 перезапускается при смене активного набора плагинов, поэтому toggle меню меняет
 ширину без перезагрузки (RA2). Владелец ширины — плагин колонки; факт «слот
 схлопнут» читается из общей опции `actionMenu.actionRowSlot`, не из внутренностей
@@ -115,7 +115,7 @@ Presence-based ([ADR 0010](0010-invert-core-plugins-registry.md)): включа�
 ## Последствия
 
 - **+** Колонка переиспользует общий механизм служебных колонок
-  ([ADR 0010](0010-invert-core-plugins-registry.md)) и авто-пиннинга
+  ([ADR 0010](../handbook/packages-and-boundaries.md)) и авто-пиннинга
   ([ADR 0011](0011-column-pinning.md)) — своего «источника истины» по позиции и
   закреплению не заводит.
 - **+** Действия развязаны с колонкой: плагин даёт **место**, потребитель —

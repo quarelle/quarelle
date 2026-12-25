@@ -7,7 +7,7 @@
 - **Слой:** UI-кит — пропсы `startHint` у `PopupListItem` и `iconHint` у `PopupItem`, долгое нажатие у
   `Tooltip` (`ui/`): подсказку точки ставят пульт, журнал отказов, «Настройки вида» и история, и
   место ей — в общих примитивах, а не в каждом поповере
-  ([ADR 0163](0163-layer-boundaries-and-guards.md), [ADR 0183](0183-popup-kit.md)). Тексты — в
+  ([ADR 0163](../handbook/packages-and-boundaries.md), [ADR 0183](0183-popup-kit.md)). Тексты — в
   словарях владельцев поповеров.
 - **Изменяет:**
   - [ADR 0183](0183-popup-kit.md) — у `PopupListItem` и `PopupItem` подсказка точки.

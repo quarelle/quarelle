@@ -25,7 +25,7 @@
 - **Связано:**
   - [ADR 0001](../handbook/how-we-decide.md) — требования ниже внедряются этапами
     (вид `этап N`).
-  - [ADR 0039](0039-reactive-plugin-arguments.md) — `server` — договор на время жизни,
+  - [ADR 0039](../handbook/plugins.md) — `server` — договор на время жизни,
     аргументы фабрик живые.
   - [ADR 0055](0055-button-pending-and-error-flash.md),
     [ADR 0095](0095-pending-and-error-light.md) — свет ожидания и вспышка ошибки кнопки.
@@ -37,7 +37,7 @@
   - [ADR 0114](0114-async-column-moves.md) — образец: промис колбэка, ожидание у причины,
     откат по умолчанию и `revertOnReject`.
   - [ADR 0021](0021-keyboard-navigation.md) — сортировка с клавиатуры.
-  - [ADR 0022](0022-plugin-compatibility-contract.md) — сочетания плагинов.
+  - [ADR 0022](../handbook/plugins.md) — сочетания плагинов.
   - [ADR 0087](0087-forced-colors.md) — высокая контрастность.
   - [ADR 0099](../handbook/how-we-measure-speed.md) — счётчики работы.
 

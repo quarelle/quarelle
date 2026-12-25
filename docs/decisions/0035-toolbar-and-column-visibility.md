@@ -19,7 +19,7 @@
     кнопке «Колонки» (AI7).
   - [ADR 0061](0061-lazy-popover-loading.md) — кнопки тулбара с ленивым поповером:
     нажатие до загрузки, ожидание, отмена и ошибка (LZ1–LZ5).
-  - [ADR 0010](0010-invert-core-plugins-registry.md) — presence-based композиция:
+  - [ADR 0010](../handbook/packages-and-boundaries.md) — presence-based композиция:
     кнопки тулбара контрибьютят плагины, ядро собирает.
   - [ADR 0024](0024-slot-action-descriptor-and-menu.md) — дескриптор `SlotAction`
     и кебаб заголовка; сюда добавляется подача «только в меню» (для «Скрыть
@@ -135,7 +135,7 @@ Presence-based плагин `columnVisibility()` на `definePlugin`, без с�
 у остальных срезов: `state.columnVisibility` + `handlers.onColumnVisibilityChange`.
 
 **Бизнес-колбэк — в аргументах плагина** (как `onToggleColumnSort`,
-`onTogglePin`, [ADR 0027](0027-plugin-hooks-in-factory-args.md)):
+`onTogglePin`, [ADR 0027](../handbook/plugins.md)):
 
 ```ts
 columnVisibility({

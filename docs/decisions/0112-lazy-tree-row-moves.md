@@ -27,7 +27,7 @@
     [ADR 0095](0095-pending-and-error-light.md) — свет ожидания и ошибки кнопки.
   - [ADR 0107](0107-row-motion.md) — движение строк; [ADR 0110](0110-row-drop-flash.md) —
     вспышка броска.
-  - [ADR 0010](0010-invert-core-plugins-registry.md) — плагины не импортируют друг друга
+  - [ADR 0010](../handbook/packages-and-boundaries.md) — плагины не импортируют друг друга
     (IV3).
   - [ADR 0031](0031-wcag-keyboard.md), [ADR 0034](0034-wcag-22-dragging-and-target-size.md) —
     перестановка с клавиатуры и из меню ручки.

@@ -2,7 +2,7 @@
 
 - **Слой:** L4, темы UI Kit и грида. Область действия стилей определяется владельцем представления и его порталов.
 
-Статус — принято. Уточняет [ADR 0090](0090-theme-source-and-switching.md), [ADR 0428](0428-grid-theme-boundary.md) и [ADR 0454](0454-theme-token-types.md).
+Статус — принято. Уточняет [ADR 0090](0090-theme-source-and-switching.md), [ADR 0428](../handbook/packages-and-boundaries.md) и [ADR 0454](0454-theme-token-types.md).
 
 [AG Grid](https://www.ag-grid.com/javascript-data-grid/theming-static-css/) применяет rootClass статической темы к таблице и её всплывающим панелям. У [Radix Themes](https://www.radix-ui.com/themes/docs/overview/styling#missing-styles-in-portals) область темы можно повторить в портале. У нас [контекст React](https://react.dev/reference/react-dom/createPortal) передаёт тему каждому встроенному порталу независимо от его размещения.
 

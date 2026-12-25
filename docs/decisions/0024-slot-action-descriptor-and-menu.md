@@ -14,7 +14,7 @@
     (`DisabledResult`), `errorMessage`; пункты меню рисует `ActionMenuItems`.
   - [ADR 0079](0079-nested-menu-sections.md) — `submenu`/`hint`: вложенные разделы
     меню со сменой содержимого на месте.
-  - [ADR 0010](0010-invert-core-plugins-registry.md) — presence-based композиция и
+  - [ADR 0010](../handbook/packages-and-boundaries.md) — presence-based композиция и
     декларативные `slots`. Действия-дескрипторы — **сестринский декларативный
     канал** (`RegistryEntry.slotActions`), свёрнутый ядром так же реактивно.
   - [ADR 0011](0011-column-pinning.md), [ADR 0012](0012-column-sorting.md),
@@ -75,7 +75,7 @@ threshold }`); ядро сворачивает декларации в карт�
   `menuItems` разворачивает одно действие в несколько пунктов (сортировка →
   asc/desc/сброс). Инлайн-подача и вклад в порог при этом — одно действие.
 - **Реактивность и локализация.** Признаки перечитываются реактивно через
-  `useSelector` (TanStack Store, `table.atoms`; [ADR 0026](0026-migrate-to-tanstack-v9.md)).
+  `useSelector` (TanStack Store, `table.atoms`; [ADR 0026](../handbook/why-tanstack.md)).
   Ядро UI-агностично: подпись
   инъектируется (`label(ctx, labels)`), иконка возвращается компонентом (доступ к
   `useIcons`/локализации — только из React-дерева).
@@ -133,7 +133,7 @@ threshold }`); ядро сворачивает декларации в карт�
 [ADR 0009](../handbook/how-we-test.md)) каждое требование — один
 именованный тест с ID-префиксом `AM<n>:`. Модульные (`__tests__/slots.test.ts`, где тестируется `resolveActionLayout`)
 и визуальные (`visual/action-menu.test.tsx`); межплагинные — `X<n>` в
-`cross-plugin.test.tsx` ([ADR 0023](0023-cross-plugin-interactions.md)).
+`cross-plugin.test.tsx` ([ADR 0023](../handbook/plugins.md)).
 
 | ID   | Требование                                                                                                                                                                                              | Вид    |
 | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
@@ -175,7 +175,7 @@ threshold }`); ядро сворачивает декларации в карт�
 
 **Межплагинный кейс.** «Кебаб заголовка и кебаб строки схлопываются независимо,
 поведение обоих сохраняется» — это требование **связки** плагинов, поэтому по
-[ADR 0023](0023-cross-plugin-interactions.md) живёт как **`X2`** в
+[ADR 0023](../handbook/plugins.md) живёт как **`X2`** в
 `cross-plugin.test.tsx`, а не как отдельный `AM`.
 
 **Перформанс.** Отдельного перф-кейса фича не заводит: свёртка `slotActions`/

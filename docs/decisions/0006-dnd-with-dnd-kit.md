@@ -22,13 +22,13 @@
   2026-10-24 — взятая группа сворачивается одна и при раскрытом всём (`expanded: true`),
   D40.
 
-> **Обновление ([ADR 0010](0010-invert-core-plugins-registry.md)).** Активация
+> **Обновление ([ADR 0010](../handbook/packages-and-boundaries.md)).** Активация
 > через флаги `enableRowDragging`/`enableColumnDragging` у `useCreateTable` заменена
 > presence-based композицией: плагины включаются фабриками `rowDragging()` /
 > `columnDragging()` в массиве `plugins`. Упомянутые ниже имена `enable*` остаются
 > TanStack-опциями, которые фабрика проставляет сама (`RegistryEntry.options`).
 >
-> **Механика ниже приведена к v9** ([ADR 0026](0026-migrate-to-tanstack-v9.md)): методы
+> **Механика ниже приведена к v9** ([ADR 0026](../handbook/why-tanstack.md)): методы
 > фич вешаются через `assign*Prototype`, реактивность — на `useSelector` (TanStack Store,
 > `table.atoms`); фичи — `rowDraggingFeature` / `columnDraggingFeature`.
 

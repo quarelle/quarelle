@@ -1,6 +1,6 @@
 # Поставка Base UI при разделении Tessera
 
-Исследование от 19 декабря 2026 года. Для измерения использованы пакеты [ADR 0408](../decisions/0408-core-controls-packages.md) до переноса справки по [ADR 0409](../decisions/0409-grid-auxiliary-feature-boundaries.md). Изменений публичного контракта или выпуска нет.
+Исследование от 19 декабря 2026 года. Для измерения использованы пакеты [ADR 0408](../handbook/packages-and-boundaries.md) до переноса справки по [ADR 0409](../handbook/packages-and-boundaries.md). Изменений публичного контракта или выпуска нет.
 
 [Повторная проверка на полном графе core, ui-primitives и ui](base-ui-full-graph.md) включает контрольный замер для одной таблицы и прямые импорты Base UI приложением.
 

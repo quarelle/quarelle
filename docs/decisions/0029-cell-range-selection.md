@@ -11,13 +11,13 @@
   нижнем углу — маркер; его протяжка меняет диапазон, неподвижный угол становится опорным.
 - **Изменён:** 2026-11-08 — [ADR 0197](0197-column-resize-line.md): краевая зона и скорость
   автопрокрутки выделения — общие с протяжкой ширины колонки (`shared/edgeScroll.ts`).
-- **Изменён:** 2026-10-31 — [ADR 0170](0170-body-contribution-channel.md): швы выделения ушли из ядра и грида в плагины.
+- **Изменён:** 2026-10-31 — [ADR 0170](../handbook/plugins.md): швы выделения ушли из ядра и грида в плагины.
   Состояние ячейки (выбрана, в фокусе, края, `tabIndex`) и `aria-multiselectable` — вклад
   `cellSelectionModel` в тело; мышь и копирование приходят `cellSelection` делегированием от
   корня грида, автопрокрутка — хуком корня, клавиши — каналом клавиш навигации. Модули —
   `plugins/cellSelection/` (`pointer`, `copy`, `copyEvent`, `clipboard`, `autoScroll`,
   `keys`) и `plugins/cellSelectionModel/contribution.ts`; описание швов ниже — история.
-- **Изменён:** 2026-10-16 — [ADR 0120](0120-model-and-interface-plugins.md): модель выделения —
+- **Изменён:** 2026-10-16 — [ADR 0120](../handbook/plugins.md): модель выделения —
   плагин `cellSelectionModel` (`canSelectCell`, подсветка, срез `cellSelection` аргументами);
   `cellSelection` её включает и добавляет мышь, синхронизацию с клавиатурой, копирование и
   пункт «Копировать». Жесты ядро включает опцией `cellSelectionInteraction`.
@@ -25,7 +25,7 @@
   занят шириной колонок [ADR 0013](0013-column-sizing.md); ID совпадали с требованиями другого ADR; сверка «требование ↔ тест»
   ([ADR 0043](../handbook/how-we-test.md), TQ10) требует уникальных ID.
 - **Связано:**
-  - [ADR 0010](0010-invert-core-plugins-registry.md) — форма плагина
+  - [ADR 0010](../handbook/packages-and-boundaries.md) — форма плагина
     (`definePlugin`, presence-based). Как и `keyboardNavigation`, плагин
     **сознательно расширяет** контракт: выделение — свойство самого DOM-узла
     ячейки (обводка, обработчики мыши, roving `tabindex`), а не сервисной колонки,
@@ -38,14 +38,14 @@
     вводится: когда `keyboardNavigation` появится, он становится единым владельцем
     клавиатурного резолвера, а focused-ячейка cellSelection — той же активной
     ячейкой (см. «Границы» и «Открытые вопросы»).
-  - [ADR 0026](0026-migrate-to-tanstack-v9.md) — v9 даёт stock-фичу
+  - [ADR 0026](../handbook/why-tanstack.md) — v9 даёт stock-фичу
     `cellSelectionFeature`; ячейки читают «я выделена?» гранулярно через
     `useSelector` (TanStack Store), без глобального ре-рендера.
   - [ADR 0005](0005-virtualization-tanstack-virtual.md) — выделение хранится в
     **модельных id** (не индексах окна), поэтому переживает анмаунт/маунт строки
     при прокрутке. Буфер обмена читает значения из модели, а не из DOM, — пиновка
     узла в `rangeExtractor` для копирования не нужна.
-  - [ADR 0022](0022-plugin-compatibility-contract.md) — контракт совместимости:
+  - [ADR 0022](../handbook/plugins.md) — контракт совместимости:
     плагин инертен без импорта и при `enabled: false`.
   - [ADR 0019](0019-token-architecture.md) — цвета выделения заведены как
     `--qrl-comp-*` поверх `--qrl-sys-*` (info-акцент), light/dark — автоматически.
@@ -81,7 +81,7 @@ Grid, MUI X, react-data-grid). У Tessera её не было. Роадмап о�
 ## Решение
 
 Ввести плагин **`cellSelection()`** — presence-based запись `definePlugin`
-([ADR 0010](0010-invert-core-plugins-registry.md)) **без сервисной колонки**,
+([ADR 0010](../handbook/packages-and-boundaries.md)) **без сервисной колонки**,
 регистрирующий stock-`cellSelectionFeature`, плюс минимальные швы ядра для DOM.
 
 ### Объём первого среза (MVP)
@@ -112,7 +112,7 @@ cellSelection({
 `enableCellRangeSelection` / `enableCellSelectionDrag` /
 `enableMultiCellRangeSelection`). При `enabled: false` все `enable*` жёстко
 `false` (v9 фиксирует набор фич на маунте — рантайм-гейт только опцией, как в
-[ADR 0010](0010-invert-core-plugins-registry.md)). **Сервисные колонки** (действия
+[ADR 0010](../handbook/packages-and-boundaries.md)). **Сервисные колонки** (действия
 строки/заголовка) не выбираются никогда: это граница плагина, как у `cellEditing`
 и перетаскивания. `canSelectCell` приложения сужает выбор поверх неё (CRS22, CRS24) и
 получает ячейку со структурным типом `CellSelectionPredicateCell` (CRS23). До
@@ -121,7 +121,7 @@ cellSelection({
 
 ### Швы ядра (аддитивны, инертны без плагина)
 
-Ядро **не импортит плагин** (инвариант IV1 [ADR 0010](0010-invert-core-plugins-registry.md)
+Ядро **не импортит плагин** (инвариант IV1 [ADR 0010](../handbook/packages-and-boundaries.md)
 сохранён): швы читают **presence по наличию метода/слайса**, ровно как `DataGrid`
 уже читает слайс `rowDragging` через `?.`.
 
@@ -283,5 +283,5 @@ perf — общая матрица ([ADR 0009](../handbook/how-we-test.md)).
 
 См. [ADR 0021](0021-keyboard-navigation.md) о будущем клавиатурном владельце
 focused-ячейки, [ADR 0019](0019-token-architecture.md) о токенах и
-[ADR 0010](0010-invert-core-plugins-registry.md) об инварианте «ноль правок
+[ADR 0010](../handbook/packages-and-boundaries.md) об инварианте «ноль правок
 ядра», который этот план ослабляет так же осознанно и ограниченно.

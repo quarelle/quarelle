@@ -20,7 +20,7 @@
     поле без колонок поиска.
   - [ADR 0116](0116-async-server-actions.md) — серверные действия, `signal` и замена
     ожидающего действия.
-  - [ADR 0120](0120-model-and-interface-plugins.md) — `server` у `quickSearchModel`,
+  - [ADR 0120](../handbook/plugins.md) — `server` у `quickSearchModel`,
     `columnFilteringModel`.
 
 ## Контекст

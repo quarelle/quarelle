@@ -31,7 +31,7 @@
   (`ui/Checkbox`) и значок состояния грида (`grid/controls/StatusIcon`). Все
   они презентационные: тексты, варианты, язык и пояс получают пропами, таблицу и плагины не
   знают, поэтому их место — кит, а не `shared/` и не плагин
-  ([ADR 0163](0163-layer-boundaries-and-guards.md), [ADR 0166](0166-shared-layer-utils-and-kit.md)).
+  ([ADR 0163](../handbook/packages-and-boundaries.md), [ADR 0166](../handbook/packages-and-boundaries.md)).
   Загрузка вариантов колонки (`useLoadedOptions`) — логика плагинов и остаётся в `shared/`;
   ключи словаря `options` и `calendar` остаются у своих владельцев в `shared/`
   ([ADR 0182](0182-action-catalog.md), §8), словарь читает плагин и передаёт тексты киту.

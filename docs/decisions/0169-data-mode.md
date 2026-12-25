@@ -10,22 +10,22 @@
   - [ADR 0045](0045-filtering.md), §10 — фильтры колонок и поиск больше не делят один режим.
   - [ADR 0044](0044-export.md), [ADR 0047](0047-date-filtering.md),
     [ADR 0081](0081-infinite-scroll.md), [ADR 0116](0116-async-server-actions.md),
-    [ADR 0120](0120-model-and-interface-plugins.md), [ADR 0138](0138-server-side-row-model.md),
+    [ADR 0120](../handbook/plugins.md), [ADR 0138](0138-server-side-row-model.md),
     [ADR 0158](0158-ssrm-pagination.md), [ADR 0038](0038-pagination-and-status-bar.md),
     [ADR 0073](0073-xlsx-export.md) — аргументы `server`, `rowCount` и `timeZone` плагинов
     заменяют опции таблицы.
   - [ADR 0132](0132-key-value-localization.md), LC5 — язык задаёт `useCreateTable`, а не проп
     `DataGrid`.
-  - [ADR 0140](0140-plugin-option-overwrite-warning.md) — исключение для `manualFiltering`
+  - [ADR 0140](../handbook/plugins.md) — исключение для `manualFiltering`
     снято: `manual*` выставляет ядро (OW3).
-  - [ADR 0039](0039-reactive-plugin-arguments.md), RX4; [ADR 0081](0081-infinite-scroll.md), IS8;
+  - [ADR 0039](../handbook/plugins.md), RX4; [ADR 0081](0081-infinite-scroll.md), IS8;
     [ADR 0138](0138-server-side-row-model.md), SD30; [ADR 0158](0158-ssrm-pagination.md), SP10 —
     формулировки без аргумента `server`.
 - **Связано:**
   - [Аудит архитектуры 2026-10-31](../research/architecture-audit-2026-10-31.md), находка 5;
     шаг 6 порядка работ.
-  - [ADR 0167](0167-plugin-options-in-types.md) — чтения базы LB5 с шагом 6 уходят здесь.
-  - [ADR 0168](0168-dnd-in-plugins.md), §4 — факт ядра от плагина, как «иерархия строк».
+  - [ADR 0167](../handbook/plugins.md) — чтения базы LB5 с шагом 6 уходят здесь.
+  - [ADR 0168](../handbook/plugins.md), §4 — факт ядра от плагина, как «иерархия строк».
   - Прожарка `dataType` (тип данных колонки): перенос `locale` и `timeZone` решён там, система
     типов колонки — её отдельный ADR.
 

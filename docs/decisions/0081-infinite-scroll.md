@@ -3,7 +3,7 @@
 - **Статус:** Принято (решения — по итогам прожарки 2026-10-09)
 - **Дата:** 2026-10-09
 - **Изменено:** [ADR 0179](0179-select-all-scope.md) (2026-11-03) — IS13: «Выбрать всё» в ленте — срез «всё, кроме» без `isAllRowsSelected` (этап 2).
-- **Изменён:** [ADR 0170](0170-body-contribution-channel.md) (2026-10-31) — хвост рисует скелет-строки функцией
+- **Изменён:** [ADR 0170](../handbook/plugins.md) (2026-10-31) — хвост рисует скелет-строки функцией
   `renderSkeletonRows` из контекста слота конца тела, а не компонентом грида.
 - **Изменено:** [ADR 0138](0138-server-side-row-model.md) (2026-10-25) — разреженные блоки
   и `getRows` (модель B) — плагин `serverRowModel`; в его режиме данные держит грид, лента
@@ -31,10 +31,10 @@
   - [ADR 0044](0044-export.md) — выгрузка и её серверный режим.
   - [ADR 0021](0021-keyboard-navigation.md), [ADR 0020](0020-accessibility.md) —
     клавиатура, `aria-rowcount`, объявления.
-  - [ADR 0022](0022-plugin-compatibility-contract.md),
-    [ADR 0036](0036-plugin-contract-diagnostics-and-a11y.md) — совместимость плагинов,
+  - [ADR 0022](../handbook/plugins.md),
+    [ADR 0036](../handbook/plugins.md) — совместимость плагинов,
     `diagnose`, dev-warn'ы.
-  - [ADR 0039](0039-reactive-plugin-arguments.md) — живые аргументы фабрик.
+  - [ADR 0039](../handbook/plugins.md) — живые аргументы фабрик.
   - [ADR 0009](../handbook/how-we-test.md),
     [ADR 0043](../handbook/how-we-test.md) — покрытие тестами.
 

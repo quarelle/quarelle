@@ -23,7 +23,7 @@
   - [ADR 0040](0040-action-sessions.md) — сессия правки, согласование с данными.
   - [ADR 0017](0017-ui-components.md) — токены движения, гашение движения темой.
   - [ADR 0019](0019-token-architecture.md) — трёхуровневые токены `--qrl-comp-*`.
-  - [ADR 0028](0028-define-plugin-authoring-api.md) — `cellEditing` на `definePlugin`.
+  - [ADR 0028](../handbook/plugins.md) — `cellEditing` на `definePlugin`.
 
 ## Контекст
 

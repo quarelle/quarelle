@@ -2,7 +2,7 @@
 
 - **Слой:** L1 и L4, DataGrid и Grid UI. Грид определяет контракт замены представлений и границы публичного API.
 
-Статус — принято. Уточняет [0243](0243-design-system-components.md) и [0385](0385-independent-ui-kit-entry.md).
+Статус — принято. Уточняет [0243](0243-design-system-components.md) и [0385](../handbook/packages-and-boundaries.md).
 
 [Аудит входа /ui](../research/legacy-ui-exports.md) выделил три имени для авторов приложений и плагинов. [MUI X](https://mui.com/x/common-concepts/custom-components/) предоставляет карту слотов и извлечение параметров. В гриде параметры уже доступны по ключу UiRoleProps.
 

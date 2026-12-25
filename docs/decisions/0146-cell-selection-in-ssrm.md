@@ -9,11 +9,11 @@
     больше не инертны (§8, §13); требование SD27 снято.
   - [ADR 0029](0029-cell-range-selection.md) — предел копируемых строк `maxCopyRows` и в
     клиентском режиме.
-- **Изменён:** [ADR 0170](0170-body-contribution-channel.md) (2026-10-31) — копирование, клавиши и автопрокрутка — в плагине
+- **Изменён:** [ADR 0170](../handbook/plugins.md) (2026-10-31) — копирование, клавиши и автопрокрутка — в плагине
   `cellSelection` (`plugins/cellSelection/`), а не в ядре и гриде.
 - **Изменено:** [ADR 0178](0178-drafts.md) (2026-11-05) — новая строка слоя двигает диапазон за его углами, внутри диапазона не сбрасывает (§6, DR50).
 - **Связано:**
-  - [ADR 0120](0120-model-and-interface-plugins.md) — модель `cellSelectionModel` и интерфейс
+  - [ADR 0120](../handbook/plugins.md) — модель `cellSelectionModel` и интерфейс
     `cellSelection`, срез аргументами.
   - [ADR 0021](0021-keyboard-navigation.md) — клавиатура: `Shift`+стрелки, `PageDown`,
     `Ctrl+Shift+End`.

@@ -9,7 +9,7 @@
 - **Изменён:** 2026-11-04 — FL43: кнопка снятия фильтра в сводке — кнопка-иконка кита; правило её фокуса было склеено с правилом подвала, и фокус рисовал линию вместо кольца.
 - **Изменён:** 2026-10-31 — §10, FL29–FL30: режим фильтров колонок и поиска — `dataMode` таблицы по отдельности, итоги «показано N из M» — `rowCount` и `totalRowCount` таблицы; аргументов `server`, `filteredRowCount`, `totalRowCount` нет ([ADR 0169](0169-data-mode.md)).
 - **Изменён:** 2026-10-25 — сценарии с гайдами (ADR 0117); требования демо-историй проверяет `play` гайдов (решение пользователя).
-- **Изменено:** [ADR 0120](0120-model-and-interface-plugins.md) (2026-10-16) — модели без интерфейса:
+- **Изменено:** [ADR 0120](../handbook/plugins.md) (2026-10-16) — модели без интерфейса:
   `columnFilteringModel` (фичи, типы `filter`, фасеты, `server`, `timeZone`, срез `columnFilters`) и
   `quickSearchModel` (функция поиска, `server`, срез `globalFilter`); `columnFiltering` и
   `quickSearch` их включают и добавляют кнопку, панель, сводку, поле поиска, счётчик и колбэки.
@@ -35,15 +35,15 @@
   - [ADR 0014](0014-row-selection.md), [ADR 0006](0006-dnd-with-dnd-kit.md),
     [ADR 0015](0015-row-expanding.md), [ADR 0016](0016-row-grouping.md),
     [ADR 0044](0044-export.md) — плагины, с которыми фильтрация взаимодействует.
-  - [ADR 0022](0022-plugin-compatibility-contract.md),
-    [ADR 0036](0036-plugin-contract-diagnostics-and-a11y.md) — совместимость,
+  - [ADR 0022](../handbook/plugins.md),
+    [ADR 0036](../handbook/plugins.md) — совместимость,
     `diagnose`, axe.
-  - [ADR 0027](0027-plugin-hooks-in-factory-args.md),
-    [ADR 0039](0039-reactive-plugin-arguments.md) — бизнес-колбэки в аргументах
+  - [ADR 0027](../handbook/plugins.md),
+    [ADR 0039](../handbook/plugins.md) — бизнес-колбэки в аргументах
     фабрики, режим данных — договор на время жизни.
   - [ADR 0021](0021-keyboard-navigation.md), [ADR 0031](0031-wcag-keyboard.md) —
     фокус и клавиатура в поповере.
-  - [ADR 0003](0003-formalize-tech-stack.md) — новых зависимостей нет.
+  - [ADR 0003](../handbook/what-quarelle-is.md) — новых зависимостей нет.
   - [ADR 0009](../handbook/how-we-test.md),
     [ADR 0043](../handbook/how-we-test.md),
     [ADR 0042](../handbook/how-we-test.md) — покрытие тестами и историй.
@@ -71,7 +71,7 @@
 
 ### 1. Два плагина (FL1–FL2)
 
-Presence-based и tree-shakeable ([ADR 0010](0010-invert-core-plugins-registry.md)), как
+Presence-based и tree-shakeable ([ADR 0010](../handbook/packages-and-boundaries.md)), как
 разделены фичи TanStack:
 
 - **`columnFiltering(options)`** — фильтры колонок: кнопка в заголовке, поповер
@@ -79,7 +79,7 @@ Presence-based и tree-shakeable ([ADR 0010](0010-invert-core-plugins-registry.m
 - **`quickSearch(options)`** — поле поиска в тулбаре по значениям всех подходящих колонок.
 
 Выключенный плагин (`enabled: false`) сужает свой срез до пустого (`narrow`,
-[ADR 0039](0039-reactive-plugin-arguments.md), §4): строки не фильтруются, сохранённые
+[ADR 0039](../handbook/plugins.md), §4): строки не фильтруются, сохранённые
 фильтры возвращаются при включении. Ради этого ядро собирает сужения и у
 выключенных записей.
 
@@ -104,8 +104,8 @@ quickSearch({
 })
 ```
 
-Бизнес-колбэки — в аргументах фабрики ([ADR 0027](0027-plugin-hooks-in-factory-args.md)),
-живые ([ADR 0039](0039-reactive-plugin-arguments.md)); `server` — в `lifetime`.
+Бизнес-колбэки — в аргументах фабрики ([ADR 0027](../handbook/plugins.md)),
+живые ([ADR 0039](../handbook/plugins.md)); `server` — в `lifetime`.
 
 ### 2. Тип фильтра колонки — явно (FL3)
 

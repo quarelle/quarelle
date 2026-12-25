@@ -17,7 +17,7 @@
     `Ctrl+Home`.
   - [ADR 0008](0008-fast-scroll.md) — скелеты быстрой прокрутки.
   - [ADR 0034](0034-wcag-22-dragging-and-target-size.md) — зона нажатия 24×24 (TS1).
-  - [ADR 0036](0036-plugin-contract-diagnostics-and-a11y.md) — `diagnose`.
+  - [ADR 0036](../handbook/plugins.md) — `diagnose`.
   - [ADR 0017](0017-ui-components.md) — `IconButton`, токены движения.
   - [ADR 0009](../handbook/how-we-test.md),
     [ADR 0043](../handbook/how-we-test.md) — покрытие тестами.

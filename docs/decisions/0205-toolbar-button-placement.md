@@ -17,9 +17,9 @@
   - [ADR 0035](0035-toolbar-and-column-visibility.md) — тулбар, группы, `toolbarSlot`.
   - [ADR 0046](0046-toolbar-and-status-bar-visibility.md) — тулбар по слотам, инертность без
     тулбара (`'noToolbar'`).
-  - [ADR 0039](0039-reactive-plugin-arguments.md) — живые аргументы фабрик.
+  - [ADR 0039](../handbook/plugins.md) — живые аргументы фабрик.
   - [ADR 0106](0106-flag-and-predicate-naming.md) — имена аргументов и контролов историй.
-  - [ADR 0120](0120-model-and-interface-plugins.md) — настройки плагина — аргументами фабрики.
+  - [ADR 0120](../handbook/plugins.md) — настройки плагина — аргументами фабрики.
   - [ADR 0204](0204-hidden-column-transforms.md) — сводки «Сортировка» и «Группировка».
 
 ## Контекст

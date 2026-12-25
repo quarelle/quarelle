@@ -10,9 +10,9 @@
     `enableIncrementalRender` (§5).
 - **Связано:**
   - [ADR 0202](0202-window-band.md) — полоса окна; синхронность после уведомления виртуализатора.
-  - [ADR 0143](0143-tanstack-virtual-fork.md) — правка адаптера в `tessera.patch` (§3).
+  - [ADR 0143](../handbook/why-tanstack.md) — правка адаптера в `tessera.patch` (§3).
   - [ADR 0099](../handbook/how-we-measure-speed.md) — гейт против базы того же теста.
-  - [ADR 0091](0091-environment-compatibility.md) — серверный рендер и гидратация (EV5).
+  - [ADR 0091](../handbook/packages-and-boundaries.md) — серверный рендер и гидратация (EV5).
   - [ADR 0021](0021-keyboard-navigation.md) — активная ячейка и фокус.
   - Замер против AG Grid — `docs/research/tessera-vs-ag-grid-2026-11-09.md`, пункт 4.
 

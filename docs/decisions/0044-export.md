@@ -9,7 +9,7 @@
 - **Изменено:** [ADR 0138](0138-server-side-row-model.md) (2026-10-25) — в режиме
   `serverRowModel` выгрузка только серверная; без `server: true` значения `all`, `view`,
   `selected` недоступны с причиной.
-- **Изменено:** [ADR 0120](0120-model-and-interface-plugins.md) (2026-10-16) — выгрузка без
+- **Изменено:** [ADR 0120](../handbook/plugins.md) (2026-10-16) — выгрузка без
   интерфейса — плагин `dataExportModel` (`table.exportData`, форматы, оси `allow`, наборы
   `presets`, имя файла, значения, сервер, `onExport`/`onExported`); `dataExport` её включает и
   добавляет кнопку с панелью. Оси выгрузки открываются по активной модели (MP12).
@@ -19,18 +19,18 @@
     поповер: экспорт — кнопка тулбара с поповером, как «Колонки».
   - [ADR 0029](0029-cell-range-selection.md) — копирование выделения в TSV; здесь
     экспорт таблицы целиком, выделение ячеек не затрагивается.
-  - [ADR 0010](0010-invert-core-plugins-registry.md) — presence-based, tree-shakeable.
+  - [ADR 0010](../handbook/packages-and-boundaries.md) — presence-based, tree-shakeable.
   - [ADR 0014](0014-row-selection.md), [ADR 0012](0012-column-sorting.md),
     [ADR 0038](0038-pagination-and-status-bar.md) — плагины, чьё присутствие
     определяет, какие значения оси «Строки» доступны.
-  - [ADR 0027](0027-plugin-hooks-in-factory-args.md),
-    [ADR 0039](0039-reactive-plugin-arguments.md) — бизнес-колбэки в аргументах
+  - [ADR 0027](../handbook/plugins.md),
+    [ADR 0039](../handbook/plugins.md) — бизнес-колбэки в аргументах
     фабрики, живые аргументы, договоры на время жизни.
   - [ADR 0041](0041-async-business-callbacks.md) — промис от колбэка: ожидание и отказ.
-  - [ADR 0022](0022-plugin-compatibility-contract.md),
-    [ADR 0036](0036-plugin-contract-diagnostics-and-a11y.md) — совместимость,
+  - [ADR 0022](../handbook/plugins.md),
+    [ADR 0036](../handbook/plugins.md) — совместимость,
     `diagnose`, axe.
-  - [ADR 0003](0003-formalize-tech-stack.md) — новых зависимостей нет.
+  - [ADR 0003](../handbook/what-quarelle-is.md) — новых зависимостей нет.
   - [ADR 0009](../handbook/how-we-test.md),
     [ADR 0043](../handbook/how-we-test.md),
     [ADR 0042](../handbook/how-we-test.md) — покрытие тестами и историй.
@@ -73,7 +73,7 @@ Presence-based плагин `dataExport()` на `definePlugin`, без серв�
 Контрибьютит кнопку «Экспорт» в `toolbarSlot` (группа `data`, иконка `download`) и
 метод таблицы `table.exportData(...)`. Подключение плагина не тянет в сборку другие
 плагины: это для каждого экспорта `/plugins` проверяет `npm run check:tree-shaking`
-(IV3, [ADR 0010](0010-invert-core-plugins-registry.md)).
+(IV3, [ADR 0010](../handbook/packages-and-boundaries.md)).
 
 ```ts
 dataExport({
@@ -209,7 +209,7 @@ interface ExportData {
 ### 6. Серверный режим (EX26–EX29)
 
 `server: true` — договор на время жизни таблицы
-([ADR 0039](0039-reactive-plugin-arguments.md)); режим выбирает разработчик, интерфейс
+([ADR 0039](../handbook/plugins.md)); режим выбирает разработчик, интерфейс
 панели одинаковый, различается место выполнения. Выгрузка выполняется там, где есть
 данные:
 

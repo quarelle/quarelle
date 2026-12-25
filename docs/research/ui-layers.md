@@ -74,7 +74,7 @@
 
 ### 3. Проверить границу с гридом отдельно
 
-После [отделения темы](../decisions/0428-grid-theme-boundary.md) и [переноса модели уровня меню](../decisions/0429-menu-import-direction.md) UI не импортирует grid. См. [карту направлений](import-directions.md).
+После [отделения темы](../handbook/packages-and-boundaries.md) и [переноса модели уровня меню](../handbook/packages-and-boundaries.md) UI не импортирует grid. См. [карту направлений](import-directions.md).
 
 ## Воспроизведение
 

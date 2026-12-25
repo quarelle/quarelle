@@ -17,7 +17,7 @@
     прошлой модели.
   - [ADR 0157](0157-ssrm-row-transactions.md) — `applyRowTransaction` работает и в клиентском режиме; RT13.
   - [ADR 0145](0145-first-changed-row-hint.md) — HV5: подсказку при смене `data` даёт модель строк.
-  - [ADR 0166](0166-shared-layer-utils-and-kit.md) — SH2: передача словаря `rowsByIdHandover` —
+  - [ADR 0166](../handbook/packages-and-boundaries.md) — SH2: передача словаря `rowsByIdHandover` —
     в `core/`, её берёт модель ядра.
   - [ADR 0180](0180-unified-cell-range.md) — UR5: смена `data` не сбрасывает выделение, углы
     следуют за строками.
@@ -26,7 +26,7 @@
     [ADR 0070](0070-incremental-expanded-row-model.md) — свои модели строк.
   - [ADR 0145](0145-first-changed-row-hint.md), [ADR 0107](0107-row-motion.md) — подсказка
     виртуализатору и движение строк.
-  - [ADR 0120](0120-model-and-interface-plugins.md), [ADR 0171](0171-effective-state-in-atoms.md) —
+  - [ADR 0120](../handbook/plugins.md), [ADR 0171](../handbook/state-and-updates.md) —
     контролируемые значения: источник правды у приложения.
   - [ADR 0184](0184-column-totals-and-group-row-count.md) — итоги колонок и агрегаты групп.
 

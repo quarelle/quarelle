@@ -11,7 +11,7 @@
 - **Изменяет:**
   - [ADR 0004](0004-core-on-tanstack-table.md) — TanStack Table остаётся ядром колонок, шапки,
     состояния и фич; список строк строит движок Tessera.
-  - [ADR 0003](0003-formalize-tech-stack.md) — peer `@tanstack/react-table` на время внедрения —
+  - [ADR 0003](../handbook/what-quarelle-is.md) — peer `@tanstack/react-table` на время внедрения —
     `>=9.3.1 <9.4`, после этапа 5 — снова `^9`.
   - [ADR 0064](0064-tessera-sorted-row-model.md), [ADR 0067](0067-incremental-lazy-core-row-model.md),
     [ADR 0068](0068-idle-filter-and-group-passes.md), [ADR 0069](0069-rowsbyid-handover.md),
@@ -23,13 +23,13 @@
     [ADR 0199](0199-row-shifts-in-the-middle-of-data.md) — смена `data`, транзакции и сдвиги — без
     правки опубликованных строк; индекс в `accessorFn` — индекс при создании строки (§5).
 - **Связано:**
-  - [ADR 0120](0120-model-and-interface-plugins.md) — плагины модели и интерфейса: стадии приносят
+  - [ADR 0120](../handbook/plugins.md) — плагины модели и интерфейса: стадии приносят
     плагины моделей.
   - [ADR 0145](0145-first-changed-row-hint.md) — подсказка виртуализатору о первом изменении.
   - [ADR 0187](../handbook/how-we-test.md) — паритет клиентской и серверной моделей: общий движок
     снимает большую часть различий устройством.
   - [ADR 0099](../handbook/how-we-measure-speed.md) — гейт против ревизии через `perf:compare`.
-  - [ADR 0163](0163-layer-boundaries-and-guards.md) — границы слоёв и стражи.
+  - [ADR 0163](../handbook/packages-and-boundaries.md) — границы слоёв и стражи.
 
 ## Контекст
 

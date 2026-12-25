@@ -4,7 +4,7 @@
 - **Дата:** 2026-10-08
 - **Связано:**
   - [ADR 0004](0004-core-on-tanstack-table.md) — ячейка тела ядра.
-  - [ADR 0028](0028-define-plugin-authoring-api.md) — слоты ячейки.
+  - [ADR 0028](../handbook/plugins.md) — слоты ячейки.
   - [ADR 0054](0054-lazy-row-children.md) — приход ленивых детей (RE38).
 
 ## Контекст

@@ -19,11 +19,11 @@
     (поправка к EX17).
   - [ADR 0041](0041-async-business-callbacks.md) — образец ожидания и ошибки
     асинхронного вызова.
-  - [ADR 0010](0010-invert-core-plugins-registry.md) — tree-shaking: подписи вариантов —
+  - [ADR 0010](../handbook/packages-and-boundaries.md) — tree-shaking: подписи вариантов —
     в ядре, общие для отрисовки, поиска, экспорта и фильтра.
   - [ADR 0021](0021-keyboard-navigation.md), [ADR 0031](0031-wcag-keyboard.md),
     [ADR 0034](0034-wcag-22-dragging-and-target-size.md) — клавиатура, зона нажатия.
-  - [ADR 0003](0003-formalize-tech-stack.md) — новых зависимостей нет: Base UI,
+  - [ADR 0003](../handbook/what-quarelle-is.md) — новых зависимостей нет: Base UI,
     TanStack Virtual, стоковый faceting TanStack Table.
   - [ADR 0009](../handbook/how-we-test.md),
     [ADR 0043](../handbook/how-we-test.md),

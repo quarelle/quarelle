@@ -4,7 +4,7 @@
 - **Дата:** 2026-09-01
 - **Изменён:** 2026-10-27 — [ADR 0144](0144-server-side-grouping.md): кнопка группировки
   работает и с серверной моделью строк — группирует сервер.
-- **Изменён:** 2026-10-16 — [ADR 0120](0120-model-and-interface-plugins.md): модель группировки —
+- **Изменён:** 2026-10-16 — [ADR 0120](../handbook/plugins.md): модель группировки —
   плагин `rowGroupingModel` (агрегации, срез `grouping` аргументами); она включает модель дерева
   `rowExpandingModel`, и группы раскрываются её срезом `expanded`. `rowGrouping` включает модель
   и добавляет кнопку в заголовке.
@@ -20,13 +20,13 @@
     модели группировки TanStack (`enableGrouping`, `getGroupedRowModel`, срез
     `grouping`, `column.toggleGrouping` / `getIsGrouped` / `getCanGroup`,
     `aggregationFn`, `row.getIsGrouped`, опция `groupedColumnMode`).
-  - [ADR 0026](0026-migrate-to-tanstack-v9.md) — кнопка группировки подписана на
+  - [ADR 0026](../handbook/why-tanstack.md) — кнопка группировки подписана на
     состояние группировки колонки через `useSelector` (TanStack Store), а не на
     глобальный ре-рендер.
   - [ADR 0009](../handbook/how-we-test.md) — покрытие
     визуальными + перформанс-тестами; требования (`RG<n>`) кодируются тестами, а
     состояние читается из контракта DOM (запрет хардкода мок-данных).
-  - [ADR 0010](0010-invert-core-plugins-registry.md) — плагин добавляет
+  - [ADR 0010](../handbook/packages-and-boundaries.md) — плагин добавляет
     афорданс не служебным столбцом, а слотом шапки (`setRenderSlot`,
     `rightHeaderSlot`).
   - [ADR 0015](0015-row-expanding.md) — группа раскрывается механизмом раскрытия
@@ -34,13 +34,13 @@
     группы-строки получают тоггл раскрытия. Покрытие этой связки — предмет
     сквозного (межплагинного) ADR, а не набора RG.
 
-> **Обновление ([ADR 0010](0010-invert-core-plugins-registry.md)).** Активация
+> **Обновление ([ADR 0010](../handbook/packages-and-boundaries.md)).** Активация
 > через флаг `enableGrouping` у `useCreateTable` заменена presence-based
 > композицией: плагин включается фабрикой `rowGrouping()` в массиве `plugins`.
 > Упомянутый ниже `enableGrouping` остаётся TanStack-опцией, которую фабрика
 > проставляет сама (`RegistryEntry.options`).
 >
-> **Механика ниже приведена к v9** ([ADR 0026](0026-migrate-to-tanstack-v9.md)): жизненный
+> **Механика ниже приведена к v9** ([ADR 0026](../handbook/why-tanstack.md)): жизненный
 > цикл фичи — `constructTableAPIs`/`assign*Prototype`, реактивность — `useSelector`
 > (TanStack Store, `table.atoms`); в v9 агрегация отделена от группировки
 > (`rowAggregationFeature`).

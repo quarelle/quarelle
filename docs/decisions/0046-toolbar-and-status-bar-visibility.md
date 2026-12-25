@@ -4,7 +4,7 @@
 
 - **Статус:** Принято (реализовано 2026-10-03; решения — по итогам прожарки 2026-10-03)
 - **Дата:** 2026-10-03
-- **Изменён:** 2026-10-25 — PB12 доказывает гайд «Panels/Pagination — Own pager» (S2 [ADR 0120](0120-model-and-interface-plugins.md)): история «Off (own pager)» раздела «Panels/Status bar» удалена как дубль.
+- **Изменён:** 2026-10-25 — PB12 доказывает гайд «Panels/Pagination — Own pager» (S2 [ADR 0120](../handbook/plugins.md)): история «Off (own pager)» раздела «Panels/Status bar» удалена как дубль.
 - **Связано:**
   - [ADR 0035](0035-toolbar-and-column-visibility.md) — тулбар, `toolbarSlot`, флаг
     `enableToolbar`; здесь меняется условие показа (TB3–TB4) и условие инертности
@@ -13,9 +13,9 @@
     здесь к правилу «по наличию слота» (SB1) добавляется флаг `enableStatusBar`.
   - [ADR 0044](0044-export.md), [ADR 0045](0045-filtering.md) — `dataExport` и
     `quickSearch` перестают быть инертными без флага (EX2, FL15, FL18).
-  - [ADR 0010](0010-invert-core-plugins-registry.md) — presence-based композиция:
+  - [ADR 0010](../handbook/packages-and-boundaries.md) — presence-based композиция:
     плагин приносит свой UI.
-  - [ADR 0036](0036-plugin-contract-diagnostics-and-a11y.md) — `diagnose` и причины
+  - [ADR 0036](../handbook/plugins.md) — `diagnose` и причины
     инертности.
   - [ADR 0009](../handbook/how-we-test.md),
     [ADR 0043](../handbook/how-we-test.md) — покрытие тестами.

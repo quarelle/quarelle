@@ -30,7 +30,7 @@
 | long-press                    | util/longPress.ts                                                                                         | Порог удержания и допуск движения указателя                                                     | 3             |
 | virtualization / virtual-core | vendor/tanstack-virtual/virtual-core/{index, ios-gesture, lazy-measurements, scroll-classifier, utils}.ts | Расчёт окна, измерения и прокрутка. Ядро работает с браузером без React                         | 3, 1, 1, 1, 2 |
 
-По [повторной проверке областей](scope-review.md) два разрешённых перехода из React к другим модулям вне этой области — react-presence → css-timing и react-virtual → virtual-core. Сохраняем отдельный экспорт типа VirtualItem из gridCore.ts. Политика вендорного кода остаётся по [ADR 0143](../decisions/0143-tanstack-virtual-fork.md). Адаптер и ядро виртуализатора уже разнесены в исходниках, копировать их не нужно.
+По [повторной проверке областей](scope-review.md) два разрешённых перехода из React к другим модулям вне этой области — react-presence → css-timing и react-virtual → virtual-core. Сохраняем отдельный экспорт типа VirtualItem из gridCore.ts. Политика вендорного кода остаётся по [ADR 0143](../handbook/why-tanstack.md). Адаптер и ядро виртуализатора уже разнесены в исходниках, копировать их не нужно.
 
 ### Контракты UI и функции таблицы
 

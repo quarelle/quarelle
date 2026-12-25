@@ -2,7 +2,7 @@
 
 - **Слой:** L3 и L4, плагины действий заголовка. Каждый плагин владеет действием своей колонки.
 
-Статус — принято. Уточняет [0024](0024-slot-action-descriptor-and-menu.md), [0062](0062-active-action-indicator.md), [0128](0128-derived-button-contract.md) и [0385](0385-independent-ui-kit-entry.md).
+Статус — принято. Уточняет [0024](0024-slot-action-descriptor-and-menu.md), [0062](0062-active-action-indicator.md), [0128](0128-derived-button-contract.md) и [0385](../handbook/packages-and-boundaries.md).
 
 [Аудит старого входа](../research/legacy-ui-exports.md) показал, что плагины уже выводят действия заголовка по описаниям. [AG Grid](https://www.ag-grid.com/react-data-grid/column-headers-components/) также позволяет оставить встроенное поведение заголовка или заменить его целиком.
 

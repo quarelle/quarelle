@@ -49,4 +49,4 @@
 
 ## Как проверялся состав
 
-Сравнение имён через TypeScript getExportsOfModule для src/ui.ts и src/uiKit.ts, затем пересечение разности с тремя packages/*/dist/index.d.ts после сборки. Проверка именованных импортов в src, apps, examples, tools и scripts дополнена чтением реестров плагинов. Она не доказывает отсутствие внешних потребителей. Состав контролируют [проверка UIKB2](../../tests/consumers/check-ui-kit.mjs) и [ADR 0385](../decisions/0385-independent-ui-kit-entry.md). Публичную роль сторонних плагинов сохранить по [ADR 0243](../decisions/0243-design-system-components.md).
+Сравнение имён через TypeScript getExportsOfModule для src/ui.ts и src/uiKit.ts, затем пересечение разности с тремя packages/*/dist/index.d.ts после сборки. Проверка именованных импортов в src, apps, examples, tools и scripts дополнена чтением реестров плагинов. Она не доказывает отсутствие внешних потребителей. Состав контролируют [проверка UIKB2](../../tests/consumers/check-ui-kit.mjs) и [ADR 0385](../handbook/packages-and-boundaries.md). Публичную роль сторонних плагинов сохранить по [ADR 0243](../decisions/0243-design-system-components.md).

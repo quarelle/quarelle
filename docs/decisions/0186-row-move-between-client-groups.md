@@ -7,7 +7,7 @@
   `shared/rowMoves` — он уже лежит между этими плагинами (ADR 0112). Раздел меню ручки — примитив кита
   `ui/Popup/HandleMenuPopup`. Ядро и грид не меняются.
 - **Изменяет:**
-  - [ADR 0022](0022-plugin-compatibility-contract.md) — B2 и PC4: при клиентской группировке
+  - [ADR 0022](../handbook/plugins.md) — B2 и PC4: при клиентской группировке
     `rowDragging` с `onRowDragEnd` не инертен.
   - [ADR 0159](0159-ssrm-row-dragging.md) — «Границы»: перенос между группами есть и на клиенте.
   - [ADR 0034](0034-wcag-22-dragging-and-target-size.md) — меню ручки: раздел вместо пунктов

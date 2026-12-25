@@ -13,7 +13,7 @@
 - **Изменён:** 2026-10-15 — в серверном режиме `onPageChange` получает `{ signal }` и
   может вернуть промис: отказ возвращает прежнюю страницу и её размер, опция
   `revertOnReject` ([ADR 0116](0116-async-server-actions.md)).
-- **Изменён:** 2026-10-16 — [ADR 0120](0120-model-and-interface-plugins.md): модель пагинации —
+- **Изменён:** 2026-10-16 — [ADR 0120](../handbook/plugins.md): модель пагинации —
   плагин `paginationModel` (фичи, `initialPageSize`, `server`, `rowCount`, сброс страницы при
   смене порядка, срез `pagination` аргументами); `pagination` её включает и добавляет пейджер,
   `pageSizes`, `onPageChange`, `revertOnReject`. Свой пейджер — `paginationModel()` без
@@ -26,16 +26,16 @@
     уточняется граница между ними.
   - [ADR 0014](0014-row-selection.md) — плагин `rowSelection`; счётчик выбранных
     строк — его вклад в нижнюю панель (RS19–RS22).
-  - [ADR 0010](0010-invert-core-plugins-registry.md) — presence-based композиция:
+  - [ADR 0010](../handbook/packages-and-boundaries.md) — presence-based композиция:
     контент панели приносят плагины, ядро его только собирает.
-  - [ADR 0027](0027-plugin-hooks-in-factory-args.md) — бизнес-колбэк в аргументах
+  - [ADR 0027](../handbook/plugins.md) — бизнес-колбэк в аргументах
     фабрики плагина.
-  - [ADR 0028](0028-define-plugin-authoring-api.md) — слот доступен и плагинам
+  - [ADR 0028](../handbook/plugins.md) — слот доступен и плагинам
     потребителя через `definePlugin`.
-  - [ADR 0022](0022-plugin-compatibility-contract.md),
-    [ADR 0023](0023-cross-plugin-interactions.md) — матрица совместимости и
+  - [ADR 0022](../handbook/plugins.md),
+    [ADR 0023](../handbook/plugins.md) — матрица совместимости и
     межплагинные тесты.
-  - [ADR 0036](0036-plugin-contract-diagnostics-and-a11y.md) — обязательный
+  - [ADR 0036](../handbook/plugins.md) — обязательный
     `diagnose` и a11y каждого плагина.
   - [ADR 0020](0020-accessibility.md), [ADR 0021](0021-keyboard-navigation.md),
     [ADR 0034](0034-wcag-22-dragging-and-target-size.md) — роли, фокус, зона нажатия.
@@ -173,12 +173,12 @@ row-модель. При `server: true` — `manualPagination`: `data` — уж�
 страница, `rowCount` — общее число строк; потребитель перезапрашивает страницу в
 `onPageChange` (или по `handlers.onPaginationChange`). Без `rowCount` в серверном
 режиме число страниц неизвестно — плагин инертен (`diagnose` → `'noRowCount'`,
-dev-warn по [ADR 0036](0036-plugin-contract-diagnostics-and-a11y.md)), контрол не
+dev-warn по [ADR 0036](../handbook/plugins.md)), контрол не
 рисуется, а панель остаётся пустой. Пока ответа сервера нет, потребитель передаёт
 `rowCount: 0` — это «ноль строк», а не ошибка конфигурации.
 
 **Живой `rowCount`.** Итог меняется с каждым ответом сервера. Аргументы фабрик
-плагинов живые ([ADR 0039](0039-reactive-plugin-arguments.md)): новое значение
+плагинов живые ([ADR 0039](../handbook/plugins.md)): новое значение
 `rowCount` пересобирает опции записи без пересоздания таблицы.
 
 **Колбэк `onPageChange`** вызывается на действие пользователя (кнопка, выбор
@@ -240,7 +240,7 @@ rowSelection({
 
 При `selectedCount: true` плагин контрибьютит `statusBarSlot` (`align: 'start'`)
 с текстом «3 rows selected». Слот объявляется функцией от аргументов фабрики
-(`slots: o => …`, DP15 [ADR 0028](0028-define-plugin-authoring-api.md)): без опции
+(`slots: o => …`, DP15 [ADR 0028](../handbook/plugins.md)): без опции
 его нет вовсе. Число — количество `id` со значением `true` в срезе
 `rowSelection`, а не строк текущей row-модели: выбор на других страницах (в том
 числе серверных, чьих строк нет в `data`) тоже считается. Ничего не выбрано —

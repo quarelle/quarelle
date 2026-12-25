@@ -1,6 +1,6 @@
 # Распределение ui-bindings
 
-Предложение к [структуре libs](libs-ui-grid.md). До миграции действует [ADR 0432](../decisions/0432-nx-source-projects.md). Сейчас ui-bindings владеет десятью файлами непосредственно в src/lib/ui. Все десять поставляются через core-runtime.
+Предложение к [структуре libs](libs-ui-grid.md). До миграции действует [ADR 0432](../handbook/packages-and-boundaries.md). Сейчас ui-bindings владеет десятью файлами непосредственно в src/lib/ui. Все десять поставляются через core-runtime.
 
 ## Как выбрать владельца
 

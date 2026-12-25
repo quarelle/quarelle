@@ -3,7 +3,6 @@
  * поля колонки, опции ядра и запись плагина совпадают со снимком `contract.snapshot.ts`.
  * Запуск: npx vitest run --config vitest.node.config.ts contractSnapshot
  */
-import { readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 import { describe, expect, it } from 'vitest'
@@ -21,13 +20,12 @@ import {
   pluginEntryKeys,
   stockColumnDefFields,
 } from '../architecture/layerRules'
+import { readRecordNumbers } from '../../tools/testing/requirementSources'
 
 const TYPES_TIMEOUT = 120_000
 
-const ADR_NUMBERS = new Set(
-  readdirSync(
-    fileURLToPath(new URL('../../docs/decisions/', import.meta.url)),
-  ).flatMap(name => /^(\d{4})-/.exec(name)?.[1] ?? []),
+const ADR_NUMBERS = readRecordNumbers(
+  fileURLToPath(new URL('../../', import.meta.url)),
 )
 
 describe('контракт колонки и записи плагина (ADR 0163)', () => {

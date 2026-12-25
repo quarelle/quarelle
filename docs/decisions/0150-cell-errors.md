@@ -14,9 +14,9 @@
     [ADR 0041](0041-async-business-callbacks.md) — отказ сохранения правки ячейки.
   - [ADR 0149](../handbook/how-we-measure-speed.md) — значок скрытой кнопки со своим состоянием
     виден всегда.
-  - [ADR 0039](0039-reactive-plugin-arguments.md) — живые аргументы фабрик.
-  - [ADR 0028](0028-define-plugin-authoring-api.md),
-    [ADR 0036](0036-plugin-contract-diagnostics-and-a11y.md) — контракт плагина.
+  - [ADR 0039](../handbook/plugins.md) — живые аргументы фабрик.
+  - [ADR 0028](../handbook/plugins.md),
+    [ADR 0036](../handbook/plugins.md) — контракт плагина.
   - [ADR 0087](0087-forced-colors.md) — высокая контрастность.
   - [ADR 0034](0034-wcag-22-dragging-and-target-size.md) — зона нажатия 24×24.
   - [ADR 0080](0080-highlight-api.md) — подсветка ячеек.

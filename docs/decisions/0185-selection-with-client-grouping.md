@@ -6,14 +6,14 @@
   выбора, флажок и «Выбрать всё» — её интерфейс. Ядро и грид не меняются: заливку и
   `aria-selected` строка-группа получает через `row.getIsSelected()`.
 - **Изменяет:**
-  - [ADR 0022](0022-plugin-compatibility-contract.md) — B5 и PC11: активная клиентская группировка
+  - [ADR 0022](../handbook/plugins.md) — B5 и PC11: активная клиентская группировка
     выбор больше не отключает.
   - [ADR 0148](0148-group-selection-in-ssrm.md) — «Границы» и GX14: выбор при клиентской группировке
     описан здесь.
   - [ADR 0179](0179-select-all-scope.md) — §2 и «Границы»: «Выбрать всё» работает при группировке.
   - [ADR 0184](0184-column-totals-and-group-row-count.md) — «Границы».
 - **Связано:**
-  - [ADR 0014](0014-row-selection.md), [ADR 0120](0120-model-and-interface-plugins.md) — выбор строк,
+  - [ADR 0014](0014-row-selection.md), [ADR 0120](../handbook/plugins.md) — выбор строк,
     модель и интерфейс.
   - [ADR 0162](0162-nested-row-selection.md) — аргумент `subRows`.
   - [ADR 0125](0125-debug-actions.md) — канал действий.

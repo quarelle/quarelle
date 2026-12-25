@@ -11,7 +11,7 @@
   умолчание таблицы — `defaultColumn` ядра, его TanStack сам сливает в каждую колонку; итог по
   всем узлам и аргумент `totals` — плагин `columnTotals`; значения строк-групп — стадия группировки
   плагина `rowGroupingModel`; поле запроса — плагины `serverRowModel` и `dataExportModel` через
-  `shared/serverAggregations.ts` ([ADR 0163](0163-layer-boundaries-and-guards.md)).
+  `shared/serverAggregations.ts` ([ADR 0163](../handbook/packages-and-boundaries.md)).
 - **Изменяет:**
   - [ADR 0184](0184-column-totals-and-group-row-count.md) §3, CT5 — в дереве итог по верхнему
     уровню остаётся умолчанием, режим `'all'` складывает все узлы; §5 — у колонки, итог которой
@@ -23,7 +23,7 @@
 - **Связано:**
   - [ADR 0054](0054-lazy-row-children.md) — ленивые дети: часть строк дерева не загружена.
   - [ADR 0119](0119-tree-data-model.md) — модель дерева.
-  - [ADR 0039](0039-reactive-plugin-arguments.md) — живые аргументы фабрик.
+  - [ADR 0039](../handbook/plugins.md) — живые аргументы фабрик.
 
 ## Контекст
 

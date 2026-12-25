@@ -1,6 +1,6 @@
 # ADR 0387 — Иконки UI Kit и команды грида
 
-- **Статус:** Принято. Дополняет [0017](0017-ui-components.md) и [0385](0385-independent-ui-kit-entry.md).
+- **Статус:** Принято. Дополняет [0017](0017-ui-components.md) и [0385](../handbook/packages-and-boundaries.md).
 - **Слой:** UI и L4. Подмена иконок принадлежит экземпляру DataGrid.
 
 ## Контекст

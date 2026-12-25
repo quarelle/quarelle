@@ -2,7 +2,7 @@
 
 - **Статус:** Принято (решения — по итогам прожарки 2026-10-13)
 - **Дата:** 2026-10-13
-- **Изменено:** [ADR 0120](0120-model-and-interface-plugins.md) (2026-10-16) — плагин модели
+- **Изменено:** [ADR 0120](../handbook/plugins.md) (2026-10-16) — плагин модели
   называется `<плагин интерфейса>Model`; срез в аргументах — имя среза TanStack,
   `on<Срез>Change` и `initial<Срез>`.
 - **Изменяет:**
@@ -11,12 +11,12 @@
   - [ADR 0094](0094-loading-glow.md) — свечение обновления включает `loading: 'refresh'`
     вместо `enableLoading`; тайминги — `refreshOptions` (тип `RefreshOptions`) вместо
     `loadingOptions` (`LoadingOptions`).
-  - [ADR 0028](0028-define-plugin-authoring-api.md), [ADR 0040](0040-action-sessions.md) —
+  - [ADR 0028](../handbook/plugins.md), [ADR 0040](0040-action-sessions.md) —
     предикат `cellEditing` называется `canEditCell` вместо `canEdit`.
-  - [ADR 0039](0039-reactive-plugin-arguments.md) — аргумент `rowDragging` `enable` заменён
+  - [ADR 0039](../handbook/plugins.md) — аргумент `rowDragging` `enable` заменён
     предикатом `canDragRow`; булева форма снята, вкл/выкл — `enabled`. RX23 проверяет
     `canDragRow`.
-- **Связано:** [ADR 0010](0010-invert-core-plugins-registry.md) — плагины по наличию,
+- **Связано:** [ADR 0010](../handbook/packages-and-boundaries.md) — плагины по наличию,
   [ADR 0046](0046-toolbar-and-status-bar-visibility.md) — `enableToolbar`/`enableStatusBar`,
   [ADR 0096](0096-load-error.md) — `loadError`/`onRetry`,
   [ADR 0029](0029-cell-range-selection.md) — `canSelectCell`.

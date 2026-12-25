@@ -36,7 +36,7 @@
     `getExpandedRowModel`, срез `expanded`, `row.getIsExpanded` /
     `getCanExpand` / `getToggleExpandedHandler`, `getSubRows`, опция
     `maxExpandingDepth`).
-  - [ADR 0026](0026-migrate-to-tanstack-v9.md) — кнопка-тоггл и атрибуты раскрытия
+  - [ADR 0026](../handbook/why-tanstack.md) — кнопка-тоггл и атрибуты раскрытия
     строки подписаны на срез `expanded` через `useSelector` (TanStack Store), а не
     на глобальный ре-рендер.
   - [ADR 0009](../handbook/how-we-test.md) — покрытие
@@ -47,14 +47,14 @@
     приём: плагин — это `TableFeature`, служебный столбец инъектируется в сборке
     колонок, а состояние выражено атрибутами строки/ячейки.
 
-> **Обновление ([ADR 0010](0010-invert-core-plugins-registry.md)).** Активация
+> **Обновление ([ADR 0010](../handbook/packages-and-boundaries.md)).** Активация
 > через флаг `enableRowExpanding` у `useCreateTable` заменена presence-based
 > композицией: плагин включается фабрикой `rowExpanding({ maxDepth })` в массиве
 > `plugins` (предел глубины — аргумент фабрики). Упомянутые ниже `enable*` остаются
 > TanStack-опциями, которые фабрика проставляет сама (`RegistryEntry.options`). Тип
 > хуков плагина (`rowExpanding`) выводится из набора `plugins` (`InferPluginHooks`).
 >
-> **Механика ниже приведена к v9** ([ADR 0026](0026-migrate-to-tanstack-v9.md)): жизненный
+> **Механика ниже приведена к v9** ([ADR 0026](../handbook/why-tanstack.md)): жизненный
 > цикл фичи — `constructTableAPIs`/`assign*Prototype`, реактивность — `useSelector`
 > (TanStack Store, `table.atoms`); раскрываемость — табличная опция `getRowCanExpand`.
 

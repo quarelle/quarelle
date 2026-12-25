@@ -37,6 +37,24 @@ export const readMigrated = (root: string): MigratedRecords => {
     : { requirements: [], scenarios: [] }
 }
 
+/**
+ * Номера записей, на которые можно ссылаться: действующие ADR и перенесённые записи, чья
+ * строка указателя ведёт в существующую главу handbook.
+ */
+export const readRecordNumbers = (root: string): Set<string> => {
+  const decisions = join(root, 'docs', 'decisions')
+  const active = readdirSync(decisions).flatMap(
+    name => /^(\d{4})-.*\.md$/.exec(name)?.[1] ?? [],
+  )
+  const index = readFileSync(join(decisions, 'README.md'), 'utf8')
+  const moved = [
+    ...index.matchAll(/^\|\s*\[(\d{4})\]\((\.\.\/handbook\/[\w-]+\.md)\)/gm),
+  ]
+    .filter(([, , chapter]) => existsSync(join(decisions, chapter!)))
+    .map(([, number]) => number!)
+  return new Set([...active, ...moved])
+}
+
 /** Требования принятых ADR и перенесённых записей: их тесты терять нельзя. */
 export const readRequirements = (root: string): Requirement[] => {
   const decisions = join(root, 'docs', 'decisions')

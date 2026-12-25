@@ -8,10 +8,10 @@
 - **Изменено:** [ADR 0182](0182-action-catalog.md) (2026-11-04) — у каждого действия канала есть запись справочника той же пары `{ plugin, action }`; итог — фаза исходного действия; консоль историй показывает подпись (AN8).
 - **Изменено:** [ADR 0138](0138-server-side-row-model.md) (2026-10-25) — перечень: `serverRowModel` сообщает запрос блока и его итог (SD38).
 - **Изменено:** [ADR 0133](0133-hide-all-columns.md) (2026-10-23) — AL15: кнопку «Показать все» меню колонок заменил флажок «Все колонки» (действие `toggleAll`).
-- **Изменено:** [ADR 0170](0170-body-contribution-channel.md) (2026-10-31) — клавиатурная навигация —
+- **Изменено:** [ADR 0170](../handbook/plugins.md) (2026-10-31) — клавиатурная навигация —
   возможность ядра: её действия идут от имени `core`, строки `keyboardNavigation` в перечне нет.
 - **Связано:** [ADR 0124](../handbook/how-we-test.md) (консоль историй — первый потребитель),
-  [ADR 0028](0028-define-plugin-authoring-api.md) (автор плагина),
+  [ADR 0028](../handbook/plugins.md) (автор плагина),
   [ADR 0024](0024-slot-action-descriptor-and-menu.md), [ADR 0078](0078-async-menu-actions.md)
   (слот-действия и их итог), [ADR 0116](0116-async-server-actions.md) (серверные действия),
   [ADR 0021](0021-keyboard-navigation.md) (клавиатура), [ADR 0106](0106-flag-and-predicate-naming.md)

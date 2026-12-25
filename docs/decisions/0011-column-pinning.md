@@ -29,11 +29,11 @@
     уровне группы верхнего уровня (см. ниже).
   - [ADR 0009](../handbook/how-we-test.md) — покрытие
     визуальными + перформанс-тестами; требования (`CP<n>`) кодируются тестами.
-  - [ADR 0010](0010-invert-core-plugins-registry.md) — merge-логика пиннинга и
+  - [ADR 0010](../handbook/packages-and-boundaries.md) — merge-логика пиннинга и
     сев видимости сервисных колонок — один из «неоднородных» слайсов state,
     отмеченных как исключение при инверсии ядра.
 
-> **Обновление ([ADR 0010](0010-invert-core-plugins-registry.md)).** Активация
+> **Обновление ([ADR 0010](../handbook/packages-and-boundaries.md)).** Активация
 > через флаг `enableColumnPinning` у `useCreateTable` заменена presence-based
 > композицией: плагин включается фабрикой `columnPinning()` в массиве `plugins`.
 > Упомянутые ниже `enable*` остаются TanStack-опциями, которые фабрика проставляет
@@ -97,7 +97,7 @@ visible: ({ column, table }) => {
 Отдельный лист под группой в этом режиме закрепить нельзя, даже если у него
 `enablePinning`: так закреплённая зона совпадает с границами группы и не рвёт
 спанящую шапку. Явную попытку (лист с `enablePinning: true`) плагин один раз
-логирует ([ADR 0022](0022-plugin-compatibility-contract.md)); дефолтный
+логирует ([ADR 0022](../handbook/plugins.md)); дефолтный
 `enablePinning` просьбой не считается, чтобы не спамить.
 
 Рендер (sticky) для групповой шапки считает offset по **листьям** колонки
@@ -363,7 +363,7 @@ expander (`rowExpanding`), selection (`rowSelection`), drag-ручка
 Слияние идёт через `mergeColumnPinning` (dedupe левых/правых id через `Set`), а
 `useColumnPinningState` пере-мёржит дефолт с начальным состоянием при его смене.
 Это тот самый неоднородный слайс state, отмеченный в
-[ADR 0010](0010-invert-core-plugins-registry.md).
+[ADR 0010](../handbook/packages-and-boundaries.md).
 
 ### Точка расширения
 
@@ -387,7 +387,7 @@ expander (`rowExpanding`), selection (`rowSelection`), drag-ручка
   единица (лист / промежуточная / верхняя группа), закреплённые листья уходят влево
   блоком, спанящие шапки родителей режутся. Перетаскивание столбцов под вложенной
   шапкой при этом по-прежнему выключено ([ADR 0006](0006-dnd-with-dnd-kit.md),
-  [ADR 0022](0022-plugin-compatibility-contract.md)) — потребности нет.
+  [ADR 0022](../handbook/plugins.md)) — потребности нет.
 - **+** Reorder-out корректно уживается с сервисными столбцами: ведущие держат
   левый край, `rowActions` — правый, пользовательские пины встают после ведущего
   блока; сервисные id не протекают в стор (LP7/LP8).

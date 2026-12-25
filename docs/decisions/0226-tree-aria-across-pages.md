@@ -9,12 +9,12 @@
   модель строк — режимы ядра и его опций (`dataMode`, `rowCount`, `getTotalRowCount`), и тело
   читает одно место, а не каждый плагин; грид — атрибуты строк (`grid/treeAria.ts`, `Body`,
   `PendingRow`); плагин `serverRowModel` — известен ли размер набора строки (источник строк,
-  `treeAria`) ([ADR 0163](0163-layer-boundaries-and-guards.md)).
+  `treeAria`) ([ADR 0163](../handbook/packages-and-boundaries.md)).
 - **Изменяет:**
   - [ADR 0032](0032-wcag-aa-remainder.md) — W10: соседи строки верхнего уровня — все строки
     верхнего уровня списка до разбивки на страницы, а не строки текущей страницы; неизвестный
     размер набора — `-1`.
-  - [ADR 0065](0065-tree-aria-without-row-objects.md) — снимает границу «сквозные `setsize`/
+  - [ADR 0065](../handbook/state-and-updates.md) — снимает границу «сквозные `setsize`/
     `posinset` корней через страницы не входят».
   - [ADR 0138](0138-server-side-row-model.md) — §14: у набора с неизвестным итогом
     `aria-setsize="-1"`.

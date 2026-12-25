@@ -11,7 +11,7 @@
   группировки и итог колонок, общий код плагинов живёт в `shared/`. Ядро — подпись функции у
   итога (опция `columnTotalLabel`, футер — возможность ядра), целое число у счётных функций
   (форматирование итога — ядра) и вид серверного действия `aggregation` (серверные действия —
-  ядра, ADR 0116) ([ADR 0163](0163-layer-boundaries-and-guards.md)).
+  ядра, ADR 0116) ([ADR 0163](../handbook/packages-and-boundaries.md)).
 - **Изменяет:**
   - [ADR 0184](0184-column-totals-and-group-row-count.md) «Границы» — «настройка метода агрегации
     человеком — нет» снимается: её даёт плагин `columnAggregation`.
@@ -25,7 +25,7 @@
   - [ADR 0079](0079-nested-menu-sections.md) — вложенный раздел меню.
   - [ADR 0062](0062-active-action-indicator.md) — точка включённого действия на кебабе.
   - [ADR 0221](0221-value-change-flash.md) — смена функции не вспыхивает (VC22).
-  - [ADR 0120](0120-model-and-interface-plugins.md) — срез аргументами фабрики.
+  - [ADR 0120](../handbook/plugins.md) — срез аргументами фабрики.
 
 ## Контекст
 

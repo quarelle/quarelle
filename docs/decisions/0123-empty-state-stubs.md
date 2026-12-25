@@ -21,7 +21,7 @@
     — скелет первой загрузки и тулбар до данных главнее любой заглушки.
   - [ADR 0118](0118-column-footer.md) — §3: место заглушек над закреплённым футером и под
     незакреплённым.
-  - [ADR 0010](0010-invert-core-plugins-registry.md), [ADR 0028](0028-define-plugin-authoring-api.md)
+  - [ADR 0010](../handbook/packages-and-boundaries.md), [ADR 0028](../handbook/plugins.md)
     — запись плагина и `definePlugin`: новое поле `stubs`.
   - [ADR 0017](0017-ui-components.md) — UI-кит: новый примитив `Stub`.
   - [ADR 0117](../handbook/how-we-test.md) — истории по сценариям, `Default` — песочница фичи.

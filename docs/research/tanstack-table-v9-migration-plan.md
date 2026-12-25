@@ -31,13 +31,13 @@
 
 ## 1. Что УДАЛИТЬ
 
-| Путь                                                                                                     | Почему                                                                                                                                                                                  |
-| -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/lib/core/subscribeStore/` (весь каталог: `subscribeStore.tsx`, `index.ts`)                          | Ручная эмуляция того, что v9 даёт из коробки (TanStack Store). Заменяется на `table.atoms`/`useSelector`/`table.Subscribe`. Апстрим [ADR 0007](../decisions/0007-reactivity-pubsub.md). |
-| Вызовы `getCoreRowModel()` в ядре                                                                        | В v9 ядровая модель включается автоматически, отдельная опция не нужна.                                                                                                                 |
-| Мемоизация-костыли в `useCreateTable` (`featureSignature`, частично `pluginSignature`/`columnSignature`) | Компенсируют тотальную пересборку модели v8; при store-модели v9 часть не нужна. **Не удалять вслепую** — снимать после перф-замера (§6).                                               |
-| `keepFeatureWhenDisabled` в `RegistryEntry`                                                              | Обход того, что v8 фиксирует `_features` на маунте. Проверить, нужен ли аналог в v9; если нет — удалить.                                                                                |
-| CJS-выход дистрибутива (`dist/index.cjs`, `exports.*.require`, `main`)                                   | v9 ESM-only. Требует решения (см. §7); при отказе от CJS — удаляется.                                                                                                                   |
+| Путь                                                                                                     | Почему                                                                                                                                                                       |
+| -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/lib/core/subscribeStore/` (весь каталог: `subscribeStore.tsx`, `index.ts`)                          | Ручная эмуляция того, что v9 даёт из коробки (TanStack Store). Заменяется на `table.atoms`/`useSelector`/`table.Subscribe`. Апстрим [ADR 0007](../handbook/why-tanstack.md). |
+| Вызовы `getCoreRowModel()` в ядре                                                                        | В v9 ядровая модель включается автоматически, отдельная опция не нужна.                                                                                                      |
+| Мемоизация-костыли в `useCreateTable` (`featureSignature`, частично `pluginSignature`/`columnSignature`) | Компенсируют тотальную пересборку модели v8; при store-модели v9 часть не нужна. **Не удалять вслепую** — снимать после перф-замера (§6).                                    |
+| `keepFeatureWhenDisabled` в `RegistryEntry`                                                              | Обход того, что v8 фиксирует `_features` на маунте. Проверить, нужен ли аналог в v9; если нет — удалить.                                                                     |
+| CJS-выход дистрибутива (`dist/index.cjs`, `exports.*.require`, `main`)                                   | v9 ESM-only. Требует решения (см. §7); при отказе от CJS — удаляется.                                                                                                        |
 
 ---
 
@@ -150,9 +150,9 @@ v9-`TFeatures`. Наиболее вероятно `TFeatures` становитс
 - **Визуальные** (`__tests__/visual/*`) — читают DOM-контракт; большинство должно
   пережить миграцию без правок, кроме `column-pinning`/`column-leaf-pinning`
   (start/end), `column-resizing`, `row-selection` (семантика), `cross-plugin`
-  (X1/X4/X6). [ADR 0009](../handbook/how-we-test.md)/[0023](../decisions/0023-cross-plugin-interactions.md).
+  (X1/X4/X6). [ADR 0009](../handbook/how-we-test.md)/[0023](../handbook/plugins.md).
 - **Перф** (`__tests__/performance/{first-render,scroll}`) — **главный арбитр**
-  миграции: снять v8-базлайн ДО работ, сравнить после. [ADR 0010](../decisions/0010-invert-core-plugins-registry.md) safety-net parity держать зелёным как можно дольше.
+  миграции: снять v8-базлайн ДО работ, сравнить после. [ADR 0010](../handbook/packages-and-boundaries.md) safety-net parity держать зелёным как можно дольше.
 
 ---
 

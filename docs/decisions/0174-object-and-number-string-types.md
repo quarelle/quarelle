@@ -5,7 +5,7 @@
 - **Изменено:** [ADR 0175](0175-data-type-editors.md) (2026-11-01) — текст правки без своего `parseValue` записи не сохраняется: ошибка поля и совет (TY8).
 - **Изменено:** 2026-11-02 — разбор правки переехал из `core/columnDataType.ts` в
   `plugins/cellEditing/columnDataType.ts`: его читает только `cellEditing`, ядро — нет (LB2,
-  [ADR 0163](0163-layer-boundaries-and-guards.md)); так и записано в строке «Слой» ADR 0172.
+  [ADR 0163](../handbook/packages-and-boundaries.md)); так и записано в строке «Слой» ADR 0172.
 - **Слой:** `core/` — два встроенных типа в `core/dataTypes.ts`, текст записи и десятичной строки
   в `core/dataTypeFormat.ts`: ядро уже владеет системой типов (ADR 0172); разбор правки — в
   `plugins/cellEditing/columnDataType.ts`. Плагины — каждый своё по базовому типу: сортировка

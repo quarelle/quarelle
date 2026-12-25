@@ -1,6 +1,6 @@
 # Нужно ли устанавливать плагины по отдельности
 
-Исследование от 19 декабря 2026 года. До объединения действовали [ADR 0415](../decisions/0415-standalone-plugins.md) и [ADR 0416](../decisions/0416-standalone-drag.md). Итоговое решение принято в [ADR 0421](../decisions/0421-unified-plugins.md).
+Исследование от 19 декабря 2026 года. До объединения действовали [ADR 0415](../handbook/packages-and-boundaries.md) и [ADR 0416](../handbook/packages-and-boundaries.md). Итоговое решение принято в [ADR 0421](../handbook/packages-and-boundaries.md).
 
 ## Рекомендация
 

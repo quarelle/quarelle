@@ -5,7 +5,7 @@
 - **Изменён:** 2026-11-15 — [ADR 0231](0231-touch-for-every-feature.md): пункт меню колонки «Добавить к сортировке» — уровень
   мультисортировки без клавиши-модификатора (TV8).
 - **Изменён:** 2026-10-25 — таблица «Сценарии» (S1): сортировка по нескольким колонкам — гайд ([ADR 0117](../handbook/how-we-test.md)).
-- **Изменён:** 2026-10-16 — [ADR 0120](0120-model-and-interface-plugins.md): модель сортировки —
+- **Изменён:** 2026-10-16 — [ADR 0120](../handbook/plugins.md): модель сортировки —
   отдельный плагин `columnSortingModel` (фичи, `server`, предел `multiSort`, срез `sorting`
   аргументами `sorting`/`onSortingChange`/`initialSorting`); `columnSorting` её включает и
   добавляет кнопку, клавишу, жест мультисортировки и `onToggleColumnSort`.
@@ -27,7 +27,7 @@
   - [ADR 0004](0004-core-on-tanstack-table.md) — плагин построен как слот поверх
     штатной модели сортировки TanStack (`getSortedRowModel`, `column.getIsSorted`,
     `column.getToggleSortingHandler`).
-  - [ADR 0026](0026-migrate-to-tanstack-v9.md) — affordance подписан на срез сортировки
+  - [ADR 0026](../handbook/why-tanstack.md) — affordance подписан на срез сортировки
     столбца через `useSelector` (TanStack Store), а не на глобальный ре-рендер.
   - [ADR 0009](../handbook/how-we-test.md) — покрытие
     визуальными + перформанс-тестами; требования (`CS<n>`) кодируются тестами.
@@ -35,7 +35,7 @@
     шапке: слот `rightHeaderSlot`, кнопка-иконка, видимость по наведению через
     `buttonVisibility.css`.
 
-> **Обновление ([ADR 0010](0010-invert-core-plugins-registry.md)).** Активация
+> **Обновление ([ADR 0010](../handbook/packages-and-boundaries.md)).** Активация
 > через флаг `enableColumnSorting` у `useCreateTable` заменена presence-based
 > композицией: плагин включается фабрикой `columnSorting({ removal, server })` в
 > массиве `plugins` (тонкие опции — аргумент фабрики). Упомянутые ниже `enable*`
@@ -43,7 +43,7 @@
 > (`RegistryEntry.options`). Тип хуков плагина выводится из набора `plugins`
 > (`InferPluginHooks`).
 >
-> **Механика ниже приведена к v9** ([ADR 0026](0026-migrate-to-tanstack-v9.md)): жизненный
+> **Механика ниже приведена к v9** ([ADR 0026](../handbook/why-tanstack.md)): жизненный
 > цикл фичи — `constructTableAPIs`/`assign*Prototype`, реактивность — `useSelector`
 > (TanStack Store, `table.atoms`).
 
@@ -271,15 +271,15 @@ Chromium), перформанс-покрытие даёт кейс сортир�
 
 **Активация и affordance**
 
-| ID   | Требование                                                                                                                                                | Тест                                        |
-| ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| CS1  | Плагин инертен без `enableColumnSorting` (нет кнопок сортировки, порядок строк исходный)                                                                  | ✔ `CS1: the plugin is inert …`              |
-| CS2  | При `enableColumnSorting` каждый сортируемый столбец получает кнопку в правой части шапки                                                                 | ✔ `CS2: each sortable data column …`        |
-| CS3  | Иконка кнопки — 16×16                                                                                                                                     | ✔ `CS3: the sort icon is 16×16`             |
-| CS4  | Кнопка несортированного столбца скрыта (`opacity: 0`), пока на заголовок не наведён курсор                                                                | ✔ `CS4: … hidden … until … hovered`         |
-| CS5  | Кнопка проявляется при наведении на заголовок                                                                                                             | ✔ `CS5: … revealed on header hover`         |
-| CS6  | Кнопка отсортированного столбца остаётся видимой без наведения (`data-button-active='true'`)                                                              | ✔ `CS6: a sorted column's button …`         |
-| CS15 | Включение плагина после монтирования показывает кнопку без ремаунта (слоты реактивны к наличию плагина, [ADR 0010](0010-invert-core-plugins-registry.md)) | ✔ `CS15: enabling the plugin after mount …` |
+| ID   | Требование                                                                                                                                                  | Тест                                        |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| CS1  | Плагин инертен без `enableColumnSorting` (нет кнопок сортировки, порядок строк исходный)                                                                    | ✔ `CS1: the plugin is inert …`              |
+| CS2  | При `enableColumnSorting` каждый сортируемый столбец получает кнопку в правой части шапки                                                                   | ✔ `CS2: each sortable data column …`        |
+| CS3  | Иконка кнопки — 16×16                                                                                                                                       | ✔ `CS3: the sort icon is 16×16`             |
+| CS4  | Кнопка несортированного столбца скрыта (`opacity: 0`), пока на заголовок не наведён курсор                                                                  | ✔ `CS4: … hidden … until … hovered`         |
+| CS5  | Кнопка проявляется при наведении на заголовок                                                                                                               | ✔ `CS5: … revealed on header hover`         |
+| CS6  | Кнопка отсортированного столбца остаётся видимой без наведения (`data-button-active='true'`)                                                                | ✔ `CS6: a sorted column's button …`         |
+| CS15 | Включение плагина после монтирования показывает кнопку без ремаунта (слоты реактивны к наличию плагина, [ADR 0010](../handbook/packages-and-boundaries.md)) | ✔ `CS15: enabling the plugin after mount …` |
 
 **Тултип и индикатор направления**
 

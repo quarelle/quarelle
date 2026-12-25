@@ -10,9 +10,9 @@
     снимается для серверной группировки; срез «всё, кроме» получает узлы групп.
 - **Связано:**
   - [ADR 0014](0014-row-selection.md) — выбор строк, флажки и счётчик.
-  - [ADR 0120](0120-model-and-interface-plugins.md) — модель `rowSelectionModel` и интерфейс
+  - [ADR 0120](../handbook/plugins.md) — модель `rowSelectionModel` и интерфейс
     `rowSelection`, срез аргументами.
-  - [ADR 0039](0039-reactive-plugin-arguments.md) — суженный срез: сохранённое значение и
+  - [ADR 0039](../handbook/plugins.md) — суженный срез: сохранённое значение и
     эффективное для TanStack.
   - [ADR 0044](0044-export.md) — серверная выгрузка, поле `selection`.
   - [ADR 0116](0116-async-server-actions.md) — смена группировки серверным действием с откатом.

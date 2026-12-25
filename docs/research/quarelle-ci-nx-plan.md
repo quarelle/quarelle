@@ -1,6 +1,6 @@
 # Общий граф проверок Quarelle
 
-Реализовано в [ADR 0482](../handbook/how-we-release.md) после [ревью CI и Docker](quarelle-ci-docker-review.md). Полная приёмка ожидается отдельно. Основание — [ADR 0103](../handbook/how-we-release.md) и [ADR 0412](../decisions/0412-nx-workspace-checks.md).
+Реализовано в [ADR 0482](../handbook/how-we-release.md) после [ревью CI и Docker](quarelle-ci-docker-review.md). Полная приёмка ожидается отдельно. Основание — [ADR 0103](../handbook/how-we-release.md) и [ADR 0412](../handbook/packages-and-boundaries.md).
 
 ## Два набора проверок
 

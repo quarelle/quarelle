@@ -16,7 +16,7 @@
     [ADR 0112](0112-lazy-tree-row-moves.md).
   - [ADR 0107](0107-row-motion.md) — движение строк при раскрытии во время сессии.
   - [ADR 0087](0087-forced-colors.md) — высокая контрастность.
-  - [ADR 0039](0039-reactive-plugin-arguments.md) — живые аргументы фабрик.
+  - [ADR 0039](../handbook/plugins.md) — живые аргументы фабрик.
   - [ADR 0106](0106-flag-and-predicate-naming.md) — имена опций.
 
 ## Контекст

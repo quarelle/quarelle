@@ -7,7 +7,7 @@
 - **Изменено:** [ADR 0220](0220-shortcuts-by-key-code.md) (2026-11-12) — Ctrl/Cmd+A выделяет все ячейки по коду клавиши `KeyA`, на любой раскладке (KC1); событие канала клавиш навигации несёт `code`.
 - **Изменено:** [ADR 0218](0218-text-wrap-and-auto-height.md) (2026-11-12) — KN6: при строках разной высоты PageUp/PageDown листают на видимую высоту в пикселях по местам строк; при одной высоте итог прежний.
 - **Изменено:** [ADR 0175](0175-data-type-editors.md) (2026-11-01) — на редактируемой булевой ячейке `Space` переключает значение; выбор строки — ещё и `Shift+Space` на любой ячейке тела (KN12, ED20).
-- **Изменено:** [ADR 0170](0170-body-contribution-channel.md) (2026-10-31) — плагина `keyboardNavigation` нет:
+- **Изменено:** [ADR 0170](../handbook/plugins.md) (2026-10-31) — плагина `keyboardNavigation` нет:
   навигацию включает опция ядра `useCreateTable({ enableKeyboardNavigation })`, активную
   ячейку задают опции `activeCell` и `onActiveCellChange`; роль `treegrid` — по факту
   иерархии строк ядра.
@@ -27,16 +27,16 @@
     DOM лишь окно; сфокусированная ячейка при прокрутке размонтировалась бы. Это
     центральное ограничение плагина; решается «пиновкой» активной строки/колонки в
     `rangeExtractor` (тот же приём, что для перетаскиваемой строки).
-  - [ADR 0026](0026-migrate-to-tanstack-v9.md) — ячейки читают «я активна?» гранулярно
+  - [ADR 0026](../handbook/why-tanstack.md) — ячейки читают «я активна?» гранулярно
     через `useSelector` (TanStack Store), а не глобальным ре-рендером.
-  - [ADR 0010](0010-invert-core-plugins-registry.md) /
-    [ADR 0028](0028-define-plugin-authoring-api.md) — форма плагина
+  - [ADR 0010](../handbook/packages-and-boundaries.md) /
+    [ADR 0028](../handbook/plugins.md) — форма плагина
     (`definePlugin`, presence-based, локальный `state`). Плагин **сознательно
     расширяет** контракт: он не выразим сервисной колонкой и требует швов ядра.
   - [ADR 0029](0029-cell-range-selection.md) — `cellSelection`: у стоковой v9-фичи
     своя «focused»-ячейка (anchor последнего диапазона) и свой roving `tabindex`.
     ADR 0029 отдал клавиатуру этому плагину — синхронизация описана ниже.
-  - [ADR 0028](0028-define-plugin-authoring-api.md) (`cellEditing`) и
+  - [ADR 0028](../handbook/plugins.md) (`cellEditing`) и
     [ADR 0030](0030-context-menu.md) (`contextMenu`) — клавиатурный вход в правку и
     вызов меню с клавиатуры — потребители «режима действия» (фаза 5).
   - [ADR 0017](0017-ui-components.md) — интерактивный контент ячеек
@@ -249,7 +249,7 @@ interface KeyboardAction {
 
 ## Новые швы ядра
 
-Плагин нарушает инвариант «ноль правок ядра» ([ADR 0010](0010-invert-core-plugins-registry.md))
+Плагин нарушает инвариант «ноль правок ядра» ([ADR 0010](../handbook/packages-and-boundaries.md))
 — осознанно, т.к. фокус/роль/пиновка не выразимы сервисной колонкой. Швы:
 
 1. **`rangeExtractor` учитывает активный индекс** — строковый (drag ∪ active) и

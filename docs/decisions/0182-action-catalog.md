@@ -17,7 +17,7 @@
   - [ADR 0024](0024-slot-action-descriptor-and-menu.md) — пункт меню и инлайн-кнопка слота
     называются действием справочника (`action`), а не своей `label(ctx, labels)`; разные состояния —
     разные действия.
-  - [ADR 0028](0028-define-plugin-authoring-api.md) — запись плагина объявляет действия
+  - [ADR 0028](../handbook/plugins.md) — запись плагина объявляет действия
     (`actions`) и ключи словаря (`labels`).
   - [ADR 0125](0125-debug-actions.md) — у каждого действия канала есть запись справочника с
     подписью; консоль историй показывает подпись.
@@ -29,11 +29,11 @@
   - [ADR 0178](0178-drafts.md) §1, §8 — вид черновика ссылается на действие справочника вместо
     своей `label`.
 - **Связано:**
-  - [ADR 0010](0010-invert-core-plugins-registry.md) — плагины по присутствию, tree-shaking.
+  - [ADR 0010](../handbook/packages-and-boundaries.md) — плагины по присутствию, tree-shaking.
   - [ADR 0106](0106-flag-and-predicate-naming.md) — имена в публичном API.
   - [ADR 0116](0116-async-server-actions.md) — серверные действия (`serverActionName`).
-  - [ADR 0163](0163-layer-boundaries-and-guards.md) — границы слоёв и стражи.
-  - [ADR 0091](0091-environment-compatibility.md) — фикстуры `check:package`, декларации для
+  - [ADR 0163](../handbook/packages-and-boundaries.md) — границы слоёв и стражи.
+  - [ADR 0091](../handbook/packages-and-boundaries.md) — фикстуры `check:package`, декларации для
     `node16`.
 
 ## Контекст

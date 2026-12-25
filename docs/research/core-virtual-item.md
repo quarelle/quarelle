@@ -1,6 +1,6 @@
 # Виртуализация в публичных типах core
 
-Реализовано по [ADR 0462](../decisions/0462-core-virtualization-types.md). В [инвентаризации](core-public-types.md) осталось 159 имён.
+Реализовано по [ADR 0462](../handbook/why-tanstack.md). В [инвентаризации](core-public-types.md) осталось 159 имён.
 
 ## Где возникает зависимость
 

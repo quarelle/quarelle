@@ -2,7 +2,7 @@
 
 - **Слой:** L1 и L4, DataGrid и Grid UI. Грид определяет контракт замены представлений и границы публичного API.
 
-Статус — принято. Уточняет [0243](0243-design-system-components.md), [0385](0385-independent-ui-kit-entry.md) и [0465](0465-grid-component-adapters.md).
+Статус — принято. Уточняет [0243](0243-design-system-components.md), [0385](../handbook/packages-and-boundaries.md) и [0465](0465-grid-component-adapters.md).
 
 По итогам [аудита](../research/adapter-helper-types.md) из старого входа /ui удалены UiAdapterProps, UiRoleComponent и UiSkeletonGeometry. Определения остаются внутренними. Для подмен используйте UiRoleProps и UiComponents из @tessera-grid/core. Пример и ограничения ref приведены в аудите.
 

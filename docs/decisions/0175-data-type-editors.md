@@ -10,9 +10,9 @@
   объявляет сам, дополняя `DataTypeFields` (как `*Feature.ts` дополняют типы TanStack), — ядро о
   редакторах не знает. Календарь и список вариантов с флажками — в `shared/`: их берут и
   `cellEditing`, и `columnFiltering`, а плагин не импортирует другой плагин
-  ([ADR 0163](0163-layer-boundaries-and-guards.md)).
+  ([ADR 0163](../handbook/packages-and-boundaries.md)).
 - **Изменяет:**
-  - [ADR 0028](0028-define-plugin-authoring-api.md), [ADR 0040](0040-action-sessions.md) —
+  - [ADR 0028](../handbook/plugins.md), [ADR 0040](0040-action-sessions.md) —
     `onCellEdit`, `validate` и `onEditCancel` получают значение в типе колонки, черновик сессии —
     тоже; введённый текст — отдельным полем `text`. **Ломающее изменение** публичного API.
   - [ADR 0139](0139-saved-row-and-column-data-type.md), «Границы» — разобранное значение в

@@ -2,7 +2,7 @@
 
 - **Слой:** L3, rowExpanding. Кнопка раскрытия принадлежит плагину дерева строк.
 
-Статус — принято. Уточняет [0015](0015-row-expanding.md), [0120](0120-model-and-interface-plugins.md) и [0128](0128-derived-button-contract.md).
+Статус — принято. Уточняет [0015](0015-row-expanding.md), [0120](../handbook/plugins.md) и [0128](0128-derived-button-contract.md).
 
 По итогам [сравнения с другими таблицами](../research/expand-button-api.md) из старого входа /ui удалены ExpandButton и ExpandButtonProps. Реализация остаётся внутри rowExpanding. Для стандартного дерева подключают rowExpanding() из @tessera-grid/plugins. Подмена значков и роль IconButton сохраняются. Для собственных контролов над уже загруженными данными доступна rowExpandingModel(). Управление загрузкой веток и отменой в неё не входит.
 

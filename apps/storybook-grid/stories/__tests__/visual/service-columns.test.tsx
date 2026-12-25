@@ -19,7 +19,7 @@ import { tableLabels } from '../labels'
 import { columnPinningLabels } from '../../../../../libs/plugins/features/column-pinning/src/labels'
 
 // Золотой оракул композиции сервисных колонок — сеть безопасности под инверсию
-// ядра (docs/decisions/0010-invert-core-plugins-registry.md). Читает
+// ядра (docs/handbook/packages-and-boundaries.md). Читает
 // СМОНТИРОВАННЫЙ результат (DOM), поэтому переживает смену публичного API
 // (enable* → presence-based плагины): при инверсии поменяется лишь строка сборки
 // истории, а ожидаемый порядок/видимость/пиннинг останутся точкой отсчёта для

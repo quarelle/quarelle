@@ -6,7 +6,7 @@
   ячейки (`grid/CellWrapperContent`, `grid/CellWrapperTitle`). Это не плагин: дерево ячейки
   принадлежит гриду, слоты плагинов в нём не меняются.
 - **Связано:**
-  - [ADR 0173](0173-body-channel-for-plugin-authors.md), [ADR 0195](0195-node-subscriptions-by-declared-slices.md)
+  - [ADR 0173](../handbook/plugins.md), [ADR 0195](../handbook/state-and-updates.md)
     — вклад плагинов в ячейку и её подписки; здесь не меняются.
   - [ADR 0207](0207-one-head-layout.md) — одна раскладка; этот ADR — следующий пункт того же плана.
   - Замер `docs/research/tessera-vs-ag-grid-2026-11-09.md`.

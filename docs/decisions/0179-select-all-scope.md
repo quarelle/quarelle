@@ -24,7 +24,7 @@
     узлы групп и веток поверх «всё, кроме».
   - [ADR 0169](0169-data-mode.md) — `dataMode`, итоги `rowCount` и `totalRowCount`.
   - [ADR 0045](0045-filtering.md) — FL17, FL20: выбор, скрытый фильтром.
-  - [ADR 0036](0036-plugin-contract-diagnostics-and-a11y.md) — инертная опция с причиной.
+  - [ADR 0036](../handbook/plugins.md) — инертная опция с причиной.
 
 ## Контекст
 

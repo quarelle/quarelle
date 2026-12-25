@@ -27,7 +27,7 @@
     флаг запрещает.
   - [ADR 0138](0138-server-side-row-model.md) — источник строк, `totals` ответа.
   - [ADR 0169](0169-data-mode.md) — режим данных, часть строк у грида.
-  - [ADR 0163](0163-layer-boundaries-and-guards.md) — границы слоёв.
+  - [ADR 0163](../handbook/packages-and-boundaries.md) — границы слоёв.
   - [ADR 0178](0178-drafts.md) — черновики не меняют данные модели.
 
 ## Контекст

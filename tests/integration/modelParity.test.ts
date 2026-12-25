@@ -3,7 +3,7 @@
  * типов и диагностики на обеих моделях, плюс проверка самих сверок на испорченной базе.
  * Запуск: npx vitest run --config vitest.node.config.ts modelParity
  */
-import { readdirSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
@@ -22,15 +22,15 @@ import {
 import { BEHAVIOUR_DIFFERENCES, MODEL_PARITY } from './modelParity.baseline'
 import { ENTRY, firstParamProps } from '../architecture/publicTypes'
 import { hostTable } from './tableHost'
+import { readRecordNumbers } from '../../tools/testing/requirementSources'
 
 const TYPES_TIMEOUT = 120_000
 const ROOT = join(__dirname, '..', '..')
-const DECISIONS = join(ROOT, 'docs', 'decisions')
 const COLUMNS = [{ id: 'name', accessorKey: 'name' }]
 
-const adrFiles = readdirSync(DECISIONS)
+const recordNumbers = readRecordNumbers(ROOT)
 const adrExists = (adr: number) =>
-  adrFiles.some(file => file.startsWith(`${String(adr).padStart(4, '0')}-`))
+  recordNumbers.has(String(adr).padStart(4, '0'))
 
 const knownProblems = (roadmap: string) =>
   roadmap

@@ -10,7 +10,7 @@
   `serverRowModel` «Выбрать всё» — режим «выбрано всё, кроме» без загруженных строк,
   флажки строк живые; `isAllRowsSelected` там не нужен.
 - **Изменено:** [ADR 0126](0126-cell-fill-precedence.md) (2026-10-19) — выбор — слой поверх фона строки; закреплённые ячейки берут тот же слой.
-- **Изменено:** [ADR 0120](0120-model-and-interface-plugins.md) (2026-10-16) — модель выбора —
+- **Изменено:** [ADR 0120](../handbook/plugins.md) (2026-10-16) — модель выбора —
   плагин `rowSelectionModel` (`subRows`, запрет при группировке, срез `rowSelection` аргументами;
   вид выбранной строки и `aria-selected` — у модели); `rowSelection` её включает и добавляет
   колонку флажков, Space, счётчик и колбэки.
@@ -22,7 +22,7 @@
     `getToggleSelectedHandler`, `table.getIsAllPageRowsSelected` /
     `getIsSomePageRowsSelected` / `getToggleAllPageRowsSelectedHandler`,
     `table.resetRowSelection`).
-  - [ADR 0026](0026-migrate-to-tanstack-v9.md) — чекбоксы шапки и строк подписаны на
+  - [ADR 0026](../handbook/why-tanstack.md) — чекбоксы шапки и строк подписаны на
     срез выбора через `useSelector` (TanStack Store), а не на глобальный ре-рендер.
   - [ADR 0009](../handbook/how-we-test.md) — покрытие
     визуальными + перформанс-тестами; требования (`RS<n>`) кодируются тестами, а
@@ -34,14 +34,14 @@
     ресайзом приём: плагин — это `TableFeature`, служебный столбец инъектируется
     в сборке колонок, а состояние выражено атрибутами ячейки.
 
-> **Обновление ([ADR 0010](0010-invert-core-plugins-registry.md)).** Активация
+> **Обновление ([ADR 0010](../handbook/packages-and-boundaries.md)).** Активация
 > через флаг `enableRowSelection` у `useCreateTable` заменена presence-based
 > композицией: плагин включается фабрикой `rowSelection({ subRows })` в массиве
 > `plugins`. Упомянутые ниже `enableRowSelection`/`enableSubRowSelection` остаются
 > TanStack-опциями, которые фабрика проставляет сама (`RegistryEntry.options`). Тип
 > хуков плагина (`rowSelection`) выводится из набора `plugins` (`InferPluginHooks`).
 >
-> **Механика ниже приведена к v9** ([ADR 0026](0026-migrate-to-tanstack-v9.md)): жизненный
+> **Механика ниже приведена к v9** ([ADR 0026](../handbook/why-tanstack.md)): жизненный
 > цикл фичи — `constructTableAPIs`/`assign*Prototype`, реактивность — `useSelector`
 > (TanStack Store, `table.atoms`); гейт группировки — функциональный `enableRowSelection`.
 

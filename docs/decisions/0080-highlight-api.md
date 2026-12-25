@@ -23,8 +23,8 @@
   - [ADR 0018](0018-external-theming.md), [ADR 0019](0019-token-architecture.md) —
     три уровня токенов, мост к shadcn.
   - [ADR 0017](0017-ui-components.md) — токены движения, `prefers-reduced-motion`.
-  - [ADR 0026](0026-migrate-to-tanstack-v9.md) — срезы в TanStack Store, подписки.
-  - [ADR 0028](0028-define-plugin-authoring-api.md) — автор плагина.
+  - [ADR 0026](../handbook/why-tanstack.md) — срезы в TanStack Store, подписки.
+  - [ADR 0028](../handbook/plugins.md) — автор плагина.
   - [ADR 0009](../handbook/how-we-test.md),
     [ADR 0043](../handbook/how-we-test.md) — покрытие тестами.
 

@@ -63,8 +63,8 @@ Quarelle — таблица для React с подключаемыми плаг�
 
 ### Архитектурная дисциплина
 
-- Сверяйте стек с [ADR 0003](docs/decisions/0003-formalize-tech-stack.md), имена с [ADR 0433](docs/decisions/0433-typescript-naming.md). Не упоминайте исходный внутренний проект и его инфраструктуру. В комментариях кратко объясняйте только неочевидные ограничения.
-- Сохраняйте идентичность `columns` и `data` до изменения данных. Подписывайтесь на состояние через [TanStack Store](docs/architecture/reactivity.md). Расширяйте upstream через штатные механизмы. Для патча виртуализации действует [ADR 0143](docs/decisions/0143-tanstack-virtual-fork.md).
+- Сверяйте стек с [главой о Quarelle](docs/handbook/what-quarelle-is.md) и манифестами, имена с [правилами TypeScript](docs/architecture/package-ownership.md#naming). Не упоминайте исходный внутренний проект и его инфраструктуру. В комментариях кратко объясняйте только неочевидные ограничения.
+- Сохраняйте идентичность `columns` и `data` до изменения данных. Подписывайтесь на состояние через [TanStack Store](docs/architecture/reactivity.md). Расширяйте upstream через штатные механизмы. Для патча виртуализации действует [инструкция](libs/runtime/virtualization/src/tanstack-virtual/README.md).
 - UI-кит в `libs/ui` владеет переиспользуемыми контролами. Специфичный интерфейс собирайте из них у владельца функции. Сохраняйте подмену компонентов, иконок, подписей и темы. Для историй используйте [правила Storybook](docs/guides/storybook.md).
 
 <!-- nx configuration start-->

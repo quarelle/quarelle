@@ -24,7 +24,7 @@ import { rowGroupingLabels } from '../../../../../libs/plugins/features/row-grou
 import { rowDraggingLabels } from '../../../../../libs/plugins/features/row-dragging/src/labels'
 
 // Cross-plugin (сквозные) requirements live here, prefixed `X<n>`, one named test
-// per requirement (docs/decisions/0023-cross-plugin-interactions.md). Unlike the
+// per requirement (docs/handbook/plugins.md). Unlike the
 // single-plugin specs (RS*, D*), these drive a story with *several* plugins on at
 // once and assert the behaviour of their seam in real DOM, reusing the shared DnD
 // choreography (rowDragging.dnd.ts) and the selection DOM contract.

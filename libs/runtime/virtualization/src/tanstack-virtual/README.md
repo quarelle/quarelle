@@ -2,7 +2,7 @@
 
 Исходники `@tanstack/virtual-core` и `@tanstack/react-virtual` из
 [TanStack/virtual](https://github.com/TanStack/virtual) (MIT, © Tanner Linsley) с правками
-Quarelle ([ADR 0143](../../../../../docs/decisions/0143-tanstack-virtual-fork.md)). Это не
+Quarelle ([Why TanStack, and where we left it](../../../../../docs/handbook/why-tanstack.md)). Это не
 официальный TanStack: версии, теги и коммиты upstream — в `upstream.json`, наши правки — в
 `tessera.patch` и комментариях `Tessera (ADR 0143)` в коде.
 

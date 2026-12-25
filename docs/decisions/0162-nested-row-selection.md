@@ -10,7 +10,7 @@
 - **Связано:**
   - [ADR 0148](0148-group-selection-in-ssrm.md) — дерево переключений поверх «всё, кроме» для
     групп; узлы веток устроены так же.
-  - [ADR 0120](0120-model-and-interface-plugins.md) — срез выбора аргументами
+  - [ADR 0120](../handbook/plugins.md) — срез выбора аргументами
     `rowSelectionModel`.
   - [ADR 0157](0157-ssrm-row-transactions.md), [ADR 0159](0159-ssrm-row-dragging.md) —
     транзакции и перенос строк.
