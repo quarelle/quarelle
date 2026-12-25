@@ -57,7 +57,7 @@ Chapters without a link are not written yet. The outline may change as we work t
 - [Dates and time](dates-and-time.md)
 - [Lists and selection](lists-and-selection.md)
 - [Popovers and tooltips](popovers-and-tooltips.md)
-- Long text and narrow spaces
+- [Long text and narrow spaces](long-text-and-narrow-spaces.md)
 
 ### 7. Making it yours
 

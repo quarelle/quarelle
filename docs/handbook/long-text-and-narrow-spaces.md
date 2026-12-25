@@ -12,15 +12,15 @@ Our first rules differed from place to place. A long command made a menu wider t
 
 **The role of the text decides.**
 
-| Text                                          | What happens                                                             |
-| --------------------------------------------- | ------------------------------------------------------------------------ |
-| The name of a command, a title, a label       | It wraps, because people must know what they press                        |
-| A command in a menu                           | The menu has a width limit, and the row grows in height                  |
-| A cell, or an option in a long list           | One line with "…", and the full text in a hint                           |
-| A condition of a filter, the reason of a failure | Two lines, then "…", and the full text in a hint                      |
-| A counter                                     | It changes to a short form, such as "12 selected"                        |
-| A link inside a text                          | It wraps with the paragraph, also in the middle of a long address        |
-| A value in a number field                     | The start of the number and the unit stay visible                        |
+| Text                                             | What happens                                                      |
+| ------------------------------------------------ | ----------------------------------------------------------------- |
+| The name of a command, a title, a label          | It wraps, because people must know what they press                |
+| A command in a menu                              | The menu has a width limit, and the row grows in height           |
+| A cell, or an option in a long list              | One line with "…", and the full text in a hint                    |
+| A condition of a filter, the reason of a failure | Two lines, then "…", and the full text in a hint                  |
+| A counter                                        | It changes to a short form, such as "12 selected"                 |
+| A link inside a text                             | It wraps with the paragraph, also in the middle of a long address |
+| A value in a number field                        | The start of the number and the unit stay visible                 |
 
 **Rows of long lists have one height.** Such a list draws only what is visible, and it can count positions only when all rows are equal. So options are cut, not wrapped.
 
@@ -47,18 +47,18 @@ Our first rules differed from place to place. A long command made a menu wider t
 
 ## Rules
 
-| Rule                                                         | Checked by                                                                                                              |
-| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| A menu has a width limit, and long commands wrap             | [Long text tests](../../apps/storybook-grid/stories/__tests__/visual/text-overflow.test.tsx), TX1                                                                       |
-| A cut-off name in a list has a hint, and a whole one doesn't | [Long text tests](../../apps/storybook-grid/stories/__tests__/visual/text-overflow.test.tsx), TX4                                                                       |
-| Numbers in counters are never cut                            | [Long text tests](../../apps/storybook-grid/stories/__tests__/visual/text-overflow.test.tsx), TX7                                                                       |
-| A screen reader gets the full form of a short counter        | [Long text tests](../../apps/storybook-grid/stories/__tests__/visual/text-overflow.test.tsx), TX6                                                                       |
-| A narrow number field keeps the start and the unit           | [Number tests](../../apps/storybook-ui/stories/__tests__/visual/numeric-fields.test.tsx), NUMF37                                                                      |
-| An explanation is a stop for Tab only when it is cut off     | [Empty state tests](../../apps/storybook-grid/stories/__tests__/visual/stubs.test.tsx), ES21                                                                            |
-| Escape hides a hint before it closes the list                | [Option hint tests](../../apps/storybook-ui/stories/__tests__/visual/option-hint.test.tsx), OLH2                                                                      |
-| A long link wraps and stays one stop for Tab                 | [Link tests](../../apps/storybook-ui/stories/__tests__/visual/text-link.test.tsx), TLW1                                                                               |
-| Every field has a story with a value that doesn't fit        | [Story tests](../../tools/storybook/unit/uiStories.test.ts), UG10                                                       |
-| Check a new component in both languages and with one long word | Review                                                                                                                |
+| Rule                                                           | Checked by                                                                                        |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| A menu has a width limit, and long commands wrap               | [Long text tests](../../apps/storybook-grid/stories/__tests__/visual/text-overflow.test.tsx), TX1 |
+| A cut-off name in a list has a hint, and a whole one doesn't   | [Long text tests](../../apps/storybook-grid/stories/__tests__/visual/text-overflow.test.tsx), TX4 |
+| Numbers in counters are never cut                              | [Long text tests](../../apps/storybook-grid/stories/__tests__/visual/text-overflow.test.tsx), TX7 |
+| A screen reader gets the full form of a short counter          | [Long text tests](../../apps/storybook-grid/stories/__tests__/visual/text-overflow.test.tsx), TX6 |
+| A narrow number field keeps the start and the unit             | [Number tests](../../apps/storybook-ui/stories/__tests__/visual/numeric-fields.test.tsx), NUMF37  |
+| An explanation is a stop for Tab only when it is cut off       | [Empty state tests](../../apps/storybook-grid/stories/__tests__/visual/stubs.test.tsx), ES21      |
+| Escape hides a hint before it closes the list                  | [Option hint tests](../../apps/storybook-ui/stories/__tests__/visual/option-hint.test.tsx), OLH2  |
+| A long link wraps and stays one stop for Tab                   | [Link tests](../../apps/storybook-ui/stories/__tests__/visual/text-link.test.tsx), TLW1           |
+| Every field has a story with a value that doesn't fit          | [Story tests](../../tools/storybook/unit/uiStories.test.ts), UG10                                 |
+| Check a new component in both languages and with one long word | Review                                                                                            |
 
 ## Behaviour
 
