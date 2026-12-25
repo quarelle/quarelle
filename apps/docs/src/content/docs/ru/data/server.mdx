@@ -1,6 +1,6 @@
 ---
 title: Большие таблицы и данные с сервера
-revision: 2
+revision: 3
 ---
 
 import { Code } from '@astrojs/starlight/components'
@@ -105,7 +105,7 @@ import StoryLink from '../../../../components/StoryLink.astro'
 
 Неполный файл легко принять за полный, поэтому `dataExport` и копирование сначала догружают недостающие строки `serverRowModel`. Если строк больше 10 000, таблица отказывает и называет причину. Для экспорта предел меняет `maxLoadedRows` в `dataExport`.
 
-Для больших файлов задайте `dataMode: { export: 'server' }` и создавайте файл на сервере в [`onExport`](../../api/plugins/functions/dataexport/).
+Для больших файлов задайте `dataMode: { export: 'server' }` и создавайте файл на сервере в [`onExport`](../../data/export/#файл-создаёт-сервер).
 
 ## Остановка ожидания
 

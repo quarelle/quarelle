@@ -52,7 +52,7 @@ With server data there is one more trap: the table holds a small part of the row
 
 ## Behaviour
 
-The [data guide](../../apps/docs/src/content/docs/features/data.mdx) shows how to add export. The tests for [the button and the panel](../../apps/storybook-grid/stories/__tests__/visual/export.test.tsx), [CSV](../../tests/integration/export.test.ts) and [Excel](../../tests/integration/xlsx.test.ts) hold the details. [Editing, drafts and undo](editing-drafts-and-undo.md) explains why unsaved changes don't reach the file.
+The [export guide](../../apps/docs/src/content/docs/data/export.mdx) shows how to use it. The tests for [the button and the panel](../../apps/storybook-grid/stories/__tests__/visual/export.test.tsx), [CSV](../../tests/integration/export.test.ts) and [Excel](../../tests/integration/xlsx.test.ts) hold the details. [Editing, drafts and undo](editing-drafts-and-undo.md) explains why unsaved changes don't reach the file.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Selection and paste
-revision: 1
+revision: 2
 ---
 
 import { Code } from '@astrojs/starlight/components'
@@ -63,7 +63,7 @@ Add `cellSelection()`. People drag, use Shift+click to extend the range, and Ctr
 `canSelectCell` isn't protection. When a range crosses an excluded column, copying skips it, and the columns after it move one place to the left. Pasting still writes to that column if it can be edited, so exclude it in `canEditCell` as well.
 :::
 
-Copying is limited to 10,000 rows. Above that, nothing is copied and the table explains why. `maxCopyRows` changes the limit. For larger volumes, use [`dataExport`](../../features/data/#dataexport).
+Copying is limited to 10,000 rows. Above that, nothing is copied and the table explains why. `maxCopyRows` changes the limit. For larger volumes, use [`dataExport`](../../data/export/).
 
 ## Paste
 

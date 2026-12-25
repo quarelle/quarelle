@@ -1,0 +1,104 @@
+---
+title: Actions and menus
+revision: 1
+---
+
+import { Code } from '@astrojs/starlight/components'
+import orders from '../../../../snippets/order-actions.tsx?raw'
+import publish from '../../../../snippets/publish-switch.tsx?raw'
+import actionLog from '../../../../snippets/action-log.ts?raw'
+import StoryLink from '../../../components/StoryLink.astro'
+
+Describe a command once, and the table draws it as a button or a menu item, shows the wait and reports a failure.
+
+| Where people find the command    | What to use                                                            |
+| -------------------------------- | ---------------------------------------------------------------------- |
+| Buttons or a menu in each row    | `slotActions` with the slot `actionRowSlot`, and `rowActions()`        |
+| Buttons in a column header       | `slotActions` with the slot `leftHeaderSlot` or `rightHeaderSlot`      |
+| The right-click menu of a cell   | `contextMenuActions`, and `contextMenu()`                              |
+| A switch or button inside a cell | Your own control and [`table.runCellAction`](#run-an-action-in-a-cell) |
+
+## Add actions to rows
+
+Put the actions in a small plugin. This one can archive an order and copy its number:
+
+<Code code={orders} lang="tsx" title="order-actions.tsx" />
+
+- **Without `rowActions()`, row actions aren't shown.** It adds the column for them.
+- **`rowActionMenu()` puts them into one menu.** By default this happens when a row has two actions or more. `mode: 'always'` does it for one.
+- **`visible` removes an action, and `disabled` keeps it with a reason.** Prefer a reason when people may ask why the action isn't there. `disabled` can also return a promise, for example to ask the server when the menu opens.
+- **Keep the list of plugins stable.** `useMemo` creates it again only when `archiveOrder` changes.
+
+Use `tone: 'danger'` for an action that deletes data. To open a list of choices, use `submenu`.
+
+:::caution
+`visible` and `disabled` aren't protection. Check access again on the server.
+:::
+
+### Wait, fail and cancel
+
+Return a promise from `onSelect`, and name what the action changes in `target`:
+
+- **While it waits,** the table marks the target as busy. Here it is the row. The menu of this row then offers "Cancel".
+- **If it fails,** the row flashes, the reason is announced, and the [`failureLog`](../../api/plugins/functions/failurelog/) keeps it with "Try again".
+- **If someone cancels,** `signal` is aborted and nothing is reported as an error. Pass `signal` to the request.
+
+The table doesn't change your data. After a success, update it yourself, as the example does with `setOrders`.
+
+## Run an action in a cell
+
+A control inside a cell is your own component. `table.runCellAction` gives it the same waiting and failure as built-in editing:
+
+<Code code={publish} lang="tsx" title="publish-switch.tsx" />
+
+Show it in the column: `cell: context => <PublishSwitch {...context} savePublished={savePublished} />`. `savePublished` sends the request and then updates `data`.
+
+- **`indicator: 'control'`** means that your control shows the wait. Without it, a wave runs over the cell. Use the wave when there is no control, for example after a double click.
+- **`label`** names the action in messages and in the list of failures.
+- **`retry: true`** adds "Try again" to the mark on the failed cell. It runs the whole function again with a new `signal`.
+- **The promise rejects after a failure and after a cancel.** The table has already shown the failure, so the example ignores it.
+
+The target can also be a row, `{ row: id }`, or a list of cells.
+
+## Keep a record of actions
+
+`onDebugAction` receives what people, your code and the table itself did. It helps to understand an error that you can't repeat:
+
+<Code code={actionLog} lang="ts" title="action-log.ts" />
+
+Pass it to the table: `useCreateTable({ onDebugAction: rememberAction, … })`. Then add `recentActions()` to your error reports.
+
+- **`source`** is `'pointer'`, `'keyboard'`, `'api'` for a call from your code, or `'auto'` for the table itself.
+- **The result of a promise is a separate record.** For `archive` it is `archiveResolved` or `archiveRejected`, and `cause` contains the `id` of the first record.
+- **`detail` can contain identifiers of rows and other data.** The example leaves it out. Check what is in it before you send it anywhere.
+
+This is a tool for finding errors, not a history for an audit: it knows nothing about changes made outside this table. To send only failures to an error tracker, use `onFailure`.
+
+## Reference
+
+[SlotAction](../../api/core/interfaces/slotaction/) · [ContextMenuAction](../../api/core/type-aliases/contextmenuaction/) · [DisabledState](../../api/core/interfaces/disabledstate/) · [rowActions](../../api/plugins/interfaces/rowactionspluginoptions/) · [rowActionMenu](../../api/plugins/interfaces/rowactionmenuoptions/) · [RunCellActionOptions](../../api/core/interfaces/runcellactionoptions/) · [DebugAction](../../api/core/interfaces/debugaction/)
+
+To replace the look of a menu, see [Customization](../../customization/overview/#a-product-row-action-menu).
+
+## Live examples in Storybook
+
+- <StoryLink
+    id="tessera-datagrid-rows-actions--row-actions-async"
+    label="A row action on a server"
+  />
+- <StoryLink
+    id="tessera-datagrid-rows-actions--row-actions-nested"
+    label="Nested sections"
+  />
+- <StoryLink
+    id="tessera-datagrid-cells-context-menu--context-menu-async-items"
+    label="Items that ask the server"
+  />
+- <StoryLink
+    id="tessera-datagrid-cells-action-status--action-status-retry"
+    label="Try again from a cell"
+  />
+- <StoryLink
+    id="tessera-datagrid-plugin-api--plugin-api-debug-actions"
+    label="A log of actions"
+  />

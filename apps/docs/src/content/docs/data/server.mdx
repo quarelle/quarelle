@@ -1,6 +1,6 @@
 ---
 title: Large tables and server data
-revision: 2
+revision: 3
 ---
 
 import { Code } from '@astrojs/starlight/components'
@@ -105,7 +105,7 @@ If you don't know what changed, call `table.refreshRows()` with `serverRowModel`
 
 An incomplete file could look complete, so `dataExport` and copying load the missing rows of `serverRowModel` first. Above 10,000 rows, the table refuses and gives the reason. `maxLoadedRows` in `dataExport` changes the limit for export.
 
-For larger files, set `dataMode: { export: 'server' }` and create the file on the server in [`onExport`](../../api/plugins/functions/dataexport/).
+For larger files, set `dataMode: { export: 'server' }` and create the file on the server in [`onExport`](../../data/export/#create-the-file-on-a-server).
 
 ## Stop waiting
 

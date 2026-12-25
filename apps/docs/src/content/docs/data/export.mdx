@@ -1,0 +1,101 @@
+---
+title: Export
+revision: 1
+---
+
+import { Code } from '@astrojs/starlight/components'
+import orders from '../../../../snippets/export-orders.tsx?raw'
+import server from '../../../../snippets/export-on-server.ts?raw'
+import button from '../../../../snippets/export-button.tsx?raw'
+import StoryLink from '../../../components/StoryLink.astro'
+
+`dataExport` adds an export button to the toolbar. People choose the rows, the columns and the format, and the file follows this choice, not the state of the screen.
+
+| Where are the rows?                                   | What creates the file                                      |
+| ----------------------------------------------------- | ---------------------------------------------------------- |
+| All of them are in `data`                             | The table, in the browser                                  |
+| On a server, with `serverRowModel`, up to 10,000 rows | The table, after it loads the missing rows                 |
+| On a server, in all other cases                       | Your server, in [`onExport`](#create-the-file-on-a-server) |
+
+## Add the button
+
+Without options, `dataExport()` creates CSV. This example adds Excel and a ready set of choices:
+
+<Code code={orders} lang="tsx" title="export-orders.tsx" />
+
+- **Formats.** The first one is the default. The Excel code loads at the first export, so it doesn't slow down the page.
+- **Presets.** A preset fills in the choices, and people still press "Export".
+- **File name.** Leave out the extension: the format adds it.
+- **Limits.** Pass `allow: { rows: ['view'], columns: ['visible'] }` to turn off the other choices. If only one combination is left, the button exports at once, without a panel.
+
+## What goes into the file
+
+| Choice       | Rows                                                                                |
+| ------------ | ----------------------------------------------------------------------------------- |
+| `'all'`      | Everything in `data`, in its original order                                         |
+| `'view'`     | Rows that match the filters, from every page, in the order of the current sorting   |
+| `'page'`     | The current page, with `pagination`                                                 |
+| `'selected'` | Selected rows, with `rowSelection`. Selected rows hidden by a filter are at the end |
+
+With `serverRowModel`, `'all'` and `'selected'` are available only when [your server creates the file](#create-the-file-on-a-server).
+
+- **Collapsed groups keep their rows.** The rows with group headers and totals aren't exported.
+- **Cells give values, not their appearance.** A price is a number, even if the cell draws a badge. Columns with `options` give the label of the option. Use `formatValue` to change a value, as with the tags above.
+- **A header that isn't text becomes the column `id`.** Give such a column a readable `id`.
+- **Unsaved changes stay out.** The file contains the data that your application has already accepted.
+
+:::note
+In CSV, text that starts with `=`, `+`, `-` or `@` gets an apostrophe in front, so that Excel doesn't run it as a formula. If another program reads the file and needs the exact text, use `exportFormats.csv({ sanitizeFormulas: false })`.
+:::
+
+## Create the file on a server
+
+Set `dataMode: { export: 'server' }`. Without it, the table creates the file from the rows it has and never calls `onExport`.
+
+<Code code={server} lang="ts" title="export-on-server.ts" />
+
+Pass this function to the plugin: `dataExport({ onExport: createFileOnServer })`.
+
+- **Selected rows** arrive in `rowIds`. After "Select all" on a server, `rowIds` is empty and `selection` contains [all rows except some](../../data/selection/#act-on-selected-rows-from-a-server).
+- **Sorting and filters** arrive in `query` only with `serverRowModel`. With server pages or infinite scroll, your application already has them, so add them to the request yourself.
+- **The current page** is still created in the browser, and `onExport` isn't called.
+- **Return the promise.** The button shows the wait until it ends. If it rejects, the table announces the reason and adds it to the [`failureLog`](../../api/plugins/functions/failurelog/).
+- **Check access on the server.** The request can name any column and any row.
+
+If the file takes minutes, let the server send it later, for example by email. Then `onExport` ends as soon as the server accepts the task.
+
+## Use your own button
+
+`dataExportModel` exports without the built-in button. Call `table.exportData()` with your choices, with the `id` of a preset, or with nothing for the defaults.
+
+<Code code={button} lang="tsx" title="export-button.tsx" />
+
+- **A failure rejects the promise.** Show the reason yourself, because only the built-in button reports it.
+- **A choice that isn't available creates no file.** The promise still resolves, and the reason is only in the console. Turn the button off while nothing is selected.
+- **To let people stop an export,** call `table.cancelPending({ kind: 'export' })`. The `signal` is aborted, no file is downloaded, and the promise resolves.
+
+`onExported` runs after the browser downloads a file. It receives the choices, the number of rows and the file name.
+
+## Reference
+
+[dataExport](../../api/plugins/type-aliases/exportoptions/) · [exportFormats](../../api/plugins/variables/exportformats/) · [ExportRequest](../../api/plugins/interfaces/exportrequest/) · [ExportSettings](../../api/plugins/interfaces/exportsettings/) · [ExportFormat](../../api/plugins/interfaces/exportformat/) · [CancelPendingFilter](../../api/core/interfaces/cancelpendingfilter/)
+
+## Live examples in Storybook
+
+- <StoryLink
+    id="tessera-datagrid-export--export-presets"
+    label="Settings and presets"
+  />
+- <StoryLink id="tessera-datagrid-export--export-excel" label="Excel" />
+- <StoryLink
+    id="tessera-datagrid-export--export-server"
+    label="Export on a server"
+  />
+- <StoryLink
+    id="tessera-datagrid-export--export-own-button"
+    label="Your own button"
+  />
+- <StoryLink
+    id="tessera-datagrid-export--export-cancel"
+    label="Cancel an export"
+  />

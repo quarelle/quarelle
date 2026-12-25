@@ -1,0 +1,104 @@
+---
+title: Действия и меню
+revision: 1
+---
+
+import { Code } from '@astrojs/starlight/components'
+import orders from '../../../../../snippets/order-actions.tsx?raw'
+import publish from '../../../../../snippets/publish-switch.tsx?raw'
+import actionLog from '../../../../../snippets/action-log.ts?raw'
+import StoryLink from '../../../../components/StoryLink.astro'
+
+Опишите команду один раз, и таблица сама покажет её кнопкой или пунктом меню, отметит ожидание и сообщит об ошибке.
+
+| Где человек находит команду       | Что использовать                                               |
+| --------------------------------- | -------------------------------------------------------------- |
+| Кнопки или меню в каждой строке   | `slotActions` со слотом `actionRowSlot` и `rowActions()`       |
+| Кнопки в заголовке колонки        | `slotActions` со слотом `leftHeaderSlot` или `rightHeaderSlot` |
+| Меню ячейки по правой кнопке мыши | `contextMenuActions` и `contextMenu()`                         |
+| Переключатель или кнопка в ячейке | Свой контрол и [`table.runCellAction`](#действие-в-ячейке)     |
+
+## Действия строк
+
+Соберите действия в небольшой плагин. Этот архивирует заказ и копирует его номер:
+
+<Code code={orders} lang="tsx" title="order-actions.tsx" />
+
+- **Без `rowActions()` действия строк не видны.** Этот плагин добавляет для них колонку.
+- **`rowActionMenu()` собирает их в одно меню.** По умолчанию — когда у строки не меньше двух действий, а с `mode: 'always'` — и для одного.
+- **`visible` убирает действие, а `disabled` оставляет его с причиной.** Если человек может спросить, куда пропало действие, лучше показать причину. `disabled` может вернуть и промис, например чтобы спросить сервер при открытии меню.
+- **Не создавайте список плагинов при каждом рендере.** `useMemo` собирает его заново, только когда меняется `archiveOrder`.
+
+Для действия, которое удаляет данные, задайте `tone: 'danger'`. Чтобы открыть список вариантов, используйте `submenu`.
+
+:::caution
+`visible` и `disabled` не защищают данные. Проверяйте права ещё раз на сервере.
+:::
+
+### Ожидание, ошибка и отмена
+
+Верните промис из `onSelect`, а в `target` укажите, что меняет действие:
+
+- **Пока запрос идёт,** таблица отмечает цель занятой. Здесь это строка. В её меню появляется пункт отмены.
+- **При ошибке** строка вспыхивает, причина объявляется, а [`failureLog`](../../api/plugins/functions/failurelog/) хранит её вместе с повтором.
+- **При отмене** `signal` прерывается, и об ошибке ничего не сообщается. Передайте `signal` в запрос.
+
+Сами данные таблица не меняет. После успеха обновите их, как это делает `setOrders` в примере.
+
+## Действие в ячейке
+
+Контрол внутри ячейки — ваш компонент. `table.runCellAction` даёт ему те же ожидание и ошибки, что и у встроенного редактирования:
+
+<Code code={publish} lang="tsx" title="publish-switch.tsx" />
+
+Выведите его в колонке: `cell: context => <PublishSwitch {...context} savePublished={savePublished} />`. `savePublished` отправляет запрос и затем обновляет `data`.
+
+- **`indicator: 'control'`** означает, что ожидание показывает ваш контрол. Без него по ячейке идёт волна. Она подходит, когда контрола нет, например после двойного щелчка.
+- **`label`** называет действие в сообщениях и в списке ошибок.
+- **`retry: true`** добавляет повтор к отметке на ячейке с ошибкой. Функция запускается заново целиком, с новым `signal`.
+- **Промис отклоняется и при ошибке, и при отмене.** Таблица уже показала ошибку, поэтому пример её не обрабатывает.
+
+Целью может быть и строка, `{ row: id }`, и список ячеек.
+
+## Журнал действий
+
+`onDebugAction` получает всё, что сделали люди, ваш код и сама таблица. Это помогает разобраться в ошибке, которую не удаётся повторить:
+
+<Code code={actionLog} lang="ts" title="action-log.ts" />
+
+Передайте функцию таблице: `useCreateTable({ onDebugAction: rememberAction, … })`. Затем добавляйте `recentActions()` в отчёты об ошибках.
+
+- **`source`** — это `'pointer'`, `'keyboard'`, `'api'` для вызова из вашего кода или `'auto'` для самой таблицы.
+- **Итог промиса — отдельная запись.** Для `archive` это `archiveResolved` или `archiveRejected`, а в `cause` указан `id` исходной записи.
+- **В `detail` могут быть идентификаторы строк и другие данные.** Пример их не сохраняет. Проверьте содержимое, прежде чем куда-либо его отправлять.
+
+Это средство для поиска ошибок, а не журнал аудита: об изменениях вне этой таблицы оно не знает. Чтобы отправлять в систему учёта ошибок только отказы, используйте `onFailure`.
+
+## Справочник
+
+[SlotAction](../../api/core/interfaces/slotaction/) · [ContextMenuAction](../../api/core/type-aliases/contextmenuaction/) · [DisabledState](../../api/core/interfaces/disabledstate/) · [rowActions](../../api/plugins/interfaces/rowactionspluginoptions/) · [rowActionMenu](../../api/plugins/interfaces/rowactionmenuoptions/) · [RunCellActionOptions](../../api/core/interfaces/runcellactionoptions/) · [DebugAction](../../api/core/interfaces/debugaction/)
+
+Как заменить вид меню, описано в [настройке](../../customization/overview/).
+
+## Живые примеры в Storybook
+
+- <StoryLink
+    id="tessera-datagrid-rows-actions--row-actions-async"
+    label="Действие строки на сервере"
+  />
+- <StoryLink
+    id="tessera-datagrid-rows-actions--row-actions-nested"
+    label="Вложенные разделы"
+  />
+- <StoryLink
+    id="tessera-datagrid-cells-context-menu--context-menu-async-items"
+    label="Пункты, которые спрашивают сервер"
+  />
+- <StoryLink
+    id="tessera-datagrid-cells-action-status--action-status-retry"
+    label="Повтор из ячейки"
+  />
+- <StoryLink
+    id="tessera-datagrid-plugin-api--plugin-api-debug-actions"
+    label="Журнал действий"
+  />
