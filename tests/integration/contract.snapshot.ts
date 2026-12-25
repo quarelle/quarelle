@@ -71,6 +71,7 @@ export const CORE_OPTIONS: Record<string, string> = {
   viewSettingsToolbar: '0215',
   loadError: '0096',
   loading: '0106',
+  lang: '0169',
   locale: '0169',
   writeLimits: '0223',
   dataTypes: '0172',

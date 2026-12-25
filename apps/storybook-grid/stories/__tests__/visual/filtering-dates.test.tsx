@@ -322,14 +322,14 @@ describe('Фильтр дат — панель', () => {
   })
 
   test('DF10: у datetime для «до», «после», «между» есть поле времени, ввод применяется через debounceMs; у «в день» и пресетов поля нет', async () => {
-    await render(<Grid plugins={[columnFiltering({ debounceMs: 300 })]} />)
+    await render(<Grid plugins={[columnFiltering({ debounceMs: 1500 })]} />)
     await waitForGrid()
     await openFilter('created')
     expect(byTestId('filter-time')).toBeNull()
 
     await chooseOperator('before')
     await humanClick(day('2026-03-15'))
-    await expect.poll(rowIds).toEqual(['5'])
+    await expect.poll(rowIds, { timeout: 5000 }).toEqual(['5'])
     await humanClick(
       byTestId('filter-time')!.querySelector<HTMLElement>(
         '[data-segment="hours"]',
@@ -338,7 +338,7 @@ describe('Фильтр дат — панель', () => {
     await userEvent.keyboard('1000a')
     await new Promise(resolve => setTimeout(resolve, 100))
     expect(rowIds()).toEqual(['5'])
-    await expect.poll(rowIds).toEqual(['0', '1', '5'])
+    await expect.poll(rowIds, { timeout: 5000 }).toEqual(['0', '1', '5'])
 
     await chooseOperator('between')
     expect(byTestId('filter-time')).toBeNull()

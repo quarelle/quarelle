@@ -100,7 +100,7 @@ const mount = (
       columns: columns as never,
       data: ROWS,
       getRowId: (row: Row) => row.id,
-      ...(renewed ? { locale: 'en-US' } : {}),
+      ...(renewed ? { locale: 'en-GB' } : {}),
       ...options,
       plugins: plugins as never,
     } as never)

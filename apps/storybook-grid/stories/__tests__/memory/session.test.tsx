@@ -174,122 +174,143 @@ const stateSize = (value: unknown, seen = new Set<object>()): number => {
   return items.reduce<number>((sum, item) => sum + 1 + stateSize(item, seen), 0)
 }
 
+/** Замер покрытия замедляет прокрутку: растёт только лимит времени, проверки те же. */
+const SLOWDOWN = import.meta.env.VITE_COVERAGE ? 3 : 1
+
 describe('Утечки в долгой сессии', () => {
-  test(`LK7: прокрутка ${SIZE}×${SIZE} вниз и вверх — после прогрева прирост узлов и обработчиков за 2N циклов не больше прироста за N плюс шум`, async () => {
-    const mounted = mount(<Grid columns={BIG_COLUMNS} data={BIG_DATA} />)
-    await settled(mounted.container)
-    const element = scroller(mounted.container)
-    const cycle = async () => {
-      for (const fraction of [0.25, 0.5, 1, 0.5, 0]) {
-        element.scrollTop =
-          (element.scrollHeight - element.clientHeight) * fraction
-        element.scrollLeft =
-          (element.scrollWidth - element.clientWidth) * fraction
-        await frames(3)
+  test(
+    `LK7: прокрутка ${SIZE}×${SIZE} вниз и вверх — после прогрева прирост узлов и обработчиков за 2N циклов не больше прироста за N плюс шум`,
+    async () => {
+      const mounted = mount(<Grid columns={BIG_COLUMNS} data={BIG_DATA} />)
+      await settled(mounted.container)
+      const element = scroller(mounted.container)
+      const cycle = async () => {
+        for (const fraction of [0.25, 0.5, 1, 0.5, 0]) {
+          element.scrollTop =
+            (element.scrollHeight - element.clientHeight) * fraction
+          element.scrollLeft =
+            (element.scrollWidth - element.clientWidth) * fraction
+          await frames(3)
+        }
+        await waitFor(
+          () =>
+            !element.hasAttribute('data-fast-scrolling') &&
+            !!element.querySelector('[data-row-id="r0"] [data-column-id="c0"]'),
+        )
+        await settledDom(mounted.container)
       }
-      await waitFor(
-        () =>
-          !element.hasAttribute('data-fast-scrolling') &&
-          !!element.querySelector('[data-row-id="r0"] [data-column-id="c0"]'),
-      )
-      await settledDom(mounted.container)
-    }
-    try {
-      expectFlat(await measureSlope(cycle, { warmup: 2, cycles: 4 }))
-    } finally {
-      mounted.unmount()
-    }
-  }, 180_000)
-
-  test('LK8: открытие и закрытие меню, панелей фильтров, экспорта, «Колонок», контекстного меню и тултипов — после прогрева прирост узлов и обработчиков за 2N циклов не больше прироста за N плюс шум', async () => {
-    const mounted = mount(<Grid toggles={INLINE} />)
-    await settled(mounted.container)
-    const { container } = mounted
-    const cycle = async () => {
-      const head = headCell(container, 'country')
-      await hover(head)
-      await click(head.querySelector<HTMLElement>('.column-filter__button')!)
-      await waitFor(
-        () => document.querySelector('[data-testid="filter-panel"]') !== null,
-      )
-      await escape()
-
-      await click(
-        container.querySelector<HTMLElement>('[data-testid="export-button"]')!,
-      )
-      await waitFor(
-        () => document.querySelector('[data-testid="export-panel"]') !== null,
-      )
-      await escape()
-
-      await click(
-        container.querySelector<HTMLElement>(
-          '[data-testid="view-settings-button"]',
-        )!,
-      )
-      await waitFor(() => document.querySelector('[role="dialog"]') !== null)
-      await escape()
-
-      rightClick(bodyCell(container, 'country'))
-      await waitFor(() => menu() !== null)
-      await escape()
-
-      // Кнопка фильтра раскрывается со сдвигом: тултип — когда она встала.
-      await hover(head)
-      await hoverSettled(
-        head.querySelector<HTMLElement>('.column-filter__button')!,
-      )
-      await waitFor(() =>
-        [...document.querySelectorAll('[data-side]')].some(
-          el =>
-            el.textContent?.trim() ===
-            columnFilteringLabels(tableLabels).filter,
-        ),
-      )
-      await parkPointer()
-      await waitFor(() => popup() === null)
-      await settledDom(container)
-    }
-    try {
-      expectFlat(await measureSlope(cycle, { cycles: 4 }))
-    } finally {
-      mounted.unmount()
-    }
-  }, 180_000)
-
-  test('LK9: подсветки с until, приход и сброс ленивых детей, правка ячеек и смена темы — после прогрева прирост узлов, обработчиков и кучи после сборки мусора за 2N циклов не больше прироста за N плюс шум', async () => {
-    const { mounted, cycle } = await mountSession()
-    try {
-      expectFlat(await measureSlope(cycle, { cycles: 4 }), [
-        'nodes',
-        'jsEventListeners',
-        'heap',
-      ])
-    } finally {
-      mounted.unmount()
-    }
-  }, 180_000)
-
-  test('LK13: при живом гриде срезы store и внутренние словари — метки прихода, подсветки, объявления, сессии правки и ожидания — после N и 3N циклов сценариев LK9 одного размера', async () => {
-    const { mounted, cycle, state } = await mountSession()
-    try {
-      const N = 3
-      for (let i = 0; i < N; i++) {
-        await cycle()
+      try {
+        expectFlat(await measureSlope(cycle, { warmup: 2, cycles: 4 }))
+      } finally {
+        mounted.unmount()
       }
-      // Затухания и метки прихода гаснут по таймеру — дожидаемся их.
-      await new Promise(resolve => setTimeout(resolve, 1500))
-      const afterN = stateSize(state())
-      for (let i = 0; i < N * 2; i++) {
-        await cycle()
+    },
+    180_000 * SLOWDOWN,
+  )
+
+  test(
+    'LK8: открытие и закрытие меню, панелей фильтров, экспорта, «Колонок», контекстного меню и тултипов — после прогрева прирост узлов и обработчиков за 2N циклов не больше прироста за N плюс шум',
+    async () => {
+      const mounted = mount(<Grid toggles={INLINE} />)
+      await settled(mounted.container)
+      const { container } = mounted
+      const cycle = async () => {
+        const head = headCell(container, 'country')
+        await hover(head)
+        await click(head.querySelector<HTMLElement>('.column-filter__button')!)
+        await waitFor(
+          () => document.querySelector('[data-testid="filter-panel"]') !== null,
+        )
+        await escape()
+
+        await click(
+          container.querySelector<HTMLElement>(
+            '[data-testid="export-button"]',
+          )!,
+        )
+        await waitFor(
+          () => document.querySelector('[data-testid="export-panel"]') !== null,
+        )
+        await escape()
+
+        await click(
+          container.querySelector<HTMLElement>(
+            '[data-testid="view-settings-button"]',
+          )!,
+        )
+        await waitFor(() => document.querySelector('[role="dialog"]') !== null)
+        await escape()
+
+        rightClick(bodyCell(container, 'country'))
+        await waitFor(() => menu() !== null)
+        await escape()
+
+        // Кнопка фильтра раскрывается со сдвигом: тултип — когда она встала.
+        await hover(head)
+        await hoverSettled(
+          head.querySelector<HTMLElement>('.column-filter__button')!,
+        )
+        await waitFor(() =>
+          [...document.querySelectorAll('[data-side]')].some(
+            el =>
+              el.textContent?.trim() ===
+              columnFilteringLabels(tableLabels).filter,
+          ),
+        )
+        await parkPointer()
+        await waitFor(() => popup() === null)
+        await settledDom(container)
       }
-      await new Promise(resolve => setTimeout(resolve, 1500))
-      const after3N = stateSize(state())
-      expect(after3N, `записей состояния: после N — ${afterN}`).toBe(afterN)
-    } finally {
-      mounted.unmount()
-    }
-  }, 180_000)
+      try {
+        expectFlat(await measureSlope(cycle, { cycles: 4 }))
+      } finally {
+        mounted.unmount()
+      }
+    },
+    180_000 * SLOWDOWN,
+  )
+
+  test(
+    'LK9: подсветки с until, приход и сброс ленивых детей, правка ячеек и смена темы — после прогрева прирост узлов, обработчиков и кучи после сборки мусора за 2N циклов не больше прироста за N плюс шум',
+    async () => {
+      const { mounted, cycle } = await mountSession()
+      try {
+        expectFlat(await measureSlope(cycle, { cycles: 4 }), [
+          'nodes',
+          'jsEventListeners',
+          'heap',
+        ])
+      } finally {
+        mounted.unmount()
+      }
+    },
+    180_000 * SLOWDOWN,
+  )
+
+  test(
+    'LK13: при живом гриде срезы store и внутренние словари — метки прихода, подсветки, объявления, сессии правки и ожидания — после N и 3N циклов сценариев LK9 одного размера',
+    async () => {
+      const { mounted, cycle, state } = await mountSession()
+      try {
+        const N = 3
+        for (let i = 0; i < N; i++) {
+          await cycle()
+        }
+        // Затухания и метки прихода гаснут по таймеру — дожидаемся их.
+        await new Promise(resolve => setTimeout(resolve, 1500))
+        const afterN = stateSize(state())
+        for (let i = 0; i < N * 2; i++) {
+          await cycle()
+        }
+        await new Promise(resolve => setTimeout(resolve, 1500))
+        const after3N = stateSize(state())
+        expect(after3N, `записей состояния: после N — ${afterN}`).toBe(afterN)
+      } finally {
+        mounted.unmount()
+      }
+    },
+    180_000 * SLOWDOWN,
+  )
 })
 
 // Серверная модель строк (ADR 0138, SD33): прокрутка по 100 000 строк с вытеснением —
@@ -311,31 +332,35 @@ const serverPlugins = [
 ]
 
 describe('Утечки серверной модели строк', () => {
-  test('SD33: долгая прокрутка с вытеснением блоков — после прогрева прирост узлов, обработчиков и кучи после сборки мусора за 2N циклов не больше прироста за N плюс шум', async () => {
-    const mounted = mount(
-      <Grid plugins={serverPlugins} rowCount={SERVER_ROWS} />,
-    )
-    await settled(mounted.container)
-    const element = scroller(mounted.container)
-    const loaded = () =>
-      mounted.container.querySelector('.data-grid__body-row[data-row-id]') !==
-        null && !element.hasAttribute('data-fast-scrolling')
-    const cycle = async () => {
-      for (const fraction of [0.2, 0.6, 0.9, 0.4, 0]) {
-        element.scrollTop =
-          (element.scrollHeight - element.clientHeight) * fraction
-        await frames(2)
-        await waitFor(loaded)
+  test(
+    'SD33: долгая прокрутка с вытеснением блоков — после прогрева прирост узлов, обработчиков и кучи после сборки мусора за 2N циклов не больше прироста за N плюс шум',
+    async () => {
+      const mounted = mount(
+        <Grid plugins={serverPlugins} rowCount={SERVER_ROWS} />,
+      )
+      await settled(mounted.container)
+      const element = scroller(mounted.container)
+      const loaded = () =>
+        mounted.container.querySelector('.data-grid__body-row[data-row-id]') !==
+          null && !element.hasAttribute('data-fast-scrolling')
+      const cycle = async () => {
+        for (const fraction of [0.2, 0.6, 0.9, 0.4, 0]) {
+          element.scrollTop =
+            (element.scrollHeight - element.clientHeight) * fraction
+          await frames(2)
+          await waitFor(loaded)
+        }
       }
-    }
-    try {
-      expectFlat(await measureSlope(cycle, { warmup: 2, cycles: 4 }), [
-        'nodes',
-        'jsEventListeners',
-        'heap',
-      ])
-    } finally {
-      mounted.unmount()
-    }
-  }, 240_000)
+      try {
+        expectFlat(await measureSlope(cycle, { warmup: 2, cycles: 4 }), [
+          'nodes',
+          'jsEventListeners',
+          'heap',
+        ])
+      } finally {
+        mounted.unmount()
+      }
+    },
+    240_000 * SLOWDOWN,
+  )
 })

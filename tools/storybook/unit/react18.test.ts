@@ -5,7 +5,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs'
 
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import mainConfig from '../../../vitest.config'
 import react18Config from '../../../vitest.react18.config'
@@ -14,6 +14,9 @@ import {
   REACT18_ROOT,
   SSR_SUITE,
 } from '../../../examples/storybook/shared/__tests__/react18'
+
+// Замер покрытия сокращает только основной набор: состав сверяем для обычного прогона.
+vi.hoisted(() => vi.stubEnv('QUARELLE_COVERAGE', ''))
 
 interface ProjectTest {
   name?: string

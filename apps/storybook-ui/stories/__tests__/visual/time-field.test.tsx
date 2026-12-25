@@ -19,7 +19,7 @@ function Editor({
 }) {
   const [value, setValue] = useState(initial)
   return (
-    <div className="qrl-theme">
+    <div className="qrl-theme" lang="ru">
       <TimeField
         label="Начало"
         value={value}

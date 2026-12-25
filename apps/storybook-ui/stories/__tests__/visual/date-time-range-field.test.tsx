@@ -15,10 +15,12 @@ const empty = { from: null, to: null }
 function Form({
   initial = period,
   width = 460,
+  lang = 'ru',
   ...props
 }: Partial<DateTimeRangeFieldProps> & {
   initial?: DateTimeRange
   width?: number
+  lang?: string
 }) {
   const [value, setValue] = useState(initial)
   const [replacement, setReplacement] = useState(props.value)
@@ -27,7 +29,7 @@ function Form({
     if (props.value) setValue(props.value)
   }
   return (
-    <>
+    <UiLocaleProvider lang={lang}>
       <button id="outside">Outside</button>
       <div style={{ width }}>
         <DateTimeRangeField
@@ -40,7 +42,7 @@ function Form({
         />
       </div>
       <output>{JSON.stringify(value)}</output>
-    </>
+    </UiLocaleProvider>
   )
 }
 const result = () => JSON.parse(document.querySelector('output')!.textContent!)
@@ -87,7 +89,7 @@ test('provider language preserves unfinished end hours without committing', asyn
   const save = vi.fn()
   const sample = (lang: 'ru' | 'en') => (
     <UiLocaleProvider lang={lang} locale="ru-RU">
-      <Form locale={undefined} onValueCommitted={save} />
+      <Form lang={undefined} locale={undefined} onValueCommitted={save} />
     </UiLocaleProvider>
   )
   const view = await render(sample('ru'))

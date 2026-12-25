@@ -142,6 +142,9 @@ describe('Значки скрытых кнопок по месту показа 
       expect(width).toBeGreaterThan(0)
       return [x, y, width, height]
     }
+    // `hover` сам прокручивает ячейку в окно: меряем уже видимую.
+    cellAt(5, COLUMN).scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    await new Promise(resolve => requestAnimationFrame(resolve))
     const initialText = textBox()
     const before = [rowAt(5), rowAt(6)].map(row => row.getBoundingClientRect())
     const wrapper = () => mark(5).closest<HTMLElement>('.cell__button')!

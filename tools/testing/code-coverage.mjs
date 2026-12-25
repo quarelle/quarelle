@@ -27,7 +27,8 @@ const { status, error } = spawnSync(
   ],
   {
     stdio: 'inherit',
-    env: { ...process.env, QUARELLE_COVERAGE: group },
+    // Браузерные тесты видят только переменные с префиксом VITE_.
+    env: { ...process.env, QUARELLE_COVERAGE: group, VITE_COVERAGE: group },
   },
 )
 if (error) throw error

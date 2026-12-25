@@ -2,7 +2,11 @@ import { useState } from 'react'
 import { expect, onTestFinished, test, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
-import { DateTimeField, type DateTimeFieldProps } from '@quarelle/ui'
+import {
+  DateTimeField,
+  UiLocaleProvider,
+  type DateTimeFieldProps,
+} from '@quarelle/ui'
 import '../../../../../libs/ui/theme/src/theme.css'
 
 const original = '2026-03-12T14:30'
@@ -10,8 +14,10 @@ const original = '2026-03-12T14:30'
 function Form({
   initial = original,
   change,
+  lang = 'ru',
   ...props
 }: Partial<DateTimeFieldProps> & {
+  lang?: string
   initial?: string | null
   change?: (v: string | null) => void
 }) {
@@ -22,7 +28,7 @@ function Form({
     if (props.value !== undefined) setValue(props.value)
   }
   return (
-    <>
+    <UiLocaleProvider lang={lang}>
       <DateTimeField
         label="Meeting"
         locale="ru-RU"
@@ -36,7 +42,7 @@ function Form({
       />
       <output>{value}</output>
       <button id="outside">Next</button>
-    </>
+    </UiLocaleProvider>
   )
 }
 const part = (key: string) =>
@@ -83,7 +89,14 @@ test('DTM1: locale changes preserve local date, time and matching labels', async
   expect(result()).toBe(original)
   expect(part('hours').textContent).toBe('14')
   expect(document.querySelector('[data-segment]')).toBe(part('day'))
+  // Региональный формат не меняет язык подписей, его меняет `lang`.
   await view.rerender(<Form locale="en-US" timeZone="America/New_York" />)
+  expect(part('period').textContent).toBe('PM')
+  expect(names()).toEqual(expect.arrayContaining(['День', 'Часы']))
+  await view.rerender(
+    <Form lang="en" locale="en-US" timeZone="America/New_York" />,
+  )
+  expect(names()).toEqual(expect.arrayContaining(['Day', 'Hours']))
   expect(part('hours').textContent).toBe('02')
   expect(part('period').textContent).toBe('PM')
   expect(document.querySelector('[data-segment]')).toBe(part('month'))

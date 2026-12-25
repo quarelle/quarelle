@@ -129,7 +129,13 @@ describe('правило имён (ADR 0106)', () => {
           OLD.test(line) &&
           !(
             path.slice(root.length).startsWith('libs/ui/') &&
-            /messages\.loadingOptions\b|loadingOptions\?: string/.test(line)
+            /messages\.loadingOptions\b|loadingOptions\?: string|^export const loadingOptions = \{$/.test(
+              line,
+            )
+          ) &&
+          !(
+            path.endsWith('examples/localization/messages.generated.ts') &&
+            line.trim() === 'loadingOptions: undefined'
           )
             ? [`${path.slice(root.length)}:${index + 1}: ${line.trim()}`]
             : [],

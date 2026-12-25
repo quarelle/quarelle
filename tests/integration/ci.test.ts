@@ -251,6 +251,7 @@ describe('CI', () => {
           env: {
             ...process.env,
             GITHUB_STEP_SUMMARY: '',
+            QUALITY_GROUP: '',
             QUALITY_PROFILE: 'docker-prerelease',
           },
         },

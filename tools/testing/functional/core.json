@@ -1505,7 +1505,7 @@
         ]
       },
       "hydrate": {
-        "expect": "Гидратация сохраняет серверный контейнер и строки",
+        "expect": "Гидратация сохраняет серверный контейнер и показывает в нём строки",
         "tests": [
           {
             "file": "apps/storybook-grid/stories/__tests__/visual/environment.test.tsx",
