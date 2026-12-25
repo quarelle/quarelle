@@ -44,7 +44,7 @@ Chapters without a link are not written yet. The outline may change as we work t
 
 - [Keyboard](keyboard.md)
 - [Touch](touch.md)
-- Drag and drop
+- [Drag and drop](drag-and-drop.md)
 - Actions and menus
 - Waiting, errors and cancelling
 - Accessibility
