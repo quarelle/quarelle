@@ -10,7 +10,7 @@ Failures are worse. A person starts a change, scrolls away, and the value silent
 
 ## What we decided and why
 
-**The sign is where the change is.** A saved cell, a moved row or a pinned column shows its own waiting. A new sort or filter changes the whole table, so light runs under the header. Only work outside the table, such as a file export, shows a spinner on its own button. One place to look is worth more than feedback under the finger.
+**The sign is where the change is.** A cell that is being saved, or a row or column that was moved, shows its own waiting. A new sort or filter changes the whole table, so light runs under the header. Only work outside the table, such as a file export, shows a spinner on its own button. One place to look is worth more than feedback under the finger.
 
 **A failed cell keeps a mark.** A red corner stays until the value is saved, changed or reset. A press on it shows the reason, and "Try again" when the app allows it. Rows and columns flash when they go back.
 
@@ -26,7 +26,7 @@ Failures are worse. A person starts a change, scrolls away, and the value silent
 
 **Cancelling isn't an error.** After a cancel there is no red sign and no record. The callback gets a `signal` to stop its request, and a late answer is ignored.
 
-**A button never changes into "Stop".** It keeps its name while the work goes on, and a second press does nothing. To cancel, a person uses the menu item, the bar under the header or Escape, and the app uses `table.cancelPending`.
+**A button never changes into "Stop".** It keeps its name while the work goes on, and a second press does nothing. To cancel, a person uses the menu item, the bar under the header or Escape, and the app uses `table.cancelPending`. An export has no cancel control of its own, so there the app adds one if it needs it.
 
 **Highlighting is for the app.** `table.highlight` colours a row, a cell or a column to say "look here". The fill never moves, because moving light means waiting.
 
