@@ -3,6 +3,7 @@
 - **Статус:** Принято (реализовано); с [ADR 0093](0093-visual-state-catalog.md) дымовые
   тесты — `play` своих историй, отдельных файлов тестов нет (VR13).
 - **Дата:** 2026-09-30
+- **Изменено:** 2026-12-25 — решение и правила перенесены в главу [How we test](../handbook/how-we-test.md). Таблицы требований и реестры этой записи действуют до замены сверки.
 - **Изменён:** 2026-10-25 — DS3 и DS5 доказывают гайды «Plugin API — Drag callbacks» (S4 [ADR 0040](0040-action-sessions.md)) и «Plugin API — Reactive arguments» (S1 [ADR 0039](0039-reactive-plugin-arguments.md)).
 - **Изменён:** 2026-10-25 — DS6 доказывает гайд «Panels/Pagination — Server» (S1 [ADR 0038](0038-pagination-and-status-bar.md)).
 - **Изменён:** 2026-10-25 — DS4 проверяет `play` гайда «Rows/Expanding — Expand confirmed by the server» (ADR 0117; решение пользователя).

@@ -11,7 +11,7 @@ Chapters without a link are not written yet. The outline may change as we work t
 ### 1. How we work
 
 - [How we decide and change things](how-we-decide.md)
-- How we test
+- [How we test](how-we-test.md)
 - How we measure speed
 - How we release
 
