@@ -39,16 +39,16 @@ With server data there is one more trap: the table holds a small part of the row
 
 ## Rules
 
-| Rule | Checked by |
-| --- | --- |
-| A collapsed group doesn't remove rows from the file | [Export tests](../../tests/integration/export.test.ts), EX15 |
-| The file gets the value of the cell, not its drawing | [Export tests](../../tests/integration/export.test.ts), EX17 |
-| Text can't become a formula | [Export tests](../../tests/integration/export.test.ts), EX21, and [Excel tests](../../tests/integration/xlsx.test.ts), XL4 |
-| An independent reader can open the Excel file | [Excel tests](../../tests/integration/xlsx.test.ts), XL1 |
-| Excel code loads only when someone exports | [Lazy loading test](../../apps/storybook-grid/stories/__tests__/visual/export-xlsx-lazy.test.tsx), XL10 |
-| An export above the limit is refused, not cut | [Server export tests](../../tests/integration/serverExport.dom.test.tsx), XV4 |
-| A background thread gives the same file | [Background export tests](../../apps/storybook-grid/stories/__tests__/visual/export-xlsx-worker.test.ts), XZ2 |
-| A new export format adds no dependency to the table without a separate decision | Review |
+| Rule                                                                            | Checked by                                                                                                                 |
+| ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| A collapsed group doesn't remove rows from the file                             | [Export tests](../../tests/integration/export.test.ts), EX15                                                               |
+| The file gets the value of the cell, not its drawing                            | [Export tests](../../tests/integration/export.test.ts), EX17                                                               |
+| Text can't become a formula                                                     | [Export tests](../../tests/integration/export.test.ts), EX21, and [Excel tests](../../tests/integration/xlsx.test.ts), XL4 |
+| An independent reader can open the Excel file                                   | [Excel tests](../../tests/integration/xlsx.test.ts), XL1                                                                   |
+| Excel code loads only when someone exports                                      | [Lazy loading test](../../apps/storybook-grid/stories/__tests__/visual/export-xlsx-lazy.test.tsx), XL10                    |
+| An export above the limit is refused, not cut                                   | [Server export tests](../../tests/integration/serverExport.dom.test.tsx), XV4                                              |
+| A background thread gives the same file                                         | [Background export tests](../../apps/storybook-grid/stories/__tests__/visual/export-xlsx-worker.test.ts), XZ2              |
+| A new export format adds no dependency to the table without a separate decision | Review                                                                                                                     |
 
 ## Behaviour
 
