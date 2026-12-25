@@ -68,6 +68,7 @@ import { columnAggregationLabels } from '../../../../../libs/plugins/features/co
 import { columnVisibilityLabels } from '../../../../../libs/plugins/features/column-visibility/src/labels'
 import { quickSearchLabels } from '../../../../../libs/plugins/features/quick-search/src/labels'
 import { columnDraggingLabels } from '../../../../../libs/plugins/features/column-dragging/src/labels'
+import { rowPinningLabels } from '../../../../../libs/plugins/row-pinning/src/labels'
 import { rowDraggingLabels } from '../../../../../libs/plugins/features/row-dragging/src/labels'
 import { cellEditingLabels } from '../../../../../libs/plugins/features/cell-editing/src/labels'
 import { columnPinningLabels } from '../../../../../libs/plugins/features/column-pinning/src/labels'
@@ -689,6 +690,36 @@ describe('Касания (ADR 0086)', () => {
       rowDraggingLabels(tableLabels).moveDown,
     )
     await closeMenu()
+  })
+
+  test('a tap on the row button opens the pinning items, and a tap on an item pins the row', async () => {
+    renderGrid({
+      dataCount: 20,
+      enableRowPinning: true,
+      enableRowActions: true,
+    })
+    await waitForGrid()
+    const labels = rowPinningLabels(tableLabels)
+    const row = rowAt(2)
+    const id = row.getAttribute('data-row-id')
+    const pinButton = () =>
+      row.querySelector<HTMLElement>(`button[aria-label^="${labels.group}"]`)!
+    // Кнопки тела видны у тронутой строки.
+    await touch.realTap(center(row.querySelector('[data-column-id]')!))
+    await expect.poll(() => center(pinButton()).x).toBeGreaterThan(0)
+    await touch.realTap(center(pinButton()))
+    await expect.poll(menu, { timeout: 5000 }).toBeTruthy()
+    const item = [
+      ...menu()!.querySelectorAll<HTMLElement>('[role="menuitem"]'),
+    ].find(entry => entry.textContent?.includes(labels.pinTop))!
+    await touch.realTap(center(item))
+    await expect
+      .poll(() =>
+        document
+          .querySelector('[data-body-edge="top"] [data-row-id]')
+          ?.getAttribute('data-row-id'),
+      )
+      .toBe(id)
   })
 
   test('TU11: при грубом указателе зона нажатия каждой цели — во всю высоту ячейки и не меньше 24px в ширину, зоны соседей не пересекаются, вид целей прежний', async () => {

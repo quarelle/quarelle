@@ -390,6 +390,54 @@
           }
         ]
       },
+      "menu": {
+        "expect": "Повторный выбор отмеченного края открепляет строку, другой край переносит её",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/row-pinning.test.tsx",
+            "id": "RPN9"
+          }
+        ]
+      },
+      "refusal": {
+        "expect": "Отказ сервера возвращает строку на прежнее место с одной записью об отказе",
+        "with": ["core.actions"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/row-pinning.test.tsx",
+            "id": "RPN18"
+          }
+        ]
+      },
+      "removed": {
+        "expect": "Строка, ушедшая из данных, открепляется с объявлением",
+        "tests": [
+          {
+            "file": "tests/integration/rowPinning.dom.test.tsx",
+            "id": "RPN22"
+          }
+        ]
+      },
+      "server-refresh": {
+        "expect": "Новый ответ обновляет закреплённую строку, вытеснение блока её не убирает",
+        "with": ["plugins.server"],
+        "tests": [
+          {
+            "file": "tests/integration/rowPinning.dom.test.tsx",
+            "id": "RPN28"
+          }
+        ]
+      },
+      "server-failure": {
+        "expect": "Отказ загрузки показывает строку ошибки с повтором без прежних значений",
+        "with": ["plugins.server"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/row-pinning.test.tsx",
+            "id": "RPN30"
+          }
+        ]
+      },
       "cancel": {
         "expect": "Отмена ожидания сразу восстанавливает край и место строки",
         "with": ["core.actions"],
