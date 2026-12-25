@@ -5,7 +5,7 @@
 **Статус:** план (RnD-продолжение), не решение. Основан на
 [tanstack-table-v9-migration.md](./tanstack-table-v9-migration.md).
 **Дата:** 2026-09-13.
-**Ветка:** `feat/tanstack-v9` (от `master`; git ведёт человек — [ADR 0002](../decisions/0002-develop-on-master-human-owns-git.md)).
+**Ветка:** `feat/tanstack-v9` (от `master`; git ведёт человек — [ADR 0002](../handbook/how-we-decide.md)).
 
 > Важно: это **не инкрементальный bump**, а переписывание типового слоя и ядра. Дерево
 > **не будет** зелёным после каждого мелкого шага — типы v9 (`TFeatures`) и новый

@@ -36,7 +36,7 @@
   - [ADR 0134](../handbook/waiting-errors-and-cancelling.md), [ADR 0177](../handbook/waiting-errors-and-cancelling.md) —
     вспышка итога, ожидание и отказ на строке, журнал отказов.
   - [ADR 0107](../handbook/drag-and-drop.md) — движение строк при закреплении.
-  - [ADR 0106](0106-flag-and-predicate-naming.md) — `enabled` и `canPinRow`.
+  - [ADR 0106](../handbook/plugins.md) — `enabled` и `canPinRow`.
 
 ## Контекст
 
@@ -245,7 +245,7 @@ getPinnedRows: ({ ids, request, visibility, signal }) =>
 Данные закреплённых строк плагин держит отдельно от кэша блоков: сворачивание группы, вытеснение
 блока и новая выборка их не трогают. Между вызовами строку обновляют `setRowData`, транзакции
 (ADR 0157), сохранённая строка правки (ADR 0139) и та же строка в любом пришедшем блоке. До ответа
-строка области повторяет геометрию колонок по [ADR 0473](0473-skeleton-roles-and-pinned-rows.md); отказ — строка ошибки с повтором (как SD11), прежние значения не
+строка области повторяет геометрию колонок по [ADR 0473](../handbook/replacing-components-and-icons.md); отказ — строка ошибки с повтором (как SD11), прежние значения не
 показываются как текущие. На клиенте строка, ушедшая из `data`, открепляется так же.
 
 С серверной пагинацией `request.pagination` передаёт текущие `pageIndex` и `pageSize`.

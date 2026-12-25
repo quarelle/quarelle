@@ -22,7 +22,7 @@ type InputProps = Omit<Props, 'ref'> & { ref?: Ref<HTMLInputElement> }
 
 ## Поддержка skeleton
 
-По [ADR 0473](../decisions/0473-skeleton-roles-and-pinned-rows.md) геометрия описана только для Checkbox и IconButton. Проверка на архиве core фиксирует точный набор ролей и повторное использование кнопки с геометрией в ToolbarButton. См. [аудит](grid-skeleton-usage.md).
+По [ADR 0473](../handbook/replacing-components-and-icons.md) геометрия описана только для Checkbox и IconButton. Проверка на архиве core фиксирует точный набор ролей и повторное использование кнопки с геометрией в ToolbarButton. См. [аудит](grid-skeleton-usage.md).
 
 ## Сравнение
 

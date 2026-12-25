@@ -15473,6 +15473,278 @@
     {
       "id": "RCP1",
       "record": "0430"
+    },
+    {
+      "id": "SB1",
+      "record": "0038"
+    },
+    {
+      "id": "SB2",
+      "record": "0038"
+    },
+    {
+      "id": "SB3",
+      "record": "0038"
+    },
+    {
+      "id": "SB4",
+      "record": "0038"
+    },
+    {
+      "id": "SB5",
+      "record": "0038"
+    },
+    {
+      "id": "SB6",
+      "record": "0038"
+    },
+    {
+      "id": "SB7",
+      "record": "0038"
+    },
+    {
+      "id": "SB8",
+      "record": "0038"
+    },
+    {
+      "id": "SB9",
+      "record": "0038"
+    },
+    {
+      "id": "SB10",
+      "record": "0038"
+    },
+    {
+      "id": "SB11",
+      "record": "0038"
+    },
+    {
+      "id": "SB12",
+      "record": "0038"
+    },
+    {
+      "id": "SB13",
+      "record": "0038"
+    },
+    {
+      "id": "SB14",
+      "record": "0038"
+    },
+    {
+      "id": "SB15",
+      "record": "0038"
+    },
+    {
+      "id": "SB16",
+      "record": "0038"
+    },
+    {
+      "id": "PG1",
+      "record": "0038"
+    },
+    {
+      "id": "PG2",
+      "record": "0038"
+    },
+    {
+      "id": "PG3",
+      "record": "0038"
+    },
+    {
+      "id": "PG4",
+      "record": "0038"
+    },
+    {
+      "id": "PG5",
+      "record": "0038"
+    },
+    {
+      "id": "PG6",
+      "record": "0038"
+    },
+    {
+      "id": "PG7",
+      "record": "0038"
+    },
+    {
+      "id": "PG8",
+      "record": "0038"
+    },
+    {
+      "id": "PG9",
+      "record": "0038"
+    },
+    {
+      "id": "PG10",
+      "record": "0038"
+    },
+    {
+      "id": "PG11",
+      "record": "0038"
+    },
+    {
+      "id": "PG12",
+      "record": "0038"
+    },
+    {
+      "id": "PG13",
+      "record": "0038"
+    },
+    {
+      "id": "PG14",
+      "record": "0038"
+    },
+    {
+      "id": "PG15",
+      "record": "0038"
+    },
+    {
+      "id": "PG16",
+      "record": "0038"
+    },
+    {
+      "id": "PG17",
+      "record": "0038"
+    },
+    {
+      "id": "PG18",
+      "record": "0038"
+    },
+    {
+      "id": "PG19",
+      "record": "0038"
+    },
+    {
+      "id": "PG20",
+      "record": "0038"
+    },
+    {
+      "id": "PG21",
+      "record": "0038"
+    },
+    {
+      "id": "RS19",
+      "record": "0038"
+    },
+    {
+      "id": "RS20",
+      "record": "0038"
+    },
+    {
+      "id": "RS21",
+      "record": "0038"
+    },
+    {
+      "id": "RS22",
+      "record": "0038"
+    },
+    {
+      "id": "X7",
+      "record": "0038"
+    },
+    {
+      "id": "X8",
+      "record": "0038"
+    },
+    {
+      "id": "X9",
+      "record": "0038"
+    },
+    {
+      "id": "X10",
+      "record": "0038"
+    },
+    {
+      "id": "I7",
+      "record": "0038"
+    },
+    {
+      "id": "I8",
+      "record": "0038"
+    },
+    {
+      "id": "FN1",
+      "record": "0106"
+    },
+    {
+      "id": "FN2",
+      "record": "0106"
+    },
+    {
+      "id": "FN3",
+      "record": "0106"
+    },
+    {
+      "id": "FN4",
+      "record": "0106"
+    },
+    {
+      "id": "FN5",
+      "record": "0106"
+    },
+    {
+      "id": "FN6",
+      "record": "0106"
+    },
+    {
+      "id": "DC1",
+      "record": "0113"
+    },
+    {
+      "id": "DC2",
+      "record": "0113"
+    },
+    {
+      "id": "DC3",
+      "record": "0113"
+    },
+    {
+      "id": "DC4",
+      "record": "0113"
+    },
+    {
+      "id": "DC7",
+      "record": "0113"
+    },
+    {
+      "id": "DC8",
+      "record": "0113"
+    },
+    {
+      "id": "DC9",
+      "record": "0113"
+    },
+    {
+      "id": "DC11",
+      "record": "0113"
+    },
+    {
+      "id": "DC12",
+      "record": "0113"
+    },
+    {
+      "id": "DC14",
+      "record": "0113"
+    },
+    {
+      "id": "DC15",
+      "record": "0113"
+    },
+    {
+      "id": "DC16",
+      "record": "0113"
+    },
+    {
+      "id": "DC17",
+      "record": "0113"
+    },
+    {
+      "id": "DC18",
+      "record": "0113"
+    },
+    {
+      "id": "DC19",
+      "record": "0113"
     }
   ],
   "scenarios": [
@@ -17605,6 +17877,21 @@
       "record": "0243",
       "id": "S17",
       "story": "ComponentsCellAndRowButtons"
+    },
+    {
+      "record": "0038",
+      "id": "S1",
+      "story": "PaginationServer"
+    },
+    {
+      "record": "0038",
+      "id": "S2",
+      "story": "SelectedCount"
+    },
+    {
+      "record": "0038",
+      "id": "S3",
+      "story": "PanelsNarrowStatusBar"
     }
   ]
 }
