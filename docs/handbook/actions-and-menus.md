@@ -61,7 +61,7 @@ Each new place made it worse. The same command had one name on the button, anoth
 
 ## Behaviour
 
-The guide to [customization](../../apps/docs/src/content/docs/customization/overview.mdx) shows how to add actions. The tests for [buttons and menus](../../apps/storybook-grid/stories/__tests__/visual/action-menu.test.tsx), [sections](../../apps/storybook-grid/stories/__tests__/visual/menu-sections.test.tsx), [the right-click menu](../../apps/storybook-grid/stories/__tests__/visual/context-menu.test.tsx) and [active actions](../../apps/storybook-grid/stories/__tests__/visual/active-actions-row.test.tsx) hold the details.
+The guide to [customization](../../apps/docs/src/content/docs/customization/overview.mdx) shows how to replace menus and buttons. The tests for [buttons and menus](../../apps/storybook-grid/stories/__tests__/visual/action-menu.test.tsx), [sections](../../apps/storybook-grid/stories/__tests__/visual/menu-sections.test.tsx), [the right-click menu](../../apps/storybook-grid/stories/__tests__/visual/context-menu.test.tsx) and [active actions](../../apps/storybook-grid/stories/__tests__/visual/active-actions-row.test.tsx) hold the details.
 
 ---
 
