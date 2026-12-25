@@ -49,17 +49,17 @@ This topic changed more often than any other.
 
 ## Rules
 
-| Rule | Checked by |
-| --- | --- |
-| Buttons that change data show neither waiting nor failure | [Waiting tests](../../apps/storybook-grid/stories/__tests__/visual/object-pending.test.tsx), OB1 |
-| Work outside the table shows a spinner on its button | [Outside work tests](../../apps/storybook-grid/stories/__tests__/visual/object-process-failure.test.tsx), OB2 |
-| A busy object can be read and copied, and only its changes are refused | [Waiting tests](../../apps/storybook-grid/stories/__tests__/visual/object-pending.test.tsx), OB5 and OB6 |
-| Every way of saving a cell leaves the same mark after a failure | [Cell mark tests](../../apps/storybook-grid/stories/__tests__/visual/cell-issue.test.tsx), OB7 |
-| A second press doesn't cancel and doesn't start again | [Cancel tests](../../apps/storybook-grid/stories/__tests__/visual/cancel.test.tsx), CA2 |
-| Cancelling leaves no sign of failure | [Cancel tests](../../apps/storybook-grid/stories/__tests__/visual/cancel.test.tsx), CA4 |
-| An answer after a cancel changes nothing | [Cancel tests](../../tests/integration/cancellation.dom.test.tsx), CA8 |
-| A new reason for an empty table is a new record, not a new option | [Empty state tests](../../tests/integration/stubs.test.ts), ES1 |
-| A new operation has one sign of waiting, on the thing it changes | Review |
+| Rule                                                                   | Checked by                                                                                                    |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Buttons that change data show neither waiting nor failure              | [Waiting tests](../../apps/storybook-grid/stories/__tests__/visual/object-pending.test.tsx), OB1              |
+| Work outside the table shows a spinner on its button                   | [Outside work tests](../../apps/storybook-grid/stories/__tests__/visual/object-process-failure.test.tsx), OB2 |
+| A busy object can be read and copied, and only its changes are refused | [Waiting tests](../../apps/storybook-grid/stories/__tests__/visual/object-pending.test.tsx), OB5 and OB6      |
+| Every way of saving a cell leaves the same mark after a failure        | [Cell mark tests](../../apps/storybook-grid/stories/__tests__/visual/cell-issue.test.tsx), OB7                |
+| A second press doesn't cancel and doesn't start again                  | [Cancel tests](../../apps/storybook-grid/stories/__tests__/visual/cancel.test.tsx), CA2                       |
+| Cancelling leaves no sign of failure                                   | [Cancel tests](../../apps/storybook-grid/stories/__tests__/visual/cancel.test.tsx), CA4                       |
+| An answer after a cancel changes nothing                               | [Cancel tests](../../tests/integration/cancellation.dom.test.tsx), CA8                                        |
+| A new reason for an empty table is a new record, not a new option      | [Empty state tests](../../tests/integration/stubs.test.ts), ES1                                               |
+| A new operation has one sign of waiting, on the thing it changes       | Review                                                                                                        |
 
 ## Behaviour
 
