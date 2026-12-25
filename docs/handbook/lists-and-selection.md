@@ -52,7 +52,7 @@ Large lists come from a server in pages. The chosen item may not be on the page 
 ## What we changed our mind about
 
 - **`Checklist` was one control for all cases.** We split it into `CheckboxGroup` and `ListBox`.
-- **Each control had its own waiting state.** A request usually belongs to a form or a page, not to a checkbox. Now only `Select` and `Combobox` can be blocked while a choice is being saved.
+- **Each control had its own waiting state.** A request usually belongs to a form or a page, not to a checkbox. Among the controls on this page, only `Select` and `Combobox` can now be blocked while a choice is being saved.
 - **The first pace of tag removal was too fast.** Neighbours moved before anyone saw what had gone.
 
 ## Rules
