@@ -373,6 +373,11 @@ _Контекст → Решение → Последствия_. Номера �
 | [0399](0399-portal-theme-scope.md) | Область темы порталов UI Kit | Принято |
 | [0400](0400-scoped-search-and-spinner.md) | Область стилей поиска и пауза индикаторов при прокрутке | Принято |
 | [0401](0401-grid-and-ui-tokens.md) | Независимые настройки панелей, ошибок и индикаторов | Принято |
+| [0402](../handbook/columns-and-data-types.md) | Справочники и оформление вариантов | Перенесён в handbook |
+| [0403](../handbook/columns-and-data-types.md) | Наборы ключей в справочниках | Перенесён в handbook |
+| [0404](../handbook/columns-and-data-types.md) | Ввод процентов в таблице | Перенесён в handbook |
+| [0405](../handbook/columns-and-data-types.md) | Денежные суммы в DataGrid | Перенесён в handbook |
+| [0406](../handbook/columns-and-data-types.md) | Единицы измерения в DataGrid | Перенесён в handbook |
 | [0407](../handbook/packages-and-boundaries.md) | Node 26 LTS, pnpm workspaces и Nx | Перенесён в handbook |
 | [0408](../handbook/packages-and-boundaries.md) | Пакеты ядра и общих контролов | Перенесён в handbook |
 | [0409](../handbook/packages-and-boundaries.md) | Границы справки, настроек вида и перетаскивания | Перенесён в handbook |
