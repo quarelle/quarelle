@@ -34,6 +34,7 @@ import * as field from '../../../../../apps/storybook-ui/stories/UI.Field.storie
 import { Popover } from '@base-ui/react/popover'
 import { PopupGroup } from '../../../../../libs/ui/popup/src/items/PopupGroup'
 import { PopupPanel } from '../../../../../libs/ui/popup/src/panel/PopupPanel'
+import scrollStyles from '../../../../../libs/ui/popup/src/scroll/scrollFade.module.css'
 import { PopupSurface } from '../../../../../libs/ui/popup/src/surface/PopupSurface'
 import * as menuStories from '../../../../../apps/storybook-ui/stories/UI.Menu.stories'
 import * as radio from '../../../../../apps/storybook-ui/stories/UI.RadioGroup.stories'
@@ -1220,7 +1221,11 @@ describe('Затемнение краёв прокрутки (ADR 0183, PK31)', 
       'UnsavedChangesPopover',
       'ViewSettingsPopover',
     ])
-      expect(sourceOf(name), name).toContain('scrollStyles.cardsScroll')
+      expect(sourceOf(name), name).toContain('scrollStyles.entriesScroll')
+    // Список облачков — тот же вид затемнения с полем у полосы прокрутки.
+    expect(scrollStyles.entriesScroll.split(' ')).toContain(
+      scrollStyles.scrollFade,
+    )
   })
 })
 
