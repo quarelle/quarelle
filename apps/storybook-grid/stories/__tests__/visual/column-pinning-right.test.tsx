@@ -33,8 +33,8 @@ import { columnPinningLabels } from '../../../../../libs/plugins/features/column
 import { rowActionsLabels } from '../../../../../libs/plugins/features/row-actions/src/labels'
 
 // CP20–CP27, CP29, CP34, CP37: закрепление справа, колонка действий, виртуализация.
-// Каждое требование — отдельный тест с ID из таблицы требований
-// docs/decisions/0011-column-pinning.md (правило именования — ADR 0009).
+// Каждое требование — отдельный тест со своим ID. Решения —
+// docs/handbook/layout-sizing-and-pinning.md, имена — docs/handbook/how-we-test.md.
 // Селекторы и хелперы — column-pinning-helpers.tsx.
 
 describe('Column Pinning — right side', () => {

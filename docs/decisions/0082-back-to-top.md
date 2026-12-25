@@ -8,14 +8,14 @@
   экран от верха и плавно последний экран вместо прыжка за кадр (BT5 заменён BT16);
   вторая кнопка — «к первой колонке».
 - **Связано:**
-  - [ADR 0046](0046-toolbar-and-status-bar-visibility.md) — показ панелей по слотам;
+  - [ADR 0046](../handbook/layout-sizing-and-pinning.md) — показ панелей по слотам;
     этот ADR дополняет правило PB1 свойством записи слота `showsPanel`.
   - [ADR 0038](0038-pagination-and-status-bar.md) — нижняя панель, стороны и порядок
     слотов, компактный вид на узкой ширине (SB7–SB14), пагинация.
-  - [ADR 0081](0081-infinite-scroll.md) — лента и её счётчик `loadedCount`.
+  - [ADR 0081](../handbook/server-side-data.md) — лента и её счётчик `loadedCount`.
   - [ADR 0021](0021-keyboard-navigation.md) — активная ячейка и roving tabindex;
     `Ctrl+Home`.
-  - [ADR 0008](0008-fast-scroll.md) — скелеты быстрой прокрутки.
+  - [ADR 0008](../handbook/rendering-and-virtualization.md) — скелеты быстрой прокрутки.
   - [ADR 0034](0034-wcag-22-dragging-and-target-size.md) — зона нажатия 24×24 (TS1).
   - [ADR 0036](../handbook/plugins.md) — `diagnose`.
   - [ADR 0017](0017-ui-components.md) — `IconButton`, токены движения.

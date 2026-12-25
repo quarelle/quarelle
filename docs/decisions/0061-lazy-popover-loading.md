@@ -9,7 +9,7 @@
     Здесь тот же договор распространяется на остальные ленивые поповеры.
   - [ADR 0055](0055-button-pending-and-error-flash.md) — блик ожидания и вспышка
     ошибки по контуру (`pending`, `errorFlash`, классы `ringStates`).
-  - [ADR 0035](0035-toolbar-and-column-visibility.md),
+  - [ADR 0035](../handbook/layout-sizing-and-pinning.md),
     [ADR 0045](0045-filtering.md), [ADR 0044](0044-export.md) — кнопки тулбара
     «Колонки», «Фильтры», «Экспорт».
   - [ADR 0030](0030-context-menu.md) — контекстное меню.

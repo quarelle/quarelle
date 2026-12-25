@@ -15,7 +15,7 @@
   - [ADR 0017](0017-ui-components.md) — примитив `Tooltip` (`/ui`), его попап и
     токены; единый вид поповеров (PP).
   - [ADR 0021](0021-keyboard-navigation.md) — фокус ячеек и `:focus-visible`.
-  - [ADR 0004](0004-core-on-tanstack-table.md) — перф-матрица (P2, P4).
+  - [ADR 0004](../handbook/why-tanstack.md) — перф-матрица (P2, P4).
   - [ADR 0009](../handbook/how-we-test.md),
     [ADR 0043](../handbook/how-we-test.md) — покрытие тестами.
 

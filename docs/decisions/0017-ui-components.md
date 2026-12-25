@@ -5,10 +5,10 @@
 - **Дата:** 2026-09-01
 - **Дополнено.** [ADR 0333](0333-skeleton-shapes.md) определяет размеры по умолчанию и формы Skeleton. SK3 описывает форму rounded.
 - **Изменён:** 2026-10-01 — требования LinearProgress переименованы LP1–LP2 → PR1–PR2:
-  префикс LP занят пиннингом листьев [ADR 0011](0011-column-pinning.md); ID совпадали с требованиями другого ADR; сверка «требование ↔ тест»
+  префикс LP занят пиннингом листьев [ADR 0011](../handbook/layout-sizing-and-pinning.md); ID совпадали с требованиями другого ADR; сверка «требование ↔ тест»
   ([ADR 0043](../handbook/how-we-test.md), TQ10) требует уникальных ID.
   2026-10-09 — раскладка кнопки ячейки больше не переключается мгновенно: ширина и
-  отступ под грип раскрываются переходом ([ADR 0076](0076-smooth-cell-button-reveal.md)).
+  отступ под грип раскрываются переходом ([ADR 0076](../handbook/rendering-and-virtualization.md)).
   2026-10-12 — у единого гасителя движения (MO3) одно исключение: индикатор загрузки
   при уменьшенном движении медленно пульсирует яркостью ([ADR 0094](0094-loading-glow.md), GL4).
   2026-10-12 — семейство F5: кнопка с подписью `Button`
@@ -24,11 +24,11 @@
   счётчика строк в облаке перетаскивания не читались (BU5). 2026-10-14 — у счётчиков
   `Bubble` один размер `sm`: размер `md` (25px) облака перетаскивания убран, счётчик
   облака и номер мультисортировки одинаковы (BU3). 2026-10-14 — MO6 снят: у грипа
-  ширины нет маски-фона ([ADR 0111](0111-resize-grip-on-column-border.md)).
+  ширины нет маски-фона ([ADR 0111](../handbook/layout-sizing-and-pinning.md)).
   2026-10-15 — `Skeleton` — публичный примитив `/ui` с историей `UI.Skeleton` (SK4); скругление и размеры по роли — токены скелета
-  ([ADR 0060](0060-initial-loading-skeleton.md), SL20). 2026-10-16 — `Skeleton` с волной
+  ([ADR 0060](../handbook/rendering-and-virtualization.md), SL20). 2026-10-16 — `Skeleton` с волной
   внутри рамки грида со скелетом встаёт в общую наклонную волну рамки; вне рамки волна
-  прежняя, SK2 не меняется ([ADR 0121](0121-shared-skeleton-wave.md)).
+  прежняя, SK2 не меняется ([ADR 0121](../handbook/rendering-and-virtualization.md)).
   2026-10-22 — псевдоним `--qrl-comp-action-button-color` удалён: его не читал ни один
   компонент, и переопределение во внешней теме ничего не меняло; цвет значка кнопок
   F2 и F4 — `--qrl-comp-control-color`.
@@ -37,7 +37,7 @@
   разделителя нет; тесты — после того как автор примет вид.
   2026-11-11 — переход строки `--qrl-comp-row-transition` — только `outline-color`: фон строк и
   ячеек меняется без перехода, наведение и выбор — слоем `--qrl-row-state`
-  ([ADR 0214](0214-row-background-without-transition.md)).
+  ([ADR 0214](../handbook/rendering-and-virtualization.md)).
 - **Связано:**
   - [ADR 0003](../handbook/what-quarelle-is.md) — стек контролов: примитивы Base UI
     (фундамент shadcn), стилизация Tailwind v4 + cva и CSS Modules поверх
@@ -46,7 +46,7 @@
   - [ADR 0007](../handbook/why-tanstack.md) — UI-компоненты — «глупые»
     презентеры: они не подписаны на состояние таблицы и не рендерят
     бизнес-логику; реактивность живёт в ячейках/строках, которые их используют.
-  - [ADR 0008](0008-fast-scroll.md) — `Skeleton` — плейсхолдер содержимого
+  - [ADR 0008](../handbook/rendering-and-virtualization.md) — `Skeleton` — плейсхолдер содержимого
     ячейки при быстрой прокрутке; `LinearProgress` — индикатор асинхронной
     загрузки данных.
   - [ADR 0009](../handbook/how-we-test.md) — покрытие
@@ -54,7 +54,7 @@
     (`IB/TT/SW/SK/PR/IC<n>`) кодируются отдельными именованными тестами, а
     состояние читается из контракта DOM/ARIA, а не из деталей реализации.
   - [ADR 0015](0015-row-expanding.md), [ADR 0012](0012-column-sorting.md),
-    [ADR 0011](0011-column-pinning.md) — потребители: тоггл раскрытия и контролы
+    [ADR 0011](../handbook/layout-sizing-and-pinning.md) — потребители: тоггл раскрытия и контролы
     сортировки/закрепления собраны из `IconButton` + `Tooltip` + иконки
     (`useIcons`).
   - [ADR 0020](0020-accessibility.md) — доступность: `Tooltip` имя триггеру не
@@ -211,13 +211,13 @@ relative-якорь кнопки, круглая геометрия кнопки
 `theming-contracts.test.tsx` (TC-1…TC-10) и `theming-popups.test.tsx` (PP1–PP8) и `theming-motion.test.tsx` (MO1–MO6): новый член добавляется в список семейства
 и обязан пройти контракт.
 
-| Семейство                | Члены                                                             | Признак → канонический токен                                                                                                                                                                                                                                                     |
-| ------------------------ | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **F1 icon-контролы**     | IconButton (база), действия заголовка, DragHandler                | rest `control-color` · active `control-active-color` · hover-bg `control-hover-bg`/`-active-hover-bg` · **disabled `control-disabled-color`** · focus `focus-ring`+`-width` · transition (единая, `action-button-transition`) · radius `radius-round`                            |
-| **F2 action-кнопки**     | RowButton, CellButton                                             | rest `control-color` · непрозрачный фон «чипа» `action-button-bg` · hover — слой `control-hover-bg` поверх фона · **без тени** · **disabled `control-disabled-color`** · focus `focus-ring` (из базы IconButton) · transition `action-button-transition` · radius `radius-round` |
-| **F3 форм-контролы**     | Checkbox, Switch                                                  | accent `checkbox-checked-bg`/`switch-track-on` · focus `focus-ring`+`-width` · **disabled `disabled-opacity`** · transition `button-cell-transition` · radius `checkbox-radius`/`radius-pill`                                                                                    |
-| **F4 кнопки тулбара**    | ToolbarButton ([ADR 0035](0035-toolbar-and-column-visibility.md)) | rest `control-color` · hover-bg `control-hover-bg` · active `control-active-color`+`-active-hover-bg` · **disabled `control-disabled-color`** · focus `focus-ring`+`-width` · transition `action-button-transition` · radius `toolbar-button-radius` (квадратная)                |
-| **F5 кнопки с подписью** | Button ([ADR 0097](0097-text-button.md))                          | подпись `button-color` (`control-color`) · hover-bg `control-hover-bg` · **disabled `control-disabled-color`** · focus `focus-ring`+`-width` снаружи · transition `action-button-transition` · рамка `button-border` у `outline`, без рамки у `ghost` · radius `button-radius`   |
+| Семейство                | Члены                                                                | Признак → канонический токен                                                                                                                                                                                                                                                     |
+| ------------------------ | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **F1 icon-контролы**     | IconButton (база), действия заголовка, DragHandler                   | rest `control-color` · active `control-active-color` · hover-bg `control-hover-bg`/`-active-hover-bg` · **disabled `control-disabled-color`** · focus `focus-ring`+`-width` · transition (единая, `action-button-transition`) · radius `radius-round`                            |
+| **F2 action-кнопки**     | RowButton, CellButton                                                | rest `control-color` · непрозрачный фон «чипа» `action-button-bg` · hover — слой `control-hover-bg` поверх фона · **без тени** · **disabled `control-disabled-color`** · focus `focus-ring` (из базы IconButton) · transition `action-button-transition` · radius `radius-round` |
+| **F3 форм-контролы**     | Checkbox, Switch                                                     | accent `checkbox-checked-bg`/`switch-track-on` · focus `focus-ring`+`-width` · **disabled `disabled-opacity`** · transition `button-cell-transition` · radius `checkbox-radius`/`radius-pill`                                                                                    |
+| **F4 кнопки тулбара**    | ToolbarButton ([ADR 0035](../handbook/layout-sizing-and-pinning.md)) | rest `control-color` · hover-bg `control-hover-bg` · active `control-active-color`+`-active-hover-bg` · **disabled `control-disabled-color`** · focus `focus-ring`+`-width` · transition `action-button-transition` · radius `toolbar-button-radius` (квадратная)                |
+| **F5 кнопки с подписью** | Button ([ADR 0097](0097-text-button.md))                             | подпись `button-color` (`control-color`) · hover-bg `control-hover-bg` · **disabled `control-disabled-color`** · focus `focus-ring`+`-width` снаружи · transition `action-button-transition` · рамка `button-border` у `outline`, без рамки у `ghost` · radius `button-radius`   |
 
 F5 проходит TC-1, TC-2, TC-7 и TC-8 вместе с F1/F2/F4; цвет покоя (TC-6) и радиус
 (TC-3) у неё свои — подпись цветом текста, скругление контролов.
@@ -295,7 +295,7 @@ hover-тинту строки (4 %), и кнопка сливалась бы с�
   первого кадра, а проявляются только значок и тень
   (`--qrl-comp-reveal-chip-transition`); скрытый чип прозрачен целиком и ничего не
   закрывает. Ширина кнопки ячейки и отступ под грип раскрываются тем же темпом
-  (`--qrl-comp-reveal-size-transition`, [ADR 0076](0076-smooth-cell-button-reveal.md)).
+  (`--qrl-comp-reveal-size-transition`, [ADR 0076](../handbook/rendering-and-virtualization.md)).
 - **Обратная связь при наведении проявляется тем же движением.** Обводка наведённой
   ячейки (`outline-color`) идёт переходом `row-transition` (кривая появления), а не
   включается мгновенно: мгновенная обводка в ячейке с кнопкой опережала плавное

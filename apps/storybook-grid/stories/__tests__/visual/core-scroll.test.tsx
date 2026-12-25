@@ -9,7 +9,7 @@ import {
 } from '../helpers'
 import { nextFrame, waitForGrid } from './core-helpers'
 
-// R17–R18, R21 из docs/decisions/0004-core-on-tanstack-table.md: раскладка при
+// R17–R18, R21: раскладка при
 // прокрутке. Каждое требование — отдельный именованный тест `R<n>`.
 
 describe('Ядро на TanStack — раскладка при прокрутке', () => {

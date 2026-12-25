@@ -62,4 +62,4 @@ The cost is that updates are our job. Each new version of TanStack Virtual means
 
 ---
 
-_Replaces 0004, 0007, 0026, 0143, 0431 and 0462. The basic table requirements in 0004 move to the chapters of part 3._
+_Replaces 0004, 0007, 0026, 0143, 0431 and 0462._

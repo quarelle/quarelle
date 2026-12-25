@@ -2,7 +2,7 @@
 
 - **Статус:** Принято (решения — по итогам прожарки 2026-11-03)
 - **Дата:** 2026-11-03
-- **Изменено:** [ADR 0188](0188-current-page-scope-in-ssrm.md) (2026-11-06) — §4, SE10: при пагинации в SSRM `'currentPage'` выбирает страницу.
+- **Изменено:** [ADR 0188](../handbook/server-side-data.md) (2026-11-06) — §4, SE10: при пагинации в SSRM `'currentPage'` выбирает страницу.
 - **Изменено:** 2026-11-10 — §6, SE17: состояние флажка шапки считается без списка строк охвата.
 - **Слой:** плагины — опция и флажок шапки у интерфейса `rowSelection`, срез «всё, кроме» в
   серверных режимах — у модели `rowSelectionModel`; общий код среза уже в
@@ -15,14 +15,14 @@
   - [ADR 0038](0038-pagination-and-status-bar.md) — X7: при пагинации флажок шапки выбирает по
     охвату, страница — только при `'currentPage'`; «Счётчик при серверном „выбрать всё“»
     в «Границах» снимается.
-  - [ADR 0081](0081-infinite-scroll.md) — IS13: лента выбирает «всё, кроме» без
+  - [ADR 0081](../handbook/server-side-data.md) — IS13: лента выбирает «всё, кроме» без
     `isAllRowsSelected`.
 - **Связано:**
-  - [ADR 0138](0138-server-side-row-model.md) §9 — «всё, кроме» серверной модели строк,
+  - [ADR 0138](../handbook/server-side-data.md) §9 — «всё, кроме» серверной модели строк,
     SD28–SD29.
-  - [ADR 0148](0148-group-selection-in-ssrm.md), [ADR 0162](0162-nested-row-selection.md) —
+  - [ADR 0148](../handbook/server-side-data.md), [ADR 0162](0162-nested-row-selection.md) —
     узлы групп и веток поверх «всё, кроме».
-  - [ADR 0169](0169-data-mode.md) — `dataMode`, итоги `rowCount` и `totalRowCount`.
+  - [ADR 0169](../handbook/server-side-data.md) — `dataMode`, итоги `rowCount` и `totalRowCount`.
   - [ADR 0045](0045-filtering.md) — FL17, FL20: выбор, скрытый фильтром.
   - [ADR 0036](../handbook/plugins.md) — инертная опция с причиной.
 

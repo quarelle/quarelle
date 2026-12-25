@@ -5,7 +5,7 @@
 - **Изменён:** 2026-11-15 — [ADR 0232](0232-keyboard-for-every-feature.md): клавиатура для всей функциональности — с навигацией по ячейкам
   и без неё; граница соответствия в README меняется вместе с KX3.
 - **Связано:**
-  - [ADR 0004](0004-core-on-tanstack-table.md) — базовые роли таблицы
+  - [ADR 0004](../handbook/why-tanstack.md) — базовые роли таблицы
     (`table`/`rowgroup`/`row`/`columnheader`) и позиционные индексы заведены
     ядром; их требования (`R10`/`R11`, `R2`/`R3`) живут в `core-roles`/
     `core-structure`. Этот ADR **достраивает** контракт до валидной ARIA-таблицы
@@ -16,7 +16,7 @@
   - [ADR 0009](../handbook/how-we-test.md) — доступность
     проверяется визуальными тестами в реальном Chromium; каждое требование —
     отдельный именованный тест `A<n>`, состояние читается из контракта DOM/ARIA.
-  - [ADR 0005](0005-virtualization-tanstack-virtual.md) — виртуализация держит в
+  - [ADR 0005](../handbook/rendering-and-virtualization.md) — виртуализация держит в
     DOM лишь окно строк/колонок; отсюда потребность в `aria-rowcount`/
     `aria-colcount`, иначе позиционные индексы окна бессмысленны.
 
@@ -78,7 +78,7 @@
   `aria-colcount = leafColumns.length` — полный размер таблицы, невыводимый из
   DOM-окна под виртуализацией.
 - **`data-index` остаётся 0-based** — это контракт виртуализации
-  ([ADR 0005](0005-virtualization-tanstack-virtual.md)), а не ARIA-индекс; они
+  ([ADR 0005](../handbook/rendering-and-virtualization.md)), а не ARIA-индекс; они
   сознательно разведены.
 
 ### Доступные имена — из локализации
@@ -171,7 +171,7 @@ contents` (семантика без бокса); опирается на то, 
 `R2`/`R3` ([core-structure](../../apps/storybook-grid/stories/__tests__/visual/core-structure.test.tsx))
 — последние обновлены под 1-based ARIA.
 
-См. [ADR 0004](0004-core-on-tanstack-table.md) про роли ядра,
+См. [ADR 0004](../handbook/why-tanstack.md) про роли ядра,
 [ADR 0017](0017-ui-components.md) про контракт UI-компонентов и
-[ADR 0005](0005-virtualization-tanstack-virtual.md) про виртуализацию и
+[ADR 0005](../handbook/rendering-and-virtualization.md) про виртуализацию и
 `data-index`.

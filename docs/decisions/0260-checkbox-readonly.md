@@ -2,7 +2,7 @@
 
 - **Статус:** Принято
 - **Слой:** UI Kit и булевые ячейки
-- **Уточняет:** [ADR 0183, PK15 и PK18](0183-popup-kit.md), [ADR 0172, DT18](0172-column-data-type.md)
+- **Уточняет:** [ADR 0183, PK15 и PK18](0183-popup-kit.md), [ADR 0172, DT18](../handbook/columns-and-data-types.md)
 
 ## Контекст
 

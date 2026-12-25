@@ -20,17 +20,17 @@
   - [ADR 0134](0134-outcome-flash.md) — §2 и §3: у `FlashOutcome` три новых итога; §5: заливка
     вспышки непрозрачна и лежит над подсветкой приложения, тинтом диапазона и заливкой выбора, не
     смешиваясь с ними (§6 этого ADR); OF8 переписан, «Границы»: изменения `data` извне закрыты.
-  - [ADR 0126](0126-cell-fill-precedence.md) — §5: вспышка — верхний слой фона ячейки, над тинтом
+  - [ADR 0126](../handbook/layout-sizing-and-pinning.md) — §5: вспышка — верхний слой фона ячейки, над тинтом
     выделения.
 - **Связано:**
-  - [ADR 0194](0194-incremental-data-changes-and-client-transactions.md),
-    [ADR 0199](0199-row-shifts-in-the-middle-of-data.md) — смена `data` из прежней модели,
+  - [ADR 0194](../handbook/our-row-engine.md),
+    [ADR 0199](../handbook/our-row-engine.md) — смена `data` из прежней модели,
     вспышка добавленных строк.
-  - [ADR 0157](0157-ssrm-row-transactions.md) — транзакции SSRM, `setRowData`.
-  - [ADR 0139](0139-saved-row-and-column-data-type.md) — сохранённая строка из ответа
+  - [ADR 0157](../handbook/server-side-data.md) — транзакции SSRM, `setRowData`.
+  - [ADR 0139](../handbook/columns-and-data-types.md) — сохранённая строка из ответа
     `onCellEdit`.
   - [ADR 0219](0219-paste-fill-and-bulk-edit.md) — запись в ячейки: вставка, протяжка, очистка.
-  - [ADR 0172](0172-column-data-type.md) — тип колонки, ключ записи `object`.
+  - [ADR 0172](../handbook/columns-and-data-types.md) — тип колонки, ключ записи `object`.
   - [ADR 0080](0080-highlight-api.md), [ADR 0101](0101-static-highlight.md) — подсветка.
   - [ADR 0087](0087-forced-colors.md) — высокая контрастность.
   - [ADR 0195](../handbook/state-and-updates.md) — перерисовка только затронутых

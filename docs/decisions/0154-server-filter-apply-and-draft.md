@@ -11,7 +11,7 @@
 - **Связано:**
   - [ADR 0047](0047-date-filtering.md), [ADR 0048](0048-option-filtering.md) — панели дат и
     вариантов.
-  - [ADR 0116](0116-async-server-actions.md) — серверное действие, его отказ и откат.
+  - [ADR 0116](../handbook/server-side-data.md) — серверное действие, его отказ и откат.
   - [ADR 0132](0132-key-value-localization.md) — словарь подписей.
 
 ## Контекст

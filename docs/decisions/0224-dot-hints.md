@@ -16,7 +16,7 @@
 - **Связано:**
   - [ADR 0178](0178-drafts.md) — пульт несохранённого, облачка записей (DR42).
   - [ADR 0177](0177-pending-and-failure-on-the-object.md) — журнал отказов.
-  - [ADR 0215](0215-view-settings.md) — уровни «Настроек вида».
+  - [ADR 0215](../handbook/layout-sizing-and-pinning.md) — уровни «Настроек вида».
   - [ADR 0086](0086-touch-support.md) — §5: долгое нажатие, его срок и сдвиг.
   - [ADR 0129](0129-button-active-state.md), [ADR 0062](0062-active-action-indicator.md) — бабл
     кнопок: состояние говорит подпись кнопки, отдельной подсказки у точки нет.

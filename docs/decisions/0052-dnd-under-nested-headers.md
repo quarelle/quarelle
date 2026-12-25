@@ -8,9 +8,9 @@
     (D1–D30); здесь снимается ограничение «многоуровневые заголовки + перетаскивание».
   - [ADR 0022](../handbook/plugins.md) — контракт «под вложенной шапкой
     drag выключен» (B4) отменяется этим ADR.
-  - [ADR 0049](0049-native-header-spans.md) — нативные спаны: колонка-ручка строк —
+  - [ADR 0049](../handbook/layout-sizing-and-pinning.md) — нативные спаны: колонка-ручка строк —
     обычный лист на всю высоту шапки.
-  - [ADR 0011](0011-column-pinning.md) — пиннинг под вложенной шапкой: групповой и
+  - [ADR 0011](../handbook/layout-sizing-and-pinning.md) — пиннинг под вложенной шапкой: групповой и
     reorder-out (`leafPinning`), закреплённые колонки не перетаскиваются (D29).
   - [ADR 0031](0031-wcag-keyboard.md), [ADR 0034](0034-wcag-22-dragging-and-target-size.md)
     — `Alt+Shift+←/→` (KB3) и меню ручки «Move left / Move right» (DA1–DA2).

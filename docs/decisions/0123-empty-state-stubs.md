@@ -12,14 +12,14 @@
     здесь: `errorStub` заменяет `stubs.loadError`.
   - [ADR 0093](../handbook/how-we-test.md) — каталог состояний: `body.empty` переезжает
     в `Core/Stubs — Playground` (тогда `Default`).
-  - [ADR 0035](0035-toolbar-and-column-visibility.md) — CV9 (последнюю видимую колонку
+  - [ADR 0035](../handbook/layout-sizing-and-pinning.md) — CV9 (последнюю видимую колонку
     скрыть нельзя) не меняется; «Показать все» (CV11).
-  - [ADR 0133](0133-hide-all-columns.md) — **изменяет** это решение (2026-10-23): CV9
+  - [ADR 0133](../handbook/layout-sizing-and-pinning.md) — **изменяет** это решение (2026-10-23): CV9
     снят, отвергнутая ниже альтернатива «Снять CV9» принята; сценарий S2 — все колонки
     скрыл пользователь.
-  - [ADR 0060](0060-initial-loading-skeleton.md), [ADR 0122](0122-toolbar-before-data.md)
+  - [ADR 0060](../handbook/rendering-and-virtualization.md), [ADR 0122](../handbook/rendering-and-virtualization.md)
     — скелет первой загрузки и тулбар до данных главнее любой заглушки.
-  - [ADR 0118](0118-column-footer.md) — §3: место заглушек над закреплённым футером и под
+  - [ADR 0118](../handbook/layout-sizing-and-pinning.md) — §3: место заглушек над закреплённым футером и под
     незакреплённым.
   - [ADR 0010](../handbook/packages-and-boundaries.md), [ADR 0028](../handbook/plugins.md)
     — запись плагина и `definePlugin`: новое поле `stubs`.

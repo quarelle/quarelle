@@ -1,12 +1,12 @@
 # Ручка изменения ширины колонки
 
-По [ADR 0469](../decisions/0469-column-resize-handle.md) из старого входа `/ui` удалены `ResizeHandler` и `ResizeSplitterProps`. Реализация остаётся внутри плагина `columnSizing`. Отдельной роли подмены нет.
+По [ADR 0469](../handbook/layout-sizing-and-pinning.md) из старого входа `/ui` удалены `ResizeHandler` и `ResizeSplitterProps`. Реализация остаётся внутри плагина `columnSizing`. Отдельной роли подмены нет.
 
 ## Кто размещает ручку
 
 HeadCell `src/lib/grid/HeadCell.tsx` выводит содержимое `columnDef.header` отдельно от правого слота. Плагин `src/lib/plugins/columnSizing/registry.ts` помещает туда ручку последней. Она остаётся на границе колонки при замене подписи своим JSX и не участвует в подсчёте команд для меню.
 
-ColumnSizingComponent `src/lib/plugins/columnSizing/ColumnSizingComponent.tsx` связывает заголовок с движком, ограничивает ширину, передаёт результат и отменяет операцию при потере цели. ResizeHandler `src/lib/plugins/columnSizing/ResizeHandler.tsx` реализует доступный разделитель, клавиатуру, меню ширины, подсветку и автопрокрутку. Для прямого использования нужно вручную связать девять обязательных параметров, включая шесть обработчиков. Компонент зависит от размещения в гриде ([ADR 0111](../decisions/0111-resize-grip-on-column-border.md), [ADR 0197](../decisions/0197-column-resize-line.md)).
+ColumnSizingComponent `src/lib/plugins/columnSizing/ColumnSizingComponent.tsx` связывает заголовок с движком, ограничивает ширину, передаёт результат и отменяет операцию при потере цели. ResizeHandler `src/lib/plugins/columnSizing/ResizeHandler.tsx` реализует доступный разделитель, клавиатуру, меню ширины, подсветку и автопрокрутку. Для прямого использования нужно вручную связать девять обязательных параметров, включая шесть обработчиков. Компонент зависит от размещения в гриде ([ADR 0111](../handbook/layout-sizing-and-pinning.md), [ADR 0197](../handbook/layout-sizing-and-pinning.md)).
 
 ## Сравнение
 

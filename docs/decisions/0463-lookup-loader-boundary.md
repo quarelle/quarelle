@@ -2,7 +2,7 @@
 
 - **Слой:** L2 и L3, справочники колонок. Ядро связывает загрузчики с колонкой, редактор и фильтр задают контекст запроса.
 
-Статус — принято. Уточняет [ADR 0402](0402-column-lookup.md).
+Статус — принято. Уточняет [ADR 0402](../handbook/columns-and-data-types.md).
 
 [Аудит](../research/lookup-loaders.md) показал, что приложение задаёт один источник вариантов. [MUI X](https://mui.com/x/react-data-grid/recipes-editing/#linked-fields) также различает выбор по строке и фильтр без строки. [AG Grid](https://www.ag-grid.com/javascript-data-grid/filter-set-filter-list/) позволяет задавать отдельный источник фильтра. В нашем API разные запросы можно выполнить по context.kind.
 

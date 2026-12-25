@@ -1,9 +1,9 @@
 # Справочники в колонках DataGrid
 
-Итоговое решение — [ADR 0402](../decisions/0402-column-lookup.md). Ниже сохранены исследованные варианты. Для оформления пункта и выбранного значения приняты две отдельные функции.
+Итоговое решение — [ADR 0402](../handbook/columns-and-data-types.md). Ниже сохранены исследованные варианты. Для оформления пункта и выбранного значения приняты две отдельные функции.
 Действующие контракты описаны в [ADR 0048](../decisions/0048-option-filtering.md),
-[0063](../decisions/0063-option-label-sorting.md), [0172](../decisions/0172-column-data-type.md),
-[0174](../decisions/0174-object-and-number-string-types.md) и
+[0063](../handbook/columns-and-data-types.md), [0172](../handbook/columns-and-data-types.md),
+[0174](../handbook/columns-and-data-types.md) и
 [0175](../decisions/0175-data-type-editors.md).
 
 ## Что взять у других гридов
@@ -571,7 +571,7 @@ type Lookup<Row, Option, Key extends LookupKey> = {
 
 ## Миграция на lookup
 
-Решение принято в [ADR 0402](../decisions/0402-column-lookup.md). Уберите типы `select` и `multiSelect`, задайте тип ключа или записи. Для массива укажите `lookup.multiple: true`. Фильтр по нескольким значениям поддерживает «Содержит все» и при загрузке вариантов с сервера.
+Решение принято в [ADR 0402](../handbook/columns-and-data-types.md). Уберите типы `select` и `multiSelect`, задайте тип ключа или записи. Для массива укажите `lookup.multiple: true`. Фильтр по нескольким значениям поддерживает «Содержит все» и при загрузке вариантов с сервера.
 
 Перенесите `options`, `getOptionLabel` и `loadOptions` в `lookup` колонки. Передавайте один источник вариантов. Чтобы получить варианты для фильтра из строк, задайте `lookup: {}`. У объектных колонок передавайте исходные записи. Для собственного порядка сортировки укажите `sortFn`.
 

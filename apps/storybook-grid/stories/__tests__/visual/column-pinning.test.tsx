@@ -43,8 +43,8 @@ const pointer = commands as unknown as {
 }
 
 // CP1–CP12, CP36, CP38: кнопка, переключение и sticky-рендер закрепления.
-// Каждое требование — отдельный тест с ID из таблицы требований
-// docs/decisions/0011-column-pinning.md (правило именования — ADR 0009).
+// Каждое требование — отдельный тест со своим ID. Решения —
+// docs/handbook/layout-sizing-and-pinning.md, имена — docs/handbook/how-we-test.md.
 // Story ColumnPinning переполнена по обеим осям — у sticky-требований (CP10–CP12)
 // есть реальная горизонтальная прокрутка. CSS `:hover` (CP5) и тултип Base UI (CP6)
 // требуют доверенного ввода браузера, остальное — синтетического.

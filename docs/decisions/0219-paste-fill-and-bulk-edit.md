@@ -19,12 +19,12 @@
     `application/x-tessera` со значениями в типе колонки (WR4). «Вставка» из «Вне MVP» закрыта.
   - [ADR 0198](0198-cell-range-handle.md) §8 — у маркера появляется аргумент `handle.mode`
     (`'range'` по умолчанию, `'fill'`), «Границы»: протяжка значения закрыта этим ADR.
-  - [ADR 0172](0172-column-data-type.md) DT14, [ADR 0175](0175-data-type-editors.md) §1 — разбор
+  - [ADR 0172](../handbook/columns-and-data-types.md) DT14, [ADR 0175](0175-data-type-editors.md) §1 — разбор
     текста по типу шире: даты в виде таблицы и в порядке языка, булево подписями, `multiSelect`
     подписями, `object` подписью (WR5); разбор общий для вставки и поля правки.
   - [ADR 0178](0178-drafts.md) §5 — у пакета `onCommitEdits` появляются `id` и `source`; в
     `'auto'` пакет зовётся и для операций над диапазоном.
-  - [ADR 0146](0146-cell-selection-in-ssrm.md) — «Границы»: вставка в SSRM закрыта; догрузка строк
+  - [ADR 0146](../handbook/server-side-data.md) — «Границы»: вставка в SSRM закрыта; догрузка строк
     копирования служит и вставке, предел `cellSelectionMaxCopyRows` общий.
 - **Связано:**
   - [ADR 0180](0180-unified-cell-range.md) — диапазон индексами и `id` углов, UR3.
@@ -33,10 +33,10 @@
   - [ADR 0134](0134-outcome-flash.md), [ADR 0153](0153-cancel-long-operations.md),
     [ADR 0155](0155-pending-on-data.md), [ADR 0177](0177-pending-and-failure-on-the-object.md) —
     вспышка итога, отмена, ожидание и отказ на объекте.
-  - [ADR 0116](0116-async-server-actions.md) — плашка с причиной и «Повторить».
+  - [ADR 0116](../handbook/server-side-data.md) — плашка с причиной и «Повторить».
   - [ADR 0125](0125-debug-actions.md), [ADR 0182](0182-action-catalog.md) — канал действий и
     справочник.
-  - [ADR 0194](0194-incremental-data-changes-and-client-transactions.md) — `applyRowTransaction`.
+  - [ADR 0194](../handbook/our-row-engine.md) — `applyRowTransaction`.
   - [ADR 0034](0034-wcag-22-dragging-and-target-size.md) — альтернатива перетаскиванию (WCAG 2.5.7).
   - [ADR 0151](../handbook/how-we-test.md) — ответ и отказ асинхронных колбэков.
   - [ADR 0187](../handbook/how-we-test.md) — паритет моделей строк.

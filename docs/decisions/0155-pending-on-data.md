@@ -18,9 +18,9 @@
 - **Связано:**
   - [ADR 0094](0094-loading-glow.md) — свечение под шапкой и приглушение тела.
   - [ADR 0096](0096-load-error.md) — плашка отказа.
-  - [ADR 0121](0121-shared-skeleton-wave.md) — общая волна скелетов.
+  - [ADR 0121](../handbook/rendering-and-virtualization.md) — общая волна скелетов.
   - [ADR 0127](0127-initiator-pending-and-failure.md) — дуга на кнопке-инициаторе.
-  - [ADR 0138](0138-server-side-row-model.md) — блок скелетов ветки серверной модели.
+  - [ADR 0138](../handbook/server-side-data.md) — блок скелетов ветки серверной модели.
 
 ## Контекст
 

@@ -16,22 +16,22 @@
   отдельные пункты asc/desc/сброс (`menuItems`). Отдельная кнопка удалена по [ADR 0466](0466-header-action-buttons.md).
 - **Изменён:** 2026-10-08 — колонки с вариантами (`options`, `getOptionLabel`)
   сортируются по подписи, а не по значению, если у колонки нет своего `sortFn`
-  ([ADR 0063](0063-option-label-sorting.md)).
+  ([ADR 0063](../handbook/columns-and-data-types.md)).
 - **Изменён:** 2026-10-08 — своя фабрика отсортированной модели вместо обёртки
-  `createSortedRowModel` ([ADR 0064](0064-tessera-sorted-row-model.md)).
+  `createSortedRowModel` ([ADR 0064](../handbook/our-row-engine.md)).
 - **Изменён:** 2026-10-15 — в серверном режиме `onToggleColumnSort` получает
   `{ signal }` и может вернуть промис: отказ откатывает сортировку, опция
-  `revertOnReject` ([ADR 0116](0116-async-server-actions.md)).
-- **Изменено:** [ADR 0204](0204-hidden-column-transforms.md) (2026-11-09) — у плагина кнопка-сводка «Сортировка» в тулбаре; сортировка скрытой колонки видна в меню «Колонки».
+  `revertOnReject` ([ADR 0116](../handbook/server-side-data.md)).
+- **Изменено:** [ADR 0204](../handbook/layout-sizing-and-pinning.md) (2026-11-09) — у плагина кнопка-сводка «Сортировка» в тулбаре; сортировка скрытой колонки видна в меню «Колонки».
 - **Связано:**
-  - [ADR 0004](0004-core-on-tanstack-table.md) — плагин построен как слот поверх
+  - [ADR 0004](../handbook/why-tanstack.md) — плагин построен как слот поверх
     штатной модели сортировки TanStack (`getSortedRowModel`, `column.getIsSorted`,
     `column.getToggleSortingHandler`).
   - [ADR 0026](../handbook/why-tanstack.md) — affordance подписан на срез сортировки
     столбца через `useSelector` (TanStack Store), а не на глобальный ре-рендер.
   - [ADR 0009](../handbook/how-we-test.md) — покрытие
     визуальными + перформанс-тестами; требования (`CS<n>`) кодируются тестами.
-  - [ADR 0011](0011-column-pinning.md) — общий с пиннингом контракт affordance в
+  - [ADR 0011](../handbook/layout-sizing-and-pinning.md) — общий с пиннингом контракт affordance в
     шапке: слот `rightHeaderSlot`, кнопка-иконка, видимость по наведению через
     `buttonVisibility.css`.
 
@@ -69,7 +69,7 @@ affordance в шапке, иконку направления, тултип сл
 ### Опора на штатную модель TanStack
 
 Сортировка опирается на встроенную модель TanStack Table
-([ADR 0004](0004-core-on-tanstack-table.md)). Плагин не хранит собственное
+([ADR 0004](../handbook/why-tanstack.md)). Плагин не хранит собственное
 состояние сортировки — он читает `column.getIsSorted()` /
 `column.getNextSortingOrder()` / `column.getCanSort()` и делегирует переключение
 `column.getToggleSortingHandler()`. Состояние возвращается потребителю через

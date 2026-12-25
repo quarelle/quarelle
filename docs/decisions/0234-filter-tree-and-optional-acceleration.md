@@ -3,7 +3,7 @@
 - **Статус:** Принято частично. Переиспользование дерева согласовано. Вычислительные бэкенды предложены.
 - **Дата:** 2026-11-25
 - **Слой:** общая стадия клиентской фильтрации (`shared/rowModels/filteredRowModel.ts`); предложенные бэкенды — вычисления фильтрации и быстрого поиска.
-- **Связано:** [ADR 0045](0045-filtering.md), [ADR 0048](0048-option-filtering.md), [ADR 0099](../handbook/how-we-measure-speed.md), [ADR 0200](0200-own-row-engine.md), [ADR 0201](0201-quick-search-joined-row-text.md).
+- **Связано:** [ADR 0045](0045-filtering.md), [ADR 0048](0048-option-filtering.md), [ADR 0099](../handbook/how-we-measure-speed.md), [ADR 0200](../handbook/our-row-engine.md), [ADR 0201](0201-quick-search-joined-row-text.md).
 
 ## Контекст
 

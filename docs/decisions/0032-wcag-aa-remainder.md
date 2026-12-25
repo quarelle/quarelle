@@ -10,7 +10,7 @@
   - [ADR 0031](0031-wcag-keyboard.md) — WCAG 2.1.1 (клавиатура) закрыт с
     `keyboardNavigation`.
   - [ADR 0029](0029-cell-range-selection.md) — выделение диапазона ячеек;
-    [ADR 0004](0004-core-on-tanstack-table.md) — загрузка и скелетоны.
+    [ADR 0004](../handbook/why-tanstack.md) — загрузка и скелетоны.
   - [ADR 0009](../handbook/how-we-test.md) — один тест на
     требование; префикс требований этого ADR — `W<n>`.
   - [ADR 0034](0034-wcag-22-dragging-and-target-size.md) — продолжение до
@@ -158,7 +158,7 @@
   навигации сразу после последней строки тела (`↓` с последней строки,
   `Ctrl+End`); ячейки футера — `gridcell` с roving `tabindex`. Как и шапка, футер
   sticky — по вертикали не доводится. Выделение ячеек на футер не
-  распространяется. **Пересмотрено [ADR 0118](0118-column-footer.md):** при
+  распространяется. **Пересмотрено [ADR 0118](../handbook/layout-sizing-and-pinning.md):** при
   `footerPosition: 'inline'` футер не липкий и доводится в вид по вертикали (FT6).
 - **W15, `Escape` в меню заголовка:** закрывает меню и возвращает фокус на
   кнопку-триггер (паттерн APG Menu Button); следующий `Escape` — на ячейку.

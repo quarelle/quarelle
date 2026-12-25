@@ -15,18 +15,18 @@
   - [ADR 0028](../handbook/plugins.md), [ADR 0040](0040-action-sessions.md) —
     `onCellEdit`, `validate` и `onEditCancel` получают значение в типе колонки, черновик сессии —
     тоже; введённый текст — отдельным полем `text`. **Ломающее изменение** публичного API.
-  - [ADR 0139](0139-saved-row-and-column-data-type.md), «Границы» — разобранное значение в
+  - [ADR 0139](../handbook/columns-and-data-types.md), «Границы» — разобранное значение в
     коммите клиентского режима: разбор при сохранении в обоих режимах, серверная модель пишет в
     кэш то же значение.
-  - [ADR 0172](0172-column-data-type.md), «Границы» — у определения типа поле `editor`.
+  - [ADR 0172](../handbook/columns-and-data-types.md), «Границы» — у определения типа поле `editor`.
   - [ADR 0047](0047-date-filtering.md), [ADR 0048](0048-option-filtering.md) — календарь панели
     даты и список вариантов панели вариантов переезжают в `shared/`, вид и поведение фильтров не
     меняются.
-  - [ADR 0047](0047-date-filtering.md), [ADR 0169](0169-data-mode.md),
+  - [ADR 0047](0047-date-filtering.md), [ADR 0169](../handbook/server-side-data.md),
     [ADR 0132](0132-key-value-localization.md) — язык календаря `dateLocale` — опция таблицы,
     аргумент `columnFiltering` снят (§3). **Ломающее изменение.**
 - **Связано:**
-  - [ADR 0174](0174-object-and-number-string-types.md) — `object` (`getKey`, `getLabel`) и
+  - [ADR 0174](../handbook/columns-and-data-types.md) — `object` (`getKey`, `getLabel`) и
     `numberString` (десятичная строка без float).
   - [ADR 0041](0041-async-business-callbacks.md), [ADR 0127](0127-initiator-pending-and-failure.md)
     — ожидание и отказ сохранения.

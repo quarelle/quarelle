@@ -18,7 +18,7 @@
 - **Меняет:**
   - [ADR 0017](0017-ui-components.md) — палитра, размер и иконка кнопок F1/F2/F4/F5 —
     общие токены; формы — `circle` и `square` базы `IconButton`.
-  - [ADR 0035](0035-toolbar-and-column-visibility.md) — `ToolbarButton` собирается из
+  - [ADR 0035](../handbook/layout-sizing-and-pinning.md) — `ToolbarButton` собирается из
     `IconButton` (`shape="square"`); активная кнопка — цвет и точка, фон — при
     наведении и пока открыт её поповер; токен `--qrl-comp-toolbar-button-radius`
     удалён.
@@ -28,7 +28,7 @@
 - **Изменено:** [ADR 0136](0136-outcome-on-target-not-button.md) (2026-10-24) — UB3: состояние отказа — отметка, а не вспышка.
 - **Связано:** [ADR 0055](0055-button-pending-and-error-flash.md),
   [ADR 0095](0095-pending-and-error-light.md) — ожидание и вспышка ошибки;
-  [ADR 0059](0059-row-nesting-indent.md) — шеврон раскрытия в отступе дерева;
+  [ADR 0059](../handbook/layout-sizing-and-pinning.md) — шеврон раскрытия в отступе дерева;
   [ADR 0093](../handbook/how-we-test.md) — каталог историй.
 
 ## Контекст

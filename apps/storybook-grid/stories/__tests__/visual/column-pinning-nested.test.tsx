@@ -23,8 +23,8 @@ import { PINNING_NESTED } from './header-fixtures'
 import { columnPinningLabels } from '../../../../../libs/plugins/features/column-pinning/src/labels'
 
 // CP13–CP19, CP30: вложенная шапка и сервисные столбцы.
-// Каждое требование — отдельный тест с ID из таблицы требований
-// docs/decisions/0011-column-pinning.md (правило именования — ADR 0009).
+// Каждое требование — отдельный тест со своим ID. Решения —
+// docs/handbook/layout-sizing-and-pinning.md, имена — docs/handbook/how-we-test.md.
 // Селекторы и хелперы — column-pinning-helpers.tsx.
 
 describe('Column Pinning — nested headers and service columns', () => {

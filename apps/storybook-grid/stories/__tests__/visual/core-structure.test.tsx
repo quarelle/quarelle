@@ -10,7 +10,7 @@ import {
   waitForGrid,
 } from './core-helpers'
 
-// R1–R5 из docs/decisions/0004-core-on-tanstack-table.md: структура, порядок и
+// R1–R5: структура, порядок и
 // содержимое. Каждое требование — отдельный именованный тест `R<n>` (см.
 // docs/handbook/how-we-test.md). Все тесты гоняют историю `All Features` и
 // монтируются заново (auto-cleanup vitest-browser-react).

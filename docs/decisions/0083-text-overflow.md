@@ -3,9 +3,9 @@
 - **Статус:** Принято (решения — по итогам прожарки 2026-10-09)
 - **Дата:** 2026-10-09
 - **Изменён:** 2026-11-15 — сценарий S2: длинные имена в списках (TX4, TX5).
-- **Изменено:** [ADR 0218](0218-text-wrap-and-auto-height.md) (2026-11-12) — перенос текста в ячейках и шапке из «Границ» делается там.
+- **Изменено:** [ADR 0218](../handbook/layout-sizing-and-pinning.md) (2026-11-12) — перенос текста в ячейках и шапке из «Границ» делается там.
 - **Изменён:** 2026-10-25 — TX13 доказывает гайд «Long text — Menus and panels» (S1), а не `play` у `Playground`.
-- **Изменено:** [ADR 0184](0184-column-totals-and-group-row-count.md) (2026-11-05) — подпись «значение (N)» из «Границ» внедряется там (этап 2).
+- **Изменено:** [ADR 0184](../handbook/layout-sizing-and-pinning.md) (2026-11-05) — подпись «значение (N)» из «Границ» внедряется там (этап 2).
 - **Изменено:** [ADR 0099](../handbook/how-we-measure-speed.md) (2026-10-12) — перф-требование TX12: гейт против базы того же теста вместо абсолютного порога или только замер против цели RAIL.
 - **Связано:**
   - [ADR 0075](0075-overflow-tooltip.md) — тултип обрезанного текста ячейки, шапки и
@@ -13,12 +13,12 @@
   - [ADR 0024](0024-slot-action-descriptor-and-menu.md),
     [ADR 0078](0078-async-menu-actions.md),
     [ADR 0079](0079-nested-menu-sections.md) — меню действий, причины и разделы.
-  - [ADR 0035](0035-toolbar-and-column-visibility.md) — тулбар, меню «Колонки».
+  - [ADR 0035](../handbook/layout-sizing-and-pinning.md) — тулбар, меню «Колонки».
   - [ADR 0045](0045-filtering.md), [ADR 0048](0048-option-filtering.md) — сводка
     фильтров, чек-лист вариантов.
   - [ADR 0038](0038-pagination-and-status-bar.md) — нижняя панель, компактный вид
     (SB7–SB14).
-  - [ADR 0081](0081-infinite-scroll.md) — строка ошибки ленты.
+  - [ADR 0081](../handbook/server-side-data.md) — строка ошибки ленты.
   - [ADR 0074](0074-segments-and-export-panel-sections.md) — панель экспорта в виде
     меню.
   - [ADR 0017](0017-ui-components.md), [ADR 0019](0019-token-architecture.md) —
@@ -102,7 +102,7 @@ selected», «12 / 100» вместо «Showing 12 of 100» (`loadedRowsShort`,
 
 - Перенос текста в ячейках и шапке — пункт roadmap «Высота строки по содержимому».
 - Подпись строки группы «значение (N)» с сокращением значения и целым счётчиком — внедрена в
-  [ADR 0184](0184-column-totals-and-group-row-count.md); здесь была отложена —
+  [ADR 0184](../handbook/layout-sizing-and-pinning.md); здесь была отложена —
   вместе с агрегацией в группах (пункт roadmap), как в AG Grid (`suppressCount`) и
   MUI X (`hideDescendantCount`).
 - Сворачивание кнопок тулбара в «ещё…» на узкой ширине.

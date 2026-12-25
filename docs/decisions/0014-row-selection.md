@@ -6,17 +6,17 @@
 - **Изменён:** 2026-10-25 — сценарии S1–S2 с гайдами (ADR 0117); `Playground` показывает выбранные строки в покое (решение пользователя).
 - **Изменено:** [ADR 0162](0162-nested-row-selection.md) (2026-10-29) — `subRows: 'self'`:
   флажки у вложенных строк без каскада; каскад в дереве SSRM.
-- **Изменено:** [ADR 0138](0138-server-side-row-model.md) (2026-10-25) — в режиме
+- **Изменено:** [ADR 0138](../handbook/server-side-data.md) (2026-10-25) — в режиме
   `serverRowModel` «Выбрать всё» — режим «выбрано всё, кроме» без загруженных строк,
   флажки строк живые; `isAllRowsSelected` там не нужен.
-- **Изменено:** [ADR 0126](0126-cell-fill-precedence.md) (2026-10-19) — выбор — слой поверх фона строки; закреплённые ячейки берут тот же слой.
+- **Изменено:** [ADR 0126](../handbook/layout-sizing-and-pinning.md) (2026-10-19) — выбор — слой поверх фона строки; закреплённые ячейки берут тот же слой.
 - **Изменено:** [ADR 0120](../handbook/plugins.md) (2026-10-16) — модель выбора —
   плагин `rowSelectionModel` (`subRows`, запрет при группировке, срез `rowSelection` аргументами;
   вид выбранной строки и `aria-selected` — у модели); `rowSelection` её включает и добавляет
   колонку флажков, Space, счётчик и колбэки.
 - **Изменено:** [ADR 0099](../handbook/how-we-measure-speed.md) (2026-10-12) — перф-требования I1, I2: гейт против базы того же теста вместо абсолютного порога или только замер против цели RAIL.
 - **Связано:**
-  - [ADR 0004](0004-core-on-tanstack-table.md) — плагин построен на штатной
+  - [ADR 0004](../handbook/why-tanstack.md) — плагин построен на штатной
     модели выбора TanStack (`enableRowSelection` / `enableSubRowSelection`, срез
     `rowSelection`, `row.getIsSelected` / `getIsSomeSelected` /
     `getToggleSelectedHandler`, `table.getIsAllPageRowsSelected` /
@@ -29,8 +29,8 @@
     состояние читается из контракта DOM (запрет хардкода мок-данных).
   - [ADR 0038](0038-pagination-and-status-bar.md) — счётчик выбранных строк в
     нижней панели (опция `selectedCount`, RS19–RS22).
-  - [ADR 0011](0011-column-pinning.md), [ADR 0012](0012-column-sorting.md),
-    [ADR 0013](0013-column-sizing.md) — общий с пиннингом, сортировкой и
+  - [ADR 0011](../handbook/layout-sizing-and-pinning.md), [ADR 0012](0012-column-sorting.md),
+    [ADR 0013](../handbook/layout-sizing-and-pinning.md) — общий с пиннингом, сортировкой и
     ресайзом приём: плагин — это `TableFeature`, служебный столбец инъектируется
     в сборке колонок, а состояние выражено атрибутами ячейки.
 
@@ -75,7 +75,7 @@ TanStack Table v9 несёт готовую модель выбора: срез 
 ### Опора на штатную модель TanStack
 
 Выбор опирается на встроенную модель TanStack Table
-([ADR 0004](0004-core-on-tanstack-table.md)). Плагин не хранит собственного
+([ADR 0004](../handbook/why-tanstack.md)). Плагин не хранит собственного
 состояния выбора — он читает `row.getIsSelected()` / `getIsSomeSelected()` /
 `getCanSelect()` / `getCanSelectSubRows()` и делегирует переключение
 `row.getToggleSelectedHandler()`, а «выбрать все на странице» —
@@ -147,7 +147,7 @@ Hook `isAllRowsSelected` — флаг режима «выбрано всё по�
 - **`data-selected` на `role="row"`** (`BodyRow.tsx`) — `row.getIsSelected()`;
   реактивен (`useSelector`). На нём `BodyRow.module.css` кладёт поверх фона строки
   слой выбора (`--qrl-comp-row-selected-bg`, при наведении —
-  `--qrl-comp-row-selected-hovered-bg`; [ADR 0126](0126-cell-fill-precedence.md)).
+  `--qrl-comp-row-selected-hovered-bg`; [ADR 0126](../handbook/layout-sizing-and-pinning.md)).
 - **`data-checked` / `data-indeterminate` / `data-unchecked` на чекбоксе**
   (`.row-select-checkbox`) — состояние, которое проставляет Base UI Checkbox;
   блокировка — нативным `disabled` / `data-disabled`.

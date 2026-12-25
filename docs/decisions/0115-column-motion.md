@@ -13,7 +13,7 @@
     [ADR 0052](0052-dnd-under-nested-headers.md) — перенос колонок и узлов вложенной шапки.
   - [ADR 0034](0034-wcag-22-dragging-and-target-size.md) — меню ручки «Move left / right».
   - [ADR 0080](0080-highlight-api.md) — подсветка колонки едет вместе с ней.
-  - [ADR 0011](0011-column-pinning.md) — закреплённые колонки не ездят.
+  - [ADR 0011](../handbook/layout-sizing-and-pinning.md) — закреплённые колонки не ездят.
 
 ## Контекст
 

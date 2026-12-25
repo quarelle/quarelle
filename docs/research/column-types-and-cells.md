@@ -17,7 +17,7 @@
 
 ## Что уже есть
 
-Реестр `src/lib/core/dataTypes.ts` содержит text, number, numberString, boolean, date, dateTime, dateString, dateTimeString и object. У типа есть наследование через extends. В форматтере `src/lib/core/dataTypeFormat.ts` работают format и formatValue. В редакторе `src/lib/plugins/cellEditing/editValue.ts` доступен parseValue. В отрисовке `src/lib/grid/cellContent.tsx` есть columnDef.cell. Справочник lookup работает поверх типа, [множественный выбор](../decisions/0403-lookup-sets.md) сравнивает наборы по ключам.
+Реестр `src/lib/core/dataTypes.ts` содержит text, number, numberString, boolean, date, dateTime, dateString, dateTimeString и object. У типа есть наследование через extends. В форматтере `src/lib/core/dataTypeFormat.ts` работают format и formatValue. В редакторе `src/lib/plugins/cellEditing/editValue.ts` доступен parseValue. В отрисовке `src/lib/grid/cellContent.tsx` есть columnDef.cell. Справочник lookup работает поверх типа, [множественный выбор](../handbook/columns-and-data-types.md) сравнивает наборы по ключам.
 
 ### Время, длительность и большие числа
 

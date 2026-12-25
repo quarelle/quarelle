@@ -7,7 +7,7 @@
     игнорируется — промис ведёт ожидание и отказ переноса колонки.
   - [ADR 0006](0006-dnd-with-dnd-kit.md) — ручка колонки в шапке: кнопка кита, раскрывается
     по ширине при наведении, а не иконка в отступе содержимого.
-  - [ADR 0111](0111-resize-grip-on-column-border.md) — вместимость кнопок заголовка (GB7)
+  - [ADR 0111](../handbook/layout-sizing-and-pinning.md) — вместимость кнопок заголовка (GB7)
     учитывает раскрытую ручку.
   - [ADR 0112](0112-lazy-tree-row-moves.md) — §3: обычная строка при отказе тоже
     откатывается (опция `revertOnReject`, по умолчанию `true`).
@@ -26,7 +26,7 @@
     отказ переноса строки; здесь — то же для колонок.
   - [ADR 0052](0052-dnd-under-nested-headers.md) — перенос узлов вложенной шапки.
   - [ADR 0034](0034-wcag-22-dragging-and-target-size.md) — меню ручки «Move left / right».
-  - [ADR 0076](0076-smooth-cell-button-reveal.md) — раскрытие кнопок ячейки по ширине.
+  - [ADR 0076](../handbook/rendering-and-virtualization.md) — раскрытие кнопок ячейки по ширине.
   - [ADR 0055](0055-button-pending-and-error-flash.md),
     [ADR 0095](0095-pending-and-error-light.md) — свет ожидания и ошибки кнопки.
   - [ADR 0086](0086-touch-support.md) — кнопки шапки на касаниях.

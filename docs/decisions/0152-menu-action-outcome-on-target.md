@@ -17,13 +17,13 @@
     получает шаг с диапазоном.
   - [ADR 0151](../handbook/how-we-test.md) — строка «Действие контекстного меню» реестра
     исходов: итог — цель.
-  - [ADR 0126](0126-cell-fill-precedence.md) §1 — в `forced-colors` подсветка и вспышка
+  - [ADR 0126](../handbook/layout-sizing-and-pinning.md) §1 — в `forced-colors` подсветка и вспышка
     отказа ячейки главнее выделения ячеек: `Mark` с текстом `MarkText`.
 - **Связано:**
   - [ADR 0136](0136-outcome-on-target-not-button.md),
     [ADR 0127](0127-initiator-pending-and-failure.md) — итог на цели, ожидание и отказ на
     кнопке-инициаторе.
-  - [ADR 0146](0146-cell-selection-in-ssrm.md) — диапазон выделения по индексам в серверной
+  - [ADR 0146](../handbook/server-side-data.md) — диапазон выделения по индексам в серверной
     модели строк и его сдвиг при смене списка.
   - [ADR 0030](0030-context-menu.md) — контекстное меню ячейки.
   - [ADR 0087](0087-forced-colors.md) — высокая контрастность.

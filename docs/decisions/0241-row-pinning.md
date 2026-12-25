@@ -20,16 +20,16 @@
   Перетаскивание в области — через `shared/dnd` ([ADR 0168](../handbook/plugins.md))
   ([ADR 0163](../handbook/packages-and-boundaries.md)).
 - **Изменяет:**
-  - [ADR 0200](0200-own-row-engine.md) — новая стадия `pinned` после сортировки и до пагинации.
-  - [ADR 0160](0160-expand-all-and-sticky-rows.md) §3 — липкие строки групп держатся под верхней
+  - [ADR 0200](../handbook/our-row-engine.md) — новая стадия `pinned` после сортировки и до пагинации.
+  - [ADR 0160](../handbook/rendering-and-virtualization.md) §3 — липкие строки групп держатся под верхней
     областью закреплённых, а не под шапкой.
-  - [ADR 0138](0138-server-side-row-model.md), [ADR 0158](0158-ssrm-pagination.md) — серверная
+  - [ADR 0138](../handbook/server-side-data.md), [ADR 0158](../handbook/server-side-data.md) — серверная
     модель зовёт `getPinnedRows` плагина на новую выборку и `refreshRows`.
   - [ADR 0151](../handbook/how-we-test.md) — реестр исходов: `onRowPin` и `getPinnedRows`.
   - [ADR 0182](0182-action-catalog.md) — действия `rowPinning.pinTop`, `pinBottom`, `unpin`, `move`.
 - **Связано:**
-  - [ADR 0011](0011-column-pinning.md) — закрепление колонок: та же модель «уходит к краю».
-  - [ADR 0118](0118-column-footer.md) — липкий футер под нижней областью.
+  - [ADR 0011](../handbook/layout-sizing-and-pinning.md) — закрепление колонок: та же модель «уходит к краю».
+  - [ADR 0118](../handbook/layout-sizing-and-pinning.md) — липкий футер под нижней областью.
   - [ADR 0024](0024-slot-action-descriptor-and-menu.md), [ADR 0025](0025-row-actions.md) — действия
     строки в слоте `actionRowSlot` и кебабе.
   - [ADR 0078](0078-async-menu-actions.md) — асинхронная доступность и итог пункта меню.
@@ -44,7 +44,7 @@
 прокручивать к другим. Сейчас для этого приложение строит свою панель над гридом. Запрос частый:
 MUI #10057, идея TanStack «Row Pinning с серверной пагинацией», пункт «Закрепление строк» в roadmap.
 
-В Tessera свой движок строк ([ADR 0200](0200-own-row-engine.md)): стоковой
+В Tessera свой движок строк ([ADR 0200](../handbook/our-row-engine.md)): стоковой
 `rowPinningFeature` TanStack в нём нет, просто включить её нельзя. У грида уже есть две «липкие»
 механики — строки групп под шапкой (ADR 0160) и футер у низа области (ADR 0118); закреплённые
 строки должны встать с ними в один порядок, а не спорить за край.

@@ -39,7 +39,7 @@
     правки (IR16).
   - [ADR 0078](0078-async-menu-actions.md) — отметка отказа (`ErrorDot`, MI12) — у любой
     кнопки-инициатора, а не только у кебаба.
-  - [ADR 0116](0116-async-server-actions.md) — §3, §5: «свет у причины» — дуга; отметка
+  - [ADR 0116](../handbook/server-side-data.md) — §3, §5: «свет у причины» — дуга; отметка
     кнопки фильтра — общий проп `failure` (IR9, IR19).
   - [ADR 0087](0087-forced-colors.md) — HC6: цвета дуги и отказа в высокой
     контрастности (IR25); HC7 снято вместе со светом ячейки.
@@ -53,9 +53,9 @@
     (вид `этап N`).
   - [ADR 0125](0125-debug-actions.md) — канал действий для отладки; событие отказа (§9) —
     отдельный канал для работы, а не отладки.
-  - [ADR 0111](0111-resize-grip-on-column-border.md) — кнопки ячейки уходят в кебаб по
+  - [ADR 0111](../handbook/layout-sizing-and-pinning.md) — кнопки ячейки уходят в кебаб по
     ширине.
-  - [ADR 0080](0080-highlight-api.md), [ADR 0126](0126-cell-fill-precedence.md) —
+  - [ADR 0080](0080-highlight-api.md), [ADR 0126](../handbook/layout-sizing-and-pinning.md) —
     заливки, поверх которых дуга должна быть видна.
   - [ADR 0117](../handbook/how-we-test.md) — истории сценариев.
 

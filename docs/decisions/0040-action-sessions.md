@@ -17,7 +17,7 @@
     фабрики, читаются живо.
   - [ADR 0021](0021-keyboard-navigation.md), [ADR 0031](0031-wcag-keyboard.md) —
     клавиши входа в правку (`Enter`/`F2`) и выхода (`Escape`).
-  - [ADR 0006](0006-dnd-with-dnd-kit.md), [ADR 0013](0013-column-sizing.md) —
+  - [ADR 0006](0006-dnd-with-dnd-kit.md), [ADR 0013](../handbook/layout-sizing-and-pinning.md) —
     перетаскивание строк и колонок, ресайз.
   - Асинхронный контракт бизнес-колбэков (отказ сервера, ожидание) — отдельный ADR.
 

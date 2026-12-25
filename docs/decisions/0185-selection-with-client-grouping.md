@@ -8,10 +8,10 @@
 - **Изменяет:**
   - [ADR 0022](../handbook/plugins.md) — B5 и PC11: активная клиентская группировка
     выбор больше не отключает.
-  - [ADR 0148](0148-group-selection-in-ssrm.md) — «Границы» и GX14: выбор при клиентской группировке
+  - [ADR 0148](../handbook/server-side-data.md) — «Границы» и GX14: выбор при клиентской группировке
     описан здесь.
   - [ADR 0179](0179-select-all-scope.md) — §2 и «Границы»: «Выбрать всё» работает при группировке.
-  - [ADR 0184](0184-column-totals-and-group-row-count.md) — «Границы».
+  - [ADR 0184](../handbook/layout-sizing-and-pinning.md) — «Границы».
 - **Связано:**
   - [ADR 0014](0014-row-selection.md), [ADR 0120](../handbook/plugins.md) — выбор строк,
     модель и интерфейс.

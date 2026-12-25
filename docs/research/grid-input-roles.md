@@ -1,6 +1,6 @@
 # Подмена однострочного ввода в DataGrid
 
-Продолжение [аудита components](grid-components-architecture.md) после [отделения панелей](../decisions/0476-grid-panel-props.md). Решение принято в [ADR 0477](../decisions/0477-grid-field-role.md). Проверки реализации находятся в [grid-field.test.tsx](../../apps/storybook-grid/stories/__tests__/visual/grid-field.test.tsx).
+Продолжение [аудита components](grid-components-architecture.md) после [отделения панелей](../handbook/layout-sizing-and-pinning.md). Решение принято в [ADR 0477](../decisions/0477-grid-field-role.md). Проверки реализации находятся в [grid-field.test.tsx](../../apps/storybook-grid/stories/__tests__/visual/grid-field.test.tsx).
 
 ## Рекомендация
 

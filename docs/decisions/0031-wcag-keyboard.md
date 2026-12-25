@@ -12,7 +12,7 @@
     tabindex, режим действия, один tab-stop, канал `keyboardActions`. Этот ADR
     опирается на него и закрывает то, что плагин оставил за бортом.
   - [ADR 0006](0006-dnd-with-dnd-kit.md) — перестановка строк и колонок
-    перетаскиванием; [ADR 0013](0013-column-sizing.md) — изменение ширины;
+    перетаскиванием; [ADR 0013](../handbook/layout-sizing-and-pinning.md) — изменение ширины;
     [ADR 0029](0029-cell-range-selection.md) — выделение диапазона ячеек.
   - [ADR 0009](../handbook/how-we-test.md) — один тест на
     требование; префикс требований этого ADR — `KB<n>`.
@@ -80,7 +80,7 @@ keydown не несёт) в режиме навигации, только при
 заголовок, чей бокс её покрывает. Сетка владельцев строится по визуальной
 раскладке шапки: заголовок владеет строками `headerGroup.depth …
 headerGroup.depth + header.rowSpan − 1` (спаны TanStack v9,
-[ADR 0049](0049-native-header-spans.md), HS10); заголовки с `rowSpan: 0` не
+[ADR 0049](../handbook/layout-sizing-and-pinning.md), HS10); заголовки с `rowSpan: 0` не
 рисуются и ничем не владеют. Кэш — по идентичности `getHeaderGroups()`.
 
 - Стрелки в шапке шагают **к следующему владельцу**: сквозь группу (несколько

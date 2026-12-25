@@ -13,7 +13,7 @@ import {
   scrollToEnd,
 } from '../helpers'
 
-// Каждое требование виртуализации из docs/decisions/0005-virtualization-tanstack-virtual.md —
+// Каждое требование виртуализации (docs/handbook/rendering-and-virtualization.md) —
 // это отдельный именованный тест с префиксом `V<n>`, чтобы `npm test` отчитывался
 // и падал по каждому требованию поимённо (см. docs/handbook/how-we-test.md).
 // Основная часть тестов гоняет каноническую историю `All Features`, подобранную по

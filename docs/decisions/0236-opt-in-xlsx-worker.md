@@ -3,7 +3,7 @@
 - **Статус:** Принято.
 - **Дата:** 2026-11-25
 - **Слой:** плагин `dataExportModel` — параметры XLSX-формата, подготовка данных и упаковка файла в Worker.
-- **Связано:** [ADR 0073](0073-xlsx-export.md), [ADR 0234](0234-filter-tree-and-optional-acceleration.md), [ADR 0235](0235-export-and-sort-acceleration.md).
+- **Связано:** [ADR 0073](0073-xlsx-export.md), [ADR 0234](0234-filter-tree-and-optional-acceleration.md), [ADR 0235](../handbook/our-row-engine.md).
 
 ## Контекст
 

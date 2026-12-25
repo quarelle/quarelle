@@ -15,7 +15,7 @@ import { ColumnResizingGrid, ResizeHeadersGrid } from './columns-fixtures'
 import { columnSizingLabels } from '../../../../../libs/plugins/features/column-sizing/src/labels'
 
 // Every Column Resizing requirement is its own named test, prefixed with its spec
-// ID (CR1–CR16 from the requirements table in docs/decisions/0013-column-sizing.md).
+// ID (CR1–CR16). The reasons are in docs/handbook/layout-sizing-and-pinning.md.
 // So `npm test` reports — and fails — each requirement individually, and the test
 // name points straight at the requirement it guards (see the naming rule in
 // docs/handbook/how-we-test.md).
@@ -759,7 +759,7 @@ describe('Грип ширины на границе колонок (ADR 0111)', 
     expect(lastZone.left).toBeCloseTo(lr.right - HALF * 2, 0)
   })
 
-  test('GB2: содержимое заголовка не сдвигается при наведении; кнопки не заходят под зону грипа и видны целиком; подпись под зону заходит и при видимой черте затухает', async () => {
+  test('GB2: содержимое заголовка не сдвигается при наведении; кнопки не заходят под зону грипа и видны целиком; подпись кончается у зоны', async () => {
     const container = await renderColumnResizing({
       columnCount: 4,
       enableColumnSorting: true,

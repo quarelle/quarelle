@@ -8,7 +8,7 @@
   - [ADR 0057](0057-async-cell-edit-feedback.md) — §3: подсветка сохранения — вспышка
     `accepted` зелёным, а не синим; CF4–CF8, CF10 — по механизму этого ADR, CF11 снимается
     вместе с токенами `--qrl-comp-cell-saved-*`.
-  - [ADR 0056](0056-lazy-children-arrival-highlight.md) — §2, §3: приход детей — вспышка
+  - [ADR 0056](../handbook/our-row-engine.md) — §2, §3: приход детей — вспышка
     `arrived` фоном под текстом, срез `rowArrivals` и атрибут `data-arrived` уходят;
     RE42, RE45–RE47, RE49, RE51 — по механизму этого ADR.
   - [ADR 0110](0110-row-drop-flash.md) — §2: приземление строки — вспышка `arrived`, срез
@@ -21,7 +21,7 @@
     выполнен здесь, но отдельным срезом, а не подсветкой приложения.
   - [ADR 0087](0087-forced-colors.md) — вспышки в высокой контрастности (§7): приход
     колонки больше не заливается `Mark`.
-  - [ADR 0126](0126-cell-fill-precedence.md) — место вспышки в первенстве заливок (§5).
+  - [ADR 0126](../handbook/layout-sizing-and-pinning.md) — место вспышки в первенстве заливок (§5).
   - [ADR 0127](0127-initiator-pending-and-failure.md) — «Границы»: вспышка итога на цели —
     этот ADR.
 - **Изменено:** [ADR 0136](0136-outcome-on-target-not-button.md) (2026-10-24) — OF17: заполнения контура кнопки нет; вспышка `reverted` начинается в кадре, где останавливается дуга, — покрыта FB4.
@@ -29,7 +29,7 @@
 - **Связано:**
   - [ADR 0041](0041-async-business-callbacks.md) — асинхронные `onCellEdit` и
     `onExpandRow`.
-  - [ADR 0116](0116-async-server-actions.md) — откат серверных действий показывают свет
+  - [ADR 0116](../handbook/server-side-data.md) — откат серверных действий показывают свет
     под шапкой и плашка, а не цель.
   - [ADR 0078](0078-async-menu-actions.md) — асинхронные пункты меню.
   - [ADR 0101](0101-static-highlight.md) — подсветка статична; вспышка — тоже заливка, без

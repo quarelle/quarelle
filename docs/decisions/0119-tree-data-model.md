@@ -16,16 +16,16 @@
   - [ADR 0016](0016-row-grouping.md) — группы раскрываются той же моделью.
   - [ADR 0021](0021-keyboard-navigation.md), [ADR 0032](0032-wcag-aa-remainder.md) —
     роль `treegrid`, ←/→ раскрывают строку (W10, W16).
-  - [ADR 0050](0050-service-column-presence.md) — показ служебной колонки по условию.
+  - [ADR 0050](../handbook/columns-and-data-types.md) — показ служебной колонки по условию.
   - [ADR 0054](0054-lazy-row-children.md) — ленивые дети остаются за `rowExpanding`.
   - [ADR 0058](0058-tree-lines.md), [ADR 0102](0102-curved-tree-lines.md) — линии дерева;
     **пересматриваются** здесь: опция `rowExpanding({ treeLines })` заменяется плагином
     `treeLines()`.
-  - [ADR 0059](0059-row-nesting-indent.md) — шаг отступа вложенности.
-  - [ADR 0060](0060-initial-loading-skeleton.md) — скелет дерева (SL22–SL25);
+  - [ADR 0059](../handbook/layout-sizing-and-pinning.md) — шаг отступа вложенности.
+  - [ADR 0060](../handbook/rendering-and-virtualization.md) — скелет дерева (SL22–SL25);
     **пересматривается** здесь: `skeletonOptions.tree` удаляется, дерево в скелете — по
     состоянию `expanded`.
-  - [ADR 0070](0070-incremental-expanded-row-model.md) — инкрементальная модель раскрытия.
+  - [ADR 0070](../handbook/our-row-engine.md) — инкрементальная модель раскрытия.
   - [ADR 0106](0106-flag-and-predicate-naming.md) — имена фабрик, `enabled`, аргументы
     историй.
   - [ADR 0117](../handbook/how-we-test.md) — истории по сценариям.

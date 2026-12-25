@@ -18,8 +18,8 @@
   - [ADR 0222](0222-undo-redo.md) — §2: кроме числа шагов историю ограничивает общее число ячеек
     её записей; шаг, который превысил бы предел черновиков, — отказ.
 - **Связано:**
-  - [ADR 0146](0146-cell-selection-in-ssrm.md) — `maxCopyRows` копирования в серверной модели.
-  - [ADR 0190](0190-client-export-in-ssrm.md) — `maxLoadedRows` выгрузки.
+  - [ADR 0146](../handbook/server-side-data.md) — `maxCopyRows` копирования в серверной модели.
+  - [ADR 0190](../handbook/server-side-data.md) — `maxLoadedRows` выгрузки.
   - [ADR 0153](0153-cancel-long-operations.md) — отмена ожидания, Escape.
   - [ADR 0177](0177-pending-and-failure-on-the-object.md) — отказ на объекте и плашка цели
     `'table'`.

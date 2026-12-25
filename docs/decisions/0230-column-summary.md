@@ -13,15 +13,15 @@
   (форматирование итога — ядра) и вид серверного действия `aggregation` (серверные действия —
   ядра, ADR 0116) ([ADR 0163](../handbook/packages-and-boundaries.md)).
 - **Изменяет:**
-  - [ADR 0184](0184-column-totals-and-group-row-count.md) «Границы» — «настройка метода агрегации
+  - [ADR 0184](../handbook/layout-sizing-and-pinning.md) «Границы» — «настройка метода агрегации
     человеком — нет» снимается: её даёт плагин `columnAggregation`.
-  - [ADR 0215](0215-view-settings.md) §1, §4 — раздел «Сводка» с рангом 35; итоги колонок по-прежнему
+  - [ADR 0215](../handbook/layout-sizing-and-pinning.md) §1, §4 — раздел «Сводка» с рангом 35; итоги колонок по-прежнему
     не раздел, раздел — выбор функции, которого не видно на месте без строки итогов.
-  - [ADR 0116](0116-async-server-actions.md) — вид серверного действия `aggregation`, его срез
+  - [ADR 0116](../handbook/server-side-data.md) — вид серверного действия `aggregation`, его срез
     откатывается при отказе.
 - **Связано:**
   - [ADR 0229](0229-tree-totals-over-all-nodes.md) — режим `aggregationScope` (не входит в выбор).
-  - [ADR 0172](0172-column-data-type.md) — тип колонки задаёт список функций.
+  - [ADR 0172](../handbook/columns-and-data-types.md) — тип колонки задаёт список функций.
   - [ADR 0079](0079-nested-menu-sections.md) — вложенный раздел меню.
   - [ADR 0062](0062-active-action-indicator.md) — точка включённого действия на кебабе.
   - [ADR 0221](0221-value-change-flash.md) — смена функции не вспыхивает (VC22).

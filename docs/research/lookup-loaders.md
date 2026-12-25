@@ -4,7 +4,7 @@
 
 ## Как работает колонка
 
-[ADR 0402](../decisions/0402-column-lookup.md) оставляет приложению один источник. Укажите статический массив lookup.options или функцию lookup.loadOptions. Для разных запросов можно вызвать два сервиса из одной функции.
+[ADR 0402](../handbook/columns-and-data-types.md) оставляет приложению один источник. Укажите статический массив lookup.options или функцию lookup.loadOptions. Для разных запросов можно вызвать два сервиса из одной функции.
 
 ```ts
 import type { ColumnLookup, ColumnOption } from '@tessera-grid/core'

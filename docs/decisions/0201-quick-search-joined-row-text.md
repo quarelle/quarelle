@@ -12,11 +12,11 @@
   выгрузка. Стадия остаётся в `shared/`: она общая у `columnFilteringModel` и `quickSearchModel`
   и о плагине поиска не знает (ADR 0163).
 - **Изменяет:**
-  - [ADR 0172](0172-column-data-type.md) — DT15: текст кэшируется на строку — один склеенный
+  - [ADR 0172](../handbook/columns-and-data-types.md) — DT15: текст кэшируется на строку — один склеенный
     текст по колонкам поиска, а не текст на строку и колонку.
 - **Связано:**
   - [ADR 0045](0045-filtering.md), §6 — что и как ищет быстрый поиск; здесь не меняется.
-  - [ADR 0200](0200-own-row-engine.md) — стадия фильтра движка и её паритет с
+  - [ADR 0200](../handbook/our-row-engine.md) — стадия фильтра движка и её паритет с
     `createFilteredRowModel` (EN11).
   - [ADR 0099](../handbook/how-we-measure-speed.md) — гейт против базы того же теста и
     `perf:compare`.

@@ -13,12 +13,12 @@
   плагина `rowGroupingModel`; поле запроса — плагины `serverRowModel` и `dataExportModel` через
   `shared/serverAggregations.ts` ([ADR 0163](../handbook/packages-and-boundaries.md)).
 - **Изменяет:**
-  - [ADR 0184](0184-column-totals-and-group-row-count.md) §3, CT5 — в дереве итог по верхнему
+  - [ADR 0184](../handbook/layout-sizing-and-pinning.md) §3, CT5 — в дереве итог по верхнему
     уровню остаётся умолчанием, режим `'all'` складывает все узлы; §5 — у колонки, итог которой
     плагин не считает, число задаёт аргумент `totals`; сценарий S3 показывает режим `'all'`.
-  - [ADR 0144](0144-server-side-grouping.md) §1, GS1, GS10 — запрос `getRows` и запрос серверной
+  - [ADR 0144](../handbook/server-side-data.md) §1, GS1, GS10 — запрос `getRows` и запрос серверной
     выгрузки несут `aggregationScopes`.
-  - [ADR 0077](0077-row-height-and-default-column-width.md) — `defaultColumn` задаёт не только
+  - [ADR 0077](../handbook/layout-sizing-and-pinning.md) — `defaultColumn` задаёт не только
     размеры, но и `aggregationScope`.
 - **Связано:**
   - [ADR 0054](0054-lazy-row-children.md) — ленивые дети: часть строк дерева не загружена.

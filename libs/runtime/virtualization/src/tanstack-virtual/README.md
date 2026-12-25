@@ -15,14 +15,14 @@ Quarelle ([Why TanStack, and where we left it](../../../../../docs/handbook/why-
   смене `count` или `getItemKey` при прежних отступах, `estimateSize` и кэше размеров
   пересчёт начинается с первого изменённого ключа.
 - **Подсказка места изменения** (`virtual-core/index.ts`, опция `getFirstChangedIndex`,
-  [ADR 0145](../../../../../docs/decisions/0145-first-changed-row-hint.md)): индекс вместо сверки
+  [Rendering and virtualization](../../../../../docs/handbook/rendering-and-virtualization.md)): индекс вместо сверки
   ключей; в разработке сверяется с ней, неверная подсказка — одно предупреждение.
 - **Сдвиг прежних отрезков** (`virtual-core/index.ts`, `getFirstChangedIndex` с `{ from, kept }`,
-  `keptRunsOf`, [ADR 0210](../../../../../docs/decisions/0210-positions-by-shift.md)): на отрезках прежних
+  `keptRunsOf`, [Rendering and virtualization](../../../../../docs/handbook/rendering-and-virtualization.md)): на отрезках прежних
   элементов ключ и размер берутся из прежней сборки, начало — нарастающим итогом; в разработке
   каждый перенесённый ключ и размер сверяется с пересчётом, неверный отрезок — одно предупреждение.
 - **Пересборка после замеров** (`virtual-core/index.ts`, `getMeasurements` и `resizeItem`,
-  [ADR 0218](../../../../../docs/decisions/0218-text-wrap-and-auto-height.md)): если с прошлой сборки при
+  [Layout, sizing and pinning](../../../../../docs/handbook/layout-sizing-and-pinning.md)): если с прошлой сборки при
   тех же опциях менялись только размеры от `resizeItem`, места пересобираются без ключей и оценок —
   размер прежний, кроме изменённых, начало нарастающим итогом.
 - **Пачка размеров** (`virtual-core/index.ts`, `resizeItems`, ADR 0218): размеры нескольких
@@ -35,10 +35,10 @@ Quarelle ([Why TanStack, and where we left it](../../../../../docs/handbook/why-
   виртуальную позицию с виртуальным пределом. Без значения действует предел DOM.
 - **Импорт ядра** (`react-virtual/index.tsx`): `../virtual-core` вместо `@tanstack/virtual-core`.
 - **Синхронность по уведомлению** (`react-virtual/index.tsx`, опция `useFlushSync`,
-  [ADR 0202](../../../../../docs/decisions/0202-window-band.md)): булево или функция от
+  [Rendering and virtualization](../../../../../docs/handbook/rendering-and-virtualization.md)): булево или функция от
   виртуализатора — решение на каждое уведомление, а не по значению с прошлого рендера; ответ
   `'transition'` ставит перерисовку переходом React
-  ([ADR 0203](../../../../../docs/decisions/0203-whole-window-in-row-portions.md)).
+  ([Rendering and virtualization](../../../../../docs/handbook/rendering-and-virtualization.md)).
 - **Без перерисовки того же окна** (`react-virtual/index.tsx`, `onChange`, ADR 0202):
   уведомление, после которого элементы окна, полный размер и признак прокрутки те же, что
   в последнем коммите, React не перерисовывает.

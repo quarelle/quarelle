@@ -1,6 +1,6 @@
 # Коллекции в одной ячейке
 
-Контракт справочника описан в [ADR 0402](../decisions/0402-column-lookup.md), операции с наборами в [ADR 0403](../decisions/0403-lookup-sets.md).
+Контракт справочника описан в [ADR 0402](../handbook/columns-and-data-types.md), операции с наборами в [ADR 0403](../handbook/columns-and-data-types.md).
 
 ## Когда достаточно справочника
 

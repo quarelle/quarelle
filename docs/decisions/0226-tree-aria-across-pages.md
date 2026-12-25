@@ -16,14 +16,14 @@
     размер набора — `-1`.
   - [ADR 0065](../handbook/state-and-updates.md) — снимает границу «сквозные `setsize`/
     `posinset` корней через страницы не входят».
-  - [ADR 0138](0138-server-side-row-model.md) — §14: у набора с неизвестным итогом
+  - [ADR 0138](../handbook/server-side-data.md) — §14: у набора с неизвестным итогом
     `aria-setsize="-1"`.
 - **Связано:**
   - [ADR 0038](0038-pagination-and-status-bar.md) — страницы по верхнему уровню (PG9), сквозной
     `aria-rowindex` (PG15).
-  - [ADR 0081](0081-infinite-scroll.md) — лента, итог `rowCount` или неизвестен.
-  - [ADR 0158](0158-ssrm-pagination.md) — страницы серверной модели строк.
-  - [ADR 0169](0169-data-mode.md) — режимы данных, `rowCount` таблицы.
+  - [ADR 0081](../handbook/server-side-data.md) — лента, итог `rowCount` или неизвестен.
+  - [ADR 0158](../handbook/server-side-data.md) — страницы серверной модели строк.
+  - [ADR 0169](../handbook/server-side-data.md) — режимы данных, `rowCount` таблицы.
   - [ADR 0033](0033-a11y-tree-and-virtual-screen-reader.md) — эмулятор скринридера.
 
 ## Контекст

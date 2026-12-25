@@ -2,7 +2,7 @@
 
 - **Статус:** Принято
 - **Дата:** 2026-09-01
-- **Изменён:** 2026-10-27 — [ADR 0144](0144-server-side-grouping.md): кнопка группировки
+- **Изменён:** 2026-10-27 — [ADR 0144](../handbook/server-side-data.md): кнопка группировки
   работает и с серверной моделью строк — группирует сервер.
 - **Изменён:** 2026-10-16 — [ADR 0120](../handbook/plugins.md): модель группировки —
   плагин `rowGroupingModel` (агрегации, срез `grouping` аргументами); она включает модель дерева
@@ -12,11 +12,11 @@
   (`RowGroupingComponent`→`GroupButton`) на единый дескриптор `slotActions`
   ([ADR 0024](0024-slot-action-descriptor-and-menu.md)): при `headerActionMenu`
   уезжает в кебаб-меню. Инлайн-DOM (`column-group__button`) сохранён. Отдельная кнопка удалена по [ADR 0466](0466-header-action-buttons.md).
-- **Изменено:** [ADR 0204](0204-hidden-column-transforms.md) (2026-11-09) — у плагина кнопка-сводка «Группировка» в тулбаре; группировка по скрытой колонке видна в меню «Колонки».
-- **Изменено:** [ADR 0184](0184-column-totals-and-group-row-count.md) (2026-11-05) — число строк группы в подписи, `aggregatedCell` грид не рисует (этап 2).
-- **Изменено:** [ADR 0174](0174-object-and-number-string-types.md) (2026-11-01) — колонка записи `object` группирует по ключу.
+- **Изменено:** [ADR 0204](../handbook/layout-sizing-and-pinning.md) (2026-11-09) — у плагина кнопка-сводка «Группировка» в тулбаре; группировка по скрытой колонке видна в меню «Колонки».
+- **Изменено:** [ADR 0184](../handbook/layout-sizing-and-pinning.md) (2026-11-05) — число строк группы в подписи, `aggregatedCell` грид не рисует (этап 2).
+- **Изменено:** [ADR 0174](../handbook/columns-and-data-types.md) (2026-11-01) — колонка записи `object` группирует по ключу.
 - **Связано:**
-  - [ADR 0004](0004-core-on-tanstack-table.md) — плагин построен на штатной
+  - [ADR 0004](../handbook/why-tanstack.md) — плагин построен на штатной
     модели группировки TanStack (`enableGrouping`, `getGroupedRowModel`, срез
     `grouping`, `column.toggleGrouping` / `getIsGrouped` / `getCanGroup`,
     `aggregationFn`, `row.getIsGrouped`, опция `groupedColumnMode`).
@@ -72,13 +72,13 @@ false` и контракт DOM, — плюс таблицу требований
 ### Опора на штатную модель TanStack
 
 Группировка опирается на встроенную модель TanStack Table
-([ADR 0004](0004-core-on-tanstack-table.md)). Плагин не хранит собственного
+([ADR 0004](../handbook/why-tanstack.md)). Плагин не хранит собственного
 состояния группировки — он читает `column.getIsGrouped()` / `getCanGroup()` и
 делегирует переключение `column.toggleGrouping()`. Группировка возвращается в
 дерево через штатный срез `grouping`, сгруппированные строки даёт
 `getGroupedRowModel()`, агрегаты — `aggregationFn` колонок (`sum`, `count`). Значение агрегата
 в строке группы рисует `cell` колонки: `aggregatedCell` TanStack грид не рисует ни в одной
-модели ([ADR 0144](0144-server-side-grouping.md), §2).
+модели ([ADR 0144](../handbook/server-side-data.md), §2).
 
 Опции таблицы (`core/useCreateTable.ts`):
 
@@ -140,7 +140,7 @@ column.getCanGroup()`; на служебной, при `enableGrouping: false` �
 Отдельного hook у плагина нет: переключение идёт через штатный
 `column.toggleGrouping()`, а состояние группировки потребитель читает/контролирует
 через срез `grouping` и `onGroupingChange`
-([ADR 0004](0004-core-on-tanstack-table.md)). Иконка кнопки переопределяема через
+([ADR 0004](../handbook/why-tanstack.md)). Иконка кнопки переопределяема через
 `useIcons`.
 
 ## Последствия

@@ -31,7 +31,7 @@
 - **Связано:**
   - [ADR 0010](../handbook/packages-and-boundaries.md) — плагины по присутствию, tree-shaking.
   - [ADR 0106](0106-flag-and-predicate-naming.md) — имена в публичном API.
-  - [ADR 0116](0116-async-server-actions.md) — серверные действия (`serverActionName`).
+  - [ADR 0116](../handbook/server-side-data.md) — серверные действия (`serverActionName`).
   - [ADR 0163](../handbook/packages-and-boundaries.md) — границы слоёв и стражи.
   - [ADR 0091](../handbook/packages-and-boundaries.md) — фикстуры `check:package`, декларации для
     `node16`.

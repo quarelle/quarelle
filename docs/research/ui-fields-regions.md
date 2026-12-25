@@ -43,7 +43,7 @@
 - Опции таблицы `src/lib/core/commonFeature.types.ts` содержат `locale`, `dateLocale` и `timeZone`. Первая участвует и в форматах, и в грамматике сообщений. Для календаря уже есть отдельная локаль. Новый провайдер и автоматическое переопределение настроек таблицы пока не нужны.
 - Реестр `src/lib/core/dataTypes.ts` и выбор редактора `src/lib/plugins/cellEditing/editors.tsx` покрывают 11 типов. Для телефона подходит строка, для суммы — `numberString` с отдельно известной валютой, для величины — число или десятичная строка с единицей. Составные значения требуют явной схемы приложения.
 - Форматирование ячеек `src/lib/core/dataTypeFormat.ts` уже использует Intl. Разбор редактора `src/lib/plugins/cellEditing/columnDataType.ts` вызывает parseNumber `src/lib/util/parseNumber.ts`. Для сравнения decimal `src/lib/util/decimal.ts` удаляет незначащие нули. Исходную точность записи нужно хранить отдельно от результата сравнения.
-- Сохранить договорённости [ADR 0172](../decisions/0172-column-data-type.md), [0174](../decisions/0174-object-and-number-string-types.md), [0175](../decisions/0175-data-type-editors.md) и [0272](../decisions/0272-field-composition.md). Общее ядро разбора должно оставаться независимым от React, грида и плагинов.
+- Сохранить договорённости [ADR 0172](../handbook/columns-and-data-types.md), [0174](../handbook/columns-and-data-types.md), [0175](../decisions/0175-data-type-editors.md) и [0272](../decisions/0272-field-composition.md). Общее ядро разбора должно оставаться независимым от React, грида и плагинов.
 
 ### Проверка текущего разбора
 

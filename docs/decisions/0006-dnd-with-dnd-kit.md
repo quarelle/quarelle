@@ -159,11 +159,11 @@ assignRowPrototype: (prototype, table) => {
   sorting, dragging и из математики offset «первого пользовательского столбца».
 - он не рендерит header/footer.
 - колонка есть всегда, пока плагин подключён, — даже когда переставлять нечего;
-  это осознанно ([ADR 0050](0050-service-column-presence.md)): при инертности прячутся
+  это осознанно ([ADR 0050](../handbook/columns-and-data-types.md)): при инертности прячутся
   ручки, а не колонка.
 - колонка — всегда лист без групп-обёрток: под **вложенными заголовками** полную
   высоту ей даёт вертикальный спан TanStack v9
-  ([ADR 0049](0049-native-header-spans.md), HS6).
+  ([ADR 0049](../handbook/layout-sizing-and-pinning.md), HS6).
 - **ширина** — это `COLUMN_DRAGGING_SIZE = иконка (16px) + левый padding (4) +
 правый padding (4) = 24` (`ACTION_COLUMN_CONTENT_PADDING = 4`).
 

@@ -12,7 +12,7 @@ import {
   waitForGrid,
 } from './core-helpers'
 
-// R6–R9 из docs/decisions/0004-core-on-tanstack-table.md: размеры и отступы.
+// R6–R9: размеры и отступы.
 // Каждое требование — отдельный именованный тест `R<n>`.
 
 describe('Ядро на TanStack — размеры и отступы', () => {

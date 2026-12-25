@@ -2,7 +2,7 @@
 
 - **Слой:** L1–L3, API служебных колонок. Ядро предоставляет единый способ распознавания колонок разных плагинов.
 
-Статус — принято. Уточняет [ADR 0165](0165-service-columns-by-core-mark.md) и [ADR 0421](../handbook/packages-and-boundaries.md).
+Статус — принято. Уточняет [ADR 0165](../handbook/columns-and-data-types.md) и [ADR 0421](../handbook/packages-and-boundaries.md).
 
 [MUI X](https://mui.com/x/react-data-grid/row-selection/) публикует поле колонки выбора,
 [Material React Table](https://www.material-react-table.com/docs/guides/display-columns)

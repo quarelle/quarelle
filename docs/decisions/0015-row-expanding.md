@@ -20,7 +20,7 @@
   тоггла постоянна (ключ `toggleRow` вместо `expand`/`collapse`) — иначе скринридер
   слышит «Collapse, развёрнуто», состояние дважды.
   2026-10-07 — шаг отступа 32 → 16px и токен `--qrl-comp-row-nesting-indent`
-  ([ADR 0059](0059-row-nesting-indent.md)).
+  ([ADR 0059](../handbook/layout-sizing-and-pinning.md)).
   2026-10-09 — RE13 пересмотрен: подпись тоггла — действие по состоянию
   (`expandRow` / `collapseRow`), `aria-expanded` остаётся. Постоянная подпись не
   показывала зрячему состояние строки; повтор состояния у скринридера («Свернуть
@@ -31,7 +31,7 @@
     `loadChildren`, строка раскрываема без `subRows`.
   - [ADR 0058](0058-tree-lines.md) — линии дерева в отступе вложенности
     (плагин `treeLines`, ADR 0119).
-  - [ADR 0004](0004-core-on-tanstack-table.md) — плагин построен на штатной
+  - [ADR 0004](../handbook/why-tanstack.md) — плагин построен на штатной
     модели раскрытия TanStack (`enableExpanding`/`enableRowExpanding`,
     `getExpandedRowModel`, срез `expanded`, `row.getIsExpanded` /
     `getCanExpand` / `getToggleExpandedHandler`, `getSubRows`, опция
@@ -42,8 +42,8 @@
   - [ADR 0009](../handbook/how-we-test.md) — покрытие
     визуальными + перформанс-тестами; требования (`RE<n>`) кодируются тестами, а
     состояние читается из контракта DOM (запрет хардкода мок-данных).
-  - [ADR 0011](0011-column-pinning.md), [ADR 0012](0012-column-sorting.md),
-    [ADR 0013](0013-column-sizing.md), [ADR 0014](0014-row-selection.md) — общий
+  - [ADR 0011](../handbook/layout-sizing-and-pinning.md), [ADR 0012](0012-column-sorting.md),
+    [ADR 0013](../handbook/layout-sizing-and-pinning.md), [ADR 0014](0014-row-selection.md) — общий
     приём: плагин — это `TableFeature`, служебный столбец инъектируется в сборке
     колонок, а состояние выражено атрибутами строки/ячейки.
 
@@ -84,7 +84,7 @@ TanStack Table v9 несёт готовую модель раскрытия: с�
 ### Опора на штатную модель TanStack
 
 Раскрытие опирается на встроенную модель TanStack Table
-([ADR 0004](0004-core-on-tanstack-table.md)). Плагин не хранит собственного
+([ADR 0004](../handbook/why-tanstack.md)). Плагин не хранит собственного
 состояния раскрытия — он читает `row.getIsExpanded()` / `getCanExpand()` и
 делегирует переключение `row.getToggleExpandedHandler()`. Раскрытие возвращается
 в дерево через штатный срез `expanded`

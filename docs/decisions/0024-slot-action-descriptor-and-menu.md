@@ -17,10 +17,10 @@
   - [ADR 0010](../handbook/packages-and-boundaries.md) — presence-based композиция и
     декларативные `slots`. Действия-дескрипторы — **сестринский декларативный
     канал** (`RegistryEntry.slotActions`), свёрнутый ядром так же реактивно.
-  - [ADR 0011](0011-column-pinning.md), [ADR 0012](0012-column-sorting.md),
+  - [ADR 0011](../handbook/layout-sizing-and-pinning.md), [ADR 0012](0012-column-sorting.md),
     [ADR 0016](0016-row-grouping.md) — плагины, чьи кнопки заголовка переведены с
     опаковых слот-компонентов на дескрипторы (см. правки в этих ADR).
-  - [ADR 0013](0013-column-sizing.md) — `columnSizing` **остаётся опаковым**
+  - [ADR 0013](../handbook/layout-sizing-and-pinning.md) — `columnSizing` **остаётся опаковым**
     (resize-грип — аффорданс) и помечен `countsAsHeaderAction: false`.
   - [ADR 0017](0017-ui-components.md) — меню строится на Base UI `Menu`.
   - [ADR 0009](../handbook/how-we-test.md) — три вида покрытия.
@@ -158,8 +158,8 @@ threshold }`); ядро сворачивает декларации в карт�
 | AM19 | Ширина колонки действий следует за подачей: узкая под кебаб, полная при инлайн-кнопках                                                                                                                  | visual |
 | AM20 | `resolveMenuItems`: при заданном `menuItems` возвращает его результат, делегируя `ctx`/`labels`                                                                                                         | unit   |
 | AM21 | `resolveMenuItems`: без `menuItems` строит одну строку из полей дескриптора (дефолты `disabled`/`active` = false, `onSelect` оборачивает `action.onSelect(ctx)`)                                        | unit   |
-| AM22 | `placement: 'menu'` не рендерится инлайн; хоть одно применимое такое действие показывает кебаб, и тот считается в пороге одной кнопкой ([ADR 0035](0035-toolbar-and-column-visibility.md))              | unit   |
-| AM23 | Без плагина-меню действие `placement: 'menu'` не показывается нигде ([ADR 0035](0035-toolbar-and-column-visibility.md))                                                                                 | unit   |
+| AM22 | `placement: 'menu'` не рендерится инлайн; хоть одно применимое такое действие показывает кебаб, и тот считается в пороге одной кнопкой ([ADR 0035](../handbook/layout-sizing-and-pinning.md))           | unit   |
+| AM23 | Без плагина-меню действие `placement: 'menu'` не показывается нигде ([ADR 0035](../handbook/layout-sizing-and-pinning.md))                                                                              | unit   |
 | AM24 | Кебаб заголовка скрыт в покое, появляется по наведению или клавиатурному фокусу и остаётся видимым, пока меню открыто                                                                                   | visual |
 | AM25 | Кебаб заголовка не гаснет при закрытии меню: виден, пока Base UI не завершит закрытие и не вернёт фокус на него                                                                                         | visual |
 | AM26 | Кебаб строки не гаснет при закрытии меню: виден, пока Base UI не завершит закрытие и не вернёт фокус на него                                                                                            | visual |
@@ -181,7 +181,7 @@ threshold }`); ядро сворачивает декларации в карт�
 **Перформанс.** Отдельного перф-кейса фича не заводит: свёртка `slotActions`/
 `actionMenu` мемоизирована по сигнатуре активного набора (нет работы на кадр),
 инлайн-рендер идёт по видимым ячейкам как у прочих слотов, а меню Base UI монтируется
-лишь при открытии. Куб 2×2×2 ([ADR 0004](0004-core-on-tanstack-table.md)) покрывает
+лишь при открытии. Куб 2×2×2 ([ADR 0004](../handbook/why-tanstack.md)) покрывает
 режим «все плагины» без нового измерения.
 
 ## Последствия
@@ -196,4 +196,4 @@ threshold }`); ядро сворачивает декларации в карт�
   напрямую (для нестандартной подачи есть `component`/`render`-слоты и `adornment`/
   `className`-escape). Отдельные кнопки удалены по [ADR 0466](0466-header-action-buttons.md).
 - **−** Общий hover-джиттер кебаба при соседстве с растягивающимся аффордансом
-  (resize-грип) — открытый вопрос, вынесен в [ADR 0013](0013-column-sizing.md).
+  (resize-грип) — открытый вопрос, вынесен в [ADR 0013](../handbook/layout-sizing-and-pinning.md).

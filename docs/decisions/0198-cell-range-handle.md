@@ -16,9 +16,9 @@
     углу активного диапазона.
   - [ADR 0086](0086-touch-support.md) — пункт «Границ» «выделение диапазона ячеек пальцем» закрыт.
 - **Связано:**
-  - [ADR 0180](0180-unified-cell-range.md), [ADR 0146](0146-cell-selection-in-ssrm.md) — диапазон
+  - [ADR 0180](0180-unified-cell-range.md), [ADR 0146](../handbook/server-side-data.md) — диапазон
     индексами и `id` углов, выделение в SSRM.
-  - [ADR 0142](0142-scroll-stretching.md) — автопрокрутка в растянутой области.
+  - [ADR 0142](../handbook/rendering-and-virtualization.md) — автопрокрутка в растянутой области.
   - [ADR 0034](0034-wcag-22-dragging-and-target-size.md) — зона нажатия 24×24 (TS1), альтернатива
     перетаскиванию (WCAG 2.5.7).
   - [ADR 0040](0040-action-sessions.md) — отмена жеста по Escape.

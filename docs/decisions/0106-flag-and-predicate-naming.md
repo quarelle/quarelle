@@ -6,7 +6,7 @@
   называется `<плагин интерфейса>Model`; срез в аргументах — имя среза TanStack,
   `on<Срез>Change` и `initial<Срез>`.
 - **Изменяет:**
-  - [ADR 0060](0060-initial-loading-skeleton.md) — скелет первой загрузки включает
+  - [ADR 0060](../handbook/rendering-and-virtualization.md) — скелет первой загрузки включает
     `loading: 'initial'` вместо `enableSkeleton`.
   - [ADR 0094](0094-loading-glow.md) — свечение обновления включает `loading: 'refresh'`
     вместо `enableLoading`; тайминги — `refreshOptions` (тип `RefreshOptions`) вместо
@@ -17,7 +17,7 @@
     предикатом `canDragRow`; булева форма снята, вкл/выкл — `enabled`. RX23 проверяет
     `canDragRow`.
 - **Связано:** [ADR 0010](../handbook/packages-and-boundaries.md) — плагины по наличию,
-  [ADR 0046](0046-toolbar-and-status-bar-visibility.md) — `enableToolbar`/`enableStatusBar`,
+  [ADR 0046](../handbook/layout-sizing-and-pinning.md) — `enableToolbar`/`enableStatusBar`,
   [ADR 0096](0096-load-error.md) — `loadError`/`onRetry`,
   [ADR 0029](0029-cell-range-selection.md) — `canSelectCell`.
 

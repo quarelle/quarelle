@@ -30,7 +30,7 @@
     предел вспышек итога.
   - [ADR 0222](0222-undo-redo.md) — сбрасывание черновиков в истории правок.
   - [ADR 0223](0223-write-limits.md) — вопрос перед большой записью.
-  - [ADR 0079](0079-nested-menu-sections.md), [ADR 0215](0215-view-settings.md) — смена
+  - [ADR 0079](0079-nested-menu-sections.md), [ADR 0215](../handbook/layout-sizing-and-pinning.md) — смена
     содержимого поповера на месте, уровни.
   - [ADR 0206](0206-danger-tone.md) — тон опасного действия.
   - [ADR 0182](0182-action-catalog.md) — справочник действий и словарь по владельцам.

@@ -21,7 +21,7 @@
 - **Связано:**
   - [ADR 0017](0017-ui-components.md) — `IconButton`, токены движения (MO1–MO6),
     контракт семейств; здесь — два новых состояния базовых кнопок.
-  - [ADR 0035](0035-toolbar-and-column-visibility.md) — `ToolbarButton` (F4,
+  - [ADR 0035](../handbook/layout-sizing-and-pinning.md) — `ToolbarButton` (F4,
     квадратная).
   - [ADR 0019](0019-token-architecture.md) — трёхуровневые токены `--qrl-comp-*`.
   - [ADR 0041](0041-async-business-callbacks.md) — асинхронные колбэки: ожидание и

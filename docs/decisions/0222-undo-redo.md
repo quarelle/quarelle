@@ -27,7 +27,7 @@
     отказов.
   - [ADR 0153](0153-cancel-long-operations.md) — «стоп» и `signal`.
   - [ADR 0041](0041-async-business-callbacks.md) — асинхронные бизнес-колбэки.
-  - [ADR 0146](0146-cell-selection-in-ssrm.md), [ADR 0180](0180-unified-cell-range.md) —
+  - [ADR 0146](../handbook/server-side-data.md), [ADR 0180](0180-unified-cell-range.md) —
     выделение по индексам и `id` углов.
   - [ADR 0220](0220-shortcuts-by-key-code.md) — сочетания по коду клавиши.
   - [ADR 0221](0221-value-change-flash.md) — своя запись не вспыхивает.

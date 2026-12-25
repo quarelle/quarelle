@@ -2,7 +2,7 @@
 
 - **Статус:** Принято
 - **Слой:** L1 (публичный контракт), L3 (регистрация целей), L4 (представление и фокус)
-- **Связано:** [0215](0215-view-settings.md), [0243](0243-design-system-components.md), [0244](0244-feature-controllers.md), [0245](0245-nested-product-layers.md)
+- **Связано:** [0215](../handbook/layout-sizing-and-pinning.md), [0243](0243-design-system-components.md), [0244](0244-feature-controllers.md), [0245](0245-nested-product-layers.md)
 
 ## Контекст
 

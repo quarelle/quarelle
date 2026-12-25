@@ -4,7 +4,7 @@
 (механику слоя + шиппинг), заменяя ad-hoc-именование токенов на строгую
 трёхуровневую систему. Ломающее изменение по именам токенов (pre-1.0).
 
-Изменено: [ADR 0126](0126-cell-fill-precedence.md) (2026-10-19) — TT-03, TT-04:
+Изменено: [ADR 0126](../handbook/layout-sizing-and-pinning.md) (2026-10-19) — TT-03, TT-04:
 `--qrl-comp-row-hovered-bg` и `-selected-bg` — цвет слоя поверх фона строки; токены
 `--qrl-comp-cell-pinned-bg`, `-pinned-hovered-bg`, `-pinned-selected-hovered-bg` удалены
 (ломающее изменение).
