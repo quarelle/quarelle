@@ -2,11 +2,9 @@
 
 Why Quarelle works the way it does: the problems we met, what we chose, what we rejected and what we changed our minds about. Read it from start to finish, or open the chapter you need.
 
-The handbook is replacing our [482 decision records](../decisions/README.md), one chapter at a time. Until a chapter is written, the records remain the source for its topic. [How we decide and change things](how-we-decide.md) describes the process.
+The handbook replaced our [482 decision records](../decisions/README.md). Three of them are still in use, because their checks aren't finished: increased contrast, the contrast checks, and drafts. [How we decide and change things](how-we-decide.md) describes the process.
 
 ## Contents
-
-Chapters without a link are not written yet. The outline may change as we work through the records.
 
 ### 1. How we work
 
