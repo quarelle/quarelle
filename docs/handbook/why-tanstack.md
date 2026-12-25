@@ -14,7 +14,7 @@ Building on someone else's model has a risk too. If you depend on how it works i
 
 **The app brings TanStack Table itself.** It's a peer dependency, like React. The app and Quarelle share one copy, so our additions to its types are visible in the app's own code. We accept any 9.x version, which is only safe because of the next decision.
 
-**We build the list of rows ourselves.** TanStack rebuilds its row lists from scratch after most changes. Our row engine updates the part that changed, and serves local and server data in the same way. It uses only documented TanStack functions. A plugin or an app that asks TanStack's usual methods for rows still gets an answer. The chapter on the row engine will explain how it works.
+**We build the list of rows ourselves.** TanStack rebuilds its row lists from scratch after most changes. Our row engine updates the part that changed, and serves local and server data in the same way. It uses only documented TanStack functions. A plugin or an app that asks TanStack's usual methods for rows still gets an answer. [Our row engine](our-row-engine.md) explains how it works.
 
 **We carry a patched copy of TanStack Virtual.** This library calculates which rows are on screen. When rows were added at the end of a long list, it measured every row again. With 100,000 rows that cost 48–83 ms on a slowed-down processor, and nothing outside the library could tell it that the beginning hadn't changed. Our patch starts from the first row that differs.
 
