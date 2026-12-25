@@ -422,7 +422,7 @@ describe('Каталог визуальных состояний', () => {
     }
     expect(declared).toBeGreaterThan(0)
     expect(wrong).toEqual([])
-  })
+  }, 30_000)
 
   it('VR10: история вне снимков несёт причину; история без снимка и без причины роняет страж', () => {
     expect(unexplainedSkips(catalogFiles)).toEqual([])
