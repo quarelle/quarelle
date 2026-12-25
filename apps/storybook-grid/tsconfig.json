@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.json",
+  "include": [
+    "stories/**/*.stories.ts",
+    "stories/**/*.stories.tsx",
+    "../../libs/**/*.d.ts",
+    "../../packages/core/src/index.ts",
+    "../../packages/ui/src/index.ts",
+    "../../examples/orders/first-table.tsx"
+  ],
+  "exclude": [
+    "**/__tests__/**",
+    "stories/UI.*.stories.tsx",
+    "**/*.dev.stories.*",
+    "**/*.vr.stories.*"
+  ]
+}

@@ -1,3 +1,4 @@
+import { catalogGlobals } from '../../../vitest.shared'
 import {
   highContrastFile as HIGH_CONTRAST,
   highContrastSource,
@@ -9,7 +10,7 @@ import {
 } from '../../../tools/docs/storyPaths.ts'
 /**
  * Каталог визуальных состояний (ADR 0093): истории идут в `npm test` проектами
- * `storybook-*-light` и `storybook-*-dark` — рендер, `play` и axe.
+ * `storybook-*-light` и `storybook-*-dark` — рендер и axe в обеих темах, `play` в светлой.
  * Запуск: npx vitest run --config vitest.node.config.ts
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs'
@@ -145,8 +146,16 @@ describe('Каталог визуальных состояний', () => {
     for (const app of ['grid', 'ui'])
       for (const theme of ['light', 'dark'])
         expect(byName(`storybook-${app}-${theme}`)).toBeDefined()
-    const config = readFileSync(join(ROOT, 'vitest.shared.ts'), 'utf8')
-    expect(config).toMatch(/initialGlobals: \{ theme, catalog: true \}/)
+    expect(catalogGlobals('light')).toEqual({
+      theme: 'light',
+      catalog: true,
+      renderOnly: false,
+    })
+    expect(catalogGlobals('dark')).toEqual({
+      theme: 'dark',
+      catalog: false,
+      renderOnly: true,
+    })
 
     // История вне axe — только с причиной в списке исключений.
     const offAxe = storyNames()

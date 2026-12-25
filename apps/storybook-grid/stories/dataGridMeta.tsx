@@ -18,6 +18,7 @@ import { normalizeArgs } from './__mocks__/utils/normalizeArgs'
 // пишет описание из JSDoc в `meta.parameters` и параметры, пришедшие спредом, теряет.
 export const dataGridMeta = {
   args: {
+    colorMode: 'auto',
     columnCount: COLUMN_COUNT,
     dataCount: DATA_COUNT,
     ...dataGridDefaultArgs,

@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.json",
+  "include": [
+    "stories/**/*.stories.ts",
+    "stories/**/*.stories.tsx",
+    "../../libs/**/*.d.ts"
+  ],
+  "exclude": ["**/__tests__/**", "**/*.dev.stories.*", "**/*.vr.stories.*"]
+}

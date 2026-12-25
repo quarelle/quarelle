@@ -1,4 +1,6 @@
 import { mergeConfig } from 'vite'
+import { consumerSource } from '../tools/docs/consumerSource.ts'
+import { provideGuides } from '../tools/docs/storybookMdx.ts'
 import { publicEntries } from '../tools/build/publicEntries.ts'
 import type { StorybookConfig } from '@storybook/react-vite'
 import tailwindcss from '@tailwindcss/vite'
@@ -180,8 +182,21 @@ export function appCatalog(docs: string[], grid = false): StorybookConfig {
     : grid
       ? '!(*.dev|*.vr|UI.*)'
       : '!(*.dev|*.vr)'
+  const mcp = process.env.STORYBOOK_TARGET === 'dev' && !process.env.VITEST
   return {
     ...config,
+    ...(grid ? { typescript: { docgenTsconfig: '../tsconfig.json' } } : {}),
+    ...(mcp ? { experimental_storyDocsProvider: consumerSource } : {}),
+    ...(mcp && !grid ? { services: provideGuides } : {}),
+    addons: mcp
+      ? [
+          ...config.addons,
+          {
+            name: '@storybook/addon-mcp',
+            options: { toolsets: { test: false } },
+          },
+        ]
+      : config.addons,
     stories: process.env.VITEST
       ? ['../stories/**/*.stories.@(ts|tsx)']
       : [...docs, '../stories/**/' + pattern + '.stories.@(ts|tsx)'],

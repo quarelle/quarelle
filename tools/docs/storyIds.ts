@@ -6,6 +6,9 @@ import { join } from 'node:path'
 
 import { storyNameFromExport, toId } from 'storybook/internal/csf'
 
+export const storyIdForExport = (component: string, name: string) =>
+  toId(component, storyNameFromExport(name))
+
 export const publicStoryIds = (
   root: string,
   app: 'grid' | 'ui',
@@ -26,7 +29,7 @@ export const publicStoryIds = (
     const componentId = metadata?.[2] ?? metadata?.[1]
     if (!componentId) continue
     for (const match of source.matchAll(/^export const (\w+)/gm)) {
-      ids.add(toId(componentId, storyNameFromExport(match[1])))
+      ids.add(storyIdForExport(componentId, match[1]))
     }
   }
   return ids

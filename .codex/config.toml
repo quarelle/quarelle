@@ -1,6 +1,15 @@
 [mcp_servers.nx-mcp]
-command = "npx"
-args = [ "nx", "mcp" ]
+# Run the pinned local server directly. Nx 24.1 invokes pnpm dlx without a Windows shim.
+command = "node"
+args = [".codex/nx-mcp/node_modules/nx-mcp/main.js", "--minimal=false", "--disableTelemetry"]
+
+[mcp_servers.storybook-grid]
+url = "http://127.0.0.1:6006/mcp"
+enabled_tools = ["docs-list", "docs-show", "docs-show-story", "stories-preview"]
+
+[mcp_servers.storybook-ui]
+url = "http://127.0.0.1:6007/mcp"
+enabled_tools = ["docs-list", "docs-show", "docs-show-story", "stories-preview"]
 
 [features]
 multi_agent = true

@@ -83,7 +83,8 @@ const preview: Preview = {
     },
     // Холст каталога: без полос прокрутки, не ниже 640 px (VR16). Включают проекты
     // каталога в Vitest и режимы Chromatic, в живом Storybook — выключен.
-    catalog: { description: 'Visual catalog canvas', defaultValue: false },
+    catalog: { description: 'Interactive catalog', defaultValue: false },
+    renderOnly: { description: 'Static catalog for axe', defaultValue: false },
   },
   parameters: {
     // Холст без полей Storybook: отступ задаёт сама история (16px), как у грида.
@@ -162,12 +163,13 @@ const preview: Preview = {
           : 'stories'
       const contrast: Contrast =
         context.globals.contrast === 'more' ? 'more' : 'standard'
-      const catalog = context.globals.catalog === true
+      const catalog =
+        context.globals.catalog === true || context.globals.renderOnly === true
 
       // Держим colorMode грида в синхроне с тумблером тулбара. Светлый — 'auto': тест,
       // ставящий `.dark` на <html>, получает тёмный грид (ADR 0090). Только у историй
       // грида: примитивы `/ui` отдали бы проп в DOM.
-      if ('colorMode' in context.argTypes) {
+      if ('colorMode' in context.args) {
         context.args.colorMode = theme === 'dark' ? 'dark' : 'auto'
       }
       // Язык подписей — из тулбара, как и тема: историям таблицы — аргументом `locale`,

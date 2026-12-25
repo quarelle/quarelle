@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 
 const seen = new Set()
+const stories = new Map()
+const guides = []
 const chromatic = process.argv[2] === '--chromatic'
 const apps = chromatic ? [process.argv[3]] : ['grid', 'ui']
 for (const app of apps) {
@@ -39,6 +41,14 @@ for (const app of apps) {
         ? /^Quarelle\/UI Kit\//
         : /^Quarelle\/(DataGrid|Customization)\//
     assert.match(entry.title, allowed, id)
+    if (
+      app === 'ui' &&
+      entry.type === 'docs' &&
+      entry.importPath.endsWith('.mdx')
+    )
+      guides.push(entry)
+    if (entry.type === 'story' && !stories.has(entry.importPath))
+      stories.set(entry.importPath, entry)
     files.add(entry.importPath)
   }
   assert.ok(files.size, 'Empty ' + app + ' Storybook')
@@ -58,4 +68,10 @@ for (const app of apps) {
     )
   }
   console.log(app, Object.keys(entries).length, 'entries')
+}
+if (!chromatic) {
+  const { checkStorybookMdx } = await import('./check-storybook-mdx.mjs')
+  await checkStorybookMdx(guides)
+  const { checkStoryProps } = await import('./check-story-props.mjs')
+  await checkStoryProps([...stories.values()])
 }

@@ -301,6 +301,34 @@ const hasControl = (type: ArgType | undefined) =>
 const STORIES_TIMEOUT = 60_000
 
 describe('контролы историй DataGrid (ADR 0117)', () => {
+  it('MCP resolves public components while the demos own their controls', async () => {
+    const ui = await import('@quarelle/ui')
+    for (const name of [
+      'Button',
+      'IconButton',
+      'Form',
+      'SelectTrigger',
+      'DateRangeField',
+      'DateTimeRangeField',
+    ] as const) {
+      const { default: meta } =
+        await storyModules[
+          `../../../apps/storybook-ui/stories/UI.${name}.stories.tsx`
+        ]()
+      expect(meta, name).toHaveProperty('component', ui[name])
+      expect(meta, name).toHaveProperty('render', expect.any(Function))
+    }
+
+    const { DataGrid } = await import('@quarelle/core')
+    const { default: grid } =
+      await import('../../../apps/storybook-grid/stories/DataGrid.Playground.stories')
+    expect(grid.component).toBe(DataGrid)
+    expect(grid.parameters.controls.include).toEqual(
+      Object.keys(dataGridArgTypes),
+    )
+    expect(grid.parameters.controls.include).not.toContain('table')
+  })
+
   it(
     'SN1: история, кроме песочниц, показывает только базовый набор и свой список; базовый контрол убран только с причиной',
     async () => {

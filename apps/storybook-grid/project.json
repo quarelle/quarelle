@@ -21,7 +21,10 @@
     "dev": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "storybook dev -c apps/storybook-grid/.storybook -p 6006 --ci --exact-port"
+        "command": "storybook dev -c apps/storybook-grid/.storybook -p 6006 --ci --exact-port",
+        "env": {
+          "STORYBOOK_TARGET": "dev"
+        }
       },
       "continuous": true,
       "cache": false
