@@ -1,6 +1,6 @@
 ---
 title: Rows
-revision: 3
+revision: 4
 ---
 
 import StoryLink from '../../../components/StoryLink.astro'
@@ -32,6 +32,12 @@ For custom controls, use [`rowSelectionModel`](../../api/plugins/variables/rowse
 ### `rowPinning`
 
 Use stable row IDs so pinned positions stay associated with the intended records.
+
+A filter, a search or another page hides a pinned row until it matches again. Pass `visibility: 'keep'` to show pinned rows always. Five rows can be pinned by default, and `maxPinnedRows` changes the limit. Return `false` or a reason from `canPinRow` to disable pinning for a row.
+
+Use `onRowPin` to save the change. If it returns a promise that rejects, the row returns to its previous place.
+
+With `serverRowModel`, provide `getPinnedRows`, otherwise pinning stays off. Return the current values in `rows`, and in `filteredOut` the IDs of rows that exist but don't match the query or are on another page. A row that is in neither list is unpinned as deleted.
 
 [Options rowPinning](../../api/plugins/variables/rowpinning/)
 

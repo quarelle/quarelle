@@ -26,8 +26,6 @@ The hard part is meaning. Does choosing a department choose its people? If a man
 
 **Dragging a row to another group changes its value.** Moving a task to another person's group is a common way to reassign it. The app writes the value, because the data is the app's. Until it answers, the row already stands in the new group, and after a refusal it returns. A closed group opens if the row is held over it for half a second.
 
-**A pinned row moves, it isn't copied.** `rowPinning` keeps a few rows at the top or bottom for comparison, five by default. The row leaves the list, so it is never seen twice. Totals, the selection and export still count it in its usual place. By default a filter hides pinned rows like any others, and they return with it. Only rows without children can be pinned, otherwise the way to the children would disappear.
-
 **Screen readers hear the true position.** On page two, the first row is "26 of 1,000", not "1 of 25". If the size isn't known, the table says so instead of giving a number that keeps growing.
 
 ### What we rejected
@@ -37,7 +35,6 @@ The hard part is meaning. Does choosing a department choose its people? If a man
 - **A total that grows while branches load.** It would be wrong all that time, with nothing to show it.
 - **Writing the new group's value for the app,** as AG Grid does. The table can't know how to write into a calculated column.
 - **The function name in the column header.** It belongs next to the number.
-- **A copy of the pinned row that appears when the original scrolls away.** The row would jump in and out of view.
 
 ## What we changed our mind about
 
@@ -56,14 +53,13 @@ The hard part is meaning. Does choosing a department choose its people? If a man
 | Changing the grouping keeps the selection                           | [Group selection tests](../../tests/integration/clientGroupSelection.dom.test.tsx), CG5                     |
 | No total for all levels while children load on demand               | [Total scope tests](../../tests/integration/aggregationScope.dom.test.tsx), AG6                             |
 | The footer and the group rows use the same function                 | [Column summary tests](../../tests/integration/columnAggregation.dom.test.tsx), SU2                         |
-| Pinning a row never moves other rows between pages                  | [Row engine tests](../../tests/integration/rowEngine.test.ts), RPN4                                         |
 | Positions of top-level rows run through all pages                   | [Tree position tests](../../tests/integration/treeAria.dom.test.tsx), SZ1 and SZ3                           |
 | A new feature says what it does with group rows and closed branches | Review                                                                                                      |
 
 ## Behaviour
 
-The [rows guide](../../apps/docs/src/content/docs/features/rows.mdx) shows how to turn these plugins on. The tests for [expanding](../../apps/storybook-grid/stories/__tests__/visual/row-expanding.test.tsx), [grouping](../../apps/storybook-grid/stories/__tests__/visual/row-grouping.test.tsx), [tree lines](../../apps/storybook-grid/stories/__tests__/visual/row-expanding-tree-lines.test.tsx), [moving between groups](../../apps/storybook-grid/stories/__tests__/visual/row-group-move.test.tsx) and [pinned rows](../../tests/integration/rowPinningActions.test.ts) hold the details. Not every pinned-row requirement has a test yet.
+The [rows guide](../../apps/docs/src/content/docs/features/rows.mdx) shows how to turn these plugins on. The tests for [expanding](../../apps/storybook-grid/stories/__tests__/visual/row-expanding.test.tsx), [grouping](../../apps/storybook-grid/stories/__tests__/visual/row-grouping.test.tsx), [tree lines](../../apps/storybook-grid/stories/__tests__/visual/row-expanding-tree-lines.test.tsx) and [moving between groups](../../apps/storybook-grid/stories/__tests__/visual/row-group-move.test.tsx) hold the details. Rows kept at the top or bottom have [their own chapter](pinned-rows.md).
 
 ---
 
-_Replaces 0015, 0016, 0054, 0058, 0102, 0109, 0119, 0162, 0185, 0186, 0226, 0229, 0230 and 0241._
+_Replaces 0015, 0016, 0054, 0058, 0102, 0109, 0119, 0162, 0185, 0186, 0226, 0229 and 0230._
