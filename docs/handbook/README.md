@@ -26,7 +26,7 @@ Chapters without a link are not written yet. The outline may change as we work t
 ### 3. The table
 
 - [Columns and data types](columns-and-data-types.md)
-- Layout, sizing and pinning
+- [Layout, sizing and pinning](layout-sizing-and-pinning.md)
 - Rendering and virtualization
 - Our row engine
 - Server-side data
