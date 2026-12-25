@@ -29,7 +29,7 @@ Chapters without a link are not written yet. The outline may change as we work t
 - [Layout, sizing and pinning](layout-sizing-and-pinning.md)
 - [Rendering and virtualization](rendering-and-virtualization.md)
 - [Our row engine](our-row-engine.md)
-- Server-side data
+- [Server-side data](server-side-data.md)
 
 ### 4. Working with data
 
