@@ -35,6 +35,7 @@ storybook-static/
 .vscode/
 /.claude/*
 !/.claude/launch.json
+!/.claude/skills/
 *.swp
 
 # OS

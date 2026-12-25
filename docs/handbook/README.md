@@ -1,0 +1,66 @@
+# The Quarelle handbook
+
+Why Quarelle works the way it does: the problems we met, what we chose, what we rejected and what we changed our minds about. Read it from start to finish, or open the chapter you need.
+
+The handbook is replacing our [482 decision records](../decisions/README.md), one chapter at a time. Until a chapter is written, the records remain the source for its topic. [How we decide and change things](how-we-decide.md) describes the process.
+
+## Contents
+
+Chapters without a link are not written yet. The outline may change as we work through the records.
+
+### 1. How we work
+
+- [How we decide and change things](how-we-decide.md)
+- How we test
+- How we measure speed
+- How we release
+
+### 2. Foundations
+
+- What Quarelle is and isn't
+- Why TanStack, and where we left it
+- Packages and boundaries
+- Plugins
+- State and updates
+
+### 3. The table
+
+- Columns and data types
+- Layout, sizing and pinning
+- Rendering and virtualization
+- Our row engine
+- Server-side data
+
+### 4. Working with data
+
+- Sorting
+- Filtering and search
+- Grouping, trees and totals
+- Selection and clipboard
+- Editing, drafts and undo
+- Export
+
+### 5. Interaction
+
+- Keyboard
+- Touch
+- Drag and drop
+- Actions and menus
+- Waiting, errors and cancelling
+- Accessibility
+
+### 6. UI Kit
+
+- Principles and tokens
+- Buttons and feedback
+- Text and number fields
+- Dates and time
+- Lists and selection
+- Popovers and tooltips
+- Long text and narrow spaces
+
+### 7. Making it yours
+
+- Themes
+- Replacing components and icons
+- Languages and formats
