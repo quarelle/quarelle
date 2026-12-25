@@ -35,7 +35,7 @@ Chapters without a link are not written yet. The outline may change as we work t
 
 - [Sorting](sorting.md)
 - [Filtering and search](filtering-and-search.md)
-- Grouping, trees and totals
+- [Grouping, trees and totals](grouping-trees-and-totals.md)
 - Selection and clipboard
 - Editing, drafts and undo
 - Export
