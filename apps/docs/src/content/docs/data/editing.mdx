@@ -1,0 +1,106 @@
+---
+title: Editing and saving
+revision: 1
+---
+
+import { Code } from '@astrojs/starlight/components'
+import prices from '../../../../snippets/editable-prices.tsx?raw'
+import stock from '../../../../snippets/stock-count.tsx?raw'
+import archive from '../../../../snippets/archive-action.tsx?raw'
+import StoryLink from '../../../components/StoryLink.astro'
+
+The table collects the edits and your application saves them. The `cellEditing` plugin calls your code with the new values, shows the wait and shows a refusal if there is one. Set [`getRowId`](../../core/data/) first, because every edit names its row by this ID.
+
+## Choose when to save
+
+| What people need                        | Setting                         | Your callbacks                                      |
+| --------------------------------------- | ------------------------------- | --------------------------------------------------- |
+| Each cell is saved when they leave it   | `saveMode: 'auto'`, the default | `onCellEdit` for one cell, `onCommitEdits` for many |
+| They check everything, then save it all | `saveMode: 'manual'`            | `onCommitEdits`                                     |
+
+:::caution
+In automatic mode, always pass `onCellEdit`. If you pass only `onCommitEdits`, an edit of a single cell isn't saved and the cell returns to its old value.
+:::
+
+## Save each cell
+
+In this price list, the server checks every change and returns the saved product.
+
+<Code code={prices} lang="tsx" title="editable-prices.tsx" />
+
+- **Waiting.** While the promise is pending, the cell shows the new value and people can edit other cells.
+- **Success.** Update `data` before the promise resolves. After that, the cell shows what is in your data.
+- **Refusal.** Reject the promise with an `Error`. The cell returns to the value in your data and shows the error message as the reason. The rejected text is kept for the next try.
+- **Wrong input.** Return a text from `validate`, and the editor stays open with that text. The server still needs its own check.
+
+People can stop a save that is pending. This aborts `signal`, but the server may already have the change, so load the row again if you need to be sure.
+
+### Paste, fill and clear
+
+These operations can change thousands of cells. Without `onCommitEdits`, the table calls `onCellEdit` once for each cell. Add `onCommitEdits` to receive one batch with an `id`, the `source` of the operation and the list of `cells`.
+
+## Save with a button
+
+In a stock count, staff enter many numbers and send them together. Edits stay as drafts until someone presses "Apply all" in the panel of the `unsavedChanges` plugin. The panel needs a toolbar.
+
+<Code code={stock} lang="tsx" title="stock-count.tsx" />
+
+- **The server accepts everything.** Return nothing or an empty `refused` list. The drafts go away.
+- **The server refuses some cells.** List them in `refused` with a reason. The other cells count as saved. A refused cell keeps its draft and shows the reason. Leave out `columnId` to refuse the whole row.
+- **The request fails.** Reject the promise. All drafts stay, and the table offers to try again.
+
+Sorting, filters and export use your `data`, not the drafts. The table doesn't warn people who leave the page with drafts. The example does it with `onDraftsChange` and the `beforeunload` event.
+
+In this mode, `table.addRow` and `table.removeRow` also create drafts. They arrive in the same batch as `inserts` and `deletes`.
+
+## When someone else changes the same cell
+
+Your data may change while a person is typing. `onConflict` decides what happens next:
+
+- **`'commit'`**, the default, calls `onCellEdit` with the value from the start (`original`), the value now (`current`) and the new one (`value`). Your code decides. With `saveMode: 'manual'`, the new value becomes a draft instead.
+- **`'block'`** doesn't save. The cell shows a conflict, and `onEditCancel` receives the draft with the reason `'conflict'`.
+
+The table sees only changes that have reached your `data`. To protect against simultaneous edits, send a version of the record and check it on the server.
+
+## Undo and redo
+
+Add the `editHistory` plugin. Undo doesn't take the old request back. It saves the previous value through the same callbacks, so the server can refuse it. If the cell has changed since the edit, undo skips it. Set `conflict: 'overwrite'` to write over the newer value. With `saveMode: 'manual'`, undo changes the drafts and saves nothing until the next "Apply all".
+
+Your own actions can join the same history. After the action succeeds, call `table.pushHistory`:
+
+<Code code={archive} lang="tsx" title="archive-action.tsx" />
+
+If `undo` or `redo` rejects, the step doesn't move and people can try again.
+
+## Limit large changes
+
+Above 5,000 cells, the table asks people to confirm the operation. Above 15,000, it refuses. The table option `writeLimits` changes these numbers: pass `{ confirm: 1000, max: 5000 }`, or `false` to remove both limits.
+
+To change cells from code, call `table.writeCells`. It follows the same rules for editable cells and validation, but it doesn't ask for confirmation. Above `max` it writes nothing, and the report contains `limited`.
+
+## Reference
+
+[cellEditing](../../api/plugins/interfaces/celleditingoptions/) · [CellEditBatch](../../api/plugins/interfaces/celleditbatch/) · [CellEditBatchResult](../../api/plugins/interfaces/celleditbatchresult/) · [editHistory](../../api/plugins/interfaces/edithistoryoptions/) · [WriteLimits](../../api/core/interfaces/writelimits/)
+
+## Live examples in Storybook
+
+- <StoryLink
+    id="tessera-datagrid-cells-editing--editing-server"
+    label="Saving on a server"
+  />
+- <StoryLink
+    id="tessera-datagrid-cells-editing--manual-save-cells"
+    label="Saving with a button"
+  />
+- <StoryLink
+    id="tessera-datagrid-cells-editing--manual-save-partial-refusal"
+    label="A partly refused batch"
+  />
+- <StoryLink
+    id="tessera-datagrid-cells-editing--editing-conflict"
+    label="A conflict"
+  />
+- <StoryLink
+    id="tessera-datagrid-cells-undo-redo--app-history-entry"
+    label="An application action in the history"
+  />

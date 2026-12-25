@@ -72,7 +72,7 @@ With paste and fill, one movement changes thousands of cells. Now one bad value,
 
 ## Behaviour
 
-The [cells guide](../../apps/docs/src/content/docs/features/cells.mdx) shows editing, manual saving and history. The tests for [cell editors](../../apps/storybook-grid/stories/__tests__/visual/typed-editors.test.tsx), [paste](../../apps/storybook-grid/stories/__tests__/visual/paste.test.tsx), [fill](../../apps/storybook-grid/stories/__tests__/visual/fill.test.tsx), [new and deleted rows](../../tests/integration/rowDrafts.dom.test.tsx) and [the result of "Apply"](../../tests/integration/applyOutcome.dom.test.tsx) hold the details. [Selection and clipboard](selection-and-clipboard.md) explains what a copy contains.
+The [editing guide](../../apps/docs/src/content/docs/data/editing.mdx) shows how an app saves edits, answers with a refusal and adds undo. The tests for [cell editors](../../apps/storybook-grid/stories/__tests__/visual/typed-editors.test.tsx), [paste](../../apps/storybook-grid/stories/__tests__/visual/paste.test.tsx), [fill](../../apps/storybook-grid/stories/__tests__/visual/fill.test.tsx), [new and deleted rows](../../tests/integration/rowDrafts.dom.test.tsx) and [the result of "Apply"](../../tests/integration/applyOutcome.dom.test.tsx) hold the details. [Selection and clipboard](selection-and-clipboard.md) explains what a copy contains.
 
 ---
 

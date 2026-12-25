@@ -28,6 +28,7 @@ export const sidebar = [
   group('Working with data', 'Работа с данными', [
     'data/loading',
     'features/data',
+    'data/editing',
     'data/sorting',
     'data/filtering',
     'data/pagination',
