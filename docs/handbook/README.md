@@ -63,4 +63,4 @@ Chapters without a link are not written yet. The outline may change as we work t
 
 - [Themes](themes.md)
 - [Replacing components and icons](replacing-components-and-icons.md)
-- Languages and formats
+- [Languages and formats](languages-and-formats.md)

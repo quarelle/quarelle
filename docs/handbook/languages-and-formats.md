@@ -12,12 +12,12 @@ Plurals are hard as well. English has "1 row" and "5 rows", and Russian has thre
 
 **There are four settings.** Each has a sensible value when it isn't given.
 
-| Setting      | What it controls                                 | If not set                      |
-| ------------ | ------------------------------------------------ | ------------------------------- |
-| `lang`       | Grammar and the built-in commands of the UI Kit  | English                         |
-| `locale`     | Numbers, also inside messages                    | `lang` if given, then `en-US`   |
-| `dateLocale` | Dates, the clock and the first day of the week   | `locale`                        |
-| `timeZone`   | Moments in time and where a day starts           | The time zone of the browser    |
+| Setting      | What it controls                                | If not set                    |
+| ------------ | ----------------------------------------------- | ----------------------------- |
+| `lang`       | Grammar and the built-in commands of the UI Kit | English                       |
+| `locale`     | Numbers, also inside messages                   | `lang` if given, then `en-US` |
+| `dateLocale` | Dates, the clock and the first day of the week  | `locale`                      |
+| `timeZone`   | Moments in time and where a day starts          | The time zone of the browser  |
 
 **A label is a template.** The text `Selected {count} rows` has a named place for a number, and a translator can move it. Numbers and lists inside are formatted by the browser's own `Intl`. An app can still pass a function for an unusual case.
 
@@ -55,19 +55,19 @@ Our tool finds missing, unknown and unused keys, wrong parameters and missing pl
 
 ## Rules
 
-| Rule                                                                | Checked by                                                                                                                  |
-| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Default labels are templates, not functions                         | [Localization tests](../../tests/integration/localization.test.ts), LC7                                                     |
-| Each case of a sentence has a key of its own                        | [Localization tests](../../tests/integration/localization.test.ts), LC6                                                     |
-| Numbers and lists in labels use `Intl`                              | [Localization tests](../../tests/integration/localization.test.ts), LC4                                                     |
-| Language and number format are independent                          | [Table tests](../../apps/storybook-grid/stories/__tests__/visual/localization.test.tsx), LC5                                |
-| A JSON file is enough to translate the whole table                  | [Table tests](../../apps/storybook-grid/stories/__tests__/visual/localization.test.tsx), LC9                                |
-| Changing the language keeps the state of the table                  | [Table tests](../../apps/storybook-grid/stories/__tests__/visual/localization.test.tsx), LC10                               |
-| The core reads only its own labels                                  | [Action tests](../../tests/integration/actionCatalog.dom.test.tsx), AN12                                                    |
-| An explicit label wins over the provider                            | [Provider tests](../../apps/storybook-ui/stories/__tests__/visual/ui-locale.test.tsx), UIL1                                 |
-| The calendar follows the region, not the language of commands       | [Calendar tests](../../apps/storybook-ui/stories/__tests__/visual/calendar-adapter.test.tsx), CALP12                        |
-| Every label is used, and its translation matches in form            | `pnpm run check:i18n`                                                                                                       |
-| A translation says the same as the English text                     | Review                                                                                                                      |
+| Rule                                                          | Checked by                                                                                           |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Default labels are templates, not functions                   | [Localization tests](../../tests/integration/localization.test.ts), LC7                              |
+| Each case of a sentence has a key of its own                  | [Localization tests](../../tests/integration/localization.test.ts), LC6                              |
+| Numbers and lists in labels use `Intl`                        | [Localization tests](../../tests/integration/localization.test.ts), LC4                              |
+| Language and number format are independent                    | [Table tests](../../apps/storybook-grid/stories/__tests__/visual/localization.test.tsx), LC5         |
+| A JSON file is enough to translate the whole table            | [Table tests](../../apps/storybook-grid/stories/__tests__/visual/localization.test.tsx), LC9         |
+| Changing the language keeps the state of the table            | [Table tests](../../apps/storybook-grid/stories/__tests__/visual/localization.test.tsx), LC10        |
+| The core reads only its own labels                            | [Action tests](../../tests/integration/actionCatalog.dom.test.tsx), AN12                             |
+| An explicit label wins over the provider                      | [Provider tests](../../apps/storybook-ui/stories/__tests__/visual/ui-locale.test.tsx), UIL1          |
+| The calendar follows the region, not the language of commands | [Calendar tests](../../apps/storybook-ui/stories/__tests__/visual/calendar-adapter.test.tsx), CALP12 |
+| Every label is used, and its translation matches in form      | `pnpm run check:i18n`                                                                                |
+| A translation says the same as the English text               | Review                                                                                               |
 
 ## Behaviour
 
