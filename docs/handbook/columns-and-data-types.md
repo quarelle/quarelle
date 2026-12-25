@@ -30,6 +30,8 @@ Our first columns couldn't do that. Each feature had its own setting: one for th
 - **A type for each cell.** Sorting and filtering a column of mixed types has no clear rule.
 - **Adding and removing service columns as the data changes.** A new list of columns rebuilds the whole table model.
 
+- **Recognising a service column by a public ID.** The packages export the IDs, because an app needs them to pin or order these columns before the table exists. But an app may pick a similar ID for its own column, so code that already has a column calls `getServiceColumn()`.
+
 ## What we changed our mind about
 
 - **Option columns were types of their own.** Single and multiple choice used to be data types. That mixed two questions: what is stored, and where its label comes from. Now the type describes the stored key and `lookup` describes the labels.
@@ -56,4 +58,4 @@ Our first columns couldn't do that. Each feature had its own setting: one for th
 
 ---
 
-_Replaces 0050, 0063, 0139, 0165, 0172, 0174, 0402, 0403, 0404, 0405 and 0406._
+_Replaces 0050, 0063, 0139, 0165, 0172, 0174, 0402, 0403, 0404, 0405, 0406, 0444 and 0445._

@@ -26,10 +26,15 @@ Size matters for speed too. The table draws only the rows and columns in view, s
 
 **Controls above, facts below.** The toolbar changes the table. The status bar says how much data there is and where you are in it. Each appears when a plugin has something to put there. An app can move a button, hide a bar or replace it with its own component. Hiding a bar removes its controls but doesn't switch the features off.
 
+**The status bar fits its content, not a list of screen widths.** Plugins and apps put their own things there, so we can't know the width in advance. The table measures it. If one line is too short, the bar first hides optional labels, and then uses two lines. The rows get the space that is left, so the last row is never covered.
+
+**A page changes only when the reader expects it.** A new sort or grouping goes back to the first page. A saved edit or a moved row doesn't, although the data has changed. If fewer pages remain, the table shows the last one. Pages count top-level rows, so a parent and its children stay together, and a page can show more rows than its size. Screen readers hear the row number in the whole list. With server pages, the app must give the total number of rows. Without it the pager isn't shown, and the console says why.
+
 **The footer holds anything, not only totals.** It stays at the bottom of the scroll area, or follows the last row with `footerPosition: 'inline'`. The `columnTotals` plugin counts all rows that pass the filters, on every page. If the browser has only part of the rows and the server sends no total, none is shown, because a sum of the loaded rows would look like the real one.
 
 ### What we rejected
 
+- **TanStack's automatic return to the first page.** It reacts to every change of the data, so each edit would move the reader.
 - **Density modes** such as compact and comfortable. A number does the same job, and the app can build its own switch from it.
 - **Row height for the whole table by content.** Measuring every cell is slow, so columns opt in one by one.
 - **Clearing sorting and filters when a column is hidden, or asking first.** The first loses work, and the second interrupts a common action.
@@ -56,6 +61,9 @@ Size matters for speed too. The table draws only the rows and columns in view, s
 | A hidden column still shows its sorting, filter and grouping in the column menu | [Hidden column tests](../../apps/storybook-grid/stories/__tests__/visual/hidden-column-transforms.test.tsx), HT3–HT6 |
 | Hiding a bar doesn't switch off the features in it                              | [Panel tests](../../apps/storybook-grid/stories/__tests__/visual/panels.test.tsx), PB10 and PB11                     |
 | The table never adds up only the loaded part of the rows                        | [Column total tests](../../tests/integration/columnTotals.dom.test.tsx), CT7                                         |
+| In two lines, the status bar doesn't cover the last row                         | [Narrow status bar tests](../../apps/storybook-grid/stories/__tests__/visual/status-bar-narrow.test.tsx), SB9        |
+| Editing or moving a row keeps the current page                                  | [Combination tests](../../apps/storybook-grid/stories/__tests__/visual/cross-plugin.test.tsx), X8 and X9             |
+| Children stay on the page of their parent                                       | [Pagination tests](../../tests/integration/pagination.test.ts), PG9                                                  |
 | A plugin that changes rows out of sight adds a section to Settings              | Review                                                                                                               |
 
 ## Behaviour
@@ -64,4 +72,4 @@ The user guides are [sizing](../../apps/docs/src/content/docs/display/sizing.mdx
 
 ---
 
-_Replaces 0011, 0013, 0035, 0046, 0049, 0051, 0059, 0077, 0111, 0118, 0126, 0131, 0133, 0184, 0197, 0204, 0205, 0207, 0215, 0216, 0217, 0218, 0441, 0442, 0443, 0469 and 0476._
+_Replaces 0011, 0013, 0035, 0038, 0046, 0049, 0051, 0059, 0077, 0111, 0118, 0126, 0131, 0133, 0184, 0197, 0204, 0205, 0207, 0215, 0216, 0217, 0218, 0441, 0442, 0443, 0469 and 0476._

@@ -42,6 +42,8 @@ A change is shown as "was" and "will be", with the people it affects.
 
 **A new rule comes with its reason and its check.** The proposal gives a good and a bad example and lists the places that break the rule today. New code follows it at once. The list of old violations may only get shorter.
 
+**One branch, and a person owns it.** Everyday work goes to `master` in small commits, each with one purpose. Separate branches left unfinished work in many places, and somebody had to put it together. An agent commits or pushes only when the maintainer allows it. The cost is that parallel tasks share one set of files, so each change has to stay narrow.
+
 ### What we rejected
 
 - **Keeping every record and adding summaries.** The summaries and the records would become two versions of the truth.
@@ -63,6 +65,7 @@ A change is shown as "was" and "will be", with the people it affects.
 | Every bug fix leaves a test that failed before the fix                               | Review                                                            |
 | A test is not weakened, skipped or removed just to make a change pass                | Review. An automatic comparison with the last good run is planned |
 | If a change conflicts with a test or a rule, work stops and the maintainer sees both | Review                                                            |
+| An agent commits and pushes only with the maintainer's permission                    | Review                                                            |
 | A rule without an automatic check says "Review"                                      | Review                                                            |
 | We state what was checked and never claim that a list of scenarios is complete       | Review                                                            |
 
@@ -90,4 +93,4 @@ Git history keeps the deleted records. The [old index](../decisions/README.md) m
 
 ---
 
-_Replaces 0001 and the "one requirement, one ID, one test" rule in 0009._
+_Replaces 0001, 0002 and the "one requirement, one ID, one test" rule in 0009._

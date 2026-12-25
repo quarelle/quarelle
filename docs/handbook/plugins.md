@@ -39,6 +39,8 @@ A feature's settings, callbacks and state all go into its own function. The core
 
 **Outside plugins have their own names.** They may write `data-<id>-*` and `aria-*` attributes and `--<id>-*` variables. Anything else is ignored with a warning, so two plugins can't overwrite each other by accident.
 
+**A name tells what an option is.** `enableToolbar` switches a feature of the core, and `enabled` switches a plugin. A state is a noun: `loading` is `'initial'`, `'refresh'` or `false`. A permission is a question with a function for an answer, such as `canEditCell`. Names that come from TanStack stay as they are, even when they don't fit.
+
 ### What we rejected
 
 - **All models in the core.** Every table would carry code for features it doesn't use.
@@ -54,6 +56,8 @@ A feature's settings, callbacks and state all go into its own function. The core
 
 **Features hidden in the core.** Five plugins were only switches for code that sat in the table itself, about 22 KB of it. Most of that code moved out. Keyboard navigation went the other way. It belongs to the table, so it became a core option.
 
+**A state that looked like a feature.** `enableSkeleton` and `enableLoading` sounded like settings, but they meant "data is loading now", and both could be on at once. One `loading` option replaced them.
+
 ## Rules
 
 | Rule                                                                                   | Checked by                                                                                            |
@@ -67,6 +71,7 @@ A feature's settings, callbacks and state all go into its own function. The core
 | Built-in plugins together cause no overwrite warnings                                  | [Plugin warning tests](../../tests/integration/pluginWarnings.dom.test.tsx)                           |
 | A plugin's options are declared in the types                                           | [Plugin option test](../../tests/integration/pluginOptions.test.ts)                                   |
 | `enabled` turns a plugin on or off, and permission checks are named like `canEditCell` | [Naming tests](../../tests/integration/naming.test.ts), FN1 and FN2                                   |
+| Loading is one option with three values, and the old names don't return                | [Naming tests](../../tests/integration/naming.test.ts), FN3 and FN6                                   |
 | Two plugins that touch the same rows or cells are tested together                      | [Combination tests](../../apps/storybook-grid/stories/__tests__/visual/cross-plugin.test.tsx), Review |
 
 When two features conflict, decide which one wins, write it in the chapter about that feature, and make the other report the reason.
@@ -77,4 +82,4 @@ When two features conflict, decide which one wins, write it in the chapter about
 
 ---
 
-_Replaces 0022, 0023, 0027, 0028, 0036, 0037, 0039, 0120, 0140, 0167, 0168, 0170, 0173, 0382, 0448 and 0449. Replacing components (0243) has its own chapter in part 7._
+_Replaces 0022, 0023, 0027, 0028, 0036, 0037, 0039, 0106, 0120, 0140, 0167, 0168, 0170, 0173, 0382, 0448 and 0449. Replacing components (0243) has its own chapter in part 7._

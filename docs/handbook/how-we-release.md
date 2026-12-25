@@ -38,25 +38,33 @@ The weekly run means a problem in another browser is found within days, not on r
 
 **The website describes the released version.** It is published with a release, not with every commit. The API reference is generated from the code. English is the source, and an outdated Russian page says so.
 
+**The website can't quietly fall behind.** Its code examples are real files that TypeScript checks. The lists of options, variables, labels and icons come from the code. A page that names a variable we don't have fails the check. The site is built with Astro Starlight, away from the library, so its dependencies never reach our users. Its own menus and buttons come from our UI Kit.
+
 ### What we rejected
 
 - **A version for every commit.** [TanStack](https://github.com/TanStack) works this way. Before 1.0 it would push breaking changes to people too often.
 - **Changesets.** They ask for a note with every change. Our commit messages already hold that information, and the final text is edited anyway.
 - **release-please.** It keeps both the timing and the notes in its own pull request. We wanted a person to own them.
+- **API tables written by hand.** They drift away from the types.
+- **Publishing the website with every push.** It would describe features that nobody can install yet.
+- **Storybook as the only documentation.** It shows examples well, but it has no text that leads a reader from one topic to the next.
 - **All checks on every push.** The slow ones would add more than half an hour to each run.
 - **Checks only at night.** A broken commit would be noticed a day late.
 
 ## Rules
 
-| Rule                                                               | Checked by                                               |
-| ------------------------------------------------------------------ | -------------------------------------------------------- |
-| Every push to `master` runs the full everyday checks               | [CI check](../../tests/integration/ci.test.ts)           |
-| A release starts only from a clean, current `master` with green CI | [Release check](../../tests/integration/release.test.ts) |
-| Commit messages follow Conventional Commits                        | Review                                                   |
-| Release notes are written in English and include migration steps   | Review                                                   |
-| All packages share one version                                     | [Release check](../../tests/integration/release.test.ts) |
-| A published tag is never moved. A fix gets a new version           | Review                                                   |
-| Publishing to npm needs its own permission                         | Review                                                   |
+| Rule                                                               | Checked by                                                    |
+| ------------------------------------------------------------------ | ------------------------------------------------------------- |
+| Every push to `master` runs the full everyday checks               | [CI check](../../tests/integration/ci.test.ts)                |
+| A release starts only from a clean, current `master` with green CI | [Release check](../../tests/integration/release.test.ts)      |
+| Commit messages follow Conventional Commits                        | Review                                                        |
+| Release notes are written in English and include migration steps   | Review                                                        |
+| All packages share one version                                     | [Release check](../../tests/integration/release.test.ts)      |
+| A published tag is never moved. A fix gets a new version           | Review                                                        |
+| Every example on the website passes the type check                 | [Website tests](../../apps/docs/tests/docsSite.test.ts), DC9  |
+| A Russian page is never newer than the English one                 | [Website tests](../../apps/docs/tests/docsSite.test.ts), DC3  |
+| Public code comments are in English                                | [Website tests](../../apps/docs/tests/docsSite.test.ts), DC15 |
+| Publishing to npm needs its own permission                         | Review                                                        |
 
 ## Behaviour
 
@@ -64,4 +72,4 @@ The weekly run means a problem in another browser is found within days, not on r
 
 ---
 
-_Replaces 0103, 0482 and the publishing part of [0113](../decisions/0113-documentation-site.md). The rest of 0113, about the site's structure, remains in force._
+_Replaces 0103, 0113 and 0482._

@@ -36,6 +36,8 @@ We first tried this with the tools that we had. Changing the icon left our own c
 
 **We don't load what is replaced.** With the app's calendar, time field, select or lookup field, the browser doesn't download our version of it.
 
+**A placeholder has the size of the real control.** The app's checkbox and icon button can state their size in a `skeleton` property. While rows load, the table draws placeholders of that size, so nothing jumps when the rows arrive. Other roles don't have this property.
+
 **Icons are a partial set.** The `icons` prop replaces any icon by its name. A plugin brings its own default icons, so an app without the plugin doesn't download them. A third-party plugin gives its icon together with a fallback, because it can't count on the icons of another plugin.
 
 **The types come from the table's package.** An app with its own design system doesn't have to install our UI Kit to describe a replacement.
@@ -67,6 +69,7 @@ Not every built-in control can be replaced yet. Each place that still draws our 
 | Replacing one role doesn't redraw the users of another          | [Component tests](../../apps/storybook-grid/stories/__tests__/visual/components.test.tsx), DCMP5 and DCMP6         |
 | Each table uses its own components in menus                     | [Component tests](../../apps/storybook-grid/stories/__tests__/visual/components.test.tsx), DCMP12                  |
 | A replacement can use the built-in control                      | [Delegation tests](../../apps/storybook-grid/stories/__tests__/visual/role-delegation.test.tsx), UIKB16 and UIKB33 |
+| Placeholders match the size of a replaced checkbox or button    | [Component tests](../../apps/storybook-grid/stories/__tests__/visual/components.test.tsx), DCMP26                  |
 | Escape closes the inner list before the panel                   | [Nested select tests](../../apps/storybook-grid/stories/__tests__/visual/nested-select.test.tsx), DCMP21           |
 | The search and pagination hooks have the same four parts        | [Controller tests](../../tests/integration/featureController.test.ts), DCMP24                                      |
 | The UI Kit doesn't depend on the table's list of roles          | [Shared layer tests](../../tests/architecture/sharedLayer.test.ts), UIKB32                                         |
@@ -80,4 +83,4 @@ Separate tests hold the roles of the [select](../../apps/storybook-grid/stories/
 
 ---
 
-_Replaces 0243, 0391, 0397, 0430, 0457, 0458, 0459, 0460, 0465, 0470, 0471, 0472, 0478 and 0479._
+_Replaces 0243, 0391, 0397, 0430, 0457, 0458, 0459, 0460, 0465, 0470, 0471, 0472, 0473, 0478 and 0479._
