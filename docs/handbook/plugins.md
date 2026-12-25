@@ -56,17 +56,18 @@ A feature's settings, callbacks and state all go into its own function. The core
 
 ## Rules
 
-| Rule                                                              | Checked by                                                                                            |
-| ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Every built-in plugin reports when it can't work                  | [Plugin contract test](../../tests/integration/pluginContract.test.ts)                                |
-| Every built-in plugin passes the accessibility scan               | [Plugin accessibility test](../../apps/storybook-grid/stories/__tests__/visual/plugin-a11y.test.tsx)  |
-| A failing plugin doesn't take the table down                      | [Plugin error tests](../../tests/integration/pluginErrors.dom.test.tsx)                               |
-| A plugin crash is logged in production                            | [Plugin error log test](../../tests/integration/pluginErrors.test.ts)                                 |
-| Options are live unless declared fixed                            | [Live option tests](../../tests/integration/reactiveArgs.dom.test.tsx)                                |
-| A narrower option keeps the saved state                           | [Effective state tests](../../tests/integration/effectiveState.dom.test.tsx)                          |
-| Built-in plugins together cause no overwrite warnings             | [Plugin warning tests](../../tests/integration/pluginWarnings.dom.test.tsx)                           |
-| A plugin's options are declared in the types                      | [Plugin option test](../../tests/integration/pluginOptions.test.ts)                                   |
-| Two plugins that touch the same rows or cells are tested together | [Combination tests](../../apps/storybook-grid/stories/__tests__/visual/cross-plugin.test.tsx), Review |
+| Rule                                                                                   | Checked by                                                                                            |
+| -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Every built-in plugin reports when it can't work                                       | [Plugin contract test](../../tests/integration/pluginContract.test.ts)                                |
+| Every built-in plugin passes the accessibility scan                                    | [Plugin accessibility test](../../apps/storybook-grid/stories/__tests__/visual/plugin-a11y.test.tsx)  |
+| A failing plugin doesn't take the table down                                           | [Plugin error tests](../../tests/integration/pluginErrors.dom.test.tsx)                               |
+| A plugin crash is logged in production                                                 | [Plugin error log test](../../tests/integration/pluginErrors.test.ts)                                 |
+| Options are live unless declared fixed                                                 | [Live option tests](../../tests/integration/reactiveArgs.dom.test.tsx)                                |
+| A narrower option keeps the saved state                                                | [Effective state tests](../../tests/integration/effectiveState.dom.test.tsx)                          |
+| Built-in plugins together cause no overwrite warnings                                  | [Plugin warning tests](../../tests/integration/pluginWarnings.dom.test.tsx)                           |
+| A plugin's options are declared in the types                                           | [Plugin option test](../../tests/integration/pluginOptions.test.ts)                                   |
+| `enabled` turns a plugin on or off, and permission checks are named like `canEditCell` | [Naming tests](../../tests/integration/naming.test.ts), FN1 and FN2                                   |
+| Two plugins that touch the same rows or cells are tested together                      | [Combination tests](../../apps/storybook-grid/stories/__tests__/visual/cross-plugin.test.tsx), Review |
 
 When two features conflict, decide which one wins, write it in the chapter about that feature, and make the other report the reason.
 
