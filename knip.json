@@ -25,6 +25,7 @@
       ],
       "ignoreDependencies": [
         "@arethetypeswrong/cli",
+        "@storybook/addon-mcp",
         "country-flag-icons",
         "shadcn"
       ]

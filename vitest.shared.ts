@@ -67,6 +67,7 @@ export const browserBase = defineConfig({
       '@tanstack/react-store',
       // Помощники историй каталога (ADR 0093): без пребандла Vite перестраивает зависимости
       // посреди прогона, и следующий набор не загружается.
+      'storybook/internal/channels',
       'storybook/internal/core-events',
       'storybook/preview-api',
       'storybook/test',

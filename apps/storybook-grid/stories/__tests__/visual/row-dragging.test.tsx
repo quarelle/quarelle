@@ -1,5 +1,5 @@
 import { expectOverflowOnBothAxes } from './grid-geometry'
-import { addons, mockChannel } from 'storybook/preview-api'
+import { addons } from 'storybook/preview-api'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { describe, expect, test } from 'vitest'
@@ -31,6 +31,7 @@ import {
   sortedRows,
 } from '../../rowDragging.dnd'
 import { settleRowMotion } from '../helpers'
+import { ensureStoryChannel } from '../../../../../examples/storybook/shared/__tests__/visual/storyChannel'
 import { violations } from '../../../../../examples/storybook/shared/__tests__/visual/a11y-helpers'
 import * as drop from './row-drop-helpers'
 
@@ -512,7 +513,7 @@ describe('Row Dragging — group in a fully expanded tree', () => {
 })
 
 test('PlayArgs applies only updates for its own story', async () => {
-  if (!addons.hasChannel()) addons.setChannel(mockChannel())
+  ensureStoryChannel()
   const { container } = await render(
     <PlayArgs storyId="drag">
       {updates => <output>{String(updates.enableRowDragging ?? false)}</output>}

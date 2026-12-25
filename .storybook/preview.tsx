@@ -31,10 +31,17 @@ pinClock()
 type ThemeName = 'light' | 'dark'
 
 const preview: Preview = {
+  initialGlobals: {
+    theme: 'light',
+    palette: 'stories',
+    contrast: 'standard',
+    locale: 'en',
+    catalog: false,
+    renderOnly: false,
+  },
   globalTypes: {
     theme: {
       description: 'Color theme (drives the grid colorMode and demo chrome)',
-      defaultValue: 'light',
       toolbar: {
         title: 'Theme',
         icon: 'contrast',
@@ -49,7 +56,6 @@ const preview: Preview = {
     // Оси каталога визуальных состояний (ADR 0093, VR9): палитра и контраст.
     palette: {
       description: 'Palette the grid theme bridges from',
-      defaultValue: 'stories',
       toolbar: {
         title: 'Palette',
         icon: 'paintbrush',
@@ -65,12 +71,10 @@ const preview: Preview = {
     },
     contrast: {
       description: 'Increased contrast (data-qrl-contrast on an ancestor)',
-      defaultValue: 'standard',
     },
     // Язык подписей таблицы (ADR 0132): английские умолчания или русский словарь историй.
     locale: {
       description: 'Language of the table and UI kit labels',
-      defaultValue: 'en',
       toolbar: {
         title: 'Language',
         icon: 'globe',
@@ -83,8 +87,8 @@ const preview: Preview = {
     },
     // Холст каталога: без полос прокрутки, не ниже 640 px (VR16). Включают проекты
     // каталога в Vitest и режимы Chromatic, в живом Storybook — выключен.
-    catalog: { description: 'Interactive catalog', defaultValue: false },
-    renderOnly: { description: 'Static catalog for axe', defaultValue: false },
+    catalog: { description: 'Interactive catalog' },
+    renderOnly: { description: 'Static catalog for axe' },
   },
   parameters: {
     // Холст без полей Storybook: отступ задаёт сама история (16px), как у грида.

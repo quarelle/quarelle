@@ -41,6 +41,21 @@ import * as rowsGrouping from '../DataGrid.Rows.Grouping.stories'
 import * as rowsHighlight from '../DataGrid.Rows.Highlight.stories'
 import * as rowsSelection from '../DataGrid.Rows.Selection.stories'
 
+// Storybook отбрасывает аргумент, пока условие его контрола ложно. Тесты передают эти два
+// и без `enableRowExpanding` и `enableRowActions`: дереву модели и контекстному меню.
+const controls: Record<string, object> = playground.default.argTypes
+const playgroundForTests = {
+  ...playground,
+  default: {
+    ...playground.default,
+    argTypes: {
+      ...playground.default.argTypes,
+      expandAll: { ...controls.expandAll, if: undefined },
+      actionsDemo: { ...controls.actionsDemo, if: undefined },
+    },
+  },
+}
+
 export const composed = {
   ...composeStories(accessibility),
   ...composeStories(screenReaders),
@@ -55,7 +70,7 @@ export const composed = {
   ...composeStories(columnsDragging),
   ...composeStories(columnsSorting),
   ...composeStories(columnsVisibility),
-  ...composeStories(playground),
+  ...composeStories(playgroundForTests),
   ...composeStories(coreSkeleton),
   ...composeStories(coreLongText),
   ...composeStories(coreTouch),

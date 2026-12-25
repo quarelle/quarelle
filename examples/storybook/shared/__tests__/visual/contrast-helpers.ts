@@ -1,9 +1,10 @@
 import axe from 'axe-core'
 import { composeStories } from '@storybook/react-vite'
-import { addons, composeConfigs, mockChannel } from 'storybook/preview-api'
+import { composeConfigs } from 'storybook/preview-api'
 import { commands, page } from 'vitest/browser'
 
 import { contrast, effectiveBg, luminance, toRgba } from './a11y-helpers'
+import { ensureStoryChannel } from './storyChannel'
 import { PALETTE_ROLES } from '../../__mocks__/catalog'
 
 // Измерения матрицы контраста (ADR 0089): сочетания палитры, темы и режима, фон по
@@ -905,7 +906,7 @@ export interface CatalogStory {
 export const loadStories = async (): Promise<CatalogStory[]> => {
   // Аддон псевдо-состояний берёт канал при импорте, а `play` шлёт в него событие
   // отрисовки: канал ставится до импорта, иначе каждый `getChannel` даёт новый.
-  if (!addons.hasChannel()) addons.setChannel(mockChannel())
+  ensureStoryChannel()
   const pseudoStates = await import('storybook-addon-pseudo-states/preview')
   const modules = import.meta.glob<Record<string, unknown>>(
     ['../../../../../apps/storybook-*/stories/*.stories.tsx'],
