@@ -27,12 +27,12 @@
   `TableFeature` (`createTable/createColumn/createHeader/createRow/createCell` +
   `getInitialState/getDefaultOptions`) заменён на v9-интерфейс с `assign*Prototype`,
   `init*InstanceData`, `constructTableAPIs`, `getDefaultTableOptions`. Наша обёртка
-  `TablePlugin` ([pluginContract.ts](../../src/lib/core/pluginContract.ts)) и все 9
+  `TablePlugin` (pluginContract.ts `src/lib/core/pluginContract.ts`) и все 9
   базовых плагинов + `commonPlugin` требуют переписывания сигнатур.
 - **Самый дорогой пункт — не рантайм, а типы.** В v9 у всех публичных типов
   (`Table`, `Column`, `ColumnDef`, `Cell`, `Header`…) добавлен **ведущий** дженерик
   `TFeatures`. Наш сквозной дженерик-контракт `<TData, THooks, TState, TOptions>`
-  ([table.d.ts](../../src/table.d.ts), `src/types/*`) придётся переосмыслить.
+  (table.d.ts `src/table.d.ts`, `src/types/*`) придётся переосмыслить.
 - **Дистрибутив: v9 ESM-only, target ES2022, без CJS/UMD.** Наш `dist/index.cjs` и
   `exports.require` (см. [package.json](../../package.json)) на ESM-only-зависимости
   требуют пересмотра стратегии сборки.
@@ -54,7 +54,7 @@
 
 1. **Pub-Sub** (ADR 0007) — чтобы компонент ре-рендерился только при изменении своего
    среза состояния, а не всей таблицы.
-2. **Сигнатуры структуры** в [`useCreateTable`](../../src/lib/core/createTable/useCreateTable.ts)
+2. **Сигнатуры структуры** в `useCreateTable` `src/lib/core/createTable/useCreateTable.ts`
    (`pluginSignature`/`featureSignature`/`columnSignature`) — чтобы нестабильные по
    идентичности `plugins`/`columns` не пересобирали всю модель каждый рендер.
 
@@ -125,11 +125,11 @@ const pagination = useSelector(table.atoms.pagination) // рендер толь�
 
 | Изменение v9                                                                                                                                         | Что ломает у нас                                                                  | Файлы / ADR                                                                                                                                                         | Усилие |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| `useReactTable` → `useTable`                                                                                                                         | augmentation `useReactTable` в типах, вызов в ядре                                | [table.d.ts](../../src/table.d.ts), [useCreateTable.ts](../../src/lib/core/createTable/useCreateTable.ts)                                                           | S      |
-| `_features: [...]` → `features: tableFeatures({...})`                                                                                                | вся presence-based композиция фич                                                 | `useCreateTable.ts`, [pluginContract.ts](../../src/lib/core/pluginContract.ts)                                                                                      | **L**  |
+| `useReactTable` → `useTable`                                                                                                                         | augmentation `useReactTable` в типах, вызов в ядре                                | table.d.ts `src/table.d.ts`, useCreateTable.ts `src/lib/core/createTable/useCreateTable.ts`                                                                         | S      |
+| `_features: [...]` → `features: tableFeatures({...})`                                                                                                | вся presence-based композиция фич                                                 | `useCreateTable.ts`, pluginContract.ts `src/lib/core/pluginContract.ts`                                                                                             | **L**  |
 | Row-модели в слоты `tableFeatures`                                                                                                                   | `getCoreRowModel/getGroupedRowModel/getExpandedRowModel/getSortedRowModel` в ядре | `useCreateTable.ts:243-247`                                                                                                                                         | S      |
-| `TableFeature`: `create*` → `assign*Prototype`/`init*InstanceData`/`constructTableAPIs`/`getDefaultTableOptions`                                     | **все 9 плагинов + `commonPlugin`**                                               | `pluginContract.ts`, `src/lib/plugins/*`, [commonPlugin.ts](../../src/lib/core/commonPlugin.ts)                                                                     | **XL** |
-| Ведущий дженерик `TFeatures` во всех типах                                                                                                           | сквозной контракт `<TData,THooks,TState,TOptions>`                                | [table.d.ts](../../src/table.d.ts), `src/types/*`                                                                                                                   | **XL** |
+| `TableFeature`: `create*` → `assign*Prototype`/`init*InstanceData`/`constructTableAPIs`/`getDefaultTableOptions`                                     | **все 9 плагинов + `commonPlugin`**                                               | `pluginContract.ts`, `src/lib/plugins/*`, commonPlugin.ts `src/lib/core/commonPlugin.ts`                                                                            | **XL** |
+| Ведущий дженерик `TFeatures` во всех типах                                                                                                           | сквозной контракт `<TData,THooks,TState,TOptions>`                                | table.d.ts `src/table.d.ts`, `src/types/*`                                                                                                                          | **XL** |
 | Declaration merging: `Table_FeatureMap`/`TableState_FeatureMap`/`TableOptions_FeatureMap`/`Plugins` вместо прямого augmentation `Table`/`Column`/... | наш `declare module` целиком                                                      | `table.d.ts`                                                                                                                                                        | **L**  |
 | Методы инстансов на прототипах (нельзя деструктурировать)                                                                                            | места, где деструктурируем методы row/cell/column/header                          | аудит по `src/lib/grid/*`, компоненты плагинов                                                                                                                      | M      |
 | Pinning `left`/`right` → `start`/`end`                                                                                                               | плагин пиннинга, sticky-offset, тесты                                             | [columnPinning](../../src/lib/plugins/columnPinning/) (~264 упоминаний left/right в 57 файлах), [ADR 0011](../decisions/0011-column-pinning.md)                     | **L**  |
@@ -138,7 +138,7 @@ const pagination = useSelector(table.atoms.pagination) // рендер толь�
 | `sortingFn`→`sortFn`, `getSortingFn`→`getSortFn`, `sortingFns`→`sortFns`                                                                             | плагин сортировки                                                                 | [columnSorting](../../src/lib/plugins/columnSorting/), [ADR 0012](../decisions/0012-column-sorting.md)                                                              | S      |
 | RowSelection: shift-range по умолчанию; `getIsSomeRowsSelected` семантика                                                                            | плагин выбора, кросс-плагин тесты                                                 | [rowSelection](../../src/lib/plugins/rowSelection/), [ADR 0014](../decisions/0014-row-selection.md), [cross-plugin](../decisions/0023-cross-plugin-interactions.md) | M      |
 | Aggregation отделена от grouping, контекстный API                                                                                                    | плагин группировки                                                                | [rowGrouping](../decisions/0016-row-grouping.md)                                                                                                                    | M      |
-| Стейт: `getState()` → `table.state`/`store`/`atoms`; `onStateChange` убран                                                                           | реактивность, `createState`                                                       | [subscribeStore](../../src/lib/core/subscribeStore/), [createState](../../src/lib/core/createState/)                                                                | **L**  |
+| Стейт: `getState()` → `table.state`/`store`/`atoms`; `onStateChange` убран                                                                           | реактивность, `createState`                                                       | subscribeStore `src/lib/core/subscribeStore/`, createState `src/lib/core/createState/`                                                                              | **L**  |
 | `createColumnHelper<TData>` → `createColumnHelper<TFeatures,TData>`                                                                                  | хелперы колонок, стори, тесты                                                     | `src/types/column.ts`, stories                                                                                                                                      | S      |
 | ESM-only, ES2022, без CJS/UMD                                                                                                                        | наш дуальный дистрибутив CJS+ESM                                                  | [package.json](../../package.json) `exports`, `main`                                                                                                                | M      |
 
@@ -150,7 +150,7 @@ const pagination = useSelector(table.atoms.pagination) // рендер толь�
 
 ### 6.1. Ядро сборки (`useCreateTable`)
 
-Сейчас ([useCreateTable.ts](../../src/lib/core/createTable/useCreateTable.ts)):
+Сейчас (useCreateTable.ts `src/lib/core/createTable/useCreateTable.ts`):
 
 ```tsx
 const features = useMemo(
@@ -191,7 +191,7 @@ presence-based композиция из массива записей (`Registr
 
 ### 6.2. Плагинная модель: `TablePlugin` → v9 `TableFeature`
 
-Наш v8-контракт ([pluginContract.ts](../../src/lib/core/pluginContract.ts)):
+Наш v8-контракт (pluginContract.ts `src/lib/core/pluginContract.ts`):
 `createCell/createColumn/createHeader/createRow/createTable`, `getDefaultColumnDef`,
 `getDefaultOptions`, `getInitialState`.
 
@@ -221,7 +221,7 @@ v9 кладёт метод на **общий прототип**, метод об
 
 ### 6.3. `commonPlugin` — самая тяжёлая миграция
 
-[commonPlugin.ts](../../src/lib/core/commonPlugin.ts) — always-on baseline-фича
+commonPlugin.ts `src/lib/core/commonPlugin.ts` — always-on baseline-фича
 ядра. Она:
 
 - **Монки-патчит `table.getHeaderGroups`** (оборачивает нативный, добавляя
@@ -252,7 +252,7 @@ v9 кладёт метод на **общий прототип**, метод об
 ```
 
 У Tessera свой сквозной контракт `<TData, THooks, TState, TOptions>`, протянутый
-через [table.d.ts](../../src/table.d.ts) и весь `src/types/*` (`TableSDK`,
+через table.d.ts `src/table.d.ts` и весь `src/types/*` (`TableSDK`,
 `ColumnSDK`, `CellSDK`, `HeaderSDK`, `ColumnHelperSDK`, …). Совмещение нашего
 контракта с v9-порядком дженериков — это **сплошная переработка типового слоя**, а
 не точечные правки. `InferPluginHooks`/`RegistryEntry<THooksSlice>` тоже завязаны на
@@ -268,7 +268,7 @@ v9: augmentation идёт через **feature-карты** —
 `interface TableState_FeatureMap { ... }`,
 `interface TableOptions_FeatureMap<TFeatures,TData> { ... }`,
 `interface Table_FeatureMap<TFeatures,TData> { ... }`. Наш `ColumnMeta.pinSides`
-([table.d.ts:65](../../src/table.d.ts)) сохраняется, но с добавленным `TFeatures`.
+(table.d.ts:65 `src/table.d.ts`) сохраняется, но с добавленным `TFeatures`.
 Функциональные реестры (filter/sort/aggregation) в v9 больше **не требуют**
 `declare module` — регистрируются в слотах фич.
 

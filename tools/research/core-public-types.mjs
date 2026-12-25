@@ -87,7 +87,7 @@ function scan(dir) {
 }
 for (const dir of ['apps', 'examples', 'tools', 'src/lib/__tests__']) scan(dir)
 const doc = fs.readFileSync(
-  new URL('./core-public-types.md', import.meta.url),
+  new URL('../../docs/research/core-public-types.md', import.meta.url),
   'utf8',
 )
 const rows = doc.split('## Сохранить')[1].split('## Как воспроизвести')[0]

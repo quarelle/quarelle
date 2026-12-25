@@ -13,13 +13,13 @@
 | Дополнительно заменить тип колонки слота    | pluginWrappers                                                           |
 | Дополнительно заменить тип строки в обёртке | Нет. Декларация virtual-core также исчезает из графа                     |
 
-У [viewport](../../src/lib/core/scrollToRow/viewport.ts) остаётся отдельный внутренний вход через extensions. Он нужен для прокрутки. Проверка корневого API не должна запрещать реализацию виртуализации внутри пакета.
+У viewport `src/lib/core/scrollToRow/viewport.ts` остаётся отдельный внутренний вход через extensions. Он нужен для прокрутки. Проверка корневого API не должна запрещать реализацию виртуализации внутри пакета.
 
 ## Какие данные нужны
 
-- [DataGridTable](../../src/lib/grid/DataGridTable.tsx) передаёт одинаковый контекст в bodyEndSlot и tableEndSlot. Встроенный [хвост загрузки](../../src/lib/plugins/infiniteScroll/InfiniteTail.tsx) вызывает renderSkeletonRows, [строка ошибки](../../src/lib/plugins/infiniteScroll/InfiniteErrorRow.tsx) берёт число колонок из leafColumns. Удалять virtualColumns из публичного слота рискованно. Сторонней строке может понадобиться выравнивание с отрисованными колонками.
-- [Окно колонок](../../src/lib/core/virtualization/columnVirtualizer.ts) использует id колонки как ключ. Индекс относится к порядку leafColumns. [Диапазон](../../src/lib/core/virtualization/columnRangeExtractor.ts) учитывает запас за видимой областью, закрепление и активную колонку. Индексы могут идти с пропусками, start обозначает смещение в раскладке до закрепления.
-- [Закреплённые строки](../../src/lib/plugins/rowPinningModel/BodyEdges.tsx) вручную создают объект движка, включая lane. [BodyRow](../../src/lib/grid/BodyRow.tsx) использует только index, start и size. [Body](../../src/lib/grid/Body.tsx) берёт ключ React из row.id.
+- DataGridTable `src/lib/grid/DataGridTable.tsx` передаёт одинаковый контекст в bodyEndSlot и tableEndSlot. Встроенный хвост загрузки `src/lib/plugins/infiniteScroll/InfiniteTail.tsx` вызывает renderSkeletonRows, строка ошибки `src/lib/plugins/infiniteScroll/InfiniteErrorRow.tsx` берёт число колонок из leafColumns. Удалять virtualColumns из публичного слота рискованно. Сторонней строке может понадобиться выравнивание с отрисованными колонками.
+- Окно колонок `src/lib/core/virtualization/columnVirtualizer.ts` использует id колонки как ключ. Индекс относится к порядку leafColumns. Диапазон `src/lib/core/virtualization/columnRangeExtractor.ts` учитывает запас за видимой областью, закрепление и активную колонку. Индексы могут идти с пропусками, start обозначает смещение в раскладке до закрепления.
+- Закреплённые строки `src/lib/plugins/rowPinningModel/BodyEdges.tsx` вручную создают объект движка, включая lane. BodyRow `src/lib/grid/BodyRow.tsx` использует только index, start и size. Body `src/lib/grid/Body.tsx` берёт ключ React из row.id.
 
 ## Сравнение
 

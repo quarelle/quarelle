@@ -1,5 +1,7 @@
 # План работ: миграция на TanStack Table v9
 
+> Архив. Статусы и задания ниже относятся к периоду миграции. См. [текущую структуру](../architecture/packages.md) и [задачи выпуска](../roadmap.md#готовность-к-выпуску-quarelle).
+
 **Статус:** план (RnD-продолжение), не решение. Основан на
 [tanstack-table-v9-migration.md](./tanstack-table-v9-migration.md).
 **Дата:** 2026-09-13.
@@ -17,9 +19,9 @@
 | Область                | Единиц                  | Где                                                                                                                                                             |
 | ---------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Плагины (user-facing)  | **11**                  | `columnDragging, columnPinning, columnSizing, columnSorting, rowDragging, rowExpanding, rowGrouping, rowSelection, rowActions, headerActionMenu, rowActionMenu` |
-| Always-on фича ядра    | 1                       | [commonPlugin.ts](../../src/lib/core/commonPlugin.ts)                                                                                                           |
-| Типовой слой           | 8                       | [table.d.ts](../../src/table.d.ts) + `src/types/{table,column,cell,header,row,state,options}.ts`                                                                |
-| Контракт/сборка        | ~5                      | [pluginContract.ts](../../src/lib/core/pluginContract.ts), `createTable/{useCreateTable,pluginOptions,usePluginSetups,useRowSelectionReset,types}.ts`           |
+| Always-on фича ядра    | 1                       | commonPlugin.ts `src/lib/core/commonPlugin.ts`                                                                                                                  |
+| Типовой слой           | 8                       | table.d.ts `src/table.d.ts` + `src/types/{table,column,cell,header,row,state,options}.ts`                                                                       |
+| Контракт/сборка        | ~5                      | pluginContract.ts `src/lib/core/pluginContract.ts`, `createTable/{useCreateTable,pluginOptions,usePluginSetups,useRowSelectionReset,types}.ts`                  |
 | Стейт                  | 14                      | `src/lib/core/createState/*`                                                                                                                                    |
 | Реактивность (Pub-Sub) | 2 + **20 потребителей** | `src/lib/core/subscribeStore/*` + 20 файлов, импортящих `useSubscribeStore`                                                                                     |
 | Тесты                  | **33**                  | `src/lib/stories/__tests__/{visual,performance}/*` + юнит-тесты плагинов/ядра                                                                                   |
@@ -48,7 +50,7 @@
 
 | Файл                                    | Что делаем                                                                                                                                                                                                                                                                                                                                            |
 | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [src/table.d.ts](../../src/table.d.ts)  | Полный редизайн `declare module`. Прямое расширение `Table`/`Column`/`Cell`/`Header`/`Row`/`ColumnDef` → augmentation **feature-карт** v9: `Plugins`, `TableState_FeatureMap`, `TableOptions_FeatureMap<TFeatures,TData>`, `Table_FeatureMap<TFeatures,TData>`. `ColumnMeta.pinSides` сохранить (с `TFeatures`). Убрать augmentation `useReactTable`. |
+| `src/table.d.ts`                        | Полный редизайн `declare module`. Прямое расширение `Table`/`Column`/`Cell`/`Header`/`Row`/`ColumnDef` → augmentation **feature-карт** v9: `Plugins`, `TableState_FeatureMap`, `TableOptions_FeatureMap<TFeatures,TData>`, `Table_FeatureMap<TFeatures,TData>`. `ColumnMeta.pinSides` сохранить (с `TFeatures`). Убрать augmentation `useReactTable`. |
 | `src/types/table.ts`                    | `TableSDK<TData,THooks,TState,TOptions>` → пересобрать под v9-инстанс (методы на прототипе, `TFeatures` первым).                                                                                                                                                                                                                                      |
 | `src/types/{column,cell,header,row}.ts` | Добавить ведущий `TFeatures`; согласовать с v9-сигнатурами. `ColumnHelperSDK` → `createColumnHelper<TFeatures,TData>`.                                                                                                                                                                                                                                |
 | `src/types/state.ts`                    | Слайсы состояния под `TableState_FeatureMap`.                                                                                                                                                                                                                                                                                                         |
@@ -62,16 +64,16 @@ v9-`TFeatures`. Наиболее вероятно `TFeatures` становитс
 
 ### Фаза B — Ядро сборки
 
-| Файл                                                                  | Что делаем                                                                                                                                                                                                                                 |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [useCreateTable.ts](../../src/lib/core/createTable/useCreateTable.ts) | `useReactTable`→`useTable`; `_features: [...]`→`features: tableFeatures({...})`; row-модели в слоты (`sortedRowModel: createSortedRowModel()` и т.д., `getCoreRowModel` убрать); стейт из `state:{...}` в модель v9; `getState`→атомы.     |
-| `pluginContract.ts` (рантайм-часть)                                   | `TablePlugin` (`create*`) → v9 `TableFeature` (`assign*Prototype`/`init*InstanceData`/`constructTableAPIs`/`getDefaultTableOptions`). Редизайн `RegistryEntry`: как из массива записей собрать **типобезопасную карту** `tableFeatures()`. |
-| `createTable/pluginOptions.ts`                                        | `foldPluginOptions`/`FEATURE_OFF_BASELINE` под опции v9-фич.                                                                                                                                                                               |
-| `createTable/usePluginSetups.ts`, `useRowSelectionReset.ts`           | Согласовать с API инстанса v9 (методы через `this`, стейт через атомы).                                                                                                                                                                    |
+| Файл                                                           | Что делаем                                                                                                                                                                                                                                 |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| useCreateTable.ts `src/lib/core/createTable/useCreateTable.ts` | `useReactTable`→`useTable`; `_features: [...]`→`features: tableFeatures({...})`; row-модели в слоты (`sortedRowModel: createSortedRowModel()` и т.д., `getCoreRowModel` убрать); стейт из `state:{...}` в модель v9; `getState`→атомы.     |
+| `pluginContract.ts` (рантайм-часть)                            | `TablePlugin` (`create*`) → v9 `TableFeature` (`assign*Prototype`/`init*InstanceData`/`constructTableAPIs`/`getDefaultTableOptions`). Редизайн `RegistryEntry`: как из массива записей собрать **типобезопасную карту** `tableFeatures()`. |
+| `createTable/pluginOptions.ts`                                 | `foldPluginOptions`/`FEATURE_OFF_BASELINE` под опции v9-фич.                                                                                                                                                                               |
+| `createTable/usePluginSetups.ts`, `useRowSelectionReset.ts`    | Согласовать с API инстанса v9 (методы через `this`, стейт через атомы).                                                                                                                                                                    |
 
 ### Фаза C — `commonPlugin` → `commonFeature`
 
-Самая тяжёлая **рантайм**-миграция ([commonPlugin.ts](../../src/lib/core/commonPlugin.ts)):
+Самая тяжёлая **рантайм**-миграция (commonPlugin.ts `src/lib/core/commonPlugin.ts`):
 
 | v8 сейчас                                                                                               | v9                                                                                                     |
 | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |

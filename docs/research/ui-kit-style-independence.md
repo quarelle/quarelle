@@ -64,13 +64,13 @@
 
 ### P1. Тема попадает в сборку через таблицу
 
-[DataGrid](../../src/lib/grid/DataGrid.tsx) импортирует [theme.css](../../src/lib/ui/theme/theme.css). В отдельной сборке uiKit обнаружены 42 CSS-файла и 204 уникальных имени переменных семейств ref, sys и comp. Все 204 определены в теме. Отбор только по этим именам потеряет косвенные ссылки, значения из JS, медиазапросы и базовые правила.
+DataGrid `src/lib/grid/DataGrid.tsx` импортирует theme.css `src/lib/ui/theme/theme.css`. В отдельной сборке uiKit обнаружены 42 CSS-файла и 204 уникальных имени переменных семейств ref, sys и comp. Все 204 определены в теме. Отбор только по этим именам потеряет косвенные ссылки, значения из JS, медиазапросы и базовые правила.
 
 Общему слою нужны токены UI, локальный сброс, светлая и тёмная схемы, контраст, системные цвета и уменьшение движения. Таблице принадлежат состояние строк, подсветка ячеек и колонок, движение при перетаскивании, свечение загрузки и его исключение из reduced motion. Сохранить порядок каскада, специфичность :where и наследование от внешней темы.
 
 ### P1. Порталы используют класс темы грида
 
-[PopupSurface](../../src/lib/ui/Popup/PopupSurface.tsx) и [Tooltip](../../src/lib/ui/Tooltip/TooltipImpl.tsx) получают [data-grid-theme](../../src/lib/ui/theme/portalTheme.ts) даже вне таблицы. Простое удаление этого селектора нарушит оформление порталов. Ввести общий признак области темы с поддержкой старого класса. Не объявлять дефолты повторно на вложенных контролах. Проверить локальный контейнер портала, явный светлый режим внутри тёмной области и пользовательские значения.
+PopupSurface `src/lib/ui/Popup/PopupSurface.tsx` и Tooltip `src/lib/ui/Tooltip/TooltipImpl.tsx` получают data-grid-theme `src/lib/ui/theme/portalTheme.ts` даже вне таблицы. Простое удаление этого селектора нарушит оформление порталов. Ввести общий признак области темы с поддержкой старого класса. Не объявлять дефолты повторно на вложенных контролах. Проверить локальный контейнер портала, явный светлый режим внутри тёмной области и пользовательские значения.
 
 ### P2. Токены таблицы влияют на самостоятельные компоненты
 
@@ -85,9 +85,9 @@
 
 ### P2. Взаимные селекторы и область действия
 
-- По [ADR 0400](../decisions/0400-scoped-search-and-spinner.md) [Grid UI](../../src/lib/grid/DataGrid/DataGrid.module.css) приостанавливает индикаторы ожидания внутри своих прокручиваемых контейнеров. Самостоятельный Spinner продолжает работать.
-- [Popup.module.css](../../src/lib/ui/Popup/Popup.module.css) ограничивает размеры и прокрутку локальным классом PopupSearchResults. Атрибут data-popup-search-results сохранён для восстановления прокрутки.
-- [CellWrapperContent](../../src/lib/grid/CellWrapperContent/CellWrapperContent.module.css) и [buttonVisibility](../../src/lib/grid/controls/cellControls/buttonVisibility.css) используют data-grid__icon-button. Сохранить публичные классы Button и IconButton как совместимые метки. Имя локальной анимации data-grid-skeleton-wave после хеширования не требует DOM таблицы.
+- По [ADR 0400](../decisions/0400-scoped-search-and-spinner.md) Grid UI `src/lib/grid/DataGrid/DataGrid.module.css` приостанавливает индикаторы ожидания внутри своих прокручиваемых контейнеров. Самостоятельный Spinner продолжает работать.
+- Popup.module.css `src/lib/ui/Popup/Popup.module.css` ограничивает размеры и прокрутку локальным классом PopupSearchResults. Атрибут data-popup-search-results сохранён для восстановления прокрутки.
+- CellWrapperContent `src/lib/grid/CellWrapperContent/CellWrapperContent.module.css` и buttonVisibility `src/lib/grid/controls/cellControls/buttonVisibility.css` используют data-grid__icon-button. Сохранить публичные классы Button и IconButton как совместимые метки. Имя локальной анимации data-grid-skeleton-wave после хеширования не требует DOM таблицы.
 
 ## Рекомендуемый порядок
 

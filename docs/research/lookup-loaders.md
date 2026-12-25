@@ -34,10 +34,10 @@ const lookup = {
 
 ## Почему у загрузчиков разные типы
 
-1. [ColumnLookup](../../src/lib/core/columnOptions.ts) принимает query и LookupContext. Обе ветви получают AbortSignal. Только edit получает исходную строку. Результат допускает массив только для чтения и записи объектного справочника.
-2. [initLookup](../../src/lib/core/lookup.ts) подставляет kind и строку, преобразует записи в ColumnOption и сохраняет адаптеры для колонки. Оба адаптера имеют внутренний тип NormalizedOptionsLoader с аргументами query и { signal }. Приложение не задаёт их отдельно.
-3. [Модель фильтра](../../src/lib/plugins/columnFilteringModel/conditions.ts) вычисляет ColumnFilterDef. [Панель](../../src/lib/plugins/columnFiltering/OptionFilterPanel.tsx) получает из него загрузчик и сохраняет выбранные значения вне выдачи. [Редактор](../../src/lib/plugins/cellEditing/OptionEditors.tsx) привязывает загрузчик к row.original и проверяет доступность вариантов.
-4. [Общий хук](../../src/lib/shared/options/useLoadedOptions.ts) отменяет запросы, отбрасывает запоздалые ответы и даёт повтор. [Кэш подписей](../../src/lib/core/columnOptions.ts) общий для обоих потребителей в рамках колонки и источника. Один ключ должен обозначать одну сущность с согласованной подписью. Для разных пространств ключей два независимых загрузчика сами по себе проблему не решат.
+1. ColumnLookup `src/lib/core/columnOptions.ts` принимает query и LookupContext. Обе ветви получают AbortSignal. Только edit получает исходную строку. Результат допускает массив только для чтения и записи объектного справочника.
+2. initLookup `src/lib/core/lookup.ts` подставляет kind и строку, преобразует записи в ColumnOption и сохраняет адаптеры для колонки. Оба адаптера имеют внутренний тип NormalizedOptionsLoader с аргументами query и { signal }. Приложение не задаёт их отдельно.
+3. Модель фильтра `src/lib/plugins/columnFilteringModel/conditions.ts` вычисляет ColumnFilterDef. Панель `src/lib/plugins/columnFiltering/OptionFilterPanel.tsx` получает из него загрузчик и сохраняет выбранные значения вне выдачи. Редактор `src/lib/plugins/cellEditing/OptionEditors.tsx` привязывает загрузчик к row.original и проверяет доступность вариантов.
+4. Общий хук `src/lib/shared/options/useLoadedOptions.ts` отменяет запросы, отбрасывает запоздалые ответы и даёт повтор. Кэш подписей `src/lib/core/columnOptions.ts` общий для обоих потребителей в рамках колонки и источника. Один ключ должен обозначать одну сущность с согласованной подписью. Для разных пространств ключей два независимых загрузчика сами по себе проблему не решат.
 
 ## Сравнение
 

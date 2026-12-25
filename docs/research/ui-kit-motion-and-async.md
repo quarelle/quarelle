@@ -32,7 +32,7 @@
 | Select    | 259 → 66 px              | 309 → 309 px                  |
 | Combobox  | 270 → 66 px              | 278 → 74 px за один кадр      |
 
-У Select размер удерживает [PopupSearchResults](../../src/lib/ui/Popup/PopupSearchResults.tsx) по [PK40](../decisions/0183-popup-kit.md). В Combobox поиск расположен в самом поле.
+У Select размер удерживает PopupSearchResults `src/lib/ui/Popup/PopupSearchResults.tsx` по [PK40](../decisions/0183-popup-kit.md). В Combobox поиск расположен в самом поле.
 
 Повторили проверку у нижнего края окна, расположив корень истории на 565 px от верха. У Select панель оставалась сверху на отметке 290 px при всех запросах. У Combobox ввод сохранял координату 607 px, но выдача меняла сторону.
 

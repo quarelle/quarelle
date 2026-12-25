@@ -89,7 +89,7 @@
 ### 1. Удаление после 8 смен `data` — 1,6 с
 
 CPU-профиль удаления в той же последовательности, что в стенде: 1,53 с из 1,55 с —
-`handOverRowsById` → `flatten` ([rowsByIdHandover.ts](../../src/lib/core/rowsByIdHandover.ts)).
+`handOverRowsById` → `flatten` (rowsByIdHandover.ts `src/lib/core/rowsByIdHandover.ts`).
 На восьмом слое словарь собирается заново через `Object.keys(proxy)` и чтения сквозь прокси:
 на каждый из 100 000 ключей — ловушки `getOwnPropertyDescriptor` и `get` по всей цепочке слоёв
 (`keysOf` 748 мс, `get` 486 мс). Отдельно, без цепочки, то же удаление — 43–112 мс.
@@ -116,7 +116,7 @@ CPU-профиль удаления в той же последовательн�
 Работы у Tessera меньше, но она идёт одним куском внутри события прокрутки:
 `EventDispatch` — 180–558 мс из всей работы. Адаптер TanStack Virtual для React по умолчанию
 рендерит синхронно (`useFlushSync = true`,
-[react-virtual/index.tsx](../../src/vendor/tanstack-virtual/react-virtual/index.tsx)), и React
+react-virtual/index.tsx `src/vendor/tanstack-virtual/react-virtual/index.tsx`), и React
 отрисовывает строки окна прямо в обработчике. AG Grid обновляет строки в кадре анимации и
 тратит больше на слои композитора.
 

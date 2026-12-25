@@ -53,13 +53,13 @@ LB4 использует [режим библиотеки Vite с формато
   Alert, Question, LinearProgress, Stub, LoadMoreError, Skeleton, иллюстрации,
   тема, локализация и инфраструктура подмены. Название чанка не определяет его
   состав. Например, LoadMoreError содержит и виртуализатор.
-- **Справка по клавиатуре** статически подключена из [DataGrid](../../src/lib/grid/DataGrid.tsx).
-  [Shortcuts](../../src/lib/grid/Shortcuts/Shortcuts.tsx) объединяет обработчики,
+- **Справка по клавиатуре** статически подключена из DataGrid `src/lib/grid/DataGrid.tsx`.
+  Shortcuts `src/lib/grid/Shortcuts/Shortcuts.tsx` объединяет обработчики,
   Base UI Popover, PopupSurface, навигацию и поиск с Field. Поэтому позиционирование
   Floating UI попадает в начальный граф даже при закрытой справке.
 - **По запросу** загружаются TooltipImpl, FullTextPopover с общей реализацией Popover,
   CellIssuePopup, Toolbar, ViewSettingsPopover с ListItem и меню действий.
-  [ActionMenu.lazy](../../src/lib/grid/headerActions/ActionMenu.lazy.tsx) содержит
+  ActionMenu.lazy `src/lib/grid/headerActions/ActionMenu.lazy.tsx` содержит
   встроенную реализацию и мини-меню. Регистрация своего MenuHost во время выполнения
   сохраняет эти импорты в графе.
 - **Отсутствуют** модули плагинов, ListBox, Select, Combobox, Calendar,

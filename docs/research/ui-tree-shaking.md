@@ -10,7 +10,7 @@
 
 ## Что удерживает код
 
-- В [Menu](../../src/lib/ui/Popup/Menu.tsx), [PanelStack](../../src/lib/ui/Popup/PanelStack.tsx), [RadioGroup](../../src/lib/ui/Radio/Radio.tsx) и [CheckboxGroup](../../src/lib/ui/Checkbox/CheckboxGroup.tsx) статические части присоединяются к корню через Object.assign. Это изменение объекта при исполнении модуля. В одном файле вместе с используемым контролом сборщик сохраняет такие вызовы и зависимости переданных частей.
+- В Menu `src/lib/ui/Popup/Menu.tsx`, PanelStack `src/lib/ui/Popup/PanelStack.tsx`, RadioGroup `src/lib/ui/Radio/Radio.tsx` и CheckboxGroup `src/lib/ui/Checkbox/CheckboxGroup.tsx` статические части присоединяются к корню через Object.assign. Это изменение объекта при исполнении модуля. В одном файле вместе с используемым контролом сборщик сохраняет такие вызовы и зависимости переданных частей.
 - Сохраняются также вызовы forwardRef, createContext и присваивания displayName. В JS для одного Checkbox остались, среди прочего, маркеры RadioGroup.Item, Switch и TextLink. При сохранении границ исходных модулей они исчезли.
 - Реэкспорт Button из ui-primitives хорошо исключается из общего входа уже в исходном эксперименте. Следовательно, имя импорта и общий index сами по себе не объясняют проблему.
 

@@ -43,7 +43,7 @@
 
 ## После отделения хранилища представлений
 
-Цепочка commonFeature.types → pluginViews → features → commonFeature → commonFeature.types разорвана. Вместо зависимости от TesseraFeatureEntry хранилище определяет собственный вход ViewSource. В [тесте зависимостей](../../src/lib/__tests__/actionMenuPlugins.test.ts) проверяется отсутствие пути от pluginViews к features, включая промежуточные модули и импорты типов.
+Цепочка commonFeature.types → pluginViews → features → commonFeature → commonFeature.types разорвана. Вместо зависимости от TesseraFeatureEntry хранилище определяет собственный вход ViewSource. В тесте зависимостей `src/lib/__tests__/actionMenuPlugins.test.ts` проверяется отсутствие пути от pluginViews к features, включая промежуточные модули и импорты типов.
 
 В 166 декларациях core осталось 467 локальных ссылок и одна циклическая пара из pluginLabels и resolveLabels. Они обмениваются типами словарей и форм множественного числа. В 343 файлах JavaScript циклов нет. В исходниках с учётом типов группы содержат 30 и 4 файла, на карте модулей взаимно достижимы 13 групп. В исходниках отдельно проверить CellIssue, CellIssuePopup, StatusIcon и реестр components.
 

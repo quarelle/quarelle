@@ -4,7 +4,7 @@
 
 ## После внедрения ADR 0368
 
-[Решение](../decisions/0368-calendar-date-adapter.md) и [проверки](../../apps/storybook-ui/stories/__tests__/visual/calendar-adapter.test.tsx) охватывают все пять находок. [Внутренний адаптер](../../src/lib/ui/Calendar/calendarDates.ts) переводит локальные даты, проверяет строки и ищет недоступный день. Границы навигации используют пояс календаря. Подтверждена раздельная обработка ошибочных границ диапазона. После загрузки восстанавливаются фокус и единственная точка входа по Tab. Для английского резервного текста задан английский язык.
+[Решение](../decisions/0368-calendar-date-adapter.md) и [проверки](../../apps/storybook-ui/stories/__tests__/visual/calendar-adapter.test.tsx) охватывают все пять находок. Внутренний адаптер `src/lib/ui/Calendar/calendarDates.ts` переводит локальные даты, проверяет строки и ищет недоступный день. Границы навигации используют пояс календаря. Подтверждена раздельная обработка ошибочных границ диапазона. После загрузки восстанавливаются фокус и единственная точка входа по Tab. Для английского резервного текста задан английский язык.
 
 Повторный замер на том же сценарии в Chromium с timeZone UTC. Медиана трёх синхронных вызовов click() при выборе 31 марта 2026 года. Измерение заканчивается до отрисовки.
 
@@ -31,16 +31,16 @@ DayPicker по-прежнему формирует диапазон. Однок�
 
 ## Границы ответственности
 
-- [Calendar.tsx](../../src/lib/ui/Calendar/Calendar.tsx) объединяет преобразование дат, два входа, локализацию, подписи для вспомогательных технологий и оформление DayPicker. PublicCalendar экспортирован как Calendar из [/ui](../../src/ui.ts). Внутренний Calendar используется [редактором](../../src/lib/plugins/cellEditing/DateEditor.tsx) и [фильтром](../../src/lib/plugins/columnFiltering/DateFilterPanel.tsx). У них свои обработчики и правила первого щелчка по диапазону.
-- [DateField](../../src/lib/ui/Calendar/DateField.tsx) и [DateRangeField](../../src/lib/ui/Calendar/DateRangeField.tsx) используют PublicCalendar, в том числе в режимах со временем. Подтверждение правки, ручной ввод, время и проверка периода остаются у полей. Самостоятельный TimeField не входит в эту проверку.
+- Calendar.tsx `src/lib/ui/Calendar/Calendar.tsx` объединяет преобразование дат, два входа, локализацию, подписи для вспомогательных технологий и оформление DayPicker. PublicCalendar экспортирован как Calendar из /ui `src/ui.ts`. Внутренний Calendar используется редактором `src/lib/plugins/cellEditing/DateEditor.tsx` и фильтром `src/lib/plugins/columnFiltering/DateFilterPanel.tsx`. У них свои обработчики и правила первого щелчка по диапазону.
+- DateField `src/lib/ui/Calendar/DateField.tsx` и DateRangeField `src/lib/ui/Calendar/DateRangeField.tsx` используют PublicCalendar, в том числе в режимах со временем. Подтверждение правки, ручной ввод, время и проверка периода остаются у полей. Самостоятельный TimeField не входит в эту проверку.
 - MonthName измеряет текст. CalendarDropdown адаптирует ожидаемое событие нативного select к Base UI, оформляет список, центрирует текущий год. Подмена через объект с target.value и приведение к ChangeEvent зависят от того, какие поля события читает DayPicker. Проверять при обновлении зависимости.
-- Адаптация типов изолирована в публичных CalendarProps и CalendarRange. Во всей библиотеке граница шире. [Настройки грида](../../src/lib/core/commonFeature.types.ts) содержат DayPickerLocale, редактор импортирует TZDate. Стоимость замены включает и эти связи. Скрывать их массовой сменой API в рамках ревью Calendar не требуется.
+- Адаптация типов изолирована в публичных CalendarProps и CalendarRange. Во всей библиотеке граница шире. Настройки грида `src/lib/core/commonFeature.types.ts` содержат DayPickerLocale, редактор импортирует TZDate. Стоимость замены включает и эти связи. Скрывать их массовой сменой API в рамках ревью Calendar не требуется.
 
 ## Что воспроизведено
 
 ### 1. Можно выбрать 31 декабря 1899 года
 
-При часовом поясе браузера UTC, timeZone="America/Los_Angeles" и month="1900-01" доступен переход назад. После него получены onMonthChange("1899-12") и onValueChange("1899-12-31"). [Поля](../../src/lib/ui/Calendar/dateSegments.ts) разрешают годы с 1900 по 2100.
+При часовом поясе браузера UTC, timeZone="America/Los_Angeles" и month="1900-01" доступен переход назад. После него получены onMonthChange("1899-12") и onValueChange("1899-12-31"). Поля `src/lib/ui/Calendar/dateSegments.ts` разрешают годы с 1900 по 2100.
 
 В Calendar начальная и конечная границы созданы через new Date в поясе среды, а дни и управляемый месяц — в поясе календаря. На чистом DayPicker с теми же границами повторяется доступность предыдущего месяца. При создании границ через [TZDate](https://daypicker.dev/localization/setting-time-zone) в поясе календаря кнопка получает aria-disabled.
 

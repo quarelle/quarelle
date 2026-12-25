@@ -10,7 +10,7 @@
 
 ## Состав и проверка
 
-[TextAreaPopover](../../src/lib/ui/Field/TextAreaPopover.tsx) хранит open и начальное значение через [useTextDraft](../../src/lib/ui/Field/useTextControl.ts). [TextArea](../../src/lib/ui/Field/TextArea.tsx) имеет и собственный сеанс для ввода. Поле в портале не получает onValueCommitted редактора. [Popover](../../src/lib/ui/Popup/Popover.tsx) получает причину закрытия от Base UI, но передаёт потребителю только boolean. Поэтому отмена зависит от того, дошёл ли Escape именно до textarea. Роли TextArea и PopoverSurface заменяются независимо по [ADR 0335](../decisions/0335-text-area-popover.md).
+TextAreaPopover `src/lib/ui/Field/TextAreaPopover.tsx` хранит open и начальное значение через useTextDraft `src/lib/ui/Field/useTextControl.ts`. TextArea `src/lib/ui/Field/TextArea.tsx` имеет и собственный сеанс для ввода. Поле в портале не получает onValueCommitted редактора. Popover `src/lib/ui/Popup/Popover.tsx` получает причину закрытия от Base UI, но передаёт потребителю только boolean. Поэтому отмена зависит от того, дошёл ли Escape именно до textarea. Роли TextArea и PopoverSurface заменяются независимо по [ADR 0335](../decisions/0335-text-area-popover.md).
 
 В Docker использовали production-сборки из исходников, Vite и Playwright. Сравнение композиций выполнено в Chromium. Сценарии Tessera с изменением фокуса, вводом, внешними свойствами и переносами повторены в Firefox и WebKit. Вводили old → new. Логировали onValueChange, onValueCommitted, onSubmit, activeElement и наличие textarea в DOM.
 

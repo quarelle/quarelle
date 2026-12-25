@@ -14,7 +14,7 @@
 
 ## 2. Как заметить изменение количества
 
-[NumberFlow](https://number-flow.barvian.me/) выбирает направление прокрутки цифр по разнице значений. [Motion AnimateNumber](https://motion.dev/docs/react-animate-number) принимает число и анимирует переход к новому значению. В Tessera [Bubble](../../src/lib/ui/Bubble/Bubble.tsx) уже получает число. [StatusBarCount](../../src/lib/grid/controls/StatusBarCount/StatusBarCount.tsx) получает две готовые строки, а [выбор строк](../../src/lib/plugins/rowSelection/SelectedRowsCount.tsx) иногда описывается без точного количества. Разбирать локализованный текст для анимации рискованно.
+[NumberFlow](https://number-flow.barvian.me/) выбирает направление прокрутки цифр по разнице значений. [Motion AnimateNumber](https://motion.dev/docs/react-animate-number) принимает число и анимирует переход к новому значению. В Tessera Bubble `src/lib/ui/Bubble/Bubble.tsx` уже получает число. StatusBarCount `src/lib/grid/controls/StatusBarCount/StatusBarCount.tsx` получает две готовые строки, а выбор строк `src/lib/plugins/rowSelection/SelectedRowsCount.tsx` иногда описывается без точного количества. Разбирать локализованный текст для анимации рискованно.
 
 **Первый прототип.** На одной и той же серии значений сравнить мгновенную замену и прокрутку изменившихся разрядов Bubble. При 18 → 19 движется единица, при 19 → 20 оба разряда. Первый показ статичен. При быстром изменении сразу брать последнюю цель. Смена формата 99 → 99+ происходит целиком, 100 → 101 при лимите 99 меняет только доступное число. При точном выводе 99 → 100 сохранить естественную ширину по [ADR 0357](../decisions/0357-bubble-intrinsic-width.md).
 

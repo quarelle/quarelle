@@ -29,7 +29,7 @@
 | Select       |                68 | Использует ListBoxView. Из группы menu-sections нужен только useTriggerWidth      |
 | Combobox     |                68 | Использует OptionRow и useListBoxRows без ListBox.tsx. Управляет поиском и тегами |
 
-Пути для проверки — [Select](../../src/lib/ui/Select/Select.tsx), [Combobox](../../src/lib/ui/Combobox/Combobox.tsx), [PopupSurface](../../src/lib/ui/Popup/PopupSurface.tsx). Считаем каждый достижимый файл UI один раз, включая сам вход, реэкспорты и ленивые импорты. Не учитываем CSS, импорты только типов, сторонние библиотеки и пути за пределами UI. Это статическая достижимость до tree-shaking. По ней нельзя вычислить размер бандла.
+Пути для проверки — Select `src/lib/ui/Select/Select.tsx`, Combobox `src/lib/ui/Combobox/Combobox.tsx`, PopupSurface `src/lib/ui/Popup/PopupSurface.tsx`. Считаем каждый достижимый файл UI один раз, включая сам вход, реэкспорты и ленивые импорты. Не учитываем CSS, импорты только типов, сторонние библиотеки и пути за пределами UI. Это статическая достижимость до tree-shaking. По ней нельзя вычислить размер бандла.
 
 ## Почему разделение на два пакета по сложности даст неверный результат
 
