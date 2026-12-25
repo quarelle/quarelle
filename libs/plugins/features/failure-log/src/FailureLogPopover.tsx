@@ -311,7 +311,7 @@ const EntryList = <T,>({
   render: (item: T) => ReactNode
 }) => {
   const scrollRef = useRef<HTMLDivElement>(null)
-  const scrollerRef = useScrollFade(scrollRef)
+  const scrollerRef = useScrollFade(scrollRef, { deferResize: true })
   const virtualizer = useVirtualizer({
     count: items.length,
     getScrollElement: () => scrollRef.current,
@@ -327,7 +327,7 @@ const EntryList = <T,>({
   return (
     <div
       ref={scrollerRef}
-      className={scrollStyles.cardsScroll}
+      className={scrollStyles.entriesScroll}
       data-popup-scroller=""
     >
       <div

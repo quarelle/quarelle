@@ -245,7 +245,7 @@ const DraftList = ({
   // Заголовки разделов — всегда в DOM: на них ссылается имя списка раздела (DR56).
   const titles = lists.flatMap(list => list.title ?? [])
   const scrollRef = useRef<HTMLDivElement>(null)
-  const scrollerRef = useScrollFade(scrollRef)
+  const scrollerRef = useScrollFade(scrollRef, { deferResize: true })
   const virtualizer = useVirtualizer({
     count: rows.length,
     getScrollElement: () => scrollRef.current,
@@ -291,7 +291,7 @@ const DraftList = ({
     <>
       <div
         ref={scrollerRef}
-        className={scrollStyles.cardsScroll}
+        className={scrollStyles.entriesScroll}
         data-popup-scroller=""
       >
         <div

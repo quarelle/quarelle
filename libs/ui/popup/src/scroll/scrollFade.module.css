@@ -38,3 +38,12 @@
   overflow-y: auto;
   max-height: min(60vh, calc(var(--qrl-comp-popup-item-min-height) * 10));
 }
+
+/* Список облачков: полоса прокрутки, если она занимает место, — через поле от них (DR42). */
+.entriesScroll {
+  composes: cardsScroll;
+  padding-inline-end: min(
+    var(--qrl-comp-popup-padding),
+    var(--qrl-scroll-fade-scrollbar, 0px)
+  );
+}

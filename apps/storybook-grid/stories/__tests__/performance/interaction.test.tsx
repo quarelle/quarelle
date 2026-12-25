@@ -7862,80 +7862,100 @@ describe('Отзывчивость — подсказки точек пульт�
   )
 })
 
-// Открытие пульта (ADR 0178, DR57): 1000 черновиков ячеек против 10 — список виртуализирован,
-// открытие рисует окно, а не все записи.
+// Открытие пульта (ADR 0178, DR48 и DR57): список виртуализирован, открытие рисует окно, а не
+// все записи. DR48 держит рост на больших списках, DR57 — цену против короткого.
+const DR48_RATIO = 12
 const DR57_COST = { ratio: 1.5, plusMs: 30 }
-const dr57Drafts = (count: number) =>
-  MH7_DRAFTS.slice(0, count).map(draft => ({ ...draft }))
+const panelDrafts = (count: number) =>
+  Array.from({ length: count }, (_, i) => ({
+    kind: 'cellValue',
+    target: { cell: [`item-id-${Math.floor(i / 10)}`, `col_${i % 10}`] },
+    value: { value: `v${i}`, text: `v${i}` },
+  }))
+const expectPanelOpening = async (
+  id: string,
+  few: number,
+  many: number,
+  ceilingOf: (baseMs: number) => number,
+) => {
+  const measure = async (isMany: boolean) => {
+    const screen = renderPluginsGrid({
+      ...LARGE,
+      initialDrafts: panelDrafts(isMany ? many : few) as never,
+      plugins: [
+        cellEditing({
+          saveMode: 'manual',
+          onCommitEdits: () => undefined,
+        } as never),
+        unsavedChanges(),
+      ],
+    })
+    await expect.poll(pultButton).toBeTruthy()
+    const open = async () => {
+      pultButton()!.click()
+      await expect
+        .poll(() => pult()?.querySelectorAll('[data-draft-kind]').length)
+        .toBeGreaterThan(0)
+    }
+    const result = await measureInteractionWork(open, {
+      afterWarmup: async () => {
+        pultButton()!.click()
+        await expect.poll(pult).toBeNull()
+      },
+    })
+    ;(await screen).unmount()
+    return result
+  }
+
+  const runs = await againstBase(measure)
+  const base = medianRun(runs.base, r => r.longestMs)
+  const variant = medianRun(runs.variant, r => r.longestMs)
+  const ceiling = ceilingOf(base.longestMs)
+  const record = (
+    recordId: string,
+    count: number,
+    r: typeof variant,
+    gated: boolean,
+  ) =>
+    recordPerf({
+      id: recordId,
+      label: `пульт, черновиков: ${count}`,
+      operation: 'interaction',
+      size: '1000×1000',
+      plugins: 'unsavedChanges',
+      cpuThrottle: CPU_THROTTLE_RATE,
+      metrics: [
+        {
+          kind: 'load',
+          metric: 'longest',
+          valueMs: r.longestMs,
+          targetMs: INTERACTION_BUDGET_MS,
+          ceilingMs: gated ? ceiling : undefined,
+          ...r,
+        },
+      ],
+    })
+  await record(`${id}-base`, few, base, false)
+  await record(id, many, variant, true)
+
+  expect(
+    variant.longestMs,
+    `${many}: longest=${variant.longestMs.toFixed(1)}ms, ${few}: ${base.longestMs.toFixed(1)}ms`,
+  ).toBeLessThanOrEqual(ceiling)
+}
 describe('Отзывчивость — открытие пульта', () => {
   test(
+    'DR48: открытие пульта с 1500 черновиками ячеек не дороже открытия со 150 больше чем в 12 раз',
+    () => expectPanelOpening('DR48', 150, 1500, base => base * DR48_RATIO),
+    PERF_TIMEOUT * 2,
+  )
+
+  test(
     'DR57: открытие пульта с 1000 черновиками ячеек не дороже открытия с 10 больше чем в 1,5 раза плюс 30 мс',
-    async () => {
-      const measure = async (many: boolean) => {
-        const screen = renderPluginsGrid({
-          ...LARGE,
-          initialDrafts: dr57Drafts(many ? 1000 : 10) as never,
-          plugins: [
-            cellEditing({
-              saveMode: 'manual',
-              onCommitEdits: () => undefined,
-            } as never),
-            unsavedChanges(),
-          ],
-        })
-        await expect.poll(pultButton).toBeTruthy()
-        const open = async () => {
-          pultButton()!.click()
-          await expect
-            .poll(() => pult()?.querySelectorAll('[data-draft-kind]').length)
-            .toBeGreaterThan(0)
-        }
-        const result = await measureInteractionWork(open, {
-          afterWarmup: async () => {
-            pultButton()!.click()
-            await expect.poll(pult).toBeNull()
-          },
-        })
-        ;(await screen).unmount()
-        return result
-      }
-
-      const runs = await againstBase(measure)
-      const base = medianRun(runs.base, r => r.longestMs)
-      const many = medianRun(runs.variant, r => r.longestMs)
-      const ceiling = ceilingOver(base.longestMs, DR57_COST)
-      const record = (
-        id: string,
-        label: string,
-        r: typeof many,
-        gated: boolean,
-      ) =>
-        recordPerf({
-          id,
-          label,
-          operation: 'interaction',
-          size: '1000×1000',
-          plugins: 'unsavedChanges',
-          cpuThrottle: CPU_THROTTLE_RATE,
-          metrics: [
-            {
-              kind: 'load',
-              metric: 'longest',
-              valueMs: r.longestMs,
-              targetMs: INTERACTION_BUDGET_MS,
-              ceilingMs: gated ? ceiling : undefined,
-              ...r,
-            },
-          ],
-        })
-      await record('DR57-base', 'пульт с 10 черновиками', base, false)
-      await record('DR57', 'пульт с 1000 черновиками', many, true)
-
-      expect(
-        many.longestMs,
-        `1000: longest=${many.longestMs.toFixed(1)}ms, 10: ${base.longestMs.toFixed(1)}ms`,
-      ).toBeLessThanOrEqual(ceiling)
-    },
+    () =>
+      expectPanelOpening('DR57', 10, 1000, base =>
+        ceilingOver(base, DR57_COST),
+      ),
     PERF_TIMEOUT * 2,
   )
 })

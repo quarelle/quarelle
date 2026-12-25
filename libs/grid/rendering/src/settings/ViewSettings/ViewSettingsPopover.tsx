@@ -142,7 +142,7 @@ const SectionLevels = ({
   const levels = section.levels?.(table, labels) ?? []
   // Уровней бывает столько же, сколько колонок: рисуются окно и несколько рядом (ADR 0215, VW18).
   const scrollRef = useRef<HTMLDivElement>(null)
-  const scrollerRef = useScrollFade(scrollRef)
+  const scrollerRef = useScrollFade(scrollRef, { deferResize: true })
   const virtualizer = useVirtualizer({
     count: levels.length,
     getScrollElement: () => scrollRef.current,
@@ -155,7 +155,7 @@ const SectionLevels = ({
   return (
     <div
       ref={scrollerRef}
-      className={scrollStyles.cardsScroll}
+      className={scrollStyles.entriesScroll}
       data-popup-scroller=""
     >
       <ul

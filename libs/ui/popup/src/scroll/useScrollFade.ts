@@ -34,7 +34,7 @@ export const useScrollFade = <E extends HTMLElement>(
         scrollbar = width
         element.style.setProperty('--qrl-scroll-fade-scrollbar', `${width}px`)
       }
-      // Popover adjusts padding to the measured scrollbar width, resizing the viewport.
+      // Popovers and entry lists pad by the measured scrollbar width, resizing the content.
       let frame = 0
       const resize = new ResizeObserver(
         deferResize

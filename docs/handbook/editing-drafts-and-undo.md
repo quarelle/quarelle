@@ -24,6 +24,8 @@ With paste and fill, one movement changes thousands of cells. Now one bad value,
 
 **Saving with a button is a mode.** Changes stay as drafts until "Apply". A cell shows its draft, but sorting, filters and export use the saved data, so a row doesn't jump while someone types. New and deleted rows can be drafts too.
 
+**One panel shows everything that isn't saved.** Each change is one entry with its own "Apply" and "Revert", in the order people made them. We don't group them by row: a new row is one action, however many values it has. Filters that aren't applied yet come below, because they change the view and not the data. A press on an entry shows its cell or row.
+
 **Undo is a new change, not a return to the past.** A request that was sent can't be called back. So undo writes the old value along the usual path, and the server can refuse it. If someone else has changed the cell since, undo skips it and says so.
 
 **History follows rows, not their places.** Sorting, filters and new data don't clear it.
@@ -59,6 +61,8 @@ With paste and fill, one movement changes thousands of cells. Now one bad value,
 | Code that writes cells follows the same checks as people                        | [Cell writing tests](../../tests/integration/cellWrites.dom.test.tsx), WR21                                       |
 | Sorting, filters and export ignore drafts                                       | [Draft tests](../../apps/storybook-grid/stories/__tests__/visual/manual-save.test.tsx), DR15                      |
 | A draft that is already being saved isn't sent twice                            | [Manual save tests](../../tests/integration/manualSave.dom.test.tsx), DR25                                        |
+| The panel lists changes in the order they were made, with filters below         | [Panel tests](../../apps/storybook-grid/stories/__tests__/visual/unsaved-changes.test.tsx), DR44                  |
+| "Apply" and "Revert" on an entry act only on that entry                         | [Panel tests](../../apps/storybook-grid/stories/__tests__/visual/unsaved-changes.test.tsx), DR45                  |
 | Undo skips cells that someone else has changed                                  | [History tests](../../tests/integration/editHistory.dom.test.tsx), UD8                                            |
 | The size limit counts only cells that would really change                       | [Cell writing tests](../../tests/integration/cellWrites.dom.test.tsx), LM1                                        |
 | Every new way to change data uses the common path, so that limits and undo work | Review: no test can find a write that goes around it                                                              |
