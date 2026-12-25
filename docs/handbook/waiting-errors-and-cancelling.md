@@ -63,7 +63,7 @@ This topic changed more often than any other.
 
 ## Behaviour
 
-The guide to [loading](../../apps/docs/src/content/docs/data/loading.mdx) shows what the app passes to the table. The tests for [failed loads](../../apps/storybook-grid/stories/__tests__/visual/load-error.test.tsx), [empty tables](../../apps/storybook-grid/stories/__tests__/visual/stubs.test.tsx), [highlights](../../apps/storybook-grid/stories/__tests__/visual/highlight.test.tsx) and [operations on data](../../apps/storybook-grid/stories/__tests__/visual/pending-on-data.test.tsx) hold the details. [Editing, drafts and undo](editing-drafts-and-undo.md) covers saving a cell.
+The guide to [loading](../../apps/docs/src/content/docs/data/loading.mdx) shows what the app passes to the table, and the guide to [moving around the table](../../apps/docs/src/content/docs/data/navigation.mdx) shows highlights. The tests for [failed loads](../../apps/storybook-grid/stories/__tests__/visual/load-error.test.tsx), [empty tables](../../apps/storybook-grid/stories/__tests__/visual/stubs.test.tsx), [highlights](../../apps/storybook-grid/stories/__tests__/visual/highlight.test.tsx) and [operations on data](../../apps/storybook-grid/stories/__tests__/visual/pending-on-data.test.tsx) hold the details. [Editing, drafts and undo](editing-drafts-and-undo.md) covers saving a cell.
 
 ---
 

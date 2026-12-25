@@ -36,6 +36,7 @@ export const sidebar = [
     'data/pagination',
     'data/export',
     'data/actions',
+    'data/navigation',
   ]),
   group('Table display', 'Отображение таблицы', [
     'display/sizing',

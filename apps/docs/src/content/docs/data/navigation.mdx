@@ -1,0 +1,109 @@
+---
+title: Moving around the table
+revision: 1
+---
+
+import { Code } from '@astrojs/starlight/components'
+import search from '../../../../snippets/product-search.tsx?raw'
+import marks from '../../../../snippets/problem-marks.tsx?raw'
+import prices from '../../../../snippets/live-prices.tsx?raw'
+import messages from '../../../../snippets/message-list.tsx?raw'
+import StoryLink from '../../../components/StoryLink.astro'
+
+People move around a table with the mouse and the keyboard. Your application can also take them to a row, mark a place or show what has changed.
+
+| What you need                          | What to use                                         |
+| -------------------------------------- | --------------------------------------------------- |
+| Move between cells with the arrow keys | [`enableKeyboardNavigation`](#turn-on-the-keyboard) |
+| Go to a certain row                    | [`table.scrollToRow`](#go-to-a-row)                 |
+| Mark a place until you remove the mark | [`table.highlight`](#mark-a-place)                  |
+| Show which values have just changed    | [`valueChangeFlash`](#show-changed-values)          |
+
+First set [`getRowId`](../../core/data/): all these methods find a row by this ID.
+
+## Turn on the keyboard
+
+Set `enableKeyboardNavigation: true` when people work with cells: edit, copy or compare them. The table then takes one Tab stop, and the arrow keys move between cells. Without this option, Tab visits each button and link in turn, which is enough for a short table that people only read. [Accessibility](../../accessibility/overview/) lists the keys.
+
+`onActiveCellChange` tells your application where the person is. This list opens the message in the current row:
+
+<Code code={messages} lang="tsx" title="message-list.tsx" />
+
+- **The position is a place on the screen, not an ID.** Find the row through `getRowModel()`, as in the example. After sorting, the same place holds another row, and the callback isn't called.
+- **The header has negative row numbers.** The example ignores them, so the message stays open.
+- **The current cell isn't a selection.** To act on several records, use [row or cell selection](../../data/selection/).
+
+Ctrl+/ or ⌘/ opens the list of shortcuts. It contains only the keys of the plugins in this table. To show the list in your own window, pass `onOpenShortcuts` to `DataGrid`.
+
+## Go to a row
+
+This catalog can open at a product from a link, and find a product by its code:
+
+<Code code={search} lang="tsx" title="product-search.tsx" />
+
+- **Pages change by themselves.** If the row is on another page, the table opens it.
+- **The result is `false` when the row can't be shown,** for example when a filter hides it or it isn't in `data`. Tell the person, as the example does. A newer call also ends the older one with `false`.
+- **The place on the screen** is set by `align`: `'start'`, `'center'` or `'end'`. By default, a row that is already visible doesn't move.
+- **Nested rows** need `expandParents: true`. Otherwise a row inside a collapsed parent gives `false`.
+- **`columnId`** also scrolls sideways to the column.
+- **The keyboard focus stays where it was.** The arrow keys continue from the old cell.
+
+`table.flashOutcome({ row: id }, 'arrived')` makes the row flash once, so that the eye finds it. A flash isn't announced to a screen reader. That is why the example also writes a message.
+
+Rows on a server need their position: see [Go to a record](../../data/server/#go-to-a-record).
+
+## Mark a place
+
+`table.highlight` fills a row, a cell, a column or a range with colour until you remove it. This component marks the problems found by a check, and takes the person to each one:
+
+<Code code={marks} lang="tsx" title="problem-marks.tsx" />
+
+- **`key` is the name of a group.** A new mark with the same key replaces the old one in that place, and `clearHighlights('problems')` removes only this group.
+- **`label` is spoken at once** and stays as the description of the cell. The example adds it only on a visit. Otherwise a screen reader would read all the problems in a row.
+- **`reveal: true`** scrolls to the place.
+- **The mark goes away by itself** after `duration` in milliseconds, or when the promise in `until` ends. For example, mark a row while a question about deleting it is open.
+
+Colour alone isn't enough: some people don't see the difference, and with forced colours in Windows all tones look the same. Always give the reason in words too.
+
+The built-in tones are `warning`, `danger` and `success`. For your own tone, such as `tone: 'info'`, set the fill in your CSS. The name of [the variable](../../customization/css-variables/) follows the pattern `--qrl-comp-highlight-*-bg`, with your tone in place of the star.
+
+## Show changed values
+
+`valueChangeFlash` makes a cell flash when new `data` brings another value. It suits prices, stock and other numbers that change by themselves:
+
+<Code code={prices} lang="tsx" title="live-prices.tsx" />
+
+- **`changeFlash: 'direction'`** shows with colour and an arrow if the value went up or down.
+- **`changeFlash: false`** turns it off for a column that changes with every update, such as a time.
+- **To choose only a few columns,** use `valueChangeFlash({ columnDefault: false })` and set `changeFlash` on them.
+- **The person's own edits don't flash.** They already know about them.
+- **Only rows on the screen flash.** After scrolling, there is no sign that a value changed earlier.
+
+These changes aren't announced to a screen reader, because constant updates would make it useless. If a change needs attention, tell people about it with `table.announce`.
+
+## Reference
+
+[ScrollToRowOptions](../../api/core/interfaces/scrolltorowoptions/) · [HighlightOptions](../../api/core/interfaces/highlightoptions/) · [HighlightTarget](../../api/core/type-aliases/highlighttarget/) · [FlashOutcome](../../api/core/type-aliases/flashoutcome/) · [ActiveCell](../../api/core/interfaces/activecell/) · [KeyboardShortcutsRequest](../../api/core/interfaces/keyboardshortcutsrequest/) · [valueChangeFlash](../../api/plugins/interfaces/valuechangeflashoptions/)
+
+## Live examples in Storybook
+
+- <StoryLink
+    id="tessera-datagrid-cells-keyboard--keyboard-moving"
+    label="Move with the keyboard"
+  />
+- <StoryLink
+    id="tessera-datagrid-cells-keyboard--keyboard-shortcuts-sheet"
+    label="The list of shortcuts"
+  />
+- <StoryLink
+    id="tessera-datagrid-rows-scroll-to-row--scroll-to-row-show"
+    label="Go to a row"
+  />
+- <StoryLink
+    id="tessera-datagrid-rows-highlight--highlight-delete-confirmation"
+    label="Mark a row before deleting it"
+  />
+- <StoryLink
+    id="tessera-datagrid-cells-value-change-flash--value-change-flash-direction"
+    label="Values going up and down"
+  />

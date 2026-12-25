@@ -57,7 +57,7 @@ Rows also appear and disappear during scrolling. If the focused cell leaves the 
 
 ## Behaviour
 
-The [accessibility guide](../../apps/docs/src/content/docs/accessibility/overview.mdx) lists the keys. The tests for [moving between cells](../../apps/storybook-grid/stories/__tests__/visual/keyboard-navigation.test.tsx), [commands that replace the mouse](../../apps/storybook-grid/stories/__tests__/visual/keyboard-wcag.test.tsx) and [shortcuts](../../apps/storybook-grid/stories/__tests__/visual/keyboard-shortcuts.test.tsx) hold the details.
+The [accessibility guide](../../apps/docs/src/content/docs/accessibility/overview.mdx) lists the keys. The guide to [moving around the table](../../apps/docs/src/content/docs/data/navigation.mdx) shows what an app can do. The tests for [moving between cells](../../apps/storybook-grid/stories/__tests__/visual/keyboard-navigation.test.tsx), [commands that replace the mouse](../../apps/storybook-grid/stories/__tests__/visual/keyboard-wcag.test.tsx) and [shortcuts](../../apps/storybook-grid/stories/__tests__/visual/keyboard-shortcuts.test.tsx) hold the details.
 
 ---
 
