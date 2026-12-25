@@ -1,6 +1,6 @@
 ---
 title: Your first table
-revision: 2
+revision: 3
 ---
 
 import { Code } from '@astrojs/starlight/components'
@@ -8,7 +8,7 @@ import records from '../../../../../../examples/orders/first-orders.ts?raw'
 import grid from '../../../../../../examples/orders/first-table.tsx?raw'
 import StoryLink from '../../../components/StoryLink.astro'
 
-After [installation](../installation/), build the five-order grid from Home. Create these two files in the same directory.
+After [installation](../installation/), build the five-order grid. Create these two files in the same directory.
 
 ## Define the orders and columns
 
@@ -18,7 +18,7 @@ Keep totals numeric. Sorting uses the underlying value, while the USD format con
 
 ## Render the grid
 
-Pass the data and columns to the hook and render `<OrdersTable />` on your application page.
+Pass the data and columns to the hook and render `<OrdersTable />` on your application page. The `locale` prop selects the column headings and number format. Storybook also passes a `localization` dictionary for Russian commands.
 
 <Code code={grid} lang="tsx" title="first-table.tsx" />
 

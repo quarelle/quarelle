@@ -1,8 +1,16 @@
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data'
 import type { StarlightRouteData } from '@astrojs/starlight/route-data'
 import { sectionOf } from './lib/sections'
+import { groups } from '../../../tools/docs/api-reference/ru'
 
 type Entry = StarlightRouteData['sidebar'][number]
+function translateApiEntry(entry: Entry): Entry {
+  const label = Object.hasOwn(groups, entry.label)
+    ? groups[entry.label]
+    : entry.label
+  if (entry.type === 'link') return { ...entry, label }
+  return { ...entry, label, entries: entry.entries.map(translateApiEntry) }
+}
 
 function firstHref(entry: Entry): string {
   if (entry.type === 'link') return entry.href
@@ -20,6 +28,8 @@ export const onRequest = defineRouteMiddleware(({ locals, url }) => {
       : route.sidebar.filter(
           entry => sectionOf(firstHref(entry).slice(root.length)) === section,
         )
+  if (section === 'API' && route.lang === 'ru')
+    route.sidebar = route.sidebar.map(translateApiEntry)
   const headings = route.headings.filter(
     ({ depth }) => depth === 2 || depth === 3,
   )

@@ -36,7 +36,6 @@ const addition = (node: ReactNode) =>
   ) : (
     node
   )
-
 /** @inline */
 export interface ActionButtonProps
   extends
@@ -46,14 +45,35 @@ export interface ActionButtonProps
     ButtonTooltipProps,
     ButtonAppearanceProps,
     ToneProps {
+  /**
+   * Prevents activation.
+   *
+   * @defaultValue `false`
+   */
+  disabled?: ButtonHTMLAttributes<HTMLButtonElement>['disabled']
+  /**
+   * Button behavior in a form.
+   *
+   * @defaultValue `'button'`
+   */
+  type?: ButtonHTMLAttributes<HTMLButtonElement>['type']
+  /** Shows progress while keeping the button actionable. */
+  'aria-busy'?: ButtonHTMLAttributes<HTMLButtonElement>['aria-busy']
+  /** Called when the button is activated. */
+  onClick?: ButtonHTMLAttributes<HTMLButtonElement>['onClick']
+
   href?: never
-  /** Button tooltip. */
+  /** Additional information on hover and focus. */
   tooltip?: ReactNode
-  /** A disabled button stays in the focus order (`aria-disabled`) — Base UI Button. */
+  /**
+   * Keeps the disabled button in the tab order.
+   *
+   * @defaultValue `tooltipWhenDisabled`
+   */
   focusableWhenDisabled?: boolean
+  /** Action label. */
   children: ReactNode
 }
-
 /**
  * A button with a label (ADR 0097) built on Base UI Button: a rounded square; size, icon, shape
  * and palette use the same tokens as `IconButton` (ADR 0098); a pending action shows a spinner,
@@ -123,7 +143,6 @@ const ActionButton = forwardRef<HTMLButtonElement, ActionButtonProps>(
 )
 
 ActionButton.displayName = 'ActionButton'
-
 /** @inline */
 export type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> &
   Pick<
@@ -136,15 +155,28 @@ export type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> &
     | 'tooltip'
     | 'tooltipSide'
   > & {
+    /** Suggests downloading the file, optionally with a filename. */
+    download?: AnchorHTMLAttributes<HTMLAnchorElement>['download']
+    /** Where to open the link. */
+    target?: AnchorHTMLAttributes<HTMLAnchorElement>['target']
+    /** Relationship to the current page. */
+    rel?: AnchorHTMLAttributes<HTMLAnchorElement>['rel']
+    /** Handles a click on the link. */
+    onClick?: AnchorHTMLAttributes<HTMLAnchorElement>['onClick']
+
+    /** Destination URL. */
     href: string
   }
-
 /** A button by default, or an anchor when href is a string. */
 export type ButtonProps = ActionButtonProps | LinkProps
 
+// Docgen keeps the first declaration of each shared attribute. Use the documented
+// rel from LinkProps in place of the identical inherited HTML attribute.
 type ButtonWithRef =
+  | (Pick<LinkProps, 'rel'> &
+      ActionButtonProps &
+      RefAttributes<HTMLButtonElement>)
   | (LinkProps & RefAttributes<HTMLAnchorElement>)
-  | (ActionButtonProps & RefAttributes<HTMLButtonElement>)
 
 const ButtonRoot = forwardRef<
   HTMLButtonElement | HTMLAnchorElement,

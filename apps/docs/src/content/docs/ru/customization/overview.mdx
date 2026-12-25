@@ -1,11 +1,12 @@
 ---
 title: Кастомизация
-revision: 3
+revision: 4
 description: Пять уровней кастомизации таблицы — от токенов темы до собственных виджетов.
 sidebar:
   label: Обзор
 ---
 
+import gridLocaleCode from '../../../../../snippets/grid-locale.tsx?raw'
 import checkboxSkeletonCode from '../../../../../snippets/checkboxSkeleton.ts?raw'
 import fieldCode from '../../../../../snippets/product-field.tsx?raw'
 import timeCode from '../../../../../snippets/product-time.tsx?raw'
@@ -315,7 +316,15 @@ import StoryLink from '../../../../components/StoryLink.astro'
 
 Удалите `checkboxOutline`, `saveFailed`, `cancelAction` и `failureShow` из `icons`. Встроенные компоненты не использовали эти подмены. Если ваша команда ссылалась на одну из этих иконок по имени, передайте её явно, например `icon: { key: 'failureShow', fallback: LocateFixed }`, где `LocateFixed` импортирован из `lucide-react`. Переводы и обработчики остаются прежними.
 
-В `useCreateTable` задайте `locale` для регионального формата данных. Фильтр дат, его сводка и редактор используют тот же регион. Если для них нужен другой, передайте `dateLocale` строкой BCP 47, например `fr-FR`. Без обеих настроек используется `en-US`. Часовой пояс задаёт `timeZone`. Переводы команд и состояний календаря передавайте через ключи `calendar.*` в `localization`.
+### Язык и регион
+
+Передайте русский словарь приложения `ruLabels` в `DataGrid.localization`. Если раньше вы задавали только `locale: 'ru-RU'`, добавьте `lang: 'ru'` в `useCreateTable`. Язык определяет грамматику сообщения и встроенные команды UI Kit. Переводы грида по-прежнему поставляет приложение, включая ключи `calendar.*`. Для отсутствующего перевода действует английская грамматика.
+
+<Code code={gridLocaleCode} lang="tsx" title="grid-locale.tsx" />
+
+В таком сочетании таблица покажет «Вставить 1,021 значение?» и дату в британском формате. `locale` задаёт формат чисел. `dateLocale` уточняет регион для форматированных дат, календаря, часов, фильтров и сводок. `timeZone` задаёт пояс для моментов времени и границ суток. Календарная дата и локальное время без смещения сохраняются.
+
+Таблица наследует пропущенные настройки от `UiLocaleProvider`, окружающего компонент с вызовом хука. Без настроек язык английский, регион `en-US`, пояс системный. Если указан только язык, он задаёт и регион. Без `dateLocale` даты используют общий регион.
 
 - <StoryLink
     id="tessera-customization-components--components-mui-icons"

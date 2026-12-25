@@ -55,6 +55,7 @@ export function ProductStatusSummaryTable({
     data,
     getRowId: row => row.id,
     rowCount: knownTotal ? records.length : undefined,
+    lang: locale,
     locale: locale === 'ru' ? 'ru-RU' : 'en-US',
     enableStatusBar: true,
     plugins: [

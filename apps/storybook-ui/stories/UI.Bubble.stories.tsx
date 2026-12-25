@@ -115,7 +115,8 @@ export const BubbleTones: Story = {
       </UiCanvas>
     )
   },
-  play: async ({ canvas }) => {
+  play: async ({ canvas, globals }) => {
+    if (globals?.renderOnly) return
     for (const tone of TONES) expect(canvas.getByText(tone)).toBeVisible()
     expect(canvas.getAllByText('3')).toHaveLength(TONES.length)
     expect(canvas.getAllByText('128')).toHaveLength(TONES.length)

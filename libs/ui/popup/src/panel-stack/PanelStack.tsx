@@ -24,31 +24,38 @@ import { focusStayed } from '../surface/finalFocus'
 import clsx from 'clsx'
 import scrollStyles from '../scroll/scrollFade.module.css'
 import styles from './PanelStack.module.css'
-
 /** In-place navigation within a single panel. */
 export interface PanelStackProps {
-  /** ID of the initial top-level panel. */
+  /** ID of the root panel. */
   root: string
-  /** Controlled list of nested panel IDs, excluding the root. */
+  /** Nested panel IDs, excluding the root. */
   path?: readonly string[]
-  /** Initial nested panel IDs in uncontrolled mode. */
+  /**
+   * Initial path for uncontrolled navigation.
+   *
+   * @defaultValue `[]`
+   */
   defaultPath?: readonly string[]
-  /** Requests a new path when entering a panel or returning. */
+  /** Receives the requested path. */
   onPathChange?: (path: string[]) => void
-  /** Accessible name of the back button, given the parent title. */
+  /** Builds the accessible back button name from the parent title. */
   backLabel: (parentTitle: string) => string
-  /** Retain the local state of previously visited panels until unmount. */
+  /**
+   * Preserves local state in previously visited panels.
+   *
+   * @defaultValue `false`
+   */
   keepMounted?: boolean
-  /** Direct PanelStack.Panel elements. */
+  /** Direct PanelStack.Panel children. */
   children: ReactNode
 }
 /** One named destination. */
 export interface PanelStackPanelProps {
-  /** Unique panel ID within this stack. */
+  /** Unique panel ID. */
   id: string
-  /** Visible panel title. */
+  /** Panel title. */
   title: string
-  /** Content below the fixed heading. */
+  /** Scrollable content under the heading. */
   children: ReactNode
 }
 /** A navigation row bound to a destination in this stack. */
@@ -56,6 +63,13 @@ export interface PanelStackItemProps extends Pick<
   NavigationItemProps,
   'title' | 'start' | 'description' | 'value' | 'disabled'
 > {
+  /**
+   * Prevents navigation and keeps the row focusable.
+   *
+   * @defaultValue Disabled when the destination is unavailable
+   */
+  disabled?: boolean
+
   /** Destination panel ID. */
   to: string
 }
@@ -323,6 +337,5 @@ function Root({
     </StackContext.Provider>
   )
 }
-
 /** Groups a navigation stack with its named panels and destination rows. */
 export const PanelStack = Object.assign(Root, { Panel, Item })

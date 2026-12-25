@@ -20,7 +20,6 @@ import { Stub, type StubProps } from './Stub'
 import styles from './Stub.module.css'
 
 export type EmptyStateProps = Omit<StubProps, 'media'>
-
 /** An empty result with the current theme's default illustration. */
 export const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
   function EmptyState({ className, ...props }, ref) {
@@ -37,11 +36,17 @@ export const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
 )
 
 export interface LoadErrorStateProps extends Omit<EmptyStateProps, 'action'> {
-  /** Supply a localized label and a handler to offer a retry. */
+  /** Retry label. Supply it with onRetry. */
   retryLabel?: string
+  /** Starts a new request. */
   onRetry?: () => void
-  /** Keeps the retry button busy while the request runs. */
+  /**
+   * Blocks another retry during a request.
+   *
+   * @defaultValue `false`
+   */
   pending?: boolean
+  /** Test ID of the retry button. */
   retryTestId?: string
 }
 
@@ -54,7 +59,6 @@ type RetryAction = {
   wrapAction?: (button: ReactElement) => ReactElement
   attributes?: Record<string, string>
 }
-
 /** A failed page inside an existing collection. The host owns focus and layout. */
 export function useCompactLoadError(
   {
@@ -74,7 +78,6 @@ export function useCompactLoadError(
     retry,
   )
 }
-
 /** Shared composition for initial and incremental failures. */
 export function useLoadErrorStub(
   props: Omit<StubProps, 'action'>,
@@ -99,7 +102,6 @@ export function useLoadErrorStub(
   const action = button && retry.wrapAction ? retry.wrapAction(button) : button
   return <Stub {...props} ref={ref} action={action} />
 }
-
 /** A failed initial load. The caller owns the request and its result. */
 export const LoadErrorState = forwardRef<HTMLDivElement, LoadErrorStateProps>(
   function LoadErrorState(

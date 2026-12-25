@@ -1,8 +1,11 @@
-import type { ApiSections } from './DocsApi'
-import { apiFields as field } from './apiFields'
+import { uiPages } from '../../../tools/docs/ui-reference'
 import { Source } from '@storybook/addon-docs/blocks'
 
 import type { DocsStates, DocsTranslation } from './DocsText'
+import markdown from '../../../docs/ui-kit/components/IconButton.md?raw'
+import { componentGuide } from './componentGuide'
+
+const guide = componentGuide(markdown)
 
 const favoriteExample = (label: string, options = '') => `<IconButton
   label="${label}"
@@ -28,23 +31,23 @@ const variantCode = (label: string) =>
 
 export const iconButtonDocs = {
   accessibilityText: {
-    ru: 'Если смысл значка трудно понять без пояснений, выберите `Button` с видимой подписью.',
+    ru: guide.description('Доступность'),
     en: 'Choose a `Button` with a visible label if the icon is hard to recognize on its own.',
   },
-  usage: { ru: 'Использование', en: 'Usage' },
+  usage: guide.usage,
   usageText: {
-    ru: 'Кнопка со значком запускает действие без видимой подписи и показывает его название в подсказке.',
+    ru: guide.description('Использование'),
     en: 'An icon button triggers an action without a visible label and shows the action name in a tooltip.',
   },
   example: {
-    ru: example('Добавить в избранное'),
+    ru: <Source language="tsx" code={guide.example('Использование')} />,
     en: example('Add to favorites'),
   },
   variantCode: {
-    ru: variantCode('Добавить в избранное'),
+    ru: <Source language="tsx" code={guide.example('Варианты')} />,
     en: variantCode('Add to favorites'),
   },
-  variants: { ru: 'Варианты', en: 'Variants' },
+  variants: guide.variants,
   ghost: {
     ru: 'Прозрачный фон подходит для панели инструментов или строки, где для кнопки уже отведено место. Это вариант по умолчанию.',
     en: 'The default transparent background works in a toolbar or row with dedicated space for the button.',
@@ -174,192 +177,76 @@ return (
 )`
 
 export const states = {
-  longLabel: {
+  longLabel: guide.state({
     title: { ru: 'Длинное имя и подсказка', en: 'Long names and tooltips' },
-    description: {
-      ru: 'Если рядом несколько одинаковых кнопок, уточните в имени, к какому отчёту относится действие. Длинное имя переносится в подсказке. Когда имя файла нужно только для уточнения, оставьте в `label` короткую команду, покажите имя файла в `tooltip` и свяжите его с кнопкой через `aria-describedby`.',
-      en: 'When several buttons perform the same action, name the report each button affects. Long names wrap in the tooltip. If the file name is supplementary, keep the command in `label`, include the file name in `tooltip`, and associate it with the button using `aria-describedby`.',
-    },
-    example: {
-      ru: longLabelExample('Добавить отчёт в избранное'),
-      en: longLabelExample('Add report to favorites'),
-    },
-  },
-  keyboard: {
+    description:
+      'When several buttons perform the same action, name the report each button affects. Long names wrap in the tooltip. If the file name is supplementary, keep the command in `label`, include the file name in `tooltip`, and associate it with the button using `aria-describedby`.',
+    example: longLabelExample('Add report to favorites'),
+  }),
+  keyboard: guide.state({
     title: { ru: 'Доступное имя и фокус', en: 'Accessible name and focus' },
-    description: {
-      ru: 'Свойство `label` задаёт доступное имя и текст подсказки. Для дополнительного пояснения используйте `tooltip`. При фокусе с клавиатуры подсказка открывается автоматически. Enter и пробел запускают действие. Для переключателя обновляйте `aria-pressed`.',
-      en: 'The `label` prop supplies the accessible name and default tooltip. Use `tooltip` for a longer explanation. Keyboard focus reveals the tooltip. Enter and Space activate the button. For a toggle, update `aria-pressed`.',
-    },
-    example: {
-      ru: '<IconButton\n  label="Добавить в избранное"\n  tooltip="Сохранить в избранном для быстрого доступа"\n  active={active}\n  aria-pressed={active}\n  onClick={() => setActive(value => !value)}\n>\n  <Star size={16} />\n</IconButton>',
-      en: '<IconButton\n  label="Add to favorites"\n  tooltip="Save to favorites for quick access"\n  active={active}\n  aria-pressed={active}\n  onClick={() => setActive(value => !value)}\n>\n  <Star size={16} />\n</IconButton>',
-    },
-  },
-  active: {
+    description:
+      'The `label` prop supplies the accessible name and default tooltip. Use `tooltip` for a longer explanation. Keyboard focus reveals the tooltip. Enter and Space activate the button. For a toggle, update `aria-pressed`.',
+    example:
+      '<IconButton\n  label="Add to favorites"\n  tooltip="Save to favorites for quick access"\n  active={active}\n  aria-pressed={active}\n  onClick={() => setActive(value => !value)}\n>\n  <Star size={16} />\n</IconButton>',
+  }),
+  active: guide.state({
     title: { ru: 'Активное состояние', en: 'Active state' },
-    description: {
-      ru: 'Точка рядом со звездой показывает, что объект уже в избранном. Свяжите `active` и `aria-pressed` с одним состоянием.',
-      en: 'The dot beside the star shows that the item is in favorites. Use the same state for `active` and `aria-pressed`.',
-    },
-    example: {
-      ru: favoriteExample('Добавить в избранное'),
-      en: favoriteExample('Add to favorites'),
-    },
-  },
-  activeIcon: {
+    description:
+      'The dot beside the star shows that the item is in favorites. Use the same state for `active` and `aria-pressed`.',
+    example: favoriteExample('Add to favorites'),
+  }),
+  activeIcon: guide.state({
     title: { ru: 'Смена значка при включении', en: 'Changing the active icon' },
-    description: {
-      ru: 'Когда состояние можно передать самим значком, задайте `activeIcon` и отключите точку через `indicator={false}`. При переключении доступное имя остаётся прежним.',
-      en: 'When the icon itself conveys the state, set `activeIcon` and hide the dot with `indicator={false}`. Keep the accessible name stable as the state changes.',
-    },
-    example: {
-      ru: activeIconExample('Добавить в избранное'),
-      en: activeIconExample('Add to favorites'),
-    },
-  },
-  count: {
+    description:
+      'When the icon itself conveys the state, set `activeIcon` and hide the dot with `indicator={false}`. Keep the accessible name stable as the state changes.',
+    example: activeIconExample('Add to favorites'),
+  }),
+  count: guide.state({
     title: { ru: 'Счётчик', en: 'Count badge' },
-    description: {
-      ru: 'У активной кнопки положительное значение `count` заменяет точку числом. Если на кнопке видно «99+», укажите точное число в подсказке. В доступное имя включите оба значения.',
-      en: 'A positive `count` replaces the dot on an active button. When the badge reads “99+”, show the exact count in the tooltip and include both values in the accessible name.',
-    },
-    example: {
-      ru: countExample('Фильтры, активно: '),
-      en: countExample('Active filters: '),
-    },
-  },
-  draft: {
+    description:
+      'A positive `count` replaces the dot on an active button. When the badge reads “99+”, show the exact count in the tooltip and include both values in the accessible name.',
+    example: countExample('Active filters: '),
+  }),
+  draft: guide.state({
     title: { ru: 'Неприменённые изменения', en: 'Unapplied changes' },
-    description: {
-      ru: 'Метка черновика показывает, что изменения ещё не применены. Если одновременно заданы `active` и `draft`, виден индикатор активного состояния.',
-      en: 'A draft dot marks unapplied changes. When both `active` and `draft` are set, the active indicator takes precedence.',
-    },
-    example: {
-      ru: draftExample('Настройки с неприменёнными изменениями', 'Настройки'),
-      en: draftExample('Settings with unapplied changes', 'Settings'),
-    },
-  },
-  errorCount: {
+    description:
+      'A draft dot marks unapplied changes. When both `active` and `draft` are set, the active indicator takes precedence.',
+    example: draftExample('Settings with unapplied changes', 'Settings'),
+  }),
+  errorCount: guide.state({
     title: { ru: 'Счётчик ошибок', en: 'Error count' },
-    description: {
-      ru: 'Для количества ошибок используйте `indicatorTone="error"`. Счётчик помогает заметить ошибки, а их причины стоит объяснить рядом с данными или в журнале.',
-      en: 'Use `indicatorTone="error"` for an error count. The badge draws attention to errors. Explain what went wrong next to the affected data or in the error log.',
-    },
-    example: {
-      ru: errorCountExample('Ошибок в журнале: '),
-      en: errorCountExample('Errors in log: '),
-    },
-  },
-  danger: {
+    description:
+      'Use `indicatorTone="error"` for an error count. The badge draws attention to errors. Explain what went wrong next to the affected data or in the error log.',
+    example: errorCountExample('Errors in log: '),
+  }),
+  danger: guide.state({
     title: { ru: 'Опасные действия', en: 'Destructive actions' },
-    description: {
-      ru: 'Для необратимых действий задайте `tone="danger"` и назовите последствие в `label`. Для подтверждения используйте текстовую кнопку с названием действия. Показывайте ожидание на кнопке подтверждения. У Ghost и Overlay красным становится значок, у Outline ещё и рамка. При наведении у всех трёх вариантов появляется красная подсветка. Тень Overlay остаётся нейтральной. Спиннер сохраняет обычный цвет.',
-      en: 'For destructive actions, set `tone="danger"` and describe the consequence in `label`. Use a text button that names the action for confirmation. Show progress on the confirmation button. Ghost and Overlay use a red icon. Outline also has a red border. All three variants get a red tint on hover. The Overlay shadow stays neutral. The spinner keeps its usual color.',
-    },
-    example: {
-      ru: dangerExample('Сбросить правки'),
-      en: dangerExample('Discard changes'),
-    },
-  },
-  pending: {
+    description:
+      'For destructive actions, set `tone="danger"` and describe the consequence in `label`. Use a text button that names the action for confirmation. Show progress on the confirmation button. Ghost and Overlay use a red icon. Outline also has a red border. All three variants get a red tint on hover. The Overlay shadow stays neutral. The spinner keeps its usual color.',
+    example: dangerExample('Discard changes'),
+  }),
+  pending: guide.state({
     title: {
       ru: 'Блокировка повторного запуска',
       en: 'Preventing duplicate actions',
     },
-    description: {
-      ru: 'На время запроса `pending` блокирует повторный запуск и сохраняет фокус. Кнопка сообщает о занятости через `aria-busy` и о запрете повтора через `aria-disabled`. Спиннер заменяет иконку и индикатор активности. При завершении снимите `pending`. Если запрос не удался, объясните причину и дайте повторить действие.',
-      en: 'During a request, `pending` prevents duplicate actions and keeps focus on the button. The button exposes `aria-busy` while the action runs and `aria-disabled` to indicate that another press is blocked. A spinner replaces the icon and the active indicator. Clear `pending` when the request settles. If it fails, explain why and allow a retry.',
-    },
-    example: {
-      ru: pendingExample('Выгрузить отчёт'),
-      en: pendingExample('Export report'),
-    },
-  },
-  busy: {
-    title: {
-      ru: 'Фоновая операция',
-      en: 'Background work',
-    },
-    description: {
-      ru: 'При `aria-busy` кнопка остаётся доступной. В покое виден спиннер. При наведении или фокусе с клавиатуры возвращается иконка. Пока готовится отчёт, можно открыть панель выгрузки.',
-      en: 'With `aria-busy`, the button stays actionable. Hover or focus it with the keyboard to reveal the icon in place of the spinner. You can open the export panel while the report is being prepared.',
-    },
-    example: {
-      ru: busyExample('Открыть панель выгрузки'),
-      en: busyExample('Open export panel'),
-    },
-  },
-  disabled: {
+    description:
+      'During a request, `pending` prevents duplicate actions and keeps focus on the button. The button exposes `aria-busy` while the action runs and `aria-disabled` to indicate that another press is blocked. A spinner replaces the icon and the active indicator. Clear `pending` when the request settles. If it fails, explain why and allow a retry.',
+    example: pendingExample('Export report'),
+  }),
+  busy: guide.state({
+    title: { ru: 'Фоновая операция', en: 'Background work' },
+    description:
+      'With `aria-busy`, the button stays actionable. Hover or focus it with the keyboard to reveal the icon in place of the spinner. You can open the export panel while the report is being prepared.',
+    example: busyExample('Open export panel'),
+  }),
+  disabled: guide.state({
     title: { ru: 'Недоступное действие', en: 'Disabled action' },
-    description: {
-      ru: 'Обычно клавиша Tab пропускает недоступную кнопку. `tooltipWhenDisabled` позволяет сфокусировать кнопку и прочитать подсказку. Действие остаётся недоступным, в том числе открытие меню. Свяжите объяснение с кнопкой через `aria-describedby`.',
-      en: 'Tab normally skips a disabled button. `tooltipWhenDisabled` allows focus and displays the tooltip. The action stays disabled, including when the button opens a menu. Connect the explanation using `aria-describedby`.',
-    },
-    example: {
-      ru: disabledExample(
-        'Выберите хотя бы одну строку',
-        'Выгрузить выбранные строки',
-      ),
-      en: disabledExample('Select at least one row', 'Export selected rows'),
-    },
-  },
+    description:
+      'Tab normally skips a disabled button. `tooltipWhenDisabled` allows focus and displays the tooltip. The action stays disabled, including when the button opens a menu. Connect the explanation using `aria-describedby`.',
+    example: disabledExample('Select at least one row', 'Export selected rows'),
+  }),
 } satisfies DocsStates
 
-export const api = {
-  IconButton: {
-    children: ['Значок команды.', 'Action icon.'],
-    label: [
-      'Доступное имя и исходный текст подсказки.',
-      'Accessible name and fallback tooltip.',
-    ],
-    'aria-label': [
-      'Переопределяет доступное имя из label.',
-      'Overrides the accessible name from label.',
-    ],
-    tooltip: [
-      'Текст подсказки. Сам по себе не задаёт доступное имя.',
-      'Tooltip text. Supply the accessible name separately.',
-      'label',
-    ],
-    tooltipSide: field.tooltipSide,
-    variant: [
-      'Кнопка без рамки, с рамкой или поверх содержимого.',
-      'Transparent, bordered or elevated appearance.',
-      "'ghost'",
-    ],
-    size: ['Размер кнопки и значка.', 'Button and icon size.', "'default'"],
-    shape: ['Форма кнопки.', 'Button shape.', "'circle'"],
-    tone: field.tone,
-    ...field.action,
-    active: ['Отмечает включённый режим.', 'Marks an active mode.', 'false'],
-    activeIcon: [
-      'Заменяет значок при активном режиме.',
-      'Replaces the icon while active.',
-    ],
-    indicator: [
-      'Показывает индикатор активного режима.',
-      'Shows the active indicator.',
-      'true',
-    ],
-    indicatorTone: [
-      'Цвет индикатора активного режима.',
-      'Tone of the active indicator.',
-      "'active'",
-    ],
-    count: [
-      'Положительное число вместо точки при активном режиме.',
-      'Positive count in place of the active dot.',
-    ],
-    draft: [
-      'Отмечает неприменённые изменения. У active приоритет.',
-      'Marks unapplied changes. Active takes priority.',
-      'false',
-    ],
-    render: field.render,
-    disabledClassName: [
-      'Дополнительный класс отключённой кнопки.',
-      'Additional class when disabled.',
-    ],
-  },
-} satisfies ApiSections
+export const api = uiPages.IconButton

@@ -1,0 +1,39 @@
+---
+revision: 1
+title: Разработка плагинов
+description: Как написать плагин с помощью definePlugin.
+sidebar:
+  label: Обзор
+---
+
+import { Code } from '@astrojs/starlight/components'
+import pluginLabels from '../../../../../snippets/plugin-labels.ts?raw'
+import pluginConfig from '../../../../../snippets/plugin-config.ts?raw'
+import pluginOption from '../../../../../snippets/plugin-option.tsx?raw'
+import StoryLink from '../../../../components/StoryLink.astro'
+
+## Проверка конфигурации
+
+Используйте `satisfies DefinePluginConfig<Options>`, чтобы проверить конфигурацию и сохранить точные типы ключей и результатов функций. Если у плагина нет собственных опций, параметр типа можно опустить.
+
+<Code code={pluginConfig} lang="ts" title="favorites.ts" />
+
+Если слот читает локальное состояние или обработчики, передайте объект сразу в `definePlugin<Options>()`. Тогда TypeScript выведет типы вместе. Старую аннотацию `PluginFactoryBuilder<Options>` замените на `ReturnType<typeof definePlugin<Options>>`.
+
+## Перевод подписей
+
+Для каждой подписи задайте строку по умолчанию. Перечислите имена параметров в порядке вызова функции. Формы вроде `summary_one` доступны для функций с параметром `count`. При отдельном объявлении карты параметров используйте `as const`, чтобы сохранить имена и длину кортежа.
+
+<Code code={pluginLabels} lang="ts" title="notes.ts" />
+
+Зарегистрируйте `notes()` в списке плагинов и передайте `translations` в `localization` таблицы. В слоте вызовите `notesLabels(useLocalization()).summary('Ada', 2)`. Для импорта и расширения модуля используйте один путь `@quarelle/core`.
+
+## Флажок таблицы в плагине
+
+Приложение может подменить флажки таблицы. Получите роль в компоненте слота. Ближайший `DataGrid` передаст адаптер даже внутри портала React. Если роль отсутствует, плагин использует свой компонент. Для примера нужны React и `@quarelle/core`.
+
+<Code code={pluginOption} lang="tsx" title="PluginOption.tsx" />
+
+Поместите компонент в слот и свяжите значение и обработчик с состоянием плагина. Если передать `components={{ Checkbox: AppCheckbox }}` в `DataGrid`, флажок изменится вместе с остальными флажками таблицы.
+
+Регистрацию слотов показывают [справочник definePlugin](../../../api/core/functions/defineplugin/) и <StoryLink id="tessera-datagrid-plugin-api--plugin-api-playground" label="интерактивный пример API плагинов" />.

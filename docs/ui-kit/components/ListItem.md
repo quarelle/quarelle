@@ -73,4 +73,6 @@ import { Star } from 'lucide-react'
 
 ## API
 
+[Свойства ListItem и значения по умолчанию](https://quarelle.github.io/ru/api/ui/functions/listitem/#props)
+
 [Истории](../../../apps/storybook-ui/stories/UI.ListItem.stories.tsx) · [Типы ListItemProps](../../../libs/ui/list-item/src/ListItem.tsx) · [Решение о подмене записи в гриде](../../decisions/0327-list-item.md)

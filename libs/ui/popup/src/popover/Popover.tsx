@@ -27,60 +27,71 @@ import {
 import clsx from 'clsx'
 import scrollStyles from '../scroll/scrollFade.module.css'
 import styles from '../surface/Popup.module.css'
-
 /** A non-modal panel anchored to one button. */
 export interface PopoverProps {
-  /** One trigger and its content. */
+  /** Trigger and panel */
   children: ReactNode
-  /** Controls visibility when provided. */
+  /** Controlled visibility */
   open?: boolean
-  /** Initial visibility in uncontrolled mode. */
+  /**
+   * Initially open
+   *
+   * @defaultValue `false`
+   */
   defaultOpen?: boolean
-  /** Called when the user requests a visibility change. */
+  /** Called when opening or closing is requested */
   onOpenChange?: (open: boolean) => void
 }
-
 /** Props for the button that toggles the panel. */
 export interface PopoverTriggerProps {
-  /** One button forwarding its ref and native event handlers. */
+  /** One trigger button */
   children: ReactElement
 }
-
 /** Props for the optional dismiss button inside a panel. */
 export interface PopoverCloseProps {
-  /** One button forwarding its ref and native event handlers. */
+  /** One close button */
   children: ReactElement
 }
-
 /** Accessible name, placement and size of the floating dialog. */
 export interface PopoverContentProps {
-  /** Accessible name. Required without a non-empty direct Popover.Header. */
+  /** Required without a text title. Overrides the visible title. */
   label?: string
-  /** Panel body, optionally including a close button. */
+  /** Panel content */
   children: ReactNode
-  /** Preferred side. The panel may flip near an edge. */
+  /**
+   * Preferred side
+   *
+   * @defaultValue `'bottom'`
+   */
   side?: 'top' | 'bottom' | 'left' | 'right'
-  /** Preferred alignment along the trigger. */
+  /**
+   * Alignment relative to the trigger
+   *
+   * @defaultValue `'start'`
+   */
   align?: 'start' | 'center' | 'end'
-  /** Preferred outer width in pixels, by content or matching the trigger. */
+  /**
+   * Fit content, match the trigger or set a pixel width
+   *
+   * @defaultValue `'content'`
+   */
   width?: number | 'content' | 'trigger'
-  /** Maximum outer height in pixels, including padding, subject to theme and viewport limits. */
+  /** Outer height limit in pixels, subject to theme and viewport limits */
   maxHeight?: number
 }
-
 /** A visible title for the panel. */
 export interface PopoverHeaderProps {
-  /** Text or content naming the panel. */
+  /** Visible panel title */
   children: ReactNode
 }
 /** Scrollable panel content. */
 export interface PopoverBodyProps {
-  /** Text, fields or other content. */
+  /** Scrollable content */
   children: ReactNode
 }
 /** Actions below the scrollable content. */
 export interface PopoverFooterProps {
-  /** Buttons in keyboard order. */
+  /** Actions below the content */
   children: ReactNode
 }
 
@@ -107,7 +118,6 @@ function Body({ children }: PopoverBodyProps) {
 }
 
 const Exit = createContext<PopupExit | null>(null)
-
 /** Editors can distinguish cancellation without exposing upstream events in /ui. */
 function Root({
   children,
@@ -252,7 +262,6 @@ export const Popover = Object.assign(Root, {
   Footer,
   Close,
 })
-
 /** Groups a trigger, a non-modal dialog and optional dismiss buttons. */
 export const PublicPopover: ((props: PopoverProps) => ReactElement) & {
   Trigger: (props: PopoverTriggerProps) => ReactElement

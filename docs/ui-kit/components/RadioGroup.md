@@ -181,3 +181,7 @@ export function ReportFile() {
 По [ADR 0293](../../decisions/0293-radio-group-item.md) удалите Radio из импорта /ui, замените Radio на RadioGroup.Item в JSX и RadioProps на RadioGroupItemProps в типах.
 
 [Истории](../../../apps/storybook-ui/stories/UI.RadioGroup.stories.tsx) · [Проверки](../../../apps/storybook-ui/stories/__tests__/visual/radio.test.tsx) · [ADR 0183](../../decisions/0183-popup-kit.md) · [ADR 0262](../../decisions/0262-radio-group.md)
+
+## API
+
+[Свойства RadioGroup и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/radiogroup/#props)

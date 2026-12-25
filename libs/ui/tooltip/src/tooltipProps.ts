@@ -1,50 +1,109 @@
 import type { CSSProperties, ReactElement, ReactNode, RefObject } from 'react'
-
 /** Preferred placement relative to the trigger. */
 export type TooltipSide = 'top' | 'right' | 'bottom' | 'left'
-
 /** Options for a tooltip attached to a single trigger. */
 export interface TooltipProps {
-  /** Supplemental content. An empty title suppresses the tooltip. */
+  /** Tooltip content. An empty value suppresses the tooltip. */
   title: ReactNode
-  /** One element that accepts a DOM ref and forwards input handlers. */
+  /** A single element that forwards a ref and event handlers. */
   children: ReactElement
-  /** Suppress the hint while keeping the trigger usable. */
+  /**
+   * Suppresses the hint while keeping the trigger usable.
+   *
+   * @defaultValue `false`
+   */
   disabled?: boolean
-  /** Preferred placement. Defaults to top. */
+  /**
+   * Preferred tooltip side. Use top, right, bottom or left.
+   *
+   * @defaultValue `'top'`
+   */
   side?: TooltipSide
-  /** Delay in milliseconds before hover or keyboard focus opens the hint. Defaults to 200. */
+  /**
+   * Opening delay in milliseconds. Returning to the same trigger during fade-out resumes the tooltip without another delay.
+   *
+   * @defaultValue `200`
+   */
   delayDuration?: number
-  /** Show the hint only when the trigger text is clipped. */
+  /**
+   * Shows the hint only for clipped text.
+   *
+   * @defaultValue `false`
+   */
   overflowOnly?: boolean
-  /** Open on a touch hold without activating the trigger. Defaults to overflowOnly. */
+  /**
+   * Opens on touch and hold without activating the trigger.
+   *
+   * @defaultValue `overflowOnly`
+   */
   longPress?: boolean
-  /** Alignment along the preferred side. Defaults to center. */
+  /**
+   * Alignment along the preferred side.
+   *
+   * @defaultValue `'center'`
+   */
   align?: 'start' | 'center' | 'end'
-  /** Distance from the anchor in pixels. Defaults to 6. */
+  /**
+   * Distance from the anchor in pixels.
+   *
+   * @defaultValue `6`
+   */
   sideOffset?: number
-  /** Offset along the alignment axis in pixels. */
+  /**
+   * Offset along the side in pixels.
+   *
+   * @defaultValue `0`
+   */
   alignOffset?: number
-  /** Allow flipping or shifting near an edge. Defaults to true. */
+  /**
+   * Allows shifting and flipping near the viewport edge.
+   *
+   * @defaultValue `true`
+   */
   avoidCollisions?: boolean
-  /** Position relative to this element while listening on the child. */
+  /** Positions the tooltip relative to another element. */
   anchor?: RefObject<Element | null>
-  /** Track the mouse instead of the anchor during hover. */
+  /**
+   * Follows the mouse pointer on hover.
+   *
+   * @defaultValue `false`
+   */
   followCursor?: boolean
-  /** Controlled visibility. A disabled or empty tooltip remains hidden. */
+  /** Visibility when controlled by the application. */
   open?: boolean
-  /** Initial uncontrolled visibility. */
+  /**
+   * Initial uncontrolled visibility.
+   *
+   * @defaultValue `false`
+   */
   defaultOpen?: boolean
-  /** Called when an interaction requests a visibility change. */
+  /** Receives requests to open or close. */
   onOpenChange?: (open: boolean) => void
-  /** Allow pointer hover and text selection. Defaults to true. */
+  /**
+   * Allows the pointer to enter the tooltip and select text.
+   *
+   * @defaultValue `true`
+   */
   interactive?: boolean
-  /** Pointer leave delay in milliseconds. Defaults to 150 for interactive hints and 0 otherwise. */
+  /**
+   * Delay in milliseconds before closing the tooltip.
+   *
+   * @defaultValue `interactive ? 150 : 0`
+   */
   closeDelay?: number
-  /** Show the arrow. Defaults to true. */
+  /**
+   * Shows the arrow pointing to the anchor.
+   *
+   * @defaultValue `true`
+   */
   arrow?: boolean
-  /** Maximum width as a CSS length or number of pixels. */
+  /** Maximum width in pixels or CSS units. Collision avoidance also limits the width to the available space. */
   maxWidth?: CSSProperties['maxWidth']
-  /** @deprecated Use open with onOpenChange. True keeps the hint visible. */
+  /**
+   * Keeps the tooltip visible while uncontrolled.
+   *
+   * @defaultValue `false`
+   * @deprecated Use `open` with `onOpenChange`.
+   */
   shown?: boolean
 }

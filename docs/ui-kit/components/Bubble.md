@@ -162,3 +162,7 @@ export function BalanceChange({ delta }: { delta: number }) {
 выборе точки поля `value` и `max` скрыты. В Compact сравните оба языка и смените знак. В Limit проверьте границы 99 и 999. В Overflow проверьте [ширину индикатора](../../decisions/0357-bubble-intrinsic-width.md). В Dot переключите фильтр с клавиатуры. В Count пройдите
 порог в обе стороны и проверьте подсказку. В Variants сравните точку и оба числа в четырёх
 тонах на светлом и тёмном фоне.
+
+## API
+
+[Свойства Bubble и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/bubble/#props)

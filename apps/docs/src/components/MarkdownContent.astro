@@ -1,8 +1,27 @@
 ---
 import Default from '@astrojs/starlight/components/MarkdownContent.astro'
+import UiReference from './UiReference.astro'
 import styles from '../../../../libs/ui/text-link/src/TextLink.module.css'
+const { entry } = Astro.locals.starlightRoute
+const api = /^(ru\/)?api\//.test(entry.id)
 ---
 
 <div class:list={[styles.prose, 'docs-text-links', 'data-grid-theme']}>
-  <Default><slot /></Default>
+  <Default><UiReference />{api ? <div class="reference"><slot /></div> : <slot />}</Default>
 </div>
+<style>
+  .reference { overflow-wrap: anywhere; }
+  .reference :global(:is(h2,h3,h4,h5,h6)) {
+    font-weight: 600;
+    line-height: 1.4;
+    margin-block: 1.5rem 0.6rem;
+    scroll-margin-top: calc(var(--sl-nav-height) + 1.5rem);
+  }
+  .reference :global(h2) { font-size: 1.5rem; }
+  .reference :global(h3) { font-size: 1.2rem; }
+  .reference :global(:is(h4,h5,h6)) { font-size: 1rem; }
+  .reference :global(:is(p,ul,blockquote,pre)) { margin-block: 0.65rem; }
+  .reference :global(hr) { border: 0; border-top: 1px solid var(--sl-color-gray-5); margin-block: 1.5rem; }
+  .reference :global(pre) { overflow-x: auto; padding: 0.75rem; }
+  .reference :global(:not(pre) > code) { white-space: normal; }
+</style>

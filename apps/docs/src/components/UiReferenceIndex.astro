@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content'
+import { uiPages } from '../../../../tools/docs/ui-reference'
+
+const root = Astro.locals.starlightRoute.siteTitleHref.replace(/\/?$/, '/')
+const entries = await getCollection('docs', entry => /^api\/ui\/(functions|variables)\//.test(entry.id))
+const links = Object.keys(uiPages).map(name => {
+  const entry = entries.find(item => item.data.title === name)
+  if (!entry) throw new Error('Missing TypeDoc page for ' + name)
+  return { name, href: root + entry.id + '/#props' }
+})
+---
+<ul>
+  {links.map(({ name, href }) => <li><a href={href}>{name}</a></li>)}
+</ul>
+<style>
+  ul { columns: 12rem; }
+  li { break-inside: avoid; }
+</style>

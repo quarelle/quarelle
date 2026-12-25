@@ -1,18 +1,44 @@
 ---
 title: Установка
-revision: 6
+revision: 7
 ---
 
 import { Code } from '@astrojs/starlight/components'
 import portalCode from '../../../../../snippets/ui-portal.tsx?raw'
 
-Для первой таблицы с сортировкой и выбором строк установите ядро и плагины. В приложении должен быть React 18 или 19.
+Для [таблицы заказов](../quick-start/) нужны React и React DOM одной основной версии (18 или 19), Node.js 22.12 или новее и TanStack Table 9. Установите `@tanstack/react-table` напрямую, если импортируете типы колонок.
+
+## До публикации в npm
+
+В [репозитории Quarelle](https://github.com/quarelle/quarelle) выберите Node.js из `.nvmrc` и версию pnpm из `packageManager` в `package.json`. Из корня соберите четыре архива одной версии.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm run build:packages
+mkdir archives
+pnpm --dir packages/core-runtime pack --pack-destination ../../archives
+pnpm --dir packages/plugins-runtime pack --pack-destination ../../archives
+pnpm --dir packages/core pack --pack-destination ../../archives
+pnpm --dir packages/plugins pack --pack-destination ../../archives
+```
+
+Скопируйте архивы в пустой каталог `vendor` приложения. В Bash из корня приложения выполните команду ниже. В PowerShell перечислите пути к архивам через пробел вместо маски.
+
+```bash
+npm install @tanstack/react-table@9 ./vendor/quarelle-*.tgz
+```
+
+Из двух внутренних пакетов с суффиксом `-runtime` ничего импортировать не нужно. Чтобы добавить UI Kit, упакуйте также `packages/ui` той же командой `pack` и добавьте архив к остальным перед установкой.
+
+## После публикации в npm
+
+Для обычной таблицы достаточно `@quarelle/core`. Для сортировки и выбора строк добавьте `@quarelle/plugins`. Внутренние зависимости установятся автоматически.
 
 ```bash
 npm install @quarelle/core @quarelle/plugins
 ```
 
-Для базовой таблицы достаточно `@quarelle/core`. Установите `@quarelle/ui` отдельно, если хотите использовать компоненты UI Kit в приложении.
+Установите `@quarelle/ui` отдельно, если хотите использовать компоненты UI Kit в приложении.
 
 ```bash
 npm install @quarelle/ui

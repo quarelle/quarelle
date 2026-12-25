@@ -21,10 +21,17 @@ import { useScrollFade } from '../../popup/src/scroll/useScrollFade'
 import styles from './ListBox.module.css'
 /** One row with a unique key and an optional non-interactive detail. */
 export type ListBoxOption<K extends Key = string, T = unknown> = {
-  /** Original application record, if supplied. */
+  /** Original application record. */
   record?: T
+  /** Unique key. Strings, numbers and booleans are distinct. */
   value: K
+  /** Label for the list, search and closed field. */
   label: string
+  /**
+   * Prevent selecting this option.
+   *
+   * @defaultValue `false`
+   */
   disabled?: boolean
 }
 export const keyOf = (value: Key) => typeof value + ':' + String(value)

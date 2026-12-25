@@ -7,20 +7,21 @@ interface Props {
 }
 
 const { kind } = Astro.props
+const ru = Astro.locals.starlightRoute.lang === 'ru'
 const rows: [string, string][] =
   kind === 'css'
     ? cssVariables().map(({ name, base, varies }) => [
         name,
-        varies ? base + ' (varies)' : base,
+        varies ? base + (ru ? ' (зависит от условий)' : ' (varies)') : base,
       ])
     : kind === 'labels'
-      ? labelKeys().map(({ key, value }) => [key, value ?? '(function)'])
+      ? labelKeys().map(({ key, value }) => [key, value ?? (ru ? '(функция)' : '(function)')])
       : iconKeys().map(({ key, description }) => [key, description])
 const [first, second] =
-  kind === 'css' ? ['Variable', 'Base value'] : kind === 'labels' ? ['Key', 'English default'] : ['Key', 'Icon']
+  ru ? (kind === 'css' ? ['Переменная','Базовое значение'] : kind === 'labels' ? ['Ключ','Английский шаблон'] : ['Ключ','Иконка']) : kind === 'css' ? ['Variable', 'Base value'] : kind === 'labels' ? ['Key', 'English default'] : ['Key', 'Icon']
 ---
 
-<p>{rows.length} entries, generated from the library source.</p>
+<p>{ru ? 'Количество записей из исходного кода библиотеки — '+ rows.length + '.' : rows.length + ' entries, generated from the library source.'}</p>
 <table class:list={{ tokens: kind === 'css' }}>
   <thead>
     <tr>

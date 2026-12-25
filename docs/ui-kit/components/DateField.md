@@ -278,25 +278,6 @@ function Meeting() {
 
 ## API
 
-| Свойство           | Назначение                                                                    |
-| ------------------ | ----------------------------------------------------------------------------- |
-| `label`            | Подпись поля.                                                                 |
-| `description`      | Пояснение под полем.                                                          |
-| `error`            | Сообщение об ошибке.                                                          |
-| `id`               | Идентификатор группы.                                                         |
-| `aria-describedby` | Идентификаторы дополнительных пояснений.                                      |
-| `value`            | Дата YYYY-MM-DD либо null.                                                    |
-| `onValueChange`    | Изменение доступной даты или очистка.                                         |
-| `onValueCommitted` | Подтверждённое изменение.                                                     |
-| `locale`           | Порядок сегментов, разделители и язык подписей.                               |
-| `timeZone`         | Часовой пояс IANA для календаря.                                              |
-| `month`            | Видимый месяц YYYY-MM.                                                        |
-| `onMonthChange`    | Запрос месяца при вводе или перелистывании.                                   |
-| `getDateTooltip`   | Подсказка для даты YYYY-MM-DD. Пустая строка, null или undefined скрывают её. |
-| `isDateDisabled`   | Исключает дату из выбора и ввода.                                             |
-| `loading`          | Загрузка доступных дней.                                                      |
-| `pending`          | Сохранение даты.                                                              |
-| `disabled`         | Исключить из обхода Tab.                                                      |
-| `readOnly`         | Только чтение с фокусом.                                                      |
+[Свойства DateField и значения по умолчанию](https://quarelle.github.io/ru/api/ui/functions/datefield/#props)
 
 [Истории](../../../apps/storybook-ui/stories/UI.DateField.stories.tsx) · [Решение](../../decisions/0318-date-field.md)

@@ -95,6 +95,7 @@ export function ProductKeyboardShortcutsTable() {
   const [request, setRequest] = useState<KeyboardShortcutsRequest>()
   const [closing, setClosing] = useState(false)
   const table = useCreateTable({
+    lang: locale,
     data,
     getRowId: row => row.name,
     columns,

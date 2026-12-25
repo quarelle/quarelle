@@ -5,17 +5,27 @@
 Menu открывает список команд и настроек для текущего объекта.
 
 ```tsx
-import { Button, Menu, Spinner } from '@quarelle/ui'
+import { Button, Menu } from '@quarelle/ui'
 
-;<Menu>
-  <Menu.Trigger>
-    <Button>Документ</Button>
-  </Menu.Trigger>
-  <Menu.Content>
-    <Menu.Item onSelect={copyDocument}>Создать копию</Menu.Item>
-    <Menu.Item onSelect={printDocument}>Напечатать</Menu.Item>
-  </Menu.Content>
-</Menu>
+export function DocumentMenu({
+  copyDocument,
+  printDocument,
+}: {
+  copyDocument: () => void
+  printDocument: () => void
+}) {
+  return (
+    <Menu>
+      <Menu.Trigger>
+        <Button>Документ</Button>
+      </Menu.Trigger>
+      <Menu.Content>
+        <Menu.Item onSelect={copyDocument}>Создать копию</Menu.Item>
+        <Menu.Item onSelect={printDocument}>Напечатать</Menu.Item>
+      </Menu.Content>
+    </Menu>
+  )
+}
 ```
 
 Для произвольной формы подходит Popover. У Menu.Trigger одна кнопка с поддержкой ref. Состояние открытия можно задать через open и onOpenChange или оставить меню с defaultOpen.
@@ -273,3 +283,7 @@ function DocumentActions({ paragraphs }: { paragraphs: string[] }) {
 ```
 
 [Истории](../../../apps/storybook-ui/stories/UI.Menu.stories.tsx) · [Решение](../../decisions/0326-menu-presentation.md)
+
+## API
+
+[Свойства Menu и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/menu/#props)

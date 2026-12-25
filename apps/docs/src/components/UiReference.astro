@@ -1,0 +1,21 @@
+---
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { pageSections } from '../lib/uiReference'
+import { ReferenceTable } from '../../../../tools/docs/ui-reference/ReferenceTable'
+import '../../../../tools/docs/ui-reference/reference.css'
+
+const { entry, lang } = Astro.locals.starlightRoute
+const sections = pageSections(entry)
+const locale = lang === 'ru' ? 'ru' : 'en'
+---
+{sections && (
+  <section id="props" aria-labelledby="props-title" lang={locale}>
+    <h2 id="props-title">{locale === 'ru' ? 'Свойства' : 'Props'}</h2>
+    <Fragment set:html={renderToStaticMarkup(createElement(ReferenceTable, { sections, locale }))} />
+  </section>
+)}
+<style>
+  #props { scroll-margin-top: calc(var(--sl-nav-height) + 1.5rem); }
+  h2 { font-size: 1.6rem; font-weight: 600; }
+</style>

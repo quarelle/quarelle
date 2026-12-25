@@ -112,7 +112,8 @@ export const RowDraggingTreeLines: StoryObj<StoryProps> = {
       'rowDraggingRevertOnReject',
     ]),
   },
-  play: async ({ canvasElement, step }) => {
+  play: async ({ canvasElement, step, globals }) => {
+    if (globals?.renderOnly) return
     const canvas = canvasElement
     const row = (id: string) =>
       canvas.querySelector<HTMLElement>(`${ROW}[data-row-id="${id}"]`)

@@ -5,30 +5,57 @@ import type {
 } from 'react'
 
 export interface CheckboxProps {
+  /** Current value when controlled by the application. */
   checked: boolean
+  /**
+   * Displays a mixed selection.
+   *
+   * @defaultValue `false`
+   */
   indeterminate?: boolean
+  /**
+   * Prevents interaction.
+   *
+   * @defaultValue `false`
+   */
   disabled?: boolean
-  /** Visible plain-text label. Omit when an outer label already wraps the checkbox. */
+  /** Clickable label text. Provide an accessible name when omitted. */
   children?: string
-  /** Accessible name, defaults to the visible text. Include the value in read-only mode. */
+  /**
+   * Accessible name. Uses the trimmed label text when omitted.
+   *
+   * @defaultValue `children?.trim()`
+   */
   label?: string
-  /** Tooltip, for example a keyboard shortcut; none by default. */
+  /** Additional hint. */
   tooltip?: string
+  /** Names of available keyboard shortcuts. */
   'aria-keyshortcuts'?: string
   /**
-   * Value only (ADR 0172, DT18): a dimmed, non-interactive indicator outside the focus order;
-   * screen readers get an image named `label`.
+   * Displays a static, non-focusable indicator.
+   *
+   * @defaultValue `false`
    */
   readOnly?: boolean
-  /** `0` — the checkbox is in the Tab order and inside a Base UI composite (a toolbar popover). */
+  /** Participation in the tab order. */
   tabIndex?: number
-  /** The value wasn't accepted: an error-colored border, `aria-invalid`. */
+  /**
+   * Marks a validation error.
+   *
+   * @defaultValue `false`
+   */
   invalid?: boolean
+  /** IDs of elements describing the field or error. */
   'aria-describedby'?: string
+  /** CSS class for the root element. */
   className?: string
+  /** Receives the next value and the original event when available. */
   onCheckedChange?: (checked: boolean, event: Event | undefined) => void
+  /** Called on focus. */
   onFocus?: FocusEventHandler<HTMLElement>
+  /** Called on blur. */
   onBlur?: FocusEventHandler<HTMLElement>
+  /** Called on keydown while focused. */
   onKeyDown?: KeyboardEventHandler<HTMLElement>
 }
 

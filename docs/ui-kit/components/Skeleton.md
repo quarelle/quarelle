@@ -17,9 +17,11 @@ import { Skeleton } from '@quarelle/ui'
 Повторите силуэт будущего элемента. Для строки текста подойдёт скруглённая полоска, для изображения с прямыми углами — прямоугольник, для круглого аватара — круг. Если на экране много движущихся элементов, волну можно отключить.
 
 ```tsx
-<Skeleton width={92} height={32} />
-<Skeleton shape="rectangle" width={92} height={32} />
-<Skeleton shape="circle" width={32} animation={false} />
+<>
+  <Skeleton width={92} height={32} />
+  <Skeleton shape="rectangle" width={92} height={32} />
+  <Skeleton shape="circle" width={32} animation={false} />
+</>
 ```
 
 Диаметр круга определяется шириной. Если ширина не указана, используется высота, затем высота текстовой полоски. Стандартное скругление rounded задаёт `--qrl-comp-skeleton-radius`.
@@ -71,3 +73,7 @@ function ProfileRow({ profile }: { profile?: Profile }) {
 Для списка вариантов используйте [ListBoxSkeleton](ListBox.md). При сохранении действия состояние ожидания показывает [Button](Button.md). Приложение управляет запросом и сменой содержимого.
 
 [Истории](../../../apps/storybook-ui/stories/UI.Skeleton.stories.tsx) · [Решение](../../decisions/0333-skeleton-shapes.md) · [Проверки](../../../tools/storybook/stories/__tests__/visual/skeleton-ui.test.tsx)
+
+## API
+
+[Свойства Skeleton и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/skeleton/#props)

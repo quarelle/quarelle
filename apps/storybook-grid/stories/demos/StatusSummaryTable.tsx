@@ -258,6 +258,7 @@ function SummaryGrid({
       onColumnPinningChange: setColumnPinning,
     },
     getRowId: row => row.code,
+    lang: locale,
     locale: locale === 'ru' ? 'ru-RU' : 'en-US',
     plugins: [
       ...features(mode === 'client'),

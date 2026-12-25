@@ -204,7 +204,9 @@ export async function checkUiKit() {
     function InfrastructureProbe() {
       const locale = useUiLocale()
       assert.equal(locale.locale, 'ru-RU')
-      assert.equal(locale.lang, 'ru-RU')
+      assert.equal(locale.lang, 'fr')
+      assert.equal(locale.dateLocale, 'en-GB')
+      assert.equal(locale.timeZone, 'Europe/Paris')
       assert.equal(locale.messages.clearField, messages.clearField)
       assert.equal(ui.useUiPortalContainer(), host)
       const register = ui.useNestedPopupRef()
@@ -221,7 +223,13 @@ export async function checkUiKit() {
         { locale: 'en-US', messages },
         createElement(
           GridLocaleProvider,
-          { locale: 'ru-RU', labels: {} },
+          {
+            lang: 'fr',
+            locale: 'ru-RU',
+            dateLocale: 'en-GB',
+            timeZone: 'Europe/Paris',
+            labels: {},
+          },
           createElement(
             PortalContainerProvider,
             { value: host },

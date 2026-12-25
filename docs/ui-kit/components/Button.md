@@ -278,3 +278,7 @@ export function ExportButton({
 См. [визуальные тесты](../../../apps/storybook-grid/stories/__tests__/visual/button.test.tsx),
 [ADR 0097](../../decisions/0097-text-button.md), [0098](../../decisions/0098-button-system.md),
 [0177](../../decisions/0177-pending-and-failure-on-the-object.md) и [0249](../../decisions/0249-ui-component-guides.md).
+
+## API
+
+[Свойства Button и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/button/#props)

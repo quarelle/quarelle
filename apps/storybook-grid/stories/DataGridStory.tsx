@@ -515,6 +515,7 @@ const StoryGrid = memo(
       drafts: options.drafts,
       onDraftsChange: options.onDraftsChange,
       initialDrafts: options.initialDrafts,
+      lang: locale,
       locale: locale === 'ru' ? 'ru-RU' : undefined,
       // Календари дат — на языке истории (ADR 0175, §3).
       timeZone: options.timeZone,

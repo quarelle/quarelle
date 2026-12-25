@@ -29,10 +29,12 @@ function RefreshError({ retry }: { retry: () => void }) {
 Нейтральное сообщение даёт справку, успешное подтверждает результат. Предупреждение указывает на риск, ошибка сообщает, что действие не удалось. Действие и закрытие независимы. Можно предложить повтор, разрешить скрыть сообщение или дать обе возможности.
 
 ```tsx
-<Alert title="Данные обновляются каждый час" />
-<Alert tone="success" title="Данные обновлены" />
-<Alert tone="warning" title="Часть данных устарела" />
-<Alert tone="error" title="Не удалось обновить данные" />
+<>
+  <Alert title="Данные обновляются каждый час" />
+  <Alert tone="success" title="Данные обновлены" />
+  <Alert tone="warning" title="Часть данных устарела" />
+  <Alert tone="error" title="Не удалось обновить данные" />
+</>
 ```
 
 Свой значок передайте через icon. Значение false скрывает его.
@@ -134,3 +136,7 @@ function Confirmation() {
 ```
 
 [Истории](../../../apps/storybook-ui/stories/UI.Alert.stories.tsx) · [Решение](../../decisions/0332-public-alert.md) · [Проверки](../../../apps/storybook-ui/stories/__tests__/visual/alert.test.tsx)
+
+## API
+
+[Свойства Alert и значения по умолчанию](https://quarelle.github.io/ru/api/ui/functions/alert/#props)

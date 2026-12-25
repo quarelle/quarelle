@@ -301,3 +301,7 @@ Bubble и [useButtonStates](../../../libs/ui/button-states/src/useButtonStates.t
 [опасные действия](../../../apps/storybook-grid/stories/__tests__/visual/danger-tone.test.tsx).
 Решения — [0098](../../decisions/0098-button-system.md), [0129](../../decisions/0129-button-active-state.md),
 [0206](../../decisions/0206-danger-tone.md), [0250](../../decisions/0250-unified-button-pending.md).
+
+## API
+
+[Свойства IconButton и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/iconbutton/#props)

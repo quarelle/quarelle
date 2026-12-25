@@ -83,6 +83,17 @@ export function checkArchives(installed, packed) {
       if (!s.isFile()) continue
       bytes += s.size
       const id = file.replaceAll('\\', '/')
+      assert.doesNotMatch(
+        id,
+        /(?:\.map$|^\.source-maps\/)/,
+        n + ' ships source maps',
+      )
+      if (id.endsWith('.js'))
+        assert.doesNotMatch(
+          readFileSync(path, 'utf8'),
+          /^\s*\/\/[#@]\s*sourceMappingURL=/m,
+          id,
+        )
       assert.notEqual(id, 'dist/style.css', n + ' ships a full CSS bundle')
       if (isInternal(n) && id.startsWith('dist/') && /\.(?:js|css)$/.test(id))
         assert.ok(

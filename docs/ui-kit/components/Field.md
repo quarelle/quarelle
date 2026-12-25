@@ -241,6 +241,8 @@ import { Field } from '@quarelle/ui'
 
 ## API
 
+[Свойства Field и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/field/#props)
+
 [Общие правила полей ввода](../patterns/fields.md)
 
 `start` и `end` принимают текст, значки и кнопки в порядке чтения. Для динамического содержимого передавайте свойство постоянно и меняйте его значение.

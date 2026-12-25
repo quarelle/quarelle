@@ -1,4 +1,5 @@
 ---
+revision: 1
 title: Localization keys
 description: Keys of the localization dictionary.
 ---
@@ -6,5 +7,9 @@ description: Keys of the localization dictionary.
 import ReferenceTable from '../../../components/ReferenceTable.astro'
 
 Pass a dictionary to the `localization` prop of `DataGrid`. Core keys are flat; plugin keys are `<plugin>.<key>`. A value is a template string with `{name}` placeholders or a function. Keys with a `count` also take word-form keys such as `<key>_one`.
+
+Use a complete sentence for each message. For example, `announceLoaded` can contain `Loaded {count} rows`. The grid checks `_zero` for exactly zero, then the category selected by `Intl.PluralRules(lang)`, then the unsuffixed key. If the dictionary has no match, the grid uses the English default. The table lists shipped English forms. Translations may supply additional categories such as `_few` and `_many`.
+
+Set `lang` for grammar and list conjunctions, `locale` for regional formatting, `dateLocale` for date and time formatting, and `timeZone` for instants. Selecting a language does not load a grid dictionary. Standalone UI controls accept overrides via `UiLocaleProvider.messages`. Their callbacks receive named arguments and return a complete phrase.
 
 <ReferenceTable kind="labels" />

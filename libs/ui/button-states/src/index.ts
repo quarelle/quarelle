@@ -1,5 +1,9 @@
 export interface ButtonAppearanceProps {
-  /** Transparent ghost, bordered outline or elevated overlay. Button defaults to outline and IconButton to ghost. */
+  /**
+   * Visual appearance of the action or link.
+   *
+   * @defaultValue `'outline'`
+   */
   variant?: 'outline' | 'ghost' | 'overlay'
 }
 

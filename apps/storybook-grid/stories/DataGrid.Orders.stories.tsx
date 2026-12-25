@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import { OrdersTable } from './demos/OrdersTable'
+import { OrdersTable } from '../../../examples/orders/first-table'
 import { useStoryLocale } from '../../../examples/storybook/shared/__mocks__/storyLocale'
 import { defaultControls } from './__mocks__/utils/dataGridControls'
 import { RU_LABELS } from '../../../examples/localization/localization.ru'

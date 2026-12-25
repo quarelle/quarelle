@@ -12,23 +12,40 @@ import { Tooltip } from '../../tooltip/src'
 import styles from './Segments.module.css'
 
 export interface SegmentOption<V extends string = string> {
+  /** Unique string identifying the selection. */
   value: V
+  /** Visible segment content. */
   label: ReactNode
+  /**
+   * Prevents selecting this segment.
+   *
+   * @defaultValue `false`
+   */
   disabled?: boolean
 }
 
 export interface SegmentsProps<V extends string = string> {
+  /** Value of the selected segment. */
   value: V
+  /** Segments in display order. */
   options: SegmentOption<V>[]
+  /** Receives the selected value. Update value in the application. */
   onValueChange: (value: V) => void
-  /** Accessible name of the group: `aria-label` or the label's id in `aria-labelledby`. */
+  /** Accessible name. */
   'aria-label'?: string
+  /** IDs of elements that provide the accessible name. */
   'aria-labelledby'?: string
+  /**
+   * Prevents interaction.
+   *
+   * @defaultValue `false`
+   */
   disabled?: boolean
+  /** CSS class for the root element. */
   className?: string
+  /** Test ID of the group. */
   'data-testid'?: string
 }
-
 /**
  * Segments (ADR 0074): choosing one of a few short options — a track with a raised frame around
  * the selected one that moves to the new choice. Base UI `radiogroup` semantics: arrows move the

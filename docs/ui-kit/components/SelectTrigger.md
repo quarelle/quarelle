@@ -7,13 +7,25 @@ SelectTrigger показывает текущее значение и служи
 ```tsx
 import { SelectTrigger } from '@quarelle/ui'
 
-;<SelectTrigger
-  aria-haspopup="listbox"
-  aria-expanded={open}
-  onClick={toggleList}
->
-  {language}
-</SelectTrigger>
+export function LanguageTrigger({
+  open,
+  toggleList,
+  language,
+}: {
+  open: boolean
+  toggleList: () => void
+  language: string
+}) {
+  return (
+    <SelectTrigger
+      aria-haspopup="listbox"
+      aria-expanded={open}
+      onClick={toggleList}
+    >
+      {language}
+    </SelectTrigger>
+  )
+}
 ```
 
 Для готового поля с выбором и поиском подойдёт [Select](Select.md). Если список уже есть, передайте кнопке текущее значение и свяжите её с этим списком.
@@ -113,21 +125,9 @@ import { SelectTrigger } from '@quarelle/ui'
 
 ## API
 
-`SelectTriggerProps` расширяет атрибуты HTML-кнопки. По умолчанию `type="button"`, `variant="outline"`. Ссылка `ref` указывает на кнопку.
+[Свойства SelectTrigger и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/selecttrigger/#props)
 
-| Свойство        | Назначение                                              |
-| --------------- | ------------------------------------------------------- |
-| `variant`       | Оформление кнопки.                                      |
-| `children`      | Текущее значение.                                       |
-| `start`         | Декоративный значок только при явном `variant="ghost"`. |
-| `pending`       | Показать ожидание и блокировать открытие.               |
-| `disabled`      | Отключить кнопку и пропустить её при обходе по Tab.     |
-| `type`          | Поведение кнопки в форме.                               |
-| `onClick`       | Обработчик нажатия.                                     |
-| `aria-busy`     | Показать фоновое обновление с доступным списком.        |
-| `aria-expanded` | Открыт ли список.                                       |
-| `aria-haspopup` | Тип открываемой панели.                                 |
-| `aria-label`    | Доступное имя с назначением и текущим значением.        |
+`SelectTriggerProps` расширяет атрибуты HTML-кнопки. По умолчанию `type="button"`, `variant="outline"`. Ссылка `ref` указывает на кнопку.
 
 ## Разработка
 

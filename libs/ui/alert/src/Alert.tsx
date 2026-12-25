@@ -38,25 +38,41 @@ export interface AlertProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   'title' | 'children'
 > {
-  /** Set to false to dismiss and release the space occupied in normal flow. Defaults to true. */
+  /**
+   * Set to false to collapse the alert. Keep it mounted until the transition ends.
+   *
+   * @defaultValue `true`
+   */
   shown?: boolean
-  /** Override the tone icon or hide it with false. */
+  /**
+   * Overrides the icon. Pass false to hide it.
+   *
+   * @defaultValue Icon for the current tone
+   */
   icon?: ReactNode
   /** Heading and accessible name. */
   title: string
-  /** Supporting text. Inline descriptions truncate with a tooltip. */
+  /** Additional details. */
   description?: string
-  /** Inline stacks automatically when the title and controls no longer fit. Use stacked to always show the full description. */
+  /**
+   * Inline content wraps automatically. Stacked actions always appear below the text.
+   *
+   * @defaultValue `'inline'`
+   */
   layout?: 'inline' | 'stacked'
-  /** Optional action, typically a Button. */
+  /** Action for the message. Button handles its pending state. */
   action?: ReactNode
-  /** Accessible name and handler of the optional close button. */
+  /** Accessible name and handler of the close button. */
   dismiss?: { label: string; onClick: () => void }
-  /** Message type. Defaults to neutral in the public UI kit. */
+  /**
+   * Message tone and corresponding icon.
+   *
+   * @defaultValue `'neutral'`
+   */
   tone?: 'success' | 'neutral' | 'warning' | 'error'
-  /** Delay in milliseconds before onHide. Restarts after hover and focus leave. */
+  /** Milliseconds before onHide. No timer by default. */
   hideAfter?: number
-  /** Request dismissal when the timer expires. */
+  /** Called on timeout. Set shown to false to hide the message. */
   onHide?: () => void
 }
 

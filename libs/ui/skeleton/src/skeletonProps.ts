@@ -1,16 +1,24 @@
 import type { CSSProperties } from 'react'
 
 export interface SkeletonProps {
-  /** Outline of the placeholder. Defaults to rounded. */
+  /**
+   * Placeholder shape. Rounded corners use the theme radius.
+   *
+   * @defaultValue `'rounded'`
+   */
   shape?: 'rounded' | 'rectangle' | 'circle'
-  /** CSS width or pixel count. For circles this is the diameter. */
+  /** Width in pixels or a CSS value. Defaults to 100%. Sets the circle diameter. */
   width?: number | string
-  /** CSS height or pixel count. Supplies the circle diameter when width is omitted. */
+  /** Height in pixels or a CSS value. Defaults to 14 px in the standard theme. Sets the circle diameter when width is omitted. */
   height?: number | string
-  /** Shimmer by default. Pass false for a static placeholder. */
+  /**
+   * Wave effect. Pass false for a static placeholder.
+   *
+   * @defaultValue `'wave'`
+   */
   animation?: 'wave' | false
-  /** Additional class on the placeholder. */
+  /** Additional CSS class. */
   className?: string
-  /** Inline style overrides, applied after dimensions. */
+  /** Inline styles override the size props. */
   style?: CSSProperties
 }

@@ -7,18 +7,22 @@ Form проверяет поля перед отправкой и показыв
 ```tsx
 import { Button, Form, TextField } from '@quarelle/ui'
 
-;<Form
-  onSubmit={event => {
-    event.preventDefault()
-    invite(new FormData(event.currentTarget))
-  }}
->
-  <TextField name="email" label="Электронная почта" type="email" required />
-  <Button type="submit">Пригласить</Button>
-  <Button type="reset" variant="ghost">
-    Сбросить
-  </Button>
-</Form>
+export function InviteForm({ invite }: { invite: (data: FormData) => void }) {
+  return (
+    <Form
+      onSubmit={event => {
+        event.preventDefault()
+        invite(new FormData(event.currentTarget))
+      }}
+    >
+      <TextField name="email" label="Электронная почта" type="email" required />
+      <Button type="submit">Пригласить</Button>
+      <Button type="reset" variant="ghost">
+        Сбросить
+      </Button>
+    </Form>
+  )
+}
 ```
 
 ## Варианты
@@ -81,14 +85,9 @@ import { Button, Form, TextField } from '@quarelle/ui'
 
 ## API
 
-Поддерживаются атрибуты HTML-формы и ref на HTMLFormElement. Для программной отправки используйте requestSubmit(). Метод submit() обходит обработчик. Для проверки без перемещения фокуса используйте checkValidity().
+[Свойства Form и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/form/#props)
 
-| Свойство   | Назначение                                                |
-| ---------- | --------------------------------------------------------- |
-| children   | Поля и действия формы                                     |
-| onSubmit   | Отправка после успешной проверки или её явного пропуска   |
-| onReset    | Сброс управляемых значений приложением                    |
-| noValidate | Пропуск проверки для всех действий. По умолчанию выключен |
+Поддерживаются атрибуты HTML-формы и ref на HTMLFormElement. Для программной отправки используйте requestSubmit(). Метод submit() обходит обработчик. Для проверки без перемещения фокуса используйте checkValidity().
 
 Form проверяет ограничения HTML. Свойство `Field.invalid` и сообщение `FieldError` сами по себе не блокируют отправку. Для собственной проверки передайте текст ошибки в `input.setCustomValidity(message)` и очистите его через `input.setCustomValidity('')` после исправления. Для собственных контролов обеспечьте вывод сообщения и участие в проверке. При использовании обычного HTML-инпута без встроенного сообщения предусмотрите текст ошибки в приложении. Если нужны стандартные сообщения браузера, используйте обычный элемент form. За серверную проверку и ожидание ответа отвечает приложение.
 

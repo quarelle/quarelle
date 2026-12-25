@@ -222,20 +222,6 @@ function Meeting() {
 
 ## API
 
-| Свойство           | Назначение                                                 |
-| ------------------ | ---------------------------------------------------------- |
-| `label`            | Подпись поля.                                              |
-| `description`      | Пояснение под полем.                                       |
-| `error`            | Сообщение об ошибке.                                       |
-| `id`               | Идентификатор группы.                                      |
-| `aria-describedby` | Идентификаторы дополнительных пояснений.                   |
-| `value`            | Время HH:mm или пустая строка.                             |
-| `onValueChange`    | Полное время или пустая строка после очистки обеих частей. |
-| `onValueCommitted` | Подтверждённое изменение.                                  |
-| `locale`           | Язык и формат часов.                                       |
-| `step`             | Шаг минут в списке и для стрелок, целое от 1 до 60.        |
-| `labels`           | Подписи hours, minutes, dayPeriod и chooseTime.            |
-| `readOnly`         | Только чтение с фокусом.                                   |
-| `disabled`         | Отключить ввод и фокус.                                    |
+[Свойства TimeField и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/timefield/#props)
 
 [Истории](../../../apps/storybook-ui/stories/UI.TimeField.stories.tsx) · [Решение](../../decisions/0316-public-time-field.md)

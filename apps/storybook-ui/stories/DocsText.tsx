@@ -46,7 +46,9 @@ export function DocsState({
   return (
     <section>
       <Heading id={id}>{state.title[locale]}</Heading>
-      <p>{inlineCode(state.description[locale])}</p>
+      {state.description[locale].split('\n\n').map(paragraph => (
+        <p key={paragraph}>{inlineCode(paragraph)}</p>
+      ))}
       {children}
       <Source language="tsx" code={state.example[locale]} />
     </section>

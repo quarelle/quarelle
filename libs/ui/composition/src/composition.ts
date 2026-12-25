@@ -1,13 +1,11 @@
 import type { ReactNode } from 'react'
-
 /** Optional, non-interactive content in reading order. */
 export interface InlineComposition {
-  /** Content before the main label. */
+  /** Content before the label. */
   start?: ReactNode
-  /** Content after the main label. */
+  /** Content after the label. */
   end?: ReactNode
 }
-
 /** Zero is meaningful. Null, booleans and empty strings do not occupy space. */
 export const hasContent = (node: ReactNode) =>
   node != null && typeof node !== 'boolean' && node !== ''

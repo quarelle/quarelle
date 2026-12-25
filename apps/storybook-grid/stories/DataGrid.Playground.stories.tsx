@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { Meta, StoryObj } from '@storybook/react'
+import type { StoryObj } from '@storybook/react'
+import { DataGrid } from '@quarelle/core'
+import type { DemoMeta } from '../../../examples/storybook/shared/demoMeta'
 import type { StoryProps } from './DataGridStory.types'
 import { StoryComponent } from './DataGridStory'
 import { dataGridMeta } from './dataGridMeta'
@@ -8,15 +10,23 @@ import { WithConsole } from './demos/StoryConsole'
 import { createConsoleLog } from './demos/consoleLog'
 
 /**
- * Песочница грида: все фичи и все тумблеры вместе — любое их сочетание. Сценарии каждой
- * фичи — в её разделе.
+ * DataGrid renders the table returned by useCreateTable. Playground controls configure
+ * the demo data and plugins. See [DataGridProps](https://quarelle.github.io/api/core/interfaces/datagridprops/)
+ * for the public component API shared by all grid scenarios.
  */
 const meta = {
   ...dataGridMeta,
-  parameters: { ...dataGridMeta.parameters },
+  component: DataGrid,
+  parameters: {
+    ...dataGridMeta.parameters,
+    controls: {
+      ...dataGridMeta.parameters.controls,
+      include: Object.keys(dataGridMeta.argTypes),
+    },
+  },
   title: 'Quarelle/DataGrid/Playground',
   id: 'tessera-datagrid-playground',
-} satisfies Meta<StoryProps>
+} satisfies DemoMeta<StoryProps>
 
 export default meta
 

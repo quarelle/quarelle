@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { Select } from '@base-ui/react/select'
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type {
+  DemoMeta,
+  DemoStory,
+} from '../../../examples/storybook/shared/demoMeta'
 import { Languages } from 'lucide-react'
 import { expect, userEvent } from 'storybook/test'
 import { Tooltip, SelectTrigger } from '@quarelle/ui'
@@ -111,6 +114,7 @@ function LanguageSelect({
 }
 
 const meta = {
+  component: SelectTrigger,
   title: 'Quarelle/UI Kit/SelectTrigger',
   id: 'tessera-ui-selecttrigger',
   args: {
@@ -132,9 +136,9 @@ const meta = {
       <LanguagePicker {...args} />
     </UiCanvas>
   ),
-} satisfies Meta<Args>
+} satisfies DemoMeta<Args>
 export default meta
-type Story = StoryObj<typeof meta>
+type Story = DemoStory<typeof meta>
 
 export const SelectTriggerPlayground: Story = {
   name: 'Playground',
@@ -203,7 +207,8 @@ export const SelectTriggerWaiting: Story = {
   name: 'Pending',
   parameters: noControls(),
   args: { pending: true },
-  play: async ({ canvas }) => {
+  play: async ({ canvas, globals }) => {
+    if (globals?.renderOnly) return
     const trigger = canvas.getByRole('combobox')
     await userEvent.click(trigger)
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')

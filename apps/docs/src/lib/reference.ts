@@ -37,7 +37,7 @@ export const labelKeys = (): LabelEntry[] => {
     value: typeof value === 'string' ? value : null,
   }))
   const owned = allLabelSets.flatMap(set =>
-    set.keys.map(key => ({
+    Object.keys(set.defaults).map(key => ({
       key: `${set.id}.${key}`,
       value: set.defaults[key] ?? null,
     })),

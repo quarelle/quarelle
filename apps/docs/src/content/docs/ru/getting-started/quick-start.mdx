@@ -1,6 +1,6 @@
 ---
 title: Первая таблица
-revision: 2
+revision: 3
 ---
 
 import { Code } from '@astrojs/starlight/components'
@@ -8,7 +8,7 @@ import records from '../../../../../../../examples/orders/first-orders.ts?raw'
 import grid from '../../../../../../../examples/orders/first-table.tsx?raw'
 import StoryLink from '../../../../components/StoryLink.astro'
 
-После [установки](../installation/) соберём таблицу из пяти заказов с главной страницы. Создайте два файла рядом.
+После [установки](../installation/) соберём таблицу из пяти заказов. Создайте два файла рядом.
 
 ## Опишите заказы и колонки
 
@@ -18,7 +18,7 @@ import StoryLink from '../../../../components/StoryLink.astro'
 
 ## Выведите таблицу
 
-Передайте данные и колонки в хук и выведите `<OrdersTable />` на странице приложения. Для русских заголовков вызовите `orderColumns("ru")`.
+Передайте данные и колонки в хук и выведите `<OrdersTable />` на странице приложения. Для русских заголовков и формата сумм используйте `<OrdersTable locale="ru" />`. В Storybook дополнительно передан словарь команд через `localization`.
 
 <Code code={grid} lang="tsx" title="first-table.tsx" />
 

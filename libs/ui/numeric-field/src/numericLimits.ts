@@ -5,19 +5,17 @@ import {
 } from '../../../runtime/numbers/src/decimal'
 
 export { plain, shiftPercent } from '../../../runtime/numbers/src/percent'
-
 /** Regional number formats with matching input and output rules. */
 export type NumericLocale = 'ru-RU' | 'en-US'
-
 /** @inline */
 export interface NumericLimits<T> {
-  /** Inclusive lower bound. */
+  /** Inclusive lower bound. Use a ratio for percentages. */
   min?: T
-  /** Inclusive upper bound. */
+  /** Inclusive upper bound. Use a ratio for percentages. */
   max?: T
   /** Positive amount added or subtracted by each step. */
   step: T
-  /** Maximum decimal places including trailing zeros. Zero allows integers only. */
+  /** Maximum decimal places including trailing zeros. */
   maxFractionDigits?: number
 }
 

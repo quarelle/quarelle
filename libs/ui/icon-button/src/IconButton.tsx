@@ -36,20 +36,24 @@ const iconButtonClass = clsx(
 const simpleIconButtonClass = clsx(iconButtonClass, ringStyles.ring)
 
 export interface ButtonTooltipProps {
-  /** Tooltip side. */
+  /**
+   * Preferred tooltip side. Use top, right, bottom or left.
+   *
+   * @defaultValue `'top'`
+   */
   tooltipSide?: TooltipSide
   /**
-   * Tooltip on a disabled button too: it stays in the focus order and under the pointer
-   * (`aria-disabled`), presses don't go through.
+   * Enables the tooltip and keyboard focus when disabled.
+   *
+   * @defaultValue `false`
    */
   tooltipWhenDisabled?: boolean
 }
-
 /** Action tone (ADR 0206): `danger` — the action irreversibly loses user data. */
 export interface ToneProps {
+  /** Use danger for actions that permanently discard data. */
   tone?: 'danger'
 }
-
 /**
  * Shared props of the kit's derived buttons (ADR 0128): busy state,
  * the disabled tooltip and the tone — as in the base.
@@ -60,25 +64,41 @@ export interface DerivedButtonProps extends ButtonStatesProps, ToneProps {
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void
   'data-testid'?: string
 }
-
 /**
  * Active state of a button (ADR 0129): icon color and a badge — a dot or a number. Only a button
  * that is passed `active` has the badge node.
  */
 export interface ActiveProps {
-  /** The action is on: a filter is set, columns are hidden, a mode is chosen. */
+  /**
+   * Marks an active mode.
+   *
+   * @defaultValue `false`
+   */
   active?: boolean
-  /** A number in the badge instead of a dot — on an active button when `count` > 0. */
+  /** Positive count in place of the active dot. */
   count?: number
-  /** Icon of the active button instead of the regular one; the badge stays. */
+  /**
+   * Replaces the icon while active.
+   *
+   * @defaultValue `children`
+   */
   activeIcon?: ReactNode
-  /** `false` — no badge; the icon color stays. */
+  /**
+   * Shows the active indicator.
+   *
+   * @defaultValue `true`
+   */
   indicator?: boolean
-  /** Badge tone: `error` — the failure log's counter (ADR 0177, JR1). */
+  /**
+   * Tone of the active indicator.
+   *
+   * @defaultValue `'active'`
+   */
   indicatorTone?: 'active' | 'draft' | 'error'
   /**
-   * Has something not applied (ADR 0178, §4): a dot in the unsaved color, the button is visible
-   * without hover. With `active` the active state wins — the active dot.
+   * Marks unapplied changes. Active takes priority.
+   *
+   * @defaultValue `false`
    */
   draft?: boolean
 }
@@ -91,23 +111,74 @@ export interface IconButtonProps
     ButtonAppearanceProps,
     ActiveProps,
     ToneProps {
-  /** Accessible name of the button. */
+  /**
+   * Prevents activation.
+   *
+   * @defaultValue `false`
+   */
+  disabled?: ButtonHTMLAttributes<HTMLButtonElement>['disabled']
+  /**
+   * Button behavior in a form.
+   *
+   * @defaultValue `'button'`
+   */
+  type?: ButtonHTMLAttributes<HTMLButtonElement>['type']
+  /** Shows progress while keeping the button actionable. */
+  'aria-busy'?: ButtonHTMLAttributes<HTMLButtonElement>['aria-busy']
+  /**
+   * Overrides the accessible name from label.
+   *
+   * @defaultValue `label`
+   */
+  'aria-label'?: ButtonHTMLAttributes<HTMLButtonElement>['aria-label']
+  /** Called when the button is activated. */
+  onClick?: ButtonHTMLAttributes<HTMLButtonElement>['onClick']
+  /**
+   * Transparent, bordered or elevated appearance.
+   *
+   * @defaultValue `'ghost'`
+   */
+  variant?: ButtonAppearanceProps['variant']
+  /**
+   * Preferred tooltip side. Use top, right, bottom or left.
+   *
+   * @defaultValue Placement preference or top
+   */
+  tooltipSide?: ButtonTooltipProps['tooltipSide']
+
+  /** Accessible name and fallback tooltip. */
   label?: string
-  /** Button tooltip; its accessible name by default. */
+  /**
+   * Tooltip text. Supply the accessible name separately.
+   *
+   * @defaultValue `label`
+   */
   tooltip?: string
-  /** Shape: `circle` (header, cell and row buttons), `square` — a rounded square (panels). */
+  /**
+   * Button shape.
+   *
+   * @defaultValue `'circle'`
+   */
   shape?: 'circle' | 'square'
-  /** Compact and xs share a 24 px target. The xs surface is 20 px with a 12 px icon. */
+  /**
+   * Button and icon size.
+   *
+   * @defaultValue `'default'`
+   */
   size?: 'default' | 'compact' | 'xs'
-  /** A disabled button stays in the focus order (`aria-disabled`) — Base UI Button. */
+  /**
+   * Keeps the disabled button in the tab order.
+   *
+   * @defaultValue `tooltipWhenDisabled`
+   */
   focusableWhenDisabled?: boolean
-  /** A custom element instead of the button (for example `<Popover.Trigger />`) — a Base UI render prop. */
+  /** Replaces the root element. Forward its attributes and ref. */
   render?: ReactElement
-  /** Class applied in the disabled state */
+  /** Additional class when disabled. */
   disabledClassName?: string
+  /** Action icon. */
   children?: ReactNode
 }
-
 /** Действие, состояние которого показывает сам владелец кнопки (ADR 0177). */
 export const SimpleIconButton = ({
   label,
@@ -144,7 +215,6 @@ export const SimpleIconButton = ({
     button
   )
 }
-
 /**
  * The kit's icon button (ADR 0098) built on Base UI Button: default side `--qrl-comp-button-size`, icon
  * `--qrl-comp-button-icon-size` (suffixes `-compact` and `-xs` for smaller buttons),

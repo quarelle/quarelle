@@ -70,17 +70,19 @@ import { Button, Popover } from '@quarelle/ui'
 ```tsx
 const [open, setOpen] = useState(false)
 
-<Popover open={open} onOpenChange={setOpen}>
-  <Popover.Trigger>
-    <Button>Детали встречи</Button>
-  </Popover.Trigger>
-  <Popover.Content label="Детали встречи">
-    <Popover.Body>Переговорная «Север»</Popover.Body>
-    <Popover.Footer>
-      <Button onClick={() => setOpen(false)}>Закрыть</Button>
-    </Popover.Footer>
-  </Popover.Content>
-</Popover>
+return (
+  <Popover open={open} onOpenChange={setOpen}>
+    <Popover.Trigger>
+      <Button>Детали встречи</Button>
+    </Popover.Trigger>
+    <Popover.Content label="Детали встречи">
+      <Popover.Body>Переговорная «Север»</Popover.Body>
+      <Popover.Footer>
+        <Button onClick={() => setOpen(false)}>Закрыть</Button>
+      </Popover.Footer>
+    </Popover.Content>
+  </Popover>
+)
 ```
 
 ### Размеры и прокрутка
@@ -220,3 +222,7 @@ function Booking({ slots }: { slots: string[] }) {
 ```
 
 [Решение о фокусе и размерах](../../decisions/0371-popover-continuity.md) · [Истории](../../../apps/storybook-ui/stories/UI.Popover.stories.tsx) · [Решение](../../decisions/0324-public-popover.md)
+
+## API
+
+[Свойства Popover и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/popover/#props)

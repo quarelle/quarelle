@@ -1,18 +1,44 @@
 ---
 title: Installation
-revision: 6
+revision: 7
 ---
 
 import { Code } from '@astrojs/starlight/components'
 import portalCode from '../../../../snippets/ui-portal.tsx?raw'
 
-For your first table with sorting and row selection, install the core and plugins in a React 18 or 19 application.
+The [orders grid](../quick-start/) needs matching React and React DOM majors (18 or 19), Node.js 22.12 or later and TanStack Table 9. Install `@tanstack/react-table` directly when importing column types.
+
+## Before the npm release
+
+In the [Quarelle repository](https://github.com/quarelle/quarelle), use the Node.js version in `.nvmrc` and the pnpm version in the root `package.json` under `packageManager`. Build four matching archives from the repository root.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm run build:packages
+mkdir archives
+pnpm --dir packages/core-runtime pack --pack-destination ../../archives
+pnpm --dir packages/plugins-runtime pack --pack-destination ../../archives
+pnpm --dir packages/core pack --pack-destination ../../archives
+pnpm --dir packages/plugins pack --pack-destination ../../archives
+```
+
+Copy the archives into an empty `vendor` directory in your application. Run this command in Bash from the application root. In PowerShell, list each archive path separated by spaces in place of the wildcard.
+
+```bash
+npm install @tanstack/react-table@9 ./vendor/quarelle-*.tgz
+```
+
+The two internal `-runtime` packages require no imports. To include UI Kit, run the same `pack` command for `packages/ui` and copy its archive alongside the others before installing.
+
+## After the npm release
+
+A basic grid needs only `@quarelle/core`. Add `@quarelle/plugins` for sorting and row selection. Internal dependencies install automatically.
 
 ```bash
 npm install @quarelle/core @quarelle/plugins
 ```
 
-A basic table only needs `@quarelle/core`. Install `@quarelle/ui` separately to use UI Kit components in your application.
+Install `@quarelle/ui` separately to use UI Kit components in your application.
 
 ```bash
 npm install @quarelle/ui

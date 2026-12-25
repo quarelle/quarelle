@@ -250,18 +250,6 @@ function Meeting() {
 
 ## API
 
-| Свойство         | Назначение                                                                       |
-| ---------------- | -------------------------------------------------------------------------------- |
-| `mode`           | Один день или диапазон.                                                          |
-| `value`          | Дата либо объект с границами from и to. Для отсутствующей даты используйте null. |
-| `onValueChange`  | Получает новое значение в выбранном режиме.                                      |
-| `locale`         | Регион BCP 47 для дат и начала недели, например fr-FR.                           |
-| `timeZone`       | Часовой пояс IANA. По умолчанию локальный.                                       |
-| `month`          | Отображаемый месяц YYYY-MM.                                                      |
-| `onMonthChange`  | Получает запрошенный месяц YYYY-MM.                                              |
-| `getDateTooltip` | Подсказка для даты YYYY-MM-DD. Пустая строка, null или undefined скрывают её.    |
-| `isDateDisabled` | Возвращает true для недоступных дат YYYY-MM-DD.                                  |
-| `loading`        | Запретить выбор до получения доступных дат.                                      |
-| `required`       | Запретить снятие выбора в режиме single.                                         |
+[Свойства Calendar и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/calendar/#props)
 
 [Истории](../../../apps/storybook-ui/stories/UI.Calendar.stories.tsx) · [Решение](../../decisions/0317-public-calendar.md) · [Границы и фокус](../../decisions/0368-calendar-date-adapter.md)

@@ -15,9 +15,11 @@ import { Spinner } from '@quarelle/ui'
 Подберите диаметр под соседний текст или иконку. По умолчанию он равен 16 px.
 
 ```tsx
-<Spinner size={12} />
-<Spinner />
-<Spinner size={24} />
+<>
+  <Spinner size={12} />
+  <Spinner />
+  <Spinner size={24} />
+</>
 ```
 
 ## Доступность
@@ -54,3 +56,7 @@ import { Spinner } from '@quarelle/ui'
 Для динамических сообщений оставляйте область статуса на странице и обновляйте текст внутри неё.
 
 [Истории](../../../apps/storybook-ui/stories/UI.Spinner.stories.tsx) · [Решение](../../decisions/0334-public-spinner.md) · [Проверки](../../../apps/storybook-ui/stories/__tests__/visual/spinner-ui.test.tsx)
+
+## API
+
+[Свойства Spinner и значения по умолчанию](https://quarelle.github.io/ru/api/ui/functions/spinner/#props)

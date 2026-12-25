@@ -95,6 +95,7 @@ function DirectoryGrid({
     columns: directoryColumns,
     getRowId: row => row.id,
     plugins: directoryPlugins,
+    lang: locale,
     locale: locale === 'ru' ? 'ru-RU' : undefined,
   })
   return (

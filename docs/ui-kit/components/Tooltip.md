@@ -268,3 +268,7 @@ export function ReportButton({ openReport }: { openReport: () => void }) {
 В [UI.Tooltip.stories.tsx](../../../apps/storybook-ui/stories/UI.Tooltip.stories.tsx) проверьте обе темы, Tab и Escape. В Playground нажмите Escape до появления подсказки. Для числового значения `0` ожидается видимый текст. В Playground измените delayDuration и очистите title. Убедитесь, что кнопка по-прежнему работает. На сенсорном экране сравните удержание с коротким касанием. Для локальной темы используйте UiPortalProvider из публичного входа /ui.
 
 У самостоятельного `Tooltip` наведение включено по умолчанию. `interactive={false}` пропускает указатель к элементам под подсказкой и отключает выделение текста. Встроенные подсказки других компонентов сохраняют свои настройки. Устаревший `shown` остаётся для совместимости. При переходе на `open` обрабатывайте запросы через `onOpenChange`. См. [ADR 0258](../../decisions/0258-tooltip-options.md).
+
+## API
+
+[Свойства Tooltip и значения по умолчанию](https://quarelle.github.io/ru/api/ui/functions/tooltip/#props)

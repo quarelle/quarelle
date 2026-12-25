@@ -24,12 +24,12 @@ const locales = ['ru-RU', 'en-US', 'en-GB'].map(value => ({
   label: value,
 }))
 
-function attendance(count: number | null, locale: string) {
-  const ru = locale === 'ru-RU'
+function attendance(count: number | null, language: string, locale: string) {
+  const ru = language === 'ru-RU'
   if (count === null)
     return ru ? 'Число участников не указано' : 'Attendance unknown'
   const number = new Intl.NumberFormat(locale).format(count)
-  const form = new Intl.PluralRules(locale).select(count)
+  const form = new Intl.PluralRules(language).select(count)
   const nouns = {
     ru: { one: 'участник', few: 'участника', other: 'участников' },
     en: { one: 'participant', few: 'participants', other: 'participants' },
@@ -98,7 +98,9 @@ function Meeting() {
               value={count}
               onValueChange={setCount}
             />
-            <output style={storyCaption}>{attendance(count, locale)}</output>
+            <output style={storyCaption}>
+              {attendance(count, locale, usFormat ? 'en-US' : locale)}
+            </output>
           </div>
         </UiLocaleProvider>
       </div>

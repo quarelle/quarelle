@@ -1,14 +1,16 @@
 import '../../theme/src/theme.css'
 import ring from '../../ring-states/src/ringStates.module.css'
-
 /** Indeterminate activity indicator. */
 export interface SpinnerProps {
-  /** Diameter in pixels. Defaults to 16. */
+  /**
+   * Diameter in pixels.
+   *
+   * @defaultValue `16`
+   */
   size?: number
-  /** Accessible status name. Omit when nearby content already conveys progress. */
+  /** Status name. Omit to hide the spinner from screen readers. */
   label?: string
 }
-
 /** Indicates work in progress without estimating its duration. */
 export function Spinner({ size = 16, label }: SpinnerProps) {
   const name = label?.trim() || undefined

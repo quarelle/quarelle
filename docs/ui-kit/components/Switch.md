@@ -112,3 +112,7 @@ return (
 [Switch](../../../libs/ui/switch/src/Switch.tsx) объединяет корень и бегунок Base UI. Компонент доступен вне грида. Функция `className` получает текущее состояние. Появление и исчезновение подписи сохраняют фокус и значение.
 
 [Истории](../../../apps/storybook-ui/stories/UI.Switch.stories.tsx) · [Тесты](../../../apps/storybook-grid/stories/__tests__/visual/ui-components.test.tsx) · [ADR 0017](../../decisions/0017-ui-components.md) · [ADR 0176](../../decisions/0176-cell-action-status.md) · [ADR 0264](../../decisions/0264-switch-label.md)
+
+## API
+
+[Свойства Switch и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/switch/#props)

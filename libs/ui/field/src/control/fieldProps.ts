@@ -1,29 +1,65 @@
 import type { InputHTMLAttributes, ReactElement, ReactNode } from 'react'
 
 export interface FieldProps extends InputHTMLAttributes<HTMLInputElement> {
+  /**
+   * Excludes the field from tab order and form submission.
+   *
+   * @defaultValue `false`
+   */
+  disabled?: InputHTMLAttributes<HTMLInputElement>['disabled']
+  /** Hint shown when empty. */
+  placeholder?: InputHTMLAttributes<HTMLInputElement>['placeholder']
+  /**
+   * Allows focus and copying but prevents editing.
+   *
+   * @defaultValue `false`
+   */
+  readOnly?: InputHTMLAttributes<HTMLInputElement>['readOnly']
+  /** Controlled input text. Field does not accept `children`. */
+  value?: InputHTMLAttributes<HTMLInputElement>['value']
+  /** Receives the change event when the value changes. */
+  onChange?: InputHTMLAttributes<HTMLInputElement>['onChange']
+  /** Initial uncontrolled value. */
+  defaultValue?: InputHTMLAttributes<HTMLInputElement>['defaultValue']
+  /** Space-separated IDs of hints and errors. */
+  'aria-describedby'?: InputHTMLAttributes<HTMLInputElement>['aria-describedby']
+  /** Accessible name when no visible label is present. */
+  'aria-label'?: InputHTMLAttributes<HTMLInputElement>['aria-label']
+
   /** Use value or defaultValue for input text and start or end for adjacent content. */
   children?: never
-  /** Content before the input, such as a decorative icon or an action. */
+  /** Content before the input. */
   start?: ReactNode
-  /** Content after the input, such as a unit or one or more buttons. */
+  /** Content after the input. */
   end?: ReactNode
-  /** Field element. Defaults to `<input>`. */
+  /**
+   * Element that forwards props and the ref to the input.
+   *
+   * @defaultValue `<input />`
+   */
   render?: ReactElement
-  /** Show the error border and aria-invalid. Use native constraints or setCustomValidity to block submission. */
+  /**
+   * Marks the input invalid. The aria-invalid attribute also applies. Use constraints or setCustomValidity to prevent submission.
+   *
+   * @defaultValue `false`
+   */
   invalid?: boolean
 }
-
 /** @inline */
 export type FieldInfo = {
-  /** ID of the native input. Generated when omitted. */
+  /** ID of the input or segmented group. Generated when omitted. */
   id?: string
-  /** Visible label associated with the input. */
+  /** Visible field label. */
   label: string
-  /** Persistent hint below the field. */
+  /** Persistent description below the field. */
   description?: string
-  /** Require a nonempty value. */
+  /**
+   * Requires a nonempty value.
+   *
+   * @defaultValue `false`
+   */
   required?: boolean
-  /** Validation message supplied by the application. */
+  /** Application error that blocks commit and submission. */
   error?: string
   /** Additional space-separated description IDs. */
   'aria-describedby'?: string

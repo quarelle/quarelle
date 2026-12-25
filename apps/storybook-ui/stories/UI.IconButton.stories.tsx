@@ -1,5 +1,8 @@
 import { useDangerAction } from './__mocks__/ActionConfirmation'
-import { Meta, StoryObj } from '@storybook/react'
+import type {
+  DemoMeta,
+  DemoStory,
+} from '../../../examples/storybook/shared/demoMeta'
 import { useArgs } from 'storybook/preview-api'
 import { useId, useState } from 'react'
 import {
@@ -88,7 +91,8 @@ const VARIANTS = ['ghost', 'outline', 'overlay'] as const
 const meta = {
   title: 'Quarelle/UI Kit/IconButton',
   id: 'tessera-ui-iconbutton',
-  component: IconButtonDemo,
+  component: IconButton,
+  render: args => <IconButtonDemo {...args} />,
   argTypes: {
     label: { control: 'text' },
     tooltip: { control: 'text' },
@@ -127,11 +131,11 @@ const meta = {
     pending: false,
     onClick: fn(),
   },
-} satisfies Meta<typeof IconButtonDemo>
+} satisfies DemoMeta<typeof IconButtonDemo>
 
 export default meta
 
-type Story = StoryObj<typeof meta>
+type Story = DemoStory<typeof meta>
 
 export const IconButtonPlayground: Story = {
   name: 'Playground',

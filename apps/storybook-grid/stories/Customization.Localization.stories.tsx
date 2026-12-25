@@ -197,8 +197,8 @@ const FROM_JSON: readonly DemoStoryStep[] = [
   {
     title: { ru: 'Словарь из JSON', en: 'A dictionary from JSON' },
     hint: {
-      ru: 'Приложение передаёт словарь из JSON-файла и язык `ru-RU`: поле «Поиск», диапазон «1–25 из 1 000» — число с русским разделителем.',
-      en: 'The app passes a dictionary from a JSON file and the `ru-RU` locale: the search field and the page range are now in Russian, and 1,000 uses the Russian thousands separator.',
+      ru: 'Приложение передаёт словарь из JSON-файла, язык `ru` и регион `ru-RU`. В таблице поле «Поиск», диапазон «1–25 из 1 000» — число с русским разделителем.',
+      en: 'The app passes a dictionary from a JSON file, `lang: "ru"` and `locale: "ru-RU"`. The search field and the page range are now in Russian, and 1,000 uses the Russian thousands separator.',
     },
     props: () => ({ locale: 'ru' }),
     enter: closePopups,

@@ -1,23 +1,29 @@
 import type { AriaAttributes, MouseEvent, ReactNode } from 'react'
-
 /** One destination or a static value in a panel. */
 export interface NavigationItemProps {
-  /** Non-interactive label naming the destination. */
+  /** Destination label. */
   title: ReactNode
-  /** Optional secondary line below the title. */
+  /** Description below the label. */
   description?: ReactNode
-  /** Decorative content before the title. */
+  /** Leading decoration. */
   start?: ReactNode
-  /** Trailing text, truncated when space is limited. */
+  /** Trailing value. */
   value?: string
-  /** Position the navigation arrow for entering or leaving a section. */
+  /**
+   * Use forward for a trailing arrow or back for a leading return arrow.
+   *
+   * @defaultValue `'forward'`
+   */
   direction?: 'forward' | 'back'
-  /** Activate a destination. Omit for a static row. */
+  /** Opens a section or goes back. Omit for a static row. */
   onAction?: (event: MouseEvent<HTMLButtonElement>) => void
-  /** Keep an unavailable destination focusable without activating it. */
+  /**
+   * Blocks navigation and hides the arrow. The button remains focusable.
+   *
+   * @defaultValue `false`
+   */
   disabled?: boolean
 }
-
 /** Full navigation row replacement. Preserve ARIA and data attributes on the root.
  * @inline
  */

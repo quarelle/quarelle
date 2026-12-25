@@ -14,13 +14,15 @@ import { longestTransition } from '../../../runtime/dom/src/cssTime'
 import { phaseLayerOf } from './useErrorFlash'
 
 import styles from '../../ring-states/src/ringStates.module.css'
-
 /** @inline */
 export interface ButtonStatesProps {
-  /** Show a spinner and expose aria-busy and aria-disabled without removing focus. */
+  /**
+   * Shows progress and blocks repeated activation while preserving focus.
+   *
+   * @defaultValue `false`
+   */
   pending?: boolean
 }
-
 /** Keep the spinner mounted through fade-out without delaying activation. */
 export function usePendingSpinner(
   ref: RefObject<HTMLElement | null>,
@@ -56,7 +58,6 @@ export function usePendingSpinner(
     'aria-hidden': true,
   })
 }
-
 /**
  * Ожидание кнопки (ADR 0250). `busy` — ожидание, которое отметили
  * снаружи `aria-busy` (серверное действие, ADR 0116): индикатор виден, нажатия не глушатся.

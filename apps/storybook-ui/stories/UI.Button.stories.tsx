@@ -1,5 +1,8 @@
 import { useDangerAction } from './__mocks__/ActionConfirmation'
-import { Meta, StoryObj } from '@storybook/react'
+import type {
+  DemoMeta,
+  DemoStory,
+} from '../../../examples/storybook/shared/demoMeta'
 import { useState, type ReactNode } from 'react'
 
 import { ArrowUpRight, RotateCw, Save } from 'lucide-react'
@@ -68,10 +71,12 @@ function ButtonDemo({
 
 const VARIANTS = ['outline', 'ghost', 'overlay'] as const
 
+/** Button renders an action by default. Pass href to render a link with target and rel. */
 const meta = {
   title: 'Quarelle/UI Kit/Button',
   id: 'tessera-ui-button',
-  component: ButtonDemo,
+  component: Button,
+  render: args => <ButtonDemo {...args} />,
   argTypes: {
     variant: { control: 'inline-radio', options: VARIANTS },
     tone: {
@@ -98,11 +103,11 @@ const meta = {
     pending: false,
     onClick: fn(),
   },
-} satisfies Meta<typeof ButtonDemo>
+} satisfies DemoMeta<typeof ButtonDemo>
 
 export default meta
 
-type Story = StoryObj<typeof meta>
+type Story = DemoStory<typeof meta>
 
 export const ButtonPlayground: Story = {
   name: 'Playground',

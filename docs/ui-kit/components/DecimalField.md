@@ -330,6 +330,8 @@ import { DecimalField } from '@quarelle/ui'
 
 ## API
 
+[Свойства DecimalField и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/decimalfield/#props)
+
 [Общие правила полей ввода](../patterns/fields.md)
 
 Управляемое поле получает `value` и `onValueChange`, неуправляемое — `defaultValue`. Для сохранения отдельного поля используйте `onValueCommitted`. При передаче `name` форма отправляет десятичную запись с точкой, для пустого поля — пустую строку. Для серверного рендера явно задайте `locale` и `lang`.

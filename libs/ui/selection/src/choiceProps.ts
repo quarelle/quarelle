@@ -5,7 +5,6 @@ import type {
   Ref,
   SyntheticEvent,
 } from 'react'
-
 /** Call cancel synchronously to keep the current selection.
  * @inline
  */
@@ -18,7 +17,6 @@ export interface ChoiceChangeDetails {
   allowPropagation: () => void
   isPropagationAllowed: boolean
 }
-
 /** @inline */
 interface GroupState {
   disabled: boolean
@@ -30,7 +28,6 @@ interface GroupState {
   filled: boolean
   focused: boolean
 }
-
 /** @inline */
 export interface ChoiceState extends GroupState {
   checked: boolean
@@ -60,21 +57,44 @@ type Attributes<Element> = Omit<
 export type ChoiceAttributes<Element, State = GroupState> = {
   [K in keyof Attributes<Element>]: ChoiceHandler<Attributes<Element>[K]>
 } & {
+  /** Styles or a function of the current state. */
   style?: CSSProperties | ((state: State) => CSSProperties | undefined)
+  /**
+   * Prevents interaction.
+   *
+   * @defaultValue `false`
+   */
   disabled?: boolean
+  /**
+   * Requires a selection before submitting the form.
+   *
+   * @defaultValue `false`
+   */
   required?: boolean
+  /**
+   * Keeps the control focusable and prevents changes.
+   *
+   * @defaultValue `false`
+   */
   readOnly?: boolean
+  /** Ref to the hidden form input. */
   inputRef?: Ref<HTMLInputElement>
 }
 
 export type ChoiceRootProps = ChoiceAttributes<HTMLSpanElement, ChoiceState> & {
+  /**
+   * Indicates that the root is a native button.
+   *
+   * @defaultValue `false`
+   */
   nativeButton?: boolean
+  /** Replaces the root element. Forward its attributes and ref. */
   render?:
     | ReactElement
     | ((
         props: HTMLAttributes<any> & { ref?: Ref<any> },
         state: ChoiceState,
       ) => ReactElement)
-  /** Plain text for the clickable label. Omit when using an external label. */
+  /** Clickable label text. Provide an accessible name when omitted. */
   children?: string
 }

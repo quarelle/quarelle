@@ -1,15 +1,42 @@
 ---
 title: Accessibility
-description: WCAG 2.2 AA, keyboard, screen readers and touch.
+description: Keyboard navigation, editing and alternatives to dragging.
+revision: 1
 sidebar:
   label: Overview
 ---
 
 import StoryLink from '../../../components/StoryLink.astro'
 
-The grid targets WCAG 2.2 AA. It always builds a valid ARIA tree with accessible names. With `enableKeyboardNavigation` it becomes a `grid` with arrow-key navigation; without it, it is a `table` and every control is reachable with Tab. Everything you can do by dragging, you can also do from a menu.
+Set `enableKeyboardNavigation: true` in `useCreateTable` and press Tab to enter the grid. Without cell navigation, Tab moves between individual controls. Commands depend on the focused cell and enabled plugins. On Apple keyboards use Command instead of Ctrl.
 
-The full guide is being written. Until then:
+## Navigation
+
+| Destination                 | Keys                                |
+| --------------------------- | ----------------------------------- |
+| Adjacent cell               | Arrow keys                          |
+| Start or end of the row     | Home or End, or Ctrl + ← / →        |
+| Top or bottom of the column | Ctrl + ↑ / ↓                        |
+| First or last corner        | Ctrl + Home / End                   |
+| One screen up or down       | Page Up / Page Down, or Alt + ↑ / ↓ |
+
+Press Ctrl + Enter to focus a control in the cell. Tab and Shift + Tab move between controls. Escape closes an open menu first. Press Escape again to return to the cell. From cell navigation, Tab leaves the grid.
+
+## Selection and editing
+
+- Click a cell and Shift-click another to select a range, or hold Shift while moving with the arrow keys. Add Ctrl to extend to the edge. Ctrl + A selects all cells. Ctrl + C copies the selection. Right-click or press Shift + F10 to open the context menu.
+- Space toggles row selection. On an editable checkbox it toggles the value instead. To select all rows, focus the header checkbox and press Space.
+- Press Enter or F2 to edit a value. Escape cancels the edit once any nested list has closed. Clicking outside can save a date, cancel a single lookup choice or confirm a multiple selection. Use Escape before leaving to discard a draft.
+
+## Headers, rows and trees
+
+Enter on a sortable header cycles the sort order. Shift + Enter adds another sort column. Use Ctrl + Enter and Tab to reach pinning or the resize handle. On that handle, use ← or → to resize, Shift for larger steps and Home to reset.
+
+Click a move handle or focus it and press Enter to move without dragging. Alt + Shift + ← / → moves a column from its header. Alt + Shift + ↑ / ↓ moves a row. In a tree, Alt + Shift + → / ← indents or outdents a row where allowed.
+
+Press Enter on an expand control. From the first cell, press ← to focus the row so a screen reader can announce its level and expanded state. Press → to expand or enter the expanded row. Press ← to collapse or move to the parent.
+
+## Examples
 
 - <StoryLink
     id="tessera-datagrid-accessibility--accessibility-playground"

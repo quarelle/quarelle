@@ -721,7 +721,7 @@ const RESOLVED_DEFAULTS: Record<string, string> = Object.fromEntries(
 )
 
 interface ThemingArgs {
-  colorMode: 'light' | 'dark'
+  colorMode: 'auto' | 'light' | 'dark'
   loading: 'off' | 'initial' | 'refresh'
   loadError: boolean
   [arg: string]: string | number | boolean
@@ -921,6 +921,7 @@ const meta = {
   id: 'tessera-customization-theming',
   component: ThemingDemo,
   args: {
+    colorMode: 'auto',
     loading: 'off',
     loadError: false,
     ...RESOLVED_DEFAULTS,
@@ -978,7 +979,7 @@ const meta = {
   parameters: {
     backgrounds: { disable: true },
     layout: 'fullscreen',
-    controls: { expanded: true },
+    controls: { expanded: true, exclude: ['colorMode'] },
   },
 } satisfies Meta<ThemingArgs>
 

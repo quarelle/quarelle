@@ -171,7 +171,8 @@ export const TimeFieldStep: Story = {
   name: 'Step 15 minutes',
   parameters: noControls(),
   args: { value: '10:15', step: 15 },
-  play: async ({ canvas }) => {
+  play: async ({ canvas, globals }) => {
+    if (globals?.renderOnly) return
     const minutes = canvas.getAllByRole('spinbutton')[1]!
     minutes.focus()
     await userEvent.keyboard('{ArrowUp}')

@@ -1,0 +1,3696 @@
+{
+  "Button": {
+    "disabled": {
+      "description": "Prevents activation.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "type": {
+      "description": "Button behavior in a form.",
+      "defaultValue": "'button'",
+      "type": "'button' | 'reset' | 'submit'",
+      "required": false
+    },
+    "aria-busy": {
+      "description": "Shows progress while keeping the button actionable.",
+      "type": "Booleanish",
+      "required": false
+    },
+    "onClick": {
+      "description": "Called when the button is activated.",
+      "type": "MouseEventHandler<HTMLButtonElement>",
+      "required": false
+    },
+    "tooltip": {
+      "description": "Additional information on hover and focus.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "focusableWhenDisabled": {
+      "description": "Keeps the disabled button in the tab order.",
+      "defaultValue": "tooltipWhenDisabled",
+      "type": "boolean",
+      "required": false
+    },
+    "children": {
+      "description": "Action label.",
+      "type": "ReactNode",
+      "required": true
+    },
+    "start": {
+      "description": "Content before the label.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "end": {
+      "description": "Content after the label.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "pending": {
+      "description": "Shows progress and blocks repeated activation while preserving focus.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "tooltipSide": {
+      "description": "Preferred tooltip side. Use top, right, bottom or left.",
+      "defaultValue": "'top'",
+      "type": "TooltipSide",
+      "required": false
+    },
+    "tooltipWhenDisabled": {
+      "description": "Enables the tooltip and keyboard focus when disabled.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "variant": {
+      "description": "Visual appearance of the action or link.",
+      "defaultValue": "'outline'",
+      "type": "'ghost' | 'outline' | 'overlay'",
+      "required": false
+    },
+    "tone": {
+      "description": "Use danger for actions that permanently discard data.",
+      "type": "'danger'",
+      "required": false
+    }
+  },
+  "ButtonLink": {
+    "download": {
+      "description": "Suggests downloading the file, optionally with a filename.",
+      "type": "any",
+      "required": false
+    },
+    "href": {
+      "description": "Destination URL.",
+      "type": "string",
+      "required": true
+    },
+    "target": {
+      "description": "Where to open the link.",
+      "type": "HTMLAttributeAnchorTarget",
+      "required": false
+    },
+    "rel": {
+      "description": "Relationship to the current page.",
+      "type": "string",
+      "required": false
+    },
+    "children": {
+      "description": "Action label.",
+      "type": "ReactNode",
+      "required": true
+    },
+    "onClick": {
+      "description": "Handles a click on the link.",
+      "type": "MouseEventHandler<HTMLAnchorElement>",
+      "required": false
+    },
+    "variant": {
+      "description": "Visual appearance of the action or link.",
+      "defaultValue": "'outline'",
+      "type": "'ghost' | 'outline' | 'overlay'",
+      "required": false
+    },
+    "start": {
+      "description": "Content before the label.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "end": {
+      "description": "Content after the label.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "tone": {
+      "description": "Use danger for actions that permanently discard data.",
+      "type": "'danger'",
+      "required": false
+    },
+    "tooltip": {
+      "description": "Additional information on hover and focus.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "tooltipSide": {
+      "description": "Preferred tooltip side. Use top, right, bottom or left.",
+      "defaultValue": "'top'",
+      "type": "TooltipSide",
+      "required": false
+    }
+  },
+  "IconButton": {
+    "disabled": {
+      "description": "Prevents activation.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "type": {
+      "description": "Button behavior in a form.",
+      "defaultValue": "'button'",
+      "type": "'button' | 'reset' | 'submit'",
+      "required": false
+    },
+    "aria-busy": {
+      "description": "Shows progress while keeping the button actionable.",
+      "type": "Booleanish",
+      "required": false
+    },
+    "aria-label": {
+      "description": "Overrides the accessible name from label.",
+      "defaultValue": "label",
+      "type": "string",
+      "required": false
+    },
+    "onClick": {
+      "description": "Called when the button is activated.",
+      "type": "MouseEventHandler<HTMLButtonElement>",
+      "required": false
+    },
+    "variant": {
+      "description": "Transparent, bordered or elevated appearance.",
+      "defaultValue": "'ghost'",
+      "type": "'ghost' | 'outline' | 'overlay'",
+      "required": false
+    },
+    "tooltipSide": {
+      "description": "Preferred tooltip side. Use top, right, bottom or left.",
+      "defaultValue": "Placement preference or top",
+      "translateDefault": true,
+      "type": "TooltipSide",
+      "required": false
+    },
+    "label": {
+      "description": "Accessible name and fallback tooltip.",
+      "type": "string",
+      "required": false
+    },
+    "tooltip": {
+      "description": "Tooltip text. Supply the accessible name separately.",
+      "defaultValue": "label",
+      "type": "string",
+      "required": false
+    },
+    "shape": {
+      "description": "Button shape.",
+      "defaultValue": "'circle'",
+      "type": "'circle' | 'square'",
+      "required": false
+    },
+    "size": {
+      "description": "Button and icon size.",
+      "defaultValue": "'default'",
+      "type": "'compact' | 'default' | 'xs'",
+      "required": false
+    },
+    "focusableWhenDisabled": {
+      "description": "Keeps the disabled button in the tab order.",
+      "defaultValue": "tooltipWhenDisabled",
+      "type": "boolean",
+      "required": false
+    },
+    "render": {
+      "description": "Replaces the root element. Forward its attributes and ref.",
+      "type": "ReactElement",
+      "required": false
+    },
+    "disabledClassName": {
+      "description": "Additional class when disabled.",
+      "type": "string",
+      "required": false
+    },
+    "children": {
+      "description": "Action icon.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "pending": {
+      "description": "Shows progress and blocks repeated activation while preserving focus.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "tooltipWhenDisabled": {
+      "description": "Enables the tooltip and keyboard focus when disabled.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "active": {
+      "description": "Marks an active mode.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "count": {
+      "description": "Positive count in place of the active dot.",
+      "type": "number",
+      "required": false
+    },
+    "activeIcon": {
+      "description": "Replaces the icon while active.",
+      "defaultValue": "children",
+      "type": "ReactNode",
+      "required": false
+    },
+    "indicator": {
+      "description": "Shows the active indicator.",
+      "defaultValue": "true",
+      "type": "boolean",
+      "required": false
+    },
+    "indicatorTone": {
+      "description": "Tone of the active indicator.",
+      "defaultValue": "'active'",
+      "type": "'active' | 'draft' | 'error'",
+      "required": false
+    },
+    "draft": {
+      "description": "Marks unapplied changes. Active takes priority.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "tone": {
+      "description": "Use danger for actions that permanently discard data.",
+      "type": "'danger'",
+      "required": false
+    }
+  },
+  "TextLink": {
+    "download": {
+      "description": "Suggests downloading the file, optionally with a filename.",
+      "type": "any",
+      "required": false
+    },
+    "href": {
+      "description": "Destination URL.",
+      "type": "string",
+      "required": true
+    },
+    "target": {
+      "description": "Where to open the link.",
+      "type": "HTMLAttributeAnchorTarget",
+      "required": false
+    },
+    "rel": {
+      "description": "Relationship to the current page.",
+      "type": "string",
+      "required": false
+    },
+    "children": {
+      "description": "Link text.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "onClick": {
+      "description": "Handles a click on the link.",
+      "type": "MouseEventHandler<HTMLAnchorElement>",
+      "required": false
+    },
+    "variant": {
+      "description": "Controls link emphasis in surrounding text.",
+      "defaultValue": "'default'",
+      "type": "'default' | 'muted'",
+      "required": false
+    }
+  },
+  "Bubble": {
+    "lang": {
+      "description": "Language for compact number formatting.",
+      "defaultValue": "Provider region or resolved language",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "tone": {
+      "description": "Indicator color.",
+      "defaultValue": "'accent'",
+      "type": "'accent' | 'active' | 'draft' | 'error'",
+      "required": false
+    },
+    "max": {
+      "description": "Shows a plus sign above the limit. Negative values stay unchanged.",
+      "defaultValue": "99",
+      "type": "number",
+      "required": false
+    },
+    "compact": {
+      "description": "Uses localized compact numbers and takes priority over max.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "size": {
+      "description": "Choose dot for an indicator without a value.",
+      "defaultValue": "'sm'",
+      "type": "'dot' | 'sm'",
+      "required": false
+    },
+    "children": {
+      "description": "Count content. Omit children for dots. Limits and compact notation apply to numbers.",
+      "type": "ReactNode",
+      "required": false
+    }
+  },
+  "Tag": {
+    "children": {
+      "description": "Tag text.",
+      "type": "string",
+      "required": true
+    },
+    "removeLabel": {
+      "description": "Prefix of the accessible name and tooltip, followed by the tag label.",
+      "defaultValue": "Localized remove action",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "onRemove": {
+      "description": "Shows a button and handles removal requests.",
+      "type": "() => void",
+      "required": false
+    }
+  },
+  "TagGroup": {
+    "items": {
+      "description": "Tags in display order.",
+      "type": "readonly TagItem<K>[]",
+      "required": true
+    },
+    "label": {
+      "description": "Accessible group name.",
+      "type": "string",
+      "required": true
+    },
+    "onRemove": {
+      "description": "Receives the key to remove. Without this handler all tags are static.",
+      "type": "(key: K) => void",
+      "required": false
+    },
+    "removeLabel": {
+      "description": "Prefix of the accessible name and tooltip, followed by the tag label.",
+      "defaultValue": "Localized remove action",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    }
+  },
+  "TagItem": {
+    "value": {
+      "description": "Unique key. Strings, numbers and booleans are distinct.",
+      "type": "K",
+      "required": true
+    },
+    "label": { "description": "Tag text.", "type": "string", "required": true },
+    "removable": {
+      "description": "Set to false to keep a tag fixed even with onRemove.",
+      "defaultValue": "true",
+      "type": "boolean",
+      "required": false
+    }
+  },
+  "Tooltip": {
+    "title": {
+      "description": "Tooltip content. An empty value suppresses the tooltip.",
+      "type": "ReactNode",
+      "required": true
+    },
+    "children": {
+      "description": "A single element that forwards a ref and event handlers.",
+      "type": "ReactElement",
+      "required": true
+    },
+    "disabled": {
+      "description": "Suppresses the hint while keeping the trigger usable.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "side": {
+      "description": "Preferred tooltip side. Use top, right, bottom or left.",
+      "defaultValue": "'top'",
+      "type": "TooltipSide",
+      "required": false
+    },
+    "delayDuration": {
+      "description": "Opening delay in milliseconds. Returning to the same trigger during fade-out resumes the tooltip without another delay.",
+      "defaultValue": "200",
+      "type": "number",
+      "required": false
+    },
+    "overflowOnly": {
+      "description": "Shows the hint only for clipped text.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "longPress": {
+      "description": "Opens on touch and hold without activating the trigger.",
+      "defaultValue": "overflowOnly",
+      "type": "boolean",
+      "required": false
+    },
+    "align": {
+      "description": "Alignment along the preferred side.",
+      "defaultValue": "'center'",
+      "type": "'center' | 'end' | 'start'",
+      "required": false
+    },
+    "sideOffset": {
+      "description": "Distance from the anchor in pixels.",
+      "defaultValue": "6",
+      "type": "number",
+      "required": false
+    },
+    "alignOffset": {
+      "description": "Offset along the side in pixels.",
+      "defaultValue": "0",
+      "type": "number",
+      "required": false
+    },
+    "avoidCollisions": {
+      "description": "Allows shifting and flipping near the viewport edge.",
+      "defaultValue": "true",
+      "type": "boolean",
+      "required": false
+    },
+    "anchor": {
+      "description": "Positions the tooltip relative to another element.",
+      "type": "RefObject<Element | null>",
+      "required": false
+    },
+    "followCursor": {
+      "description": "Follows the mouse pointer on hover.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "open": {
+      "description": "Visibility when controlled by the application.",
+      "type": "boolean",
+      "required": false
+    },
+    "defaultOpen": {
+      "description": "Initial uncontrolled visibility.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "onOpenChange": {
+      "description": "Receives requests to open or close.",
+      "type": "(open: boolean) => void",
+      "required": false
+    },
+    "interactive": {
+      "description": "Allows the pointer to enter the tooltip and select text.",
+      "defaultValue": "true",
+      "type": "boolean",
+      "required": false
+    },
+    "closeDelay": {
+      "description": "Delay in milliseconds before closing the tooltip.",
+      "defaultValue": "interactive ? 150 : 0",
+      "type": "number",
+      "required": false
+    },
+    "arrow": {
+      "description": "Shows the arrow pointing to the anchor.",
+      "defaultValue": "true",
+      "type": "boolean",
+      "required": false
+    },
+    "maxWidth": {
+      "description": "Maximum width in pixels or CSS units. Collision avoidance also limits the width to the available space.",
+      "type": "CSSProperties['maxWidth']",
+      "required": false
+    },
+    "shown": {
+      "description": "Keeps the tooltip visible while uncontrolled.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    }
+  },
+  "Checkbox": {
+    "checked": {
+      "description": "Current value when controlled by the application.",
+      "type": "boolean",
+      "required": true
+    },
+    "indeterminate": {
+      "description": "Displays a mixed selection.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "disabled": {
+      "description": "Prevents interaction.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "children": {
+      "description": "Clickable label text. Provide an accessible name when omitted.",
+      "type": "string",
+      "required": false
+    },
+    "label": {
+      "description": "Accessible name. Uses the trimmed label text when omitted.",
+      "defaultValue": "children?.trim()",
+      "type": "string",
+      "required": false
+    },
+    "tooltip": {
+      "description": "Additional hint.",
+      "type": "string",
+      "required": false
+    },
+    "aria-keyshortcuts": {
+      "description": "Names of available keyboard shortcuts.",
+      "type": "string",
+      "required": false
+    },
+    "readOnly": {
+      "description": "Displays a static, non-focusable indicator.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "tabIndex": {
+      "description": "Participation in the tab order.",
+      "type": "number",
+      "required": false
+    },
+    "invalid": {
+      "description": "Marks a validation error.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "aria-describedby": {
+      "description": "IDs of elements describing the field or error.",
+      "type": "string",
+      "required": false
+    },
+    "className": {
+      "description": "CSS class for the root element.",
+      "type": "string",
+      "required": false
+    },
+    "onCheckedChange": {
+      "description": "Receives the next value and the original event when available.",
+      "type": "(checked: boolean, event: Event | undefined) => void",
+      "required": false
+    },
+    "onFocus": {
+      "description": "Called on focus.",
+      "type": "FocusEventHandler<HTMLElement>",
+      "required": false
+    },
+    "onBlur": {
+      "description": "Called on blur.",
+      "type": "FocusEventHandler<HTMLElement>",
+      "required": false
+    },
+    "onKeyDown": {
+      "description": "Called on keydown while focused.",
+      "type": "KeyboardEventHandler<HTMLElement>",
+      "required": false
+    }
+  },
+  "CheckboxGroup": {
+    "minSelected": {
+      "description": "Minimum required to submit.",
+      "defaultValue": "1 when required, otherwise 0",
+      "translateDefault": true,
+      "type": "number",
+      "required": false
+    },
+    "maxSelected": {
+      "description": "Maximum number of selected items.",
+      "type": "number",
+      "required": false
+    },
+    "required": {
+      "description": "Requires at least one selection in a multiple-choice group.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "name": {
+      "description": "Field name submitted with the form.",
+      "type": "string",
+      "required": false
+    },
+    "getFormValue": {
+      "description": "Serializes a key for a named group. Required for numeric and boolean keys.",
+      "type": "(key: K) => string",
+      "required": false,
+      "detail": "Serialize<K>"
+    },
+    "aria-label": {
+      "description": "Accessible name.",
+      "type": "string",
+      "required": true
+    },
+    "aria-describedby": {
+      "description": "IDs of additional descriptions.",
+      "type": "string",
+      "required": false
+    },
+    "children": {
+      "description": "Use CheckboxGroup.Item for string keys. For numeric, boolean, mixed or narrowed keys, provide a function that receives an Item typed to the group key.",
+      "type": "ReactNode | ((Item) => ReactNode)",
+      "required": true,
+      "detail": "GroupChildren<K, (props: CheckboxGroupItemProps<K>) => ReactElement>"
+    },
+    "onValueChange": {
+      "description": "Receives the new array when selection changes.",
+      "type": "(value: K[]) => void",
+      "required": false
+    },
+    "disabled": {
+      "description": "Prevents interaction.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "readOnly": {
+      "description": "Static indicators outside the tab order.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "className": {
+      "description": "CSS class for the item container.",
+      "type": "string",
+      "required": false
+    },
+    "lang": {
+      "description": "Language for group messages.",
+      "defaultValue": "Provider, HTML lang, then en",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "value": {
+      "description": "Selected keys. Mutually exclusive with defaultValue.",
+      "type": "readonly K[]",
+      "required": false
+    },
+    "defaultValue": {
+      "description": "Initial uncontrolled selection.",
+      "defaultValue": "[]",
+      "type": "readonly K[]",
+      "required": false
+    }
+  },
+  "CheckboxGroupItem": {
+    "value": {
+      "description": "Unique key. CheckboxGroup.Item takes a string. The supplied Item takes a key of type K.",
+      "type": "K",
+      "required": true
+    },
+    "children": {
+      "description": "Visible text label.",
+      "type": "string",
+      "required": true
+    },
+    "disabled": {
+      "description": "Prevents interaction.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    }
+  },
+  "RadioGroup": {
+    "aria-label": {
+      "description": "Accessible name.",
+      "type": "string",
+      "required": false
+    },
+    "aria-labelledby": {
+      "description": "IDs of elements that provide the accessible name.",
+      "type": "string",
+      "required": false
+    },
+    "style": {
+      "description": "Styles or a function of the current state.",
+      "type": "((state: GroupState) => CSSProperties | undefined) | CSSProperties",
+      "required": false
+    },
+    "disabled": {
+      "description": "Prevents interaction.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "required": {
+      "description": "Requires a selection before submitting the form.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "readOnly": {
+      "description": "Keeps the control focusable and prevents changes.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "inputRef": {
+      "description": "Ref to the hidden form input.",
+      "type": "Ref<HTMLInputElement>",
+      "required": false
+    },
+    "name": {
+      "description": "Field name submitted with the form.",
+      "type": "string",
+      "required": false
+    },
+    "getFormValue": {
+      "description": "Serializes a key for a named group. Required for numeric and boolean keys.",
+      "type": "(key: Value) => string",
+      "required": false,
+      "detail": "Serialize<Value>"
+    },
+    "form": {
+      "description": "ID of the associated form.",
+      "type": "string",
+      "required": false
+    },
+    "value": {
+      "description": "Selected value when controlled by the application.",
+      "type": "Value",
+      "required": false
+    },
+    "defaultValue": {
+      "description": "Initial uncontrolled selection.",
+      "type": "Value",
+      "required": false
+    },
+    "onValueChange": {
+      "description": "Receives (value, details) with the original key. Call details.cancel() before returning to keep the previous selection.",
+      "type": "(value: Value, details: ChoiceChangeDetails) => void",
+      "required": false
+    },
+    "children": {
+      "description": "String RadioGroup.Item options or a function receiving a typed Item.",
+      "type": "ReactNode | ((Item) => ReactNode)",
+      "required": true,
+      "detail": "GroupChildren<Value, ForwardRefExoticComponent<RadioGroupItemProps<Value> & RefAttributes<HTMLSpanElement>>>"
+    },
+    "className": {
+      "description": "CSS class for the root element.",
+      "type": "string",
+      "required": false
+    }
+  },
+  "RadioGroupItem": {
+    "aria-label": {
+      "description": "Accessible name.",
+      "type": "string",
+      "required": false
+    },
+    "value": {
+      "description": "Value reported to the group when selected.",
+      "type": "Value",
+      "required": true
+    },
+    "className": {
+      "description": "CSS class for the root element.",
+      "type": "string",
+      "required": false
+    },
+    "style": {
+      "description": "Styles or a function of the current state.",
+      "type": "((state: ChoiceState) => CSSProperties | undefined) | CSSProperties",
+      "required": false
+    },
+    "disabled": {
+      "description": "Prevents interaction.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "required": {
+      "description": "Requires a selection before submitting the form.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "readOnly": {
+      "description": "Keeps the control focusable and prevents changes.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "inputRef": {
+      "description": "Ref to the hidden form input.",
+      "type": "Ref<HTMLInputElement>",
+      "required": false
+    },
+    "nativeButton": {
+      "description": "Indicates that the root is a native button.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "render": {
+      "description": "Replaces the root element. Forward its attributes and ref.",
+      "type": "((props: HTMLAttributes<any> & { ref?: Ref<any> | undefined; }, state: ChoiceState) => ReactElement) | ReactElement",
+      "required": false
+    },
+    "children": {
+      "description": "Clickable label text. Provide an accessible name when omitted.",
+      "type": "string",
+      "required": false
+    }
+  },
+  "Switch": {
+    "children": {
+      "description": "Clickable label text. Provide an accessible name when omitted.",
+      "type": "string",
+      "required": false
+    },
+    "id": { "description": "Switch ID.", "type": "string", "required": false },
+    "style": {
+      "description": "Styles or a function of the current state.",
+      "type": "((state: ChoiceState) => CSSProperties | undefined) | CSSProperties",
+      "required": false
+    },
+    "aria-label": {
+      "description": "Accessible name.",
+      "type": "string",
+      "required": false
+    },
+    "disabled": {
+      "description": "Prevents interaction.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "required": {
+      "description": "Requires a selection before submitting the form.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "readOnly": {
+      "description": "Keeps the control focusable and prevents changes.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "inputRef": {
+      "description": "Ref to the hidden form input.",
+      "type": "Ref<HTMLInputElement>",
+      "required": false
+    },
+    "nativeButton": {
+      "description": "Indicates that the root is a native button.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "render": {
+      "description": "Replaces the root element. Forward its attributes and ref.",
+      "type": "((props: HTMLAttributes<any> & { ref?: Ref<any> | undefined; }, state: ChoiceState) => ReactElement) | ReactElement",
+      "required": false
+    },
+    "checked": {
+      "description": "Current value when controlled by the application.",
+      "type": "boolean",
+      "required": false
+    },
+    "defaultChecked": {
+      "description": "Initial uncontrolled state.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "className": {
+      "description": "CSS class or a function of the current state.",
+      "type": "((state: ChoiceState) => string | undefined) | string",
+      "required": false
+    },
+    "name": {
+      "description": "Field name submitted with the form.",
+      "type": "string",
+      "required": false
+    },
+    "form": {
+      "description": "ID of the associated form.",
+      "type": "string",
+      "required": false
+    },
+    "value": {
+      "description": "Form value when switched on.",
+      "defaultValue": "'on'",
+      "type": "string",
+      "required": false
+    },
+    "uncheckedValue": {
+      "description": "Form value when switched off.",
+      "type": "string",
+      "required": false
+    },
+    "onCheckedChange": {
+      "description": "Receives (checked, details). Call details.cancel() before returning to reject the change.",
+      "type": "(checked: boolean, details: ChoiceChangeDetails) => void",
+      "required": false
+    }
+  },
+  "Segments": {
+    "value": {
+      "description": "Value of the selected segment.",
+      "type": "V",
+      "required": true
+    },
+    "options": {
+      "description": "Segments in display order.",
+      "type": "SegmentOption<V>[]",
+      "required": true
+    },
+    "onValueChange": {
+      "description": "Receives the selected value. Update value in the application.",
+      "type": "(value: V) => void",
+      "required": true
+    },
+    "aria-label": {
+      "description": "Accessible name.",
+      "type": "string",
+      "required": false
+    },
+    "aria-labelledby": {
+      "description": "IDs of elements that provide the accessible name.",
+      "type": "string",
+      "required": false
+    },
+    "disabled": {
+      "description": "Prevents interaction.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "className": {
+      "description": "CSS class for the root element.",
+      "type": "string",
+      "required": false
+    },
+    "data-testid": {
+      "description": "Test ID of the group.",
+      "type": "string",
+      "required": false
+    }
+  },
+  "SegmentOption": {
+    "value": {
+      "description": "Unique string identifying the selection.",
+      "type": "V",
+      "required": true
+    },
+    "label": {
+      "description": "Visible segment content.",
+      "type": "ReactNode",
+      "required": true
+    },
+    "disabled": {
+      "description": "Prevents selecting this segment.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    }
+  },
+  "SegmentedLinks": {
+    "aria-label": {
+      "description": "Accessible name of the navigation region.",
+      "type": "string",
+      "required": true
+    },
+    "currentHref": {
+      "description": "Current address. Match it to the href of the active link.",
+      "type": "string",
+      "required": true
+    },
+    "options": {
+      "description": "Links in display order.",
+      "type": "readonly { href: string; label: ReactNode; onClick?: MouseEventHandler<HTMLAnchorElement> | undefined; }[]",
+      "required": true
+    },
+    "aria-current": {
+      "description": "Use page for a page or location for a position within it.",
+      "defaultValue": "'page'",
+      "type": "'location' | 'page'",
+      "required": false
+    }
+  },
+  "LinkOption": {
+    "href": {
+      "description": "Destination URL.",
+      "type": "string",
+      "required": true
+    },
+    "label": {
+      "description": "Visible link text.",
+      "type": "ReactNode",
+      "required": true
+    },
+    "onClick": {
+      "description": "Handles a click on the link.",
+      "type": "MouseEventHandler<HTMLAnchorElement>",
+      "required": false
+    }
+  },
+  "Field": {
+    "disabled": {
+      "description": "Excludes the field from tab order and form submission.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "placeholder": {
+      "description": "Hint shown when empty.",
+      "type": "string",
+      "required": false
+    },
+    "readOnly": {
+      "description": "Allows focus and copying but prevents editing.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "value": {
+      "description": "Controlled input text. Field does not accept `children`.",
+      "type": "number | readonly string[] | string",
+      "required": false
+    },
+    "onChange": {
+      "description": "Receives the change event when the value changes.",
+      "type": "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "required": false
+    },
+    "defaultValue": {
+      "description": "Initial uncontrolled value.",
+      "type": "number | readonly string[] | string",
+      "required": false
+    },
+    "aria-describedby": {
+      "description": "Space-separated IDs of hints and errors.",
+      "type": "string",
+      "required": false
+    },
+    "aria-label": {
+      "description": "Accessible name when no visible label is present.",
+      "type": "string",
+      "required": false
+    },
+    "start": {
+      "description": "Content before the input.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "end": {
+      "description": "Content after the input.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "render": {
+      "description": "Element that forwards props and the ref to the input.",
+      "defaultValue": "<input />",
+      "type": "ReactElement",
+      "required": false
+    },
+    "invalid": {
+      "description": "Marks the input invalid. The aria-invalid attribute also applies. Use constraints or setCustomValidity to prevent submission.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    }
+  },
+  "PanelStack": {
+    "root": {
+      "description": "ID of the root panel.",
+      "type": "string",
+      "required": true
+    },
+    "path": {
+      "description": "Nested panel IDs, excluding the root.",
+      "type": "readonly string[]",
+      "required": false
+    },
+    "defaultPath": {
+      "description": "Initial path for uncontrolled navigation.",
+      "defaultValue": "[]",
+      "type": "readonly string[]",
+      "required": false
+    },
+    "onPathChange": {
+      "description": "Receives the requested path.",
+      "type": "(path: string[]) => void",
+      "required": false
+    },
+    "backLabel": {
+      "description": "Builds the accessible back button name from the parent title.",
+      "type": "(parentTitle: string) => string",
+      "required": true
+    },
+    "keepMounted": {
+      "description": "Preserves local state in previously visited panels.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "children": {
+      "description": "Direct PanelStack.Panel children.",
+      "type": "ReactNode",
+      "required": true
+    }
+  },
+  "PanelStackPanel": {
+    "id": {
+      "description": "Unique panel ID.",
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "description": "Panel title.",
+      "type": "string",
+      "required": true
+    },
+    "children": {
+      "description": "Scrollable content under the heading.",
+      "type": "ReactNode",
+      "required": true
+    }
+  },
+  "PanelStackItem": {
+    "disabled": {
+      "description": "Prevents navigation and keeps the row focusable.",
+      "defaultValue": "Disabled when the destination is unavailable",
+      "translateDefault": true,
+      "type": "boolean",
+      "required": false
+    },
+    "to": {
+      "description": "Destination panel ID.",
+      "type": "string",
+      "required": true
+    },
+    "start": {
+      "description": "Leading decoration.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "title": {
+      "description": "Destination label.",
+      "type": "ReactNode",
+      "required": true
+    },
+    "value": {
+      "description": "Trailing value.",
+      "type": "string",
+      "required": false
+    },
+    "description": {
+      "description": "Description below the label.",
+      "type": "ReactNode",
+      "required": false
+    }
+  },
+  "Alert": {
+    "shown": {
+      "description": "Set to false to collapse the alert. Keep it mounted until the transition ends.",
+      "defaultValue": "true",
+      "type": "boolean",
+      "required": false
+    },
+    "icon": {
+      "description": "Overrides the icon. Pass false to hide it.",
+      "defaultValue": "Icon for the current tone",
+      "translateDefault": true,
+      "type": "ReactNode",
+      "required": false
+    },
+    "title": {
+      "description": "Heading and accessible name.",
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "description": "Additional details.",
+      "type": "string",
+      "required": false
+    },
+    "layout": {
+      "description": "Inline content wraps automatically. Stacked actions always appear below the text.",
+      "defaultValue": "'inline'",
+      "type": "'inline' | 'stacked'",
+      "required": false
+    },
+    "action": {
+      "description": "Action for the message. Button handles its pending state.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "dismiss": {
+      "description": "Accessible name and handler of the close button.",
+      "type": "{ label: string; onClick: () => void; }",
+      "required": false
+    },
+    "tone": {
+      "description": "Message tone and corresponding icon.",
+      "defaultValue": "'neutral'",
+      "type": "'error' | 'neutral' | 'success' | 'warning'",
+      "required": false
+    },
+    "hideAfter": {
+      "description": "Milliseconds before onHide. No timer by default.",
+      "type": "number",
+      "required": false
+    },
+    "onHide": {
+      "description": "Called on timeout. Set shown to false to hide the message.",
+      "type": "() => void",
+      "required": false
+    }
+  },
+  "Skeleton": {
+    "shape": {
+      "description": "Placeholder shape. Rounded corners use the theme radius.",
+      "defaultValue": "'rounded'",
+      "type": "'circle' | 'rectangle' | 'rounded'",
+      "required": false
+    },
+    "width": {
+      "description": "Width in pixels or a CSS value. Defaults to 100%. Sets the circle diameter.",
+      "type": "number | string",
+      "required": false
+    },
+    "height": {
+      "description": "Height in pixels or a CSS value. Defaults to 14 px in the standard theme. Sets the circle diameter when width is omitted.",
+      "type": "number | string",
+      "required": false
+    },
+    "animation": {
+      "description": "Wave effect. Pass false for a static placeholder.",
+      "defaultValue": "'wave'",
+      "type": "'wave' | false",
+      "required": false
+    },
+    "className": {
+      "description": "Additional CSS class.",
+      "type": "string",
+      "required": false
+    },
+    "style": {
+      "description": "Inline styles override the size props.",
+      "type": "CSSProperties",
+      "required": false
+    }
+  },
+  "Spinner": {
+    "size": {
+      "description": "Diameter in pixels.",
+      "defaultValue": "16",
+      "type": "number",
+      "required": false
+    },
+    "label": {
+      "description": "Status name. Omit to hide the spinner from screen readers.",
+      "type": "string",
+      "required": false
+    }
+  },
+  "Form": {
+    "children": {
+      "description": "Form fields and actions.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "onReset": {
+      "description": "Reset handler. Restore initial values for controlled fields.",
+      "type": "ReactEventHandler<HTMLFormElement>",
+      "required": false
+    },
+    "onSubmit": {
+      "description": "Runs after successful validation or an explicit bypass.",
+      "type": "SubmitEventHandler<HTMLFormElement>",
+      "required": false
+    },
+    "noValidate": {
+      "description": "Skip validation on every submission.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    }
+  },
+  "NavigationItem": {
+    "title": {
+      "description": "Destination label.",
+      "type": "ReactNode",
+      "required": true
+    },
+    "description": {
+      "description": "Description below the label.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "start": {
+      "description": "Leading decoration.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "value": {
+      "description": "Trailing value.",
+      "type": "string",
+      "required": false
+    },
+    "direction": {
+      "description": "Use forward for a trailing arrow or back for a leading return arrow.",
+      "defaultValue": "'forward'",
+      "type": "'back' | 'forward'",
+      "required": false
+    },
+    "onAction": {
+      "description": "Opens a section or goes back. Omit for a static row.",
+      "type": "(event: MouseEvent<HTMLButtonElement, MouseEvent>) => void",
+      "required": false
+    },
+    "disabled": {
+      "description": "Blocks navigation and hides the arrow. The button remains focusable.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    }
+  },
+  "ListItem": {
+    "title": {
+      "description": "Title and accessible name of the primary button.",
+      "type": "ReactNode",
+      "required": true
+    },
+    "children": {
+      "description": "Description below the title.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "start": {
+      "description": "Decorative leading content hidden from screen readers.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "end": {
+      "description": "Metadata before the buttons.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "actions": {
+      "description": "Independent buttons with accessible names.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "onAction": {
+      "description": "Adds a primary button and handles activation of the entry.",
+      "type": "(event: MouseEvent<HTMLButtonElement, MouseEvent>) => void",
+      "required": false
+    }
+  },
+  "Menu": {
+    "children": {
+      "description": "Trigger and menu",
+      "type": "ReactNode",
+      "required": true
+    },
+    "open": {
+      "description": "Controlled visibility",
+      "type": "boolean",
+      "required": false
+    },
+    "defaultOpen": {
+      "description": "Initially open",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "onOpenChange": {
+      "description": "Visibility change request",
+      "type": "(open: boolean) => void",
+      "required": false
+    }
+  },
+  "MenuTrigger": {
+    "children": {
+      "description": "One trigger button",
+      "type": "ReactElement",
+      "required": true
+    }
+  },
+  "MenuContent": {
+    "children": {
+      "description": "Items, groups and separators",
+      "type": "ReactNode",
+      "required": true
+    },
+    "backLabel": {
+      "description": "Overrides the default “Back from …” label.",
+      "defaultValue": "Localized back action with the section title",
+      "translateDefault": true,
+      "type": "(title: string) => string",
+      "required": false
+    }
+  },
+  "MenuGroup": {
+    "children": {
+      "description": "Related items",
+      "type": "ReactNode",
+      "required": true
+    },
+    "label": {
+      "description": "Group label",
+      "type": "string",
+      "required": false
+    }
+  },
+  "MenuSection": {
+    "id": {
+      "description": "Unique section ID within the menu.",
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "description": "Label of the section and its trigger.",
+      "type": "string",
+      "required": true
+    },
+    "start": {
+      "description": "Content before the label",
+      "type": "ReactNode",
+      "required": false
+    },
+    "disabled": {
+      "description": "Prevent activation",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "children": {
+      "description": "Items, groups and nested sections.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "loadingState": {
+      "description": "Loading state of the section commands.",
+      "defaultValue": "'idle'",
+      "type": "'error' | 'idle' | 'loading'",
+      "required": false
+    },
+    "loadErrorMessage": {
+      "description": "Section load error title.",
+      "type": "string",
+      "required": false
+    },
+    "retryLabel": {
+      "description": "Retry button label.",
+      "defaultValue": "Localized retry action",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "onRetry": {
+      "description": "Retry loading this section.",
+      "type": "() => void",
+      "required": false
+    },
+    "onOpenChange": {
+      "description": "Reports entry and exit, including when the menu closes.",
+      "type": "(open: boolean) => void",
+      "required": false
+    }
+  },
+  "MenuItem": {
+    "danger": {
+      "description": "Emphasize a destructive action",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "onSelect": {
+      "description": "Run the command",
+      "type": "() => void",
+      "required": true
+    },
+    "children": {
+      "description": "Command or setting label",
+      "type": "string",
+      "required": true
+    },
+    "start": {
+      "description": "Content before the label",
+      "type": "ReactNode",
+      "required": false
+    },
+    "end": {
+      "description": "Content after the label",
+      "type": "ReactNode",
+      "required": false
+    },
+    "disabled": {
+      "description": "Prevent activation",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "closeOnSelect": {
+      "description": "Close after activation",
+      "defaultValue": "true",
+      "type": "boolean",
+      "required": false
+    }
+  },
+  "MenuCheckboxItem": {
+    "closeOnSelect": {
+      "description": "Close after toggling",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "checked": {
+      "description": "Checked state",
+      "type": "boolean",
+      "required": true
+    },
+    "onCheckedChange": {
+      "description": "Next checked state",
+      "type": "(checked: boolean) => void",
+      "required": true
+    },
+    "children": {
+      "description": "Command or setting label",
+      "type": "string",
+      "required": true
+    },
+    "start": {
+      "description": "Content before the label",
+      "type": "ReactNode",
+      "required": false
+    },
+    "end": {
+      "description": "Content after the label",
+      "type": "ReactNode",
+      "required": false
+    },
+    "disabled": {
+      "description": "Prevent activation",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    }
+  },
+  "MenuRadioGroup": {
+    "children": {
+      "description": "Menu.RadioItem elements",
+      "type": "ReactNode",
+      "required": true
+    },
+    "value": {
+      "description": "Selected value",
+      "type": "string",
+      "required": true
+    },
+    "onValueChange": {
+      "description": "Selection change request",
+      "type": "(value: string) => void",
+      "required": true
+    }
+  },
+  "MenuRadioItem": {
+    "value": {
+      "description": "Item value",
+      "type": "string",
+      "required": true
+    },
+    "children": {
+      "description": "Command or setting label",
+      "type": "string",
+      "required": true
+    },
+    "start": {
+      "description": "Content before the label",
+      "type": "ReactNode",
+      "required": false
+    },
+    "end": {
+      "description": "Content after the label",
+      "type": "ReactNode",
+      "required": false
+    },
+    "disabled": {
+      "description": "Prevent activation",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "closeOnSelect": {
+      "description": "Close after activation",
+      "defaultValue": "true",
+      "type": "boolean",
+      "required": false
+    }
+  },
+  "Popover": {
+    "children": {
+      "description": "Trigger and panel",
+      "type": "ReactNode",
+      "required": true
+    },
+    "open": {
+      "description": "Controlled visibility",
+      "type": "boolean",
+      "required": false
+    },
+    "defaultOpen": {
+      "description": "Initially open",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "onOpenChange": {
+      "description": "Called when opening or closing is requested",
+      "type": "(open: boolean) => void",
+      "required": false
+    }
+  },
+  "PopoverTrigger": {
+    "children": {
+      "description": "One trigger button",
+      "type": "ReactElement",
+      "required": true
+    }
+  },
+  "PopoverContent": {
+    "label": {
+      "description": "Required without a text title. Overrides the visible title.",
+      "type": "string",
+      "required": false
+    },
+    "children": {
+      "description": "Panel content",
+      "type": "ReactNode",
+      "required": true
+    },
+    "side": {
+      "description": "Preferred side",
+      "defaultValue": "'bottom'",
+      "type": "'bottom' | 'left' | 'right' | 'top'",
+      "required": false
+    },
+    "align": {
+      "description": "Alignment relative to the trigger",
+      "defaultValue": "'start'",
+      "type": "'center' | 'end' | 'start'",
+      "required": false
+    },
+    "width": {
+      "description": "Fit content, match the trigger or set a pixel width",
+      "defaultValue": "'content'",
+      "type": "'content' | 'trigger' | number",
+      "required": false
+    },
+    "maxHeight": {
+      "description": "Outer height limit in pixels, subject to theme and viewport limits",
+      "type": "number",
+      "required": false
+    }
+  },
+  "PopoverHeader": {
+    "children": {
+      "description": "Visible panel title",
+      "type": "ReactNode",
+      "required": true
+    }
+  },
+  "PopoverBody": {
+    "children": {
+      "description": "Scrollable content",
+      "type": "ReactNode",
+      "required": true
+    }
+  },
+  "PopoverFooter": {
+    "children": {
+      "description": "Actions below the content",
+      "type": "ReactNode",
+      "required": true
+    }
+  },
+  "PopoverClose": {
+    "children": {
+      "description": "One close button",
+      "type": "ReactElement",
+      "required": true
+    }
+  },
+  "SearchField": {
+    "label": {
+      "description": "Accessible name.",
+      "type": "string",
+      "required": true
+    },
+    "value": {
+      "description": "Controlled query.",
+      "type": "string",
+      "required": false
+    },
+    "defaultValue": {
+      "description": "Initial query for reset.",
+      "defaultValue": "''",
+      "type": "string",
+      "required": false
+    },
+    "onValueChange": {
+      "description": "Input and clearing.",
+      "type": "(query: string) => void",
+      "required": false
+    },
+    "onSearch": {
+      "description": "Handle Enter instead of form submission.",
+      "type": "(query: string) => void",
+      "required": false
+    },
+    "name": {
+      "description": "FormData key.",
+      "type": "string",
+      "required": false
+    },
+    "placeholder": {
+      "description": "Example query.",
+      "type": "string",
+      "required": false
+    },
+    "lang": {
+      "description": "Language of the clear action.",
+      "defaultValue": "Provider, HTML lang, then en",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "disabled": {
+      "description": "Disable the field.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "readOnly": {
+      "description": "Prevent editing.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "showIcon": {
+      "description": "Show the search icon.",
+      "defaultValue": "true",
+      "type": "boolean",
+      "required": false
+    }
+  },
+  "TextField": {
+    "id": {
+      "description": "ID of the input or segmented group. Generated when omitted.",
+      "type": "string",
+      "required": false
+    },
+    "label": {
+      "description": "Visible field label.",
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "description": "Persistent description below the field.",
+      "type": "string",
+      "required": false
+    },
+    "required": {
+      "description": "Requires a nonempty value.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "error": {
+      "description": "Application error that blocks commit and submission.",
+      "type": "string",
+      "required": false
+    },
+    "aria-describedby": {
+      "description": "Additional space-separated description IDs.",
+      "type": "string",
+      "required": false
+    },
+    "start": {
+      "description": "Content before the input.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "end": {
+      "description": "Content after the input.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "lang": {
+      "description": "Language for errors and clearing. Inherits from ancestors.",
+      "defaultValue": "Provider, HTML lang, then en",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "inputMode": {
+      "description": "On-screen keyboard hint.",
+      "type": "'decimal' | 'email' | 'none' | 'numeric' | 'search' | 'tel' | 'text' | 'url'",
+      "required": false
+    },
+    "disabled": {
+      "description": "Excludes the field from tab order and form submission.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "readOnly": {
+      "description": "Allows focus and copying but prevents editing.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "placeholder": {
+      "description": "Hint shown when empty.",
+      "type": "string",
+      "required": false
+    },
+    "autoComplete": {
+      "description": "Autofill purpose.",
+      "type": "HTMLInputAutoCompleteAttribute",
+      "required": false
+    },
+    "name": {
+      "description": "Field name in FormData.",
+      "type": "string",
+      "required": false
+    },
+    "minLength": {
+      "description": "Minimum length for a nonempty string.",
+      "type": "number",
+      "required": false
+    },
+    "maxLength": {
+      "description": "Input limit in UTF-16 units.",
+      "type": "number",
+      "required": false
+    },
+    "type": {
+      "description": "Native input type.",
+      "defaultValue": "'text'",
+      "type": "'email' | 'password' | 'tel' | 'text' | 'url'",
+      "required": false
+    },
+    "showCount": {
+      "description": "Displays length and the optional limit.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "clearable": {
+      "description": "Clear button for editable text.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "value": {
+      "description": "String controlled by the application.",
+      "type": "string",
+      "required": false
+    },
+    "defaultValue": {
+      "description": "Initial and reset value for uncontrolled input.",
+      "defaultValue": "''",
+      "type": "string",
+      "required": false
+    },
+    "onValueChange": {
+      "description": "Typing, clearing and restoring with Escape.",
+      "type": "(value: string) => void",
+      "required": false
+    },
+    "onValueCommitted": {
+      "description": "Valid change on Enter or leaving the group.",
+      "type": "(value: string) => void",
+      "required": false
+    }
+  },
+  "PhoneField": {
+    "id": {
+      "description": "ID of the input or segmented group. Generated when omitted.",
+      "type": "string",
+      "required": false
+    },
+    "label": {
+      "description": "Visible field label.",
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "description": "Persistent description below the field.",
+      "type": "string",
+      "required": false
+    },
+    "required": {
+      "description": "Requires a nonempty value.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "error": {
+      "description": "Application error that blocks commit and submission.",
+      "type": "string",
+      "required": false
+    },
+    "aria-describedby": {
+      "description": "Additional space-separated description IDs.",
+      "type": "string",
+      "required": false
+    },
+    "lang": {
+      "description": "Language of built-in messages.",
+      "defaultValue": "Provider, HTML lang, then en",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "name": {
+      "description": "Field name in FormData.",
+      "type": "string",
+      "required": false
+    },
+    "defaultCountry": {
+      "description": "Initial two-letter ISO code for local input, such as GB.",
+      "type": "string",
+      "required": false
+    },
+    "defaultValue": {
+      "description": "Initial and reset number without separators.",
+      "defaultValue": "''",
+      "type": "string",
+      "required": false
+    },
+    "value": {
+      "description": "Editable digits with an optional leading plus. May be incomplete.",
+      "type": "string",
+      "required": false
+    },
+    "country": {
+      "description": "Country for a supplied local number. An international prefix takes precedence.",
+      "type": "string",
+      "required": false
+    },
+    "disabled": {
+      "description": "Excludes the field from tab order and submission.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "readOnly": {
+      "description": "Allows selection and copying without editing.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "clearable": {
+      "description": "Show the clear action for nonempty editable fields.",
+      "defaultValue": "true",
+      "type": "boolean",
+      "required": false
+    },
+    "onValueChange": {
+      "description": "Unformatted draft and current country context, if available.",
+      "type": "(value: string, country?: string | undefined) => void",
+      "required": false
+    },
+    "onValueCommitted": {
+      "description": "Changed number in E.164 or an empty string on commit.",
+      "type": "(value: string) => void",
+      "required": false
+    }
+  },
+  "DateTimeRangeField": {
+    "id": {
+      "description": "ID of the input or segmented group. Generated when omitted.",
+      "type": "string",
+      "required": false
+    },
+    "aria-describedby": {
+      "description": "Additional space-separated description IDs.",
+      "type": "string",
+      "required": false
+    },
+    "disabled": {
+      "description": "Skip keyboard focus.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "error": {
+      "description": "Application error that blocks commit and submission.",
+      "type": "string",
+      "required": false
+    },
+    "readOnly": {
+      "description": "Read only, still focusable.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "description": {
+      "description": "Persistent description below the field.",
+      "type": "string",
+      "required": false
+    },
+    "label": {
+      "description": "Visible field label.",
+      "type": "string",
+      "required": true
+    },
+    "loading": {
+      "description": "Blocks selection while availability loads. Month navigation remains available.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "locale": {
+      "description": "Regional format for dates or times. Independent of the interface language.",
+      "defaultValue": "Provider dateLocale, then locale, then system format",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "timeZone": {
+      "description": "IANA time zone for calendar dates.",
+      "defaultValue": "Provider time zone or system zone",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "month": {
+      "description": "Controlled month (YYYY-MM). Omit to navigate freely, starting at the selection or the current month.",
+      "type": "string",
+      "required": false
+    },
+    "onMonthChange": {
+      "description": "Requests a month when navigating or entering a date.",
+      "type": "(month: string) => void",
+      "required": false
+    },
+    "isDateDisabled": {
+      "description": "Excludes a date from selection and entry. Pass a new function or use a loading cycle when availability changes.",
+      "type": "(day: string) => boolean",
+      "required": false
+    },
+    "getDateTooltip": {
+      "description": "Hint for a YYYY-MM-DD date. An empty string, null or undefined hides it.",
+      "type": "(day: string) => string | null | undefined",
+      "required": false
+    },
+    "pending": {
+      "description": "Checking or saving the period.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "allowOpenRange": {
+      "description": "Allow either endpoint to be empty.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "isRangeDisabled": {
+      "description": "Reject a complete range.",
+      "type": "(range: { from: string; to: string; }) => boolean",
+      "required": false
+    },
+    "value": {
+      "description": "Inclusive from and to in YYYY-MM-DDTHH:mm. Empty endpoints are null. Form rejects malformed values and preserves valid segments.",
+      "type": "DateTimeRange",
+      "required": true
+    },
+    "onValueChange": {
+      "description": "A valid period or clear.",
+      "type": "(value: DateTimeRange) => void",
+      "required": true
+    },
+    "onValueCommitted": {
+      "description": "Reports a committed change.",
+      "type": "(value: DateTimeRange) => void",
+      "required": false
+    },
+    "step": {
+      "description": "Minute step for arrows and lists from 1 to 60.",
+      "defaultValue": "1",
+      "type": "number",
+      "required": false
+    },
+    "isTimeDisabled": {
+      "description": "Checks the day, HH:mm and context. position identifies from or to and range contains completed endpoints.",
+      "type": "(day: string, time: string, context: { position: 'from' | 'to'; range: DateTimeRange; }) => boolean",
+      "required": false
+    }
+  },
+  "DateRangeField": {
+    "id": {
+      "description": "ID of the input or segmented group. Generated when omitted.",
+      "type": "string",
+      "required": false
+    },
+    "aria-describedby": {
+      "description": "Additional space-separated description IDs.",
+      "type": "string",
+      "required": false
+    },
+    "disabled": {
+      "description": "Skip keyboard focus.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "error": {
+      "description": "Application error that blocks commit and submission.",
+      "type": "string",
+      "required": false
+    },
+    "readOnly": {
+      "description": "Read only, still focusable.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "description": {
+      "description": "Persistent description below the field.",
+      "type": "string",
+      "required": false
+    },
+    "label": {
+      "description": "Visible field label.",
+      "type": "string",
+      "required": true
+    },
+    "loading": {
+      "description": "Blocks selection while availability loads. Month navigation remains available.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "locale": {
+      "description": "Regional format for dates or times. Independent of the interface language.",
+      "defaultValue": "Provider dateLocale, then locale, then system format",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "timeZone": {
+      "description": "IANA time zone for calendar dates.",
+      "defaultValue": "Provider time zone or system zone",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "month": {
+      "description": "Controlled month (YYYY-MM). Omit to navigate freely, starting at the selection or the current month.",
+      "type": "string",
+      "required": false
+    },
+    "onMonthChange": {
+      "description": "Requests a month when navigating or entering a date.",
+      "type": "(month: string) => void",
+      "required": false
+    },
+    "isDateDisabled": {
+      "description": "Excludes a date from selection and entry. Pass a new function or use a loading cycle when availability changes.",
+      "type": "(day: string) => boolean",
+      "required": false
+    },
+    "getDateTooltip": {
+      "description": "Hint for a YYYY-MM-DD date. An empty string, null or undefined hides it.",
+      "type": "(day: string) => string | null | undefined",
+      "required": false
+    },
+    "pending": {
+      "description": "Checking or saving the period.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "value": {
+      "description": "Inclusive from and to in YYYY-MM-DD. Empty endpoints are null. Form rejects malformed values and preserves valid segments.",
+      "type": "CalendarRange",
+      "required": true
+    },
+    "onValueChange": {
+      "description": "A valid period or clear.",
+      "type": "(value: CalendarRange) => void",
+      "required": true
+    },
+    "onValueCommitted": {
+      "description": "Reports a committed change.",
+      "type": "(value: CalendarRange) => void",
+      "required": false
+    },
+    "allowOpenRange": {
+      "description": "Allow either endpoint to be empty.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "isRangeDisabled": {
+      "description": "Reject a complete range.",
+      "type": "(range: { from: string; to: string; }) => boolean",
+      "required": false
+    }
+  },
+  "DateTimeField": {
+    "id": {
+      "description": "ID of the input or segmented group. Generated when omitted.",
+      "type": "string",
+      "required": false
+    },
+    "aria-describedby": {
+      "description": "Additional space-separated description IDs.",
+      "type": "string",
+      "required": false
+    },
+    "disabled": {
+      "description": "Skip keyboard focus.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "error": {
+      "description": "Application error that blocks commit and submission.",
+      "type": "string",
+      "required": false
+    },
+    "onValueChange": {
+      "description": "Reports a complete available date and time or a clear.",
+      "type": "(value: string | null) => void",
+      "required": true
+    },
+    "readOnly": {
+      "description": "Read only, still focusable.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "description": {
+      "description": "Persistent description below the field.",
+      "type": "string",
+      "required": false
+    },
+    "label": {
+      "description": "Visible field label.",
+      "type": "string",
+      "required": true
+    },
+    "loading": {
+      "description": "Blocks selection while availability loads. Month navigation remains available.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "locale": {
+      "description": "Regional format for dates or times. Independent of the interface language.",
+      "defaultValue": "Provider dateLocale, then locale, then system format",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "timeZone": {
+      "description": "IANA time zone for calendar dates.",
+      "defaultValue": "Provider time zone or system zone",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "month": {
+      "description": "Controlled month (YYYY-MM). Omit to navigate freely, starting at the selection or the current month.",
+      "type": "string",
+      "required": false
+    },
+    "onMonthChange": {
+      "description": "Requests a month when navigating or entering a date.",
+      "type": "(month: string) => void",
+      "required": false
+    },
+    "isDateDisabled": {
+      "description": "Excludes a date from selection and entry. Pass a new function or use a loading cycle when availability changes.",
+      "type": "(day: string) => boolean",
+      "required": false
+    },
+    "getDateTooltip": {
+      "description": "Hint for a YYYY-MM-DD date. An empty string, null or undefined hides it.",
+      "type": "(day: string) => string | null | undefined",
+      "required": false
+    },
+    "onValueCommitted": {
+      "description": "Reports a committed change.",
+      "type": "(value: string | null) => void",
+      "required": false
+    },
+    "pending": {
+      "description": "Checking or saving the period.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "value": {
+      "description": "Local YYYY-MM-DDTHH:mm or null. On submit, `Form` reports a format error. Invalid segments stay blank and valid ones remain visible.",
+      "type": "null | string",
+      "required": true
+    },
+    "step": {
+      "description": "Minute step for arrows and the list, 1 to 60. Other minutes can be typed.",
+      "defaultValue": "1",
+      "type": "number",
+      "required": false
+    },
+    "isTimeDisabled": {
+      "description": "Return true to block a local HH:mm time on the given YYYY-MM-DD day.",
+      "type": "(day: string, time: string) => boolean",
+      "required": false
+    }
+  },
+  "DateField": {
+    "id": {
+      "description": "ID of the input or segmented group. Generated when omitted.",
+      "type": "string",
+      "required": false
+    },
+    "aria-describedby": {
+      "description": "Additional space-separated description IDs.",
+      "type": "string",
+      "required": false
+    },
+    "error": {
+      "description": "Application error that blocks commit and submission.",
+      "type": "string",
+      "required": false
+    },
+    "description": {
+      "description": "Persistent description below the field.",
+      "type": "string",
+      "required": false
+    },
+    "label": {
+      "description": "Visible field label.",
+      "type": "string",
+      "required": true
+    },
+    "loading": {
+      "description": "Blocks selection while availability loads. Month navigation remains available.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "locale": {
+      "description": "Regional format for dates or times. Independent of the interface language.",
+      "defaultValue": "Provider dateLocale, then locale, then system format",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "timeZone": {
+      "description": "IANA time zone for calendar dates.",
+      "defaultValue": "Provider time zone or system zone",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "month": {
+      "description": "Controlled month (YYYY-MM). Omit to navigate freely, starting at the selection or the current month.",
+      "type": "string",
+      "required": false
+    },
+    "onMonthChange": {
+      "description": "Requests a month when navigating or entering a date.",
+      "type": "(month: string) => void",
+      "required": false
+    },
+    "isDateDisabled": {
+      "description": "Excludes a date from selection and entry. Pass a new function or use a loading cycle when availability changes.",
+      "type": "(day: string) => boolean",
+      "required": false
+    },
+    "getDateTooltip": {
+      "description": "Hint for a YYYY-MM-DD date. An empty string, null or undefined hides it.",
+      "type": "(day: string) => string | null | undefined",
+      "required": false
+    },
+    "value": {
+      "description": "Date in YYYY-MM-DD format or null. On submit, `Form` reports a format error. Invalid segments stay blank and valid ones remain visible.",
+      "type": "null | string",
+      "required": true
+    },
+    "onValueChange": {
+      "description": "Reports a complete available date and time or a clear.",
+      "type": "(value: string | null) => void",
+      "required": true
+    },
+    "onValueCommitted": {
+      "description": "Reports a committed change.",
+      "type": "(value: string | null) => void",
+      "required": false
+    },
+    "readOnly": {
+      "description": "Read only, still focusable.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "disabled": {
+      "description": "Skip keyboard focus.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "pending": {
+      "description": "Checking or saving the period.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    }
+  },
+  "Calendar": {
+    "locale": {
+      "description": "Regional format for dates or times. Independent of the interface language.",
+      "defaultValue": "Provider dateLocale, then locale, then system format",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "timeZone": {
+      "description": "IANA time zone for calendar dates.",
+      "defaultValue": "Provider time zone or system zone",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "month": {
+      "description": "Controlled month (YYYY-MM). Omit to navigate freely, starting at the selection or the current month.",
+      "type": "string",
+      "required": false
+    },
+    "onMonthChange": {
+      "description": "Requests a month when navigating or entering a date.",
+      "type": "(month: string) => void",
+      "required": false
+    },
+    "isDateDisabled": {
+      "description": "Excludes a date from selection and entry. Pass a new function or use a loading cycle when availability changes.",
+      "type": "(day: string) => boolean",
+      "required": false
+    },
+    "getDateTooltip": {
+      "description": "Hint for a YYYY-MM-DD date. An empty string, null or undefined hides it.",
+      "type": "(day: string) => string | null | undefined",
+      "required": false
+    },
+    "loading": {
+      "description": "Blocks selection while availability loads. Month navigation remains available.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "mode": {
+      "description": "A single day or a range.",
+      "type": "'range' | 'single'",
+      "required": true
+    },
+    "value": {
+      "description": "Date or an object with from and to endpoints. Use null for a missing date.",
+      "type": "CalendarRange | null | string",
+      "required": true
+    },
+    "onValueChange": {
+      "description": "Receives the next value for the selected mode.",
+      "type": "((day: string | null) => void) | ((range: CalendarRange) => void)",
+      "required": true
+    },
+    "required": {
+      "description": "Prevent clearing the selection in single mode.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    }
+  },
+  "TimeField": {
+    "id": {
+      "description": "ID of the input or segmented group. Generated when omitted.",
+      "type": "string",
+      "required": false
+    },
+    "aria-describedby": {
+      "description": "Additional space-separated description IDs.",
+      "type": "string",
+      "required": false
+    },
+    "error": {
+      "description": "Application error that blocks commit and submission.",
+      "type": "string",
+      "required": false
+    },
+    "description": {
+      "description": "Persistent description below the field.",
+      "type": "string",
+      "required": false
+    },
+    "label": {
+      "description": "Visible field label.",
+      "type": "string",
+      "required": true
+    },
+    "value": {
+      "description": "Time in HH:mm format or an empty string. On submit, `Form` reports a format error. Invalid segments stay blank and valid ones remain visible.",
+      "type": "string",
+      "required": true
+    },
+    "onValueChange": {
+      "description": "Reports a complete time or an empty string after both segments are cleared.",
+      "type": "(value: string) => void",
+      "required": true
+    },
+    "onValueCommitted": {
+      "description": "Reports committed changes.",
+      "type": "(value: string) => void",
+      "required": false
+    },
+    "locale": {
+      "description": "Regional format for dates or times. Independent of the interface language.",
+      "defaultValue": "Provider dateLocale, then locale, then system format",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "step": {
+      "description": "Minute step for the picker and arrows, an integer from 1 to 60.",
+      "defaultValue": "1",
+      "type": "number",
+      "required": false
+    },
+    "labels": {
+      "description": "Overrides for hours, minutes, dayPeriod and chooseTime.",
+      "defaultValue": "Localized time labels",
+      "translateDefault": true,
+      "type": "Partial<TimeFieldLabels>",
+      "required": false
+    },
+    "readOnly": {
+      "description": "Read only, still focusable.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "disabled": {
+      "description": "Disable editing and focus.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    }
+  },
+  "TextAreaPopover": {
+    "label": {
+      "description": "Preview and editor label.",
+      "type": "string",
+      "required": true
+    },
+    "value": {
+      "description": "Current text, including edits.",
+      "type": "string",
+      "required": true
+    },
+    "onValueChange": {
+      "description": "Updates the value on input and rollback.",
+      "type": "(value: string) => void",
+      "required": false
+    },
+    "onValueCommitted": {
+      "description": "Receives changed text on dismissal.",
+      "type": "(value: string) => void",
+      "required": false
+    },
+    "placeholder": {
+      "description": "Hint when empty.",
+      "type": "string",
+      "required": false
+    },
+    "width": {
+      "description": "Width in pixels or trigger to match the button.",
+      "defaultValue": "400",
+      "type": "'trigger' | number",
+      "required": false
+    },
+    "maxHeight": {
+      "description": "Maximum panel height in pixels.",
+      "defaultValue": "320",
+      "type": "number",
+      "required": false
+    },
+    "rows": {
+      "description": "Visible editor rows.",
+      "defaultValue": "6",
+      "type": "number",
+      "required": false
+    },
+    "readOnly": {
+      "description": "Allows opening and copying only.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "disabled": {
+      "description": "Prevents opening.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    }
+  },
+  "TextArea": {
+    "defaultValue": {
+      "description": "Initial and reset value for uncontrolled input.",
+      "defaultValue": "''",
+      "type": "string",
+      "required": false
+    },
+    "id": {
+      "description": "ID of the input or segmented group. Generated when omitted.",
+      "type": "string",
+      "required": false
+    },
+    "lang": {
+      "description": "Language for errors and clearing. Inherits from ancestors.",
+      "defaultValue": "Provider, HTML lang, then en",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "inputMode": {
+      "description": "On-screen keyboard hint.",
+      "type": "'decimal' | 'email' | 'none' | 'numeric' | 'search' | 'tel' | 'text' | 'url'",
+      "required": false
+    },
+    "aria-describedby": {
+      "description": "Additional space-separated description IDs.",
+      "type": "string",
+      "required": false
+    },
+    "disabled": {
+      "description": "Excludes the field from tab order and form submission.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "error": {
+      "description": "Application error that blocks commit and submission.",
+      "type": "string",
+      "required": false
+    },
+    "required": {
+      "description": "Requires a nonempty value.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "onValueChange": {
+      "description": "Typing, clearing and restoring with Escape.",
+      "type": "(value: string) => void",
+      "required": false
+    },
+    "readOnly": {
+      "description": "Allows focus and copying but prevents editing.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "value": {
+      "description": "String controlled by the application.",
+      "type": "string",
+      "required": false
+    },
+    "placeholder": {
+      "description": "Hint shown when empty.",
+      "type": "string",
+      "required": false
+    },
+    "description": {
+      "description": "Persistent description below the field.",
+      "type": "string",
+      "required": false
+    },
+    "label": {
+      "description": "Visible field label.",
+      "type": "string",
+      "required": true
+    },
+    "autoComplete": {
+      "description": "Autofill purpose.",
+      "type": "HTMLInputAutoCompleteAttribute",
+      "required": false
+    },
+    "name": {
+      "description": "Field name in FormData.",
+      "type": "string",
+      "required": false
+    },
+    "minLength": {
+      "description": "Minimum length for a nonempty string.",
+      "type": "number",
+      "required": false
+    },
+    "maxLength": {
+      "description": "Input limit in UTF-16 units.",
+      "type": "number",
+      "required": false
+    },
+    "showCount": {
+      "description": "Displays length and the optional limit.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "rows": {
+      "description": "Visible lines in fixed-height mode.",
+      "defaultValue": "3 unless autoSize sets minRows",
+      "translateDefault": true,
+      "type": "number",
+      "required": false
+    },
+    "autoSize": {
+      "description": "Grow with content, starting at three rows with no upper bound. Set minRows and maxRows to adjust the bounds. Mutually exclusive with rows.",
+      "defaultValue": "false",
+      "type": "boolean | { minRows?: number | undefined; maxRows?: number | undefined; }",
+      "required": false
+    },
+    "onValueCommitted": {
+      "description": "Valid change when focus leaves the field.",
+      "type": "(value: string) => void",
+      "required": false
+    },
+    "onKeyDown": {
+      "description": "Keyboard handler on the native textarea.",
+      "type": "KeyboardEventHandler<HTMLTextAreaElement>",
+      "required": false
+    }
+  },
+  "NumberField": {
+    "start": {
+      "description": "Content before the input.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "end": {
+      "description": "Content after the input.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "lang": {
+      "description": "Language of built-in messages.",
+      "defaultValue": "Provider, HTML lang, then en",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "aria-describedby": {
+      "description": "Space-separated IDs of hints and errors.",
+      "type": "string",
+      "required": false
+    },
+    "aria-label": {
+      "description": "Accessible name when no visible label is present.",
+      "type": "string",
+      "required": false
+    },
+    "disabled": {
+      "description": "Excludes the field from tab order and form submission.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "required": {
+      "description": "Require a value for form submission.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "readOnly": {
+      "description": "Allows focus and copying but prevents editing.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "placeholder": {
+      "description": "Hint shown when empty.",
+      "type": "string",
+      "required": false
+    },
+    "name": {
+      "description": "Form key. Submitted decimal values use a dot.",
+      "type": "string",
+      "required": false
+    },
+    "invalid": {
+      "description": "Marks the input invalid. The aria-invalid attribute also applies. Use constraints or setCustomValidity to prevent submission.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "min": {
+      "description": "Inclusive lower bound. Use a ratio for percentages.",
+      "type": "number",
+      "required": false
+    },
+    "max": {
+      "description": "Inclusive upper bound. Use a ratio for percentages.",
+      "type": "number",
+      "required": false
+    },
+    "maxFractionDigits": {
+      "description": "Maximum decimal places including trailing zeros.",
+      "type": "number",
+      "required": false
+    },
+    "useGrouping": {
+      "description": "Group digits while typing.",
+      "defaultValue": "true",
+      "type": "boolean",
+      "required": false
+    },
+    "minFractionDigits": {
+      "description": "Minimum displayed decimal places.",
+      "defaultValue": "0",
+      "type": "number",
+      "required": false
+    },
+    "label": {
+      "description": "Visible label above the input.",
+      "type": "string",
+      "required": false
+    },
+    "locale": {
+      "description": "Number format (ru-RU or en-US), independent of validation messages.",
+      "defaultValue": "Provider region or interface language",
+      "translateDefault": true,
+      "type": "NumericLocale",
+      "required": false
+    },
+    "showStepper": {
+      "description": "Shows step buttons. Arrow keys remain available when the buttons are hidden.",
+      "defaultValue": "true",
+      "type": "boolean",
+      "required": false
+    },
+    "value": {
+      "description": "Controlled value. Pass null to clear.",
+      "type": "null | number",
+      "required": false
+    },
+    "defaultValue": {
+      "description": "Initial uncontrolled value. Restored on form reset.",
+      "defaultValue": "null",
+      "type": "null | number",
+      "required": false
+    },
+    "onValueChange": {
+      "description": "Valid edits, clearing, undo and stepping.",
+      "type": "(value: number | null) => void",
+      "required": false
+    },
+    "onValueCommitted": {
+      "description": "Commits a change on Enter in the input or when focus leaves the group. Stepping does not commit.",
+      "type": "(value: number | null) => void",
+      "required": false
+    },
+    "step": {
+      "description": "Increment for step buttons and arrow keys.",
+      "defaultValue": "0.01 for percentages, otherwise 1",
+      "translateDefault": true,
+      "type": "number",
+      "required": false
+    },
+    "format": {
+      "description": "Use percent for ratios. For unit, supply a unit identifier (unit) or custom text (label).",
+      "type": "UnitFormat | { style: 'percent'; }",
+      "required": false
+    }
+  },
+  "DecimalField": {
+    "start": {
+      "description": "Content before the input.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "end": {
+      "description": "Content after the input.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "defaultValue": {
+      "description": "Initial uncontrolled value. Restored on form reset.",
+      "defaultValue": "null",
+      "type": "null | string",
+      "required": false
+    },
+    "lang": {
+      "description": "Language of built-in messages.",
+      "defaultValue": "Provider, HTML lang, then en",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "aria-describedby": {
+      "description": "Space-separated IDs of hints and errors.",
+      "type": "string",
+      "required": false
+    },
+    "aria-label": {
+      "description": "Accessible name when no visible label is present.",
+      "type": "string",
+      "required": false
+    },
+    "disabled": {
+      "description": "Excludes the field from tab order and form submission.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "required": {
+      "description": "Require a value for form submission.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "onValueChange": {
+      "description": "Valid edits, clearing, undo and stepping.",
+      "type": "(value: string | null) => void",
+      "required": false
+    },
+    "readOnly": {
+      "description": "Allows focus and copying but prevents editing.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "value": {
+      "description": "Controlled value. Pass null to clear.",
+      "type": "null | string",
+      "required": false
+    },
+    "placeholder": {
+      "description": "Hint shown when empty.",
+      "type": "string",
+      "required": false
+    },
+    "label": {
+      "description": "Visible label above the input.",
+      "type": "string",
+      "required": false
+    },
+    "name": {
+      "description": "Form key. Submitted decimal values use a dot.",
+      "type": "string",
+      "required": false
+    },
+    "locale": {
+      "description": "Number format (ru-RU or en-US), independent of validation messages.",
+      "defaultValue": "Provider region or interface language",
+      "translateDefault": true,
+      "type": "NumericLocale",
+      "required": false
+    },
+    "onValueCommitted": {
+      "description": "Commits a change on Enter in the input or when focus leaves the group. Stepping does not commit.",
+      "type": "(value: string | null) => void",
+      "required": false
+    },
+    "min": {
+      "description": "Inclusive lower bound. Use a ratio for percentages.",
+      "type": "string",
+      "required": false
+    },
+    "max": {
+      "description": "Inclusive upper bound. Use a ratio for percentages.",
+      "type": "string",
+      "required": false
+    },
+    "invalid": {
+      "description": "Marks the input invalid. The aria-invalid attribute also applies. Use constraints or setCustomValidity to prevent submission.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "useGrouping": {
+      "description": "Group digits while typing.",
+      "defaultValue": "true",
+      "type": "boolean",
+      "required": false
+    },
+    "showStepper": {
+      "description": "Shows step buttons. Arrow keys remain available when the buttons are hidden.",
+      "defaultValue": "true",
+      "type": "boolean",
+      "required": false
+    },
+    "step": {
+      "description": "Decimal string used by step buttons and arrow keys.",
+      "defaultValue": "Percent: '0.01'. Currency: smallest allowed unit. Otherwise '1', '0.1' or '0.01' for zero, one or more decimal places.",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "minFractionDigits": {
+      "description": "Minimum number of displayed decimal places.",
+      "defaultValue": "Currency precision capped by maxFractionDigits, otherwise 0",
+      "translateDefault": true,
+      "type": "number",
+      "required": false
+    },
+    "maxFractionDigits": {
+      "description": "Maximum decimal places, including trailing zeros.",
+      "defaultValue": "Currency precision or minFractionDigits, whichever is greater. Unlimited otherwise.",
+      "translateDefault": true,
+      "type": "number",
+      "required": false
+    },
+    "format": {
+      "description": "For measurements use style unit with a unit identifier or custom label. For ratios use style percent. For currency set style to currency, currency to a three-letter code and optionally currencyDisplay to symbol or code.",
+      "type": "UnitFormat | { style: 'currency'; currency: string; currencyDisplay?: 'symbol' | 'code' | undefined; } | { style: 'percent'; }",
+      "required": false
+    }
+  },
+  "FieldError": {
+    "id": {
+      "description": "ID referenced by the affected fields.",
+      "type": "string",
+      "required": false
+    },
+    "role": {
+      "description": "Use alert to announce a new error.",
+      "type": "AriaRole",
+      "required": false
+    },
+    "children": {
+      "description": "Validation message.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "compact": {
+      "description": "Limits the message to one line and shows a tooltip only when clipped.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    }
+  },
+  "Stub": {
+    "media": {
+      "description": "Decorative illustration. Hidden when space is limited.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "title": {
+      "description": "Required title describing the current state.",
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "description": "Cause or next step. Shows up to two lines.",
+      "type": "string",
+      "required": false
+    },
+    "action": {
+      "description": "Action available in this state.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "size": {
+      "description": "Illustration size, typography and spacing.",
+      "defaultValue": "'default'",
+      "type": "'compact' | 'default'",
+      "required": false
+    }
+  },
+  "Select": {
+    "getOptionContent": {
+      "description": "Leading and trailing content and a description below the label.",
+      "type": "(context: { option: O; selected: boolean; disabled: boolean; }) => OptionContent | null",
+      "required": false
+    },
+    "multiple": {
+      "description": "Allow multiple selections.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "getValueContent": {
+      "description": "Leading content for a single selected value.",
+      "type": "(context: { option: O; }) => ValueContent | null",
+      "required": false
+    },
+    "minSelected": {
+      "description": "Minimum required to submit.",
+      "defaultValue": "1 when required, otherwise 0",
+      "translateDefault": true,
+      "type": "number",
+      "required": false
+    },
+    "maxSelected": {
+      "description": "Maximum number of selected items.",
+      "type": "number",
+      "required": false
+    },
+    "required": {
+      "description": "Requires at least one selection in a multiple-choice group.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "value": {
+      "description": "A key or null for an empty field. In multiple mode, an array of keys.",
+      "type": "K | null | readonly K[]",
+      "required": true
+    },
+    "onValueChange": {
+      "description": "Receives the new key or key array as soon as the selection changes.",
+      "type": "((value: K) => void) | ((value: K[]) => void)",
+      "required": true
+    },
+    "loadingState": {
+      "description": "Request state for options or the next page. Omit for a static list. Passing idle explicitly enables request status handling.",
+      "type": "'error' | 'idle' | 'loadMoreError' | 'loading' | 'loadingMore'",
+      "required": false
+    },
+    "loadErrorMessage": {
+      "description": "Details for a failed request.",
+      "type": "string",
+      "required": false
+    },
+    "onRetry": {
+      "description": "Offers a retry action after a request fails.",
+      "type": "() => void",
+      "required": false
+    },
+    "onLoadMore": {
+      "description": "Requests the next page near the end of the list. Omit after the last page.",
+      "type": "() => void",
+      "required": false
+    },
+    "resultsQuery": {
+      "description": "Query for the displayed results. An empty string also enables server mode.",
+      "type": "string",
+      "required": false
+    },
+    "pending": {
+      "description": "Locks selection changes while saving. Search and navigation remain available.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "onQueryChange": {
+      "description": "Receives search input changes and resets.",
+      "type": "(query: string) => void",
+      "required": false
+    },
+    "selectedOptions": {
+      "description": "Selected options outside the current page.",
+      "defaultValue": "[]",
+      "type": "readonly (O & SelectOption<K, unknown>)[]",
+      "required": false
+    },
+    "label": {
+      "description": "Visible label and accessible name.",
+      "type": "string",
+      "required": true
+    },
+    "options": {
+      "description": "Options in display order.",
+      "type": "readonly (O & SelectOption<K, unknown>)[]",
+      "required": true
+    },
+    "searchable": {
+      "description": "Search labels in the popup.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "virtualized": {
+      "description": "Render a window of rows with overscan.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "lang": {
+      "description": "Language for search, prompts and selection limits.",
+      "defaultValue": "Provider, HTML lang, then en",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    }
+  },
+  "SelectTrigger": {
+    "disabled": {
+      "description": "Disable the trigger and skip it in the tab order.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "type": {
+      "description": "Button behavior in a form.",
+      "defaultValue": "'button'",
+      "type": "'button' | 'reset' | 'submit'",
+      "required": false
+    },
+    "aria-busy": {
+      "description": "Indicate a refresh while keeping the list available.",
+      "type": "Booleanish",
+      "required": false
+    },
+    "aria-expanded": {
+      "description": "Whether the list is open.",
+      "type": "Booleanish",
+      "required": false
+    },
+    "aria-haspopup": {
+      "description": "Type of popup.",
+      "type": "'dialog' | 'false' | 'grid' | 'listbox' | 'menu' | 'tree' | 'true' | boolean",
+      "required": false
+    },
+    "aria-label": {
+      "description": "Accessible name including purpose and current value.",
+      "type": "string",
+      "required": false
+    },
+    "children": {
+      "description": "Current value.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "onClick": {
+      "description": "Press handler.",
+      "type": "MouseEventHandler<HTMLButtonElement>",
+      "required": false
+    },
+    "pending": {
+      "description": "Shows progress and blocks repeated activation while preserving focus.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "variant": {
+      "description": "Trigger appearance.",
+      "defaultValue": "'outline'",
+      "type": "'ghost' | 'outline'",
+      "required": false
+    },
+    "start": {
+      "description": "Leading decoration. Requires explicit `variant=\"ghost\"`.",
+      "type": "ReactNode",
+      "required": false
+    }
+  },
+  "SelectOption": {
+    "record": {
+      "description": "Original application record.",
+      "type": "T",
+      "required": false
+    },
+    "value": {
+      "description": "Unique key. Strings, numbers and booleans are distinct.",
+      "type": "K",
+      "required": true
+    },
+    "label": {
+      "description": "Label for the list, search and closed field.",
+      "type": "string",
+      "required": true
+    },
+    "disabled": {
+      "description": "Prevent selecting this option.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    }
+  },
+  "Combobox": {
+    "getOptionContent": {
+      "description": "Leading and trailing content and a description below the label.",
+      "type": "(context: { option: O; selected: boolean; disabled: boolean; }) => OptionContent | null",
+      "required": false
+    },
+    "multiple": {
+      "description": "Allow multiple selections.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "getValueContent": {
+      "description": "Leading content for a single selected value.",
+      "type": "(context: { option: O; }) => ValueContent | null",
+      "required": false
+    },
+    "minSelected": {
+      "description": "Minimum required to submit.",
+      "defaultValue": "1 when required, otherwise 0",
+      "translateDefault": true,
+      "type": "number",
+      "required": false
+    },
+    "maxSelected": {
+      "description": "Maximum number of selected items.",
+      "type": "number",
+      "required": false
+    },
+    "required": {
+      "description": "Requires at least one selection in a multiple-choice group.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "value": {
+      "description": "A key or null for an empty field. In multiple mode, an array of keys.",
+      "type": "K | null | readonly K[]",
+      "required": true
+    },
+    "onValueChange": {
+      "description": "Receives the new key or key array as soon as the selection changes.",
+      "type": "((value: K | null) => void) | ((value: K[]) => void)",
+      "required": true
+    },
+    "loadingState": {
+      "description": "Request state for options or the next page. Omit for a static list. Passing idle explicitly enables request status handling.",
+      "type": "'error' | 'idle' | 'loadMoreError' | 'loading' | 'loadingMore'",
+      "required": false
+    },
+    "loadErrorMessage": {
+      "description": "Details for a failed request.",
+      "type": "string",
+      "required": false
+    },
+    "onRetry": {
+      "description": "Offers a retry action after a request fails.",
+      "type": "() => void",
+      "required": false
+    },
+    "onLoadMore": {
+      "description": "Requests the next page near the end of the list. Omit after the last page.",
+      "type": "() => void",
+      "required": false
+    },
+    "resultsQuery": {
+      "description": "Query for the displayed results. An empty string also enables server mode.",
+      "type": "string",
+      "required": false
+    },
+    "pending": {
+      "description": "Locks selection changes while saving. Search and navigation remain available.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "onQueryChange": {
+      "description": "Receives search input changes and resets.",
+      "type": "(query: string) => void",
+      "required": false
+    },
+    "selectedOptions": {
+      "description": "Selected options outside the current page.",
+      "defaultValue": "[]",
+      "type": "readonly (O & ListBoxOption<K, unknown> & { removable?: boolean | undefined; })[]",
+      "required": false
+    },
+    "label": {
+      "description": "Visible label and accessible name.",
+      "type": "string",
+      "required": true
+    },
+    "options": {
+      "description": "Options in display order.",
+      "type": "readonly (O & ListBoxOption<K, unknown> & { removable?: boolean | undefined; })[]",
+      "required": true
+    },
+    "virtualized": {
+      "description": "Render a window of rows with overscan.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "lang": {
+      "description": "Language for search, prompts and selection limits.",
+      "defaultValue": "Provider, HTML lang, then en",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    }
+  },
+  "ComboboxOption": {
+    "record": {
+      "description": "Original application record.",
+      "type": "T",
+      "required": false
+    },
+    "value": {
+      "description": "Unique key. Strings, numbers and booleans are distinct.",
+      "type": "K",
+      "required": true
+    },
+    "label": {
+      "description": "Label for the list, search and closed field.",
+      "type": "string",
+      "required": true
+    },
+    "disabled": {
+      "description": "Prevent selecting this option.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "removable": {
+      "description": "In multiple mode, false prevents removing a selected item.",
+      "defaultValue": "true",
+      "type": "boolean",
+      "required": false
+    }
+  },
+  "ListBox": {
+    "id": {
+      "description": "ID referenced by the search field.",
+      "type": "string",
+      "required": false
+    },
+    "lang": {
+      "description": "Language of selection messages.",
+      "defaultValue": "Provider, HTML lang, then en",
+      "translateDefault": true,
+      "type": "string",
+      "required": false
+    },
+    "aria-describedby": {
+      "description": "IDs of elements that describe the list.",
+      "type": "string",
+      "required": false
+    },
+    "aria-invalid": {
+      "description": "Application validation error.",
+      "type": "boolean",
+      "required": false
+    },
+    "label": {
+      "description": "Accessible list name.",
+      "type": "string",
+      "required": true
+    },
+    "busy": {
+      "description": "Options are updating and remain selectable.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "loadingState": {
+      "description": "Request state for options or the next page. Omit for a static list. Passing idle explicitly enables request status handling.",
+      "type": "'error' | 'idle' | 'loadMoreError' | 'loading' | 'loadingMore'",
+      "required": false
+    },
+    "loadErrorMessage": {
+      "description": "Details for a failed request.",
+      "type": "string",
+      "required": false
+    },
+    "onRetry": {
+      "description": "Offers a retry action after a request fails.",
+      "type": "() => void",
+      "required": false
+    },
+    "onLoadMore": {
+      "description": "Requests the next page near the end of the list. Omit after the last page.",
+      "type": "() => void",
+      "required": false
+    },
+    "resultsQuery": {
+      "description": "Query for the displayed results. An empty string also enables server mode.",
+      "type": "string",
+      "required": false
+    },
+    "query": {
+      "description": "Text to highlight in option labels.",
+      "defaultValue": "''",
+      "type": "string",
+      "required": false
+    },
+    "virtualized": {
+      "description": "Render a window of a long list.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "options": {
+      "description": "Options in display order.",
+      "type": "readonly (O & ListBoxOption<K>)[]",
+      "required": true
+    },
+    "minSelected": {
+      "description": "Minimum required to submit.",
+      "defaultValue": "1 when required, otherwise 0",
+      "translateDefault": true,
+      "type": "number",
+      "required": false
+    },
+    "maxSelected": {
+      "description": "Maximum number of selected items.",
+      "type": "number",
+      "required": false
+    },
+    "required": {
+      "description": "Requires at least one selection in a multiple-choice group.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "value": {
+      "description": "A key or null for an empty field. In multiple mode, an array of keys.",
+      "type": "K | null | readonly K[]",
+      "required": true
+    },
+    "onValueChange": {
+      "description": "Receives the new key or key array as soon as the selection changes.",
+      "type": "((value: K) => void) | ((value: K[]) => void)",
+      "required": true
+    },
+    "multiple": {
+      "description": "Allow multiple selections.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "getOptionContent": {
+      "description": "Leading and trailing content and a description below the label.",
+      "type": "(context: { option: O; selected: boolean; disabled: boolean; }) => OptionContent | null",
+      "required": false
+    }
+  },
+  "ListBoxOption": {
+    "record": {
+      "description": "Original application record.",
+      "type": "T",
+      "required": false
+    },
+    "value": {
+      "description": "Unique key. Strings, numbers and booleans are distinct.",
+      "type": "K",
+      "required": true
+    },
+    "label": {
+      "description": "Label for the list, search and closed field.",
+      "type": "string",
+      "required": true
+    },
+    "disabled": {
+      "description": "Prevent selecting this option.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    }
+  },
+  "ListBoxSkeleton": {
+    "label": {
+      "description": "Accessible loading label.",
+      "type": "string",
+      "required": true
+    }
+  },
+  "EmptyState": {
+    "title": {
+      "description": "Required title describing the current state.",
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "description": "Cause or next step. Shows up to two lines.",
+      "type": "string",
+      "required": false
+    },
+    "action": {
+      "description": "Action available in this state.",
+      "type": "ReactNode",
+      "required": false
+    },
+    "size": {
+      "description": "Illustration size, typography and spacing.",
+      "defaultValue": "'default'",
+      "type": "'compact' | 'default'",
+      "required": false
+    }
+  },
+  "LoadErrorState": {
+    "retryLabel": {
+      "description": "Retry label. Supply it with onRetry.",
+      "type": "string",
+      "required": false
+    },
+    "onRetry": {
+      "description": "Starts a new request.",
+      "type": "() => void",
+      "required": false
+    },
+    "pending": {
+      "description": "Blocks another retry during a request.",
+      "defaultValue": "false",
+      "type": "boolean",
+      "required": false
+    },
+    "retryTestId": {
+      "description": "Test ID of the retry button.",
+      "type": "string",
+      "required": false
+    },
+    "title": {
+      "description": "Required title describing the current state.",
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "description": "Cause or next step. Shows up to two lines.",
+      "type": "string",
+      "required": false
+    },
+    "size": {
+      "description": "Illustration size, typography and spacing.",
+      "defaultValue": "'default'",
+      "type": "'compact' | 'default'",
+      "required": false
+    }
+  }
+}

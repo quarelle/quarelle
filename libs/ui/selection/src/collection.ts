@@ -1,23 +1,31 @@
 /** @inline */
 export interface CollectionProps {
-  /** Request state for the option list, independent of saving the selection. */
+  /** Request state for options or the next page. Omit for a static list. Passing idle explicitly enables request status handling. */
   loadingState?: 'idle' | 'loading' | 'loadingMore' | 'error' | 'loadMoreError'
-  /** Explanation shown for a failed request. */
+  /** Details for a failed request. */
   loadErrorMessage?: string
-  /** Retry the failed request. Omit to hide the retry action. */
+  /** Offers a retry action after a request fails. */
   onRetry?: () => void
-  /** Called automatically near the end of the list. Omit after the last page. */
+  /** Requests the next page near the end of the list. Omit after the last page. */
   onLoadMore?: () => void
-  /** Query that produced the displayed options. Set even for an empty server query. */
+  /** Query for the displayed results. An empty string also enables server mode. */
   resultsQuery?: string
 }
 
 export interface SearchProps<Option> {
-  /** Lock changes to the selection while saving. Search and navigation remain available. */
+  /**
+   * Locks selection changes while saving. Search and navigation remain available.
+   *
+   * @defaultValue `false`
+   */
   pending?: boolean
-  /** Called when the search input changes or resets. */
+  /** Receives search input changes and resets. */
   onQueryChange?: (query: string) => void
-  /** Selected options outside the current page, for their labels and constraints. */
+  /**
+   * Selected options outside the current page.
+   *
+   * @defaultValue `[]`
+   */
   selectedOptions?: readonly Option[]
 }
 

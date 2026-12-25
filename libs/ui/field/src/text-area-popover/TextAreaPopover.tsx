@@ -9,31 +9,49 @@ import clsx from 'clsx'
 import field from '../control/Field.module.css'
 import layout from '../layout/FieldLayout.module.css'
 import styles from './TextAreaPopover.module.css'
-
 /** One-line preview with an anchored multiline editor. */
 export interface TextAreaPopoverProps {
-  /** Visible name for the preview and editor. */
+  /** Preview and editor label. */
   label: string
-  /** Current text, including uncommitted edits. */
+  /** Current text, including edits. */
   value: string
-  /** Update the controlled value on input and rollback. */
+  /** Updates the value on input and rollback. */
   onValueChange?: (value: string) => void
-  /** Called once on dismissal after an edit. */
+  /** Receives changed text on dismissal. */
   onValueCommitted?: (value: string) => void
-  /** Empty preview and editor hint. */
+  /** Hint when empty. */
   placeholder?: string
-  /** Preferred width in pixels or the trigger width. Defaults to 400. */
+  /**
+   * Width in pixels or trigger to match the button.
+   *
+   * @defaultValue `400`
+   */
   width?: number | 'trigger'
-  /** Maximum panel height in pixels. Defaults to 320. */
+  /**
+   * Maximum panel height in pixels.
+   *
+   * @defaultValue `320`
+   */
   maxHeight?: number
-  /** Visible text rows. Defaults to six. */
+  /**
+   * Visible editor rows.
+   *
+   * @defaultValue `6`
+   */
   rows?: number
-  /** Allow reading and copying only. */
+  /**
+   * Allows opening and copying only.
+   *
+   * @defaultValue `false`
+   */
   readOnly?: boolean
-  /** Prevent opening the editor. */
+  /**
+   * Prevents opening.
+   *
+   * @defaultValue `false`
+   */
   disabled?: boolean
 }
-
 /** Edit multiline text without expanding the surrounding row. */
 export function TextAreaPopover({
   label,

@@ -1,24 +1,12 @@
+import { uiPages } from '../../../tools/docs/ui-reference'
 import { Source } from '@storybook/addon-docs/blocks'
-import type { ApiSections } from './DocsApi'
+
 import type { DocsStates, DocsTranslation } from './DocsText'
+import markdown from '../../../docs/ui-kit/components/Form.md?raw'
+import { componentGuide } from './componentGuide'
 
-function example(label: string, send: string, reset: string) {
-  return (
-    <Source
-      language="tsx"
-      code={`import { Button, Form, TextField } from '@quarelle/ui'
+const guide = componentGuide(markdown)
 
-<Form onSubmit={event => {
-  event.preventDefault()
-  invite(new FormData(event.currentTarget))
-}}>
-  <TextField name="email" label="${label}" type="email" required />
-  <Button type="submit">${send}</Button>
-  <Button type="reset" variant="ghost">${reset}</Button>
-</Form>`}
-    />
-  )
-}
 const draft = (send: string, save: string) => (
   <Source
     language="tsx"
@@ -30,22 +18,31 @@ const draft = (send: string, save: string) => (
   />
 )
 export const formDocs = {
-  usage: { ru: 'Использование', en: 'Usage' },
+  usage: guide.usage,
   usageText: {
-    ru: 'Form проверяет поля перед отправкой и показывает ошибки под ними.',
+    ru: guide.description('Использование'),
     en: 'Form validates fields before submission and shows errors below them.',
   },
   example: {
-    ru: example('Электронная почта', 'Пригласить', 'Сбросить'),
-    en: example('Email', 'Invite', 'Reset'),
+    ru: <Source language="tsx" code={guide.example(guide.usage.ru)} />,
+    en: (
+      <Source
+        language="tsx"
+        code={guide.example(guide.usage.ru, [
+          ['Электронная почта', 'Email'],
+          ['Пригласить', 'Invite'],
+          ['Сбросить', 'Reset'],
+        ])}
+      />
+    ),
   },
-  variants: { ru: 'Варианты', en: 'Variants' },
+  variants: guide.variants,
   draft: {
-    ru: 'Для сохранения незавершённой формы укажите formNoValidate на кнопке черновика. Основная кнопка по-прежнему проверяет поля.',
+    ru: guide.description('Варианты'),
     en: 'Use formNoValidate on the draft button to save incomplete input. The primary button still validates the fields.',
   },
   variantCode: {
-    ru: draft('Пригласить', 'Сохранить черновик'),
+    ru: <Source language="tsx" code={guide.example('Варианты')} />,
     en: draft('Invite', 'Save draft'),
   },
 } satisfies Record<string, DocsTranslation>
@@ -61,38 +58,12 @@ const validation = (
   <Button type="submit">${send}</Button>
 </Form>`
 export const states = {
-  validation: {
+  validation: guide.state({
     title: { ru: 'Несколько ошибок', en: 'Multiple errors' },
-    description: {
-      ru: 'Форма показывает ошибки и переводит фокус на первое доступное для исправления поле. Скрытое обязательное поле по-прежнему может блокировать отправку. Если поле больше не требуется, задайте ему `disabled`. Если в дате пропущен месяц, можно сразу ввести его, сохранив день и год. После `reset()` можно сразу вызвать `requestSubmit()`. Для неуправляемых TextField, TextArea и CheckboxGroup проверяются исходные значения.',
-      en: 'The form shows errors and focuses the first invalid control that can receive focus. A hidden required field can still block submission. Disable fields that no longer apply. If the month is missing, you can fill it in without retyping the day or year. You can call `requestSubmit()` immediately after `reset()`. Uncontrolled TextField, TextArea and CheckboxGroup controls validate their restored defaults.',
-    },
-    example: {
-      ru: validation(
-        'Команды',
-        'Электронная почта',
-        'Приглашение действует до',
-        'Пригласить',
-      ),
-      en: validation('Teams', 'Email', 'Invitation expires', 'Invite'),
-    },
-  },
+    description:
+      'The form shows errors and focuses the first invalid control that can receive focus. A hidden required field can still block submission. Disable fields that no longer apply. If the month is missing, you can fill it in without retyping the day or year. You can call `requestSubmit()` immediately after `reset()`. Uncontrolled TextField, TextArea and CheckboxGroup controls validate their restored defaults.',
+    example: validation('Teams', 'Email', 'Invitation expires', 'Invite'),
+  }),
 } satisfies DocsStates
-export const api = {
-  Form: {
-    children: ['Поля и действия формы.', 'Form fields and actions.'],
-    onSubmit: [
-      'Вызывается после успешной проверки или при её явном пропуске.',
-      'Runs after successful validation or an explicit bypass.',
-    ],
-    onReset: [
-      'Обработчик сброса. Верните управляемым полям начальные значения.',
-      'Reset handler. Restore initial values for controlled fields.',
-    ],
-    noValidate: [
-      'Пропустить проверку при каждой отправке.',
-      'Skip validation on every submission.',
-      'false',
-    ],
-  },
-} satisfies ApiSections
+
+export const api = uiPages.Form

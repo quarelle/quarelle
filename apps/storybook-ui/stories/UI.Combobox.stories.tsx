@@ -210,7 +210,8 @@ export const ComboboxSingle: Story = {
       <Demo />
     </UiCanvas>
   ),
-  play: async ({ canvas, viewMode }) => {
+  play: async ({ canvas, viewMode, globals }) => {
+    if (globals?.renderOnly) return
     if (viewMode === 'docs') return
     const input = canvas.getByRole('combobox') as HTMLInputElement
     const initial = input.value

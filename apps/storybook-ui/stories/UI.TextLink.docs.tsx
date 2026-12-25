@@ -1,7 +1,10 @@
-import type { ApiSections } from './DocsApi'
-import { apiFields as field } from './apiFields'
+import { uiPages } from '../../../tools/docs/ui-reference'
 import { Source } from '@storybook/addon-docs/blocks'
 import type { DocsStates, DocsTranslation } from './DocsText'
+import markdown from '../../../docs/ui-kit/components/TextLink.md?raw'
+import { componentGuide } from './componentGuide'
+
+const guide = componentGuide(markdown)
 
 const organization = 'https://opensource.org'
 const href = organization + '/license/mit'
@@ -75,27 +78,22 @@ const variantCode = (label1: string) => (
 )
 
 export const textLinkDocs = {
-  usage: { ru: 'Использование', en: 'Usage' },
+  usage: guide.usage,
   usageText: {
-    ru: 'Текстовая ссылка позволяет перейти из текста к связанной странице, документу или разделу.',
+    ru: guide.description('Использование'),
     en: 'A text link takes readers from a passage to a related page, document or section.',
   },
   example: {
-    ru: article('Программа распространяется по лицензии', '.'),
+    ru: <Source language="tsx" code={guide.example('Использование')} />,
     en: article('The software is available under the', "{' '}license."),
   },
   muted: { ru: 'Группа ссылок', en: 'Grouped links' },
   footer: {
-    ru: 'Объединяйте ссылки с общей задачей в `nav` и дайте группе доступное имя. Подпись каждой ссылки должна объяснять, куда она ведёт.',
+    ru: guide.description('Группа ссылок'),
     en: 'Group related links in a `nav` with an accessible name. Each link label should identify its destination.',
   },
   footerExample: {
-    ru: (
-      <Source
-        language="tsx"
-        code={footer('Все лицензии', 'Лицензия MIT', 'Лицензии')}
-      />
-    ),
+    ru: <Source language="tsx" code={guide.example('Группа ссылок')} />,
     en: (
       <Source
         language="tsx"
@@ -104,62 +102,37 @@ export const textLinkDocs = {
     ),
   },
   variantCode: {
-    ru: variantCode('Лицензия MIT'),
+    ru: <Source language="tsx" code={guide.example('Варианты')} />,
     en: variantCode('MIT License'),
   },
-  variants: { ru: 'Варианты', en: 'Variants' },
+  variants: guide.variants,
   compare: {
-    ru: 'Default выделяет ссылку среди обычного текста. Muted подходит для ссылок, которые легко распознать по расположению, например в навигационном блоке.',
+    ru: guide.description('Варианты'),
     en: 'Default makes a link stand out within a sentence. Muted works when the layout already identifies links, as in a navigation group.',
   },
 } satisfies Record<string, DocsTranslation>
 
 export const states = {
-  overflow: {
+  overflow: guide.state({
     title: { ru: 'Длинное название и адрес', en: 'Long link text and URLs' },
-    description: {
-      ru: 'Сохраняйте название ссылки целиком. В узком абзаце оно переносится по словам. Если адрес или имя файла шире строки, перенос возможен и внутри него. При переходе по Tab подчёркиваются все строки одной ссылки.',
-      en: 'Keep the full link text visible. In a narrow paragraph, it wraps between words. A URL or file name wider than the line can also break within a word. Tabbing to the link underlines all its lines.',
-    },
-    example: {
-      ru: `<p>
-  См.{' '}
-  <TextLink href="https://opensource.org/license/mit">
-    условия использования программы по лицензии MIT
-  </TextLink>.
-</p>`,
-      en: `<p>
+    description:
+      'Keep the full link text visible. In a narrow paragraph, it wraps between words. A URL or file name wider than the line can also break within a word. Tabbing to the link underlines all its lines.',
+    example: `<p>
   See the{' '}
   <TextLink href="https://opensource.org/license/mit">
     terms of use for software under the MIT License
   </TextLink>.
 </p>`,
-    },
-  },
-  focus: {
+  }),
+  focus: guide.state({
     title: {
       ru: 'Наведение и фокус с клавиатуры',
       en: 'Hover and keyboard focus',
     },
-    description: {
-      ru: 'При наведении меняется цвет ссылки. При уменьшенном движении цвет меняется сразу. Tab и Shift+Tab перемещают фокус между ссылками. Ссылка в фокусе подчёркнута линией толщиной 2 px с отступом 3 px. Enter открывает ссылку. Если переход откроет новую вкладку, предупредите об этом в подписи.',
-      en: 'Hover changes the link color, instantly with reduced motion. Tab and Shift+Tab move focus between links. A focused link has a 2 px underline with a 3 px offset. Enter follows the link. If it opens a new tab, say so in the label.',
-    },
-    example: {
-      ru: focus('Лицензия MIT (в новой вкладке)'),
-      en: focus('MIT License (opens in a new tab)'),
-    },
-  },
+    description:
+      'Hover changes the link color, instantly with reduced motion. Tab and Shift+Tab move focus between links. A focused link has a 2 px underline with a 3 px offset. Enter follows the link. If it opens a new tab, say so in the label.',
+    example: focus('MIT License (opens in a new tab)'),
+  }),
 } satisfies DocsStates
 
-export const api = {
-  TextLink: {
-    children: ['Текст ссылки.', 'Link text.'],
-    ...field.link,
-    variant: [
-      'Определяет заметность ссылки в тексте.',
-      'Controls link emphasis in surrounding text.',
-      "'default'",
-    ],
-  },
-} satisfies ApiSections
+export const api = uiPages.TextLink

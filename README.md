@@ -35,10 +35,22 @@ npm install @quarelle/core @quarelle/plugins
 import { DataGrid, useCreateTable } from '@quarelle/core'
 import { columnSizing, columnSorting } from '@quarelle/plugins'
 
-const plugins = [columnSorting(), columnSizing()] as const
+const data = [
+  { id: '1', name: 'Alice', age: 28 },
+  { id: '2', name: 'Bob', age: 34 },
+]
 
-export const People = ({ columns, people }) => {
-  const table = useCreateTable({ columns, data: people, plugins: [...plugins] })
+const columns = [
+  { accessorKey: 'name', header: 'Name', enableSorting: true },
+  { accessorKey: 'age', header: 'Age', enableSorting: true },
+]
+
+export function People() {
+  const table = useCreateTable({
+    columns,
+    data,
+    plugins: [columnSorting(), columnSizing()],
+  })
 
   return <DataGrid table={table} height={400} />
 }

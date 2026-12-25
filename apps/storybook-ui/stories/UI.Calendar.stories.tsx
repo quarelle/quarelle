@@ -226,7 +226,8 @@ export const CalendarRequired: Story = {
   name: 'Required',
   parameters: noControls(),
   args: { required: true },
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement, globals }) => {
+    if (globals?.renderOnly) return
     const selected = canvasElement.querySelector<HTMLElement>(
       '[aria-selected=true] button',
     )!

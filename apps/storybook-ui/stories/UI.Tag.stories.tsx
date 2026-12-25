@@ -196,7 +196,8 @@ export const TagKeyboard: Story = {
   name: 'Keyboard',
   parameters: noControls(),
   render: () => <Demo mode="keyboard" />,
-  play: async ({ canvas }) => {
+  play: async ({ canvas, globals }) => {
+    if (globals?.renderOnly) return
     const buttons = canvas.getAllByRole('button')
     buttons[0]!.focus()
     await userEvent.keyboard('{ArrowRight}')

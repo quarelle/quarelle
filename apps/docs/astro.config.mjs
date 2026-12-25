@@ -5,7 +5,10 @@ import starlight from '@astrojs/starlight'
 import sitemap from '@astrojs/sitemap'
 import { satteri } from '@astrojs/markdown-satteri'
 import { defineConfig } from 'astro/config'
-import starlightTypeDoc from 'starlight-typedoc'
+import starlightTypeDoc, {
+  createStarlightTypeDocPlugin,
+} from 'starlight-typedoc'
+import { ru } from './scripts/api-ru.mjs'
 
 import { API_LABEL, sidebar } from './sidebar.mjs'
 import typedoc from './typedoc.config.mjs'
@@ -16,6 +19,7 @@ import { externalLinks } from './scripts/external-links.mjs'
 
 export const SITE = 'https://quarelle.github.io'
 export const BASE = '/'
+const [russianApi] = createStarlightTypeDocPlugin()
 
 export default defineConfig({
   site: SITE,
@@ -36,6 +40,8 @@ export default defineConfig({
           '../../brand/lockup',
           '../../brand/mark',
           '../../libs',
+          '../../tools/docs/ui-reference',
+          '../../tools/docs/api-reference',
           '../../packages',
           '../../examples',
         ],
@@ -88,7 +94,18 @@ export default defineConfig({
           tsconfig: typedoc.tsconfig,
           output: 'api',
           sidebar: { label: API_LABEL, collapsed: true },
-          typeDoc: typedoc,
+          typeDoc: { ...typedoc, plugin: ['./scripts/api-model.mjs'] },
+        }),
+        russianApi({
+          entryPoints: ['./.astro/api.ru.json'],
+          output: 'ru/api',
+          typeDoc: {
+            entryPointStrategy: 'merge',
+            lang: 'ru',
+            locales: { ru },
+            readme: './api.ru.md',
+            name: typedoc.name,
+          },
         }),
       ],
       sidebar,

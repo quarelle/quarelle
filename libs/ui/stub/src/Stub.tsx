@@ -26,17 +26,21 @@ export interface StubProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   'title' | 'children'
 > {
-  /** Illustration or icon; hidden when it doesn't fit entirely together with the text. */
+  /** Decorative illustration. Hidden when space is limited. */
   media?: ReactNode
+  /** Required title describing the current state. */
   title: string
-  /** Details: no more than two lines, the full text in a tooltip. */
+  /** Cause or next step. Shows up to two lines. */
   description?: string
-  /** Action — a kit button. */
+  /** Action available in this state. */
   action?: ReactNode
-  /** `compact` — for popovers and panels: smaller spacing, font size and illustration. */
+  /**
+   * Illustration size, typography and spacing.
+   *
+   * @defaultValue `'default'`
+   */
   size?: 'default' | 'compact'
 }
-
 /**
  * Высота содержимого без иллюстрации и место, которое она займёт вместе с зазором. Размеры —
  * дробные и без трансформаций: округления целых высот в рамке по содержимому и масштаб

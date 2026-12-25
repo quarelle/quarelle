@@ -158,7 +158,8 @@ export const TextLinkMuted: StoryObj<typeof meta> = {
       </UiCanvas>
     )
   },
-  play: async ({ canvas }) => {
+  play: async ({ canvas, globals }) => {
+    if (globals?.renderOnly) return
     const links = canvas.getAllByRole('link')
     expect(links).toHaveLength(2)
     expect(links[0]).toHaveAttribute('href', organization + '/licenses')

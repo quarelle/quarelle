@@ -215,7 +215,8 @@ function Editor() {
 }
 export const TextAreaEvents: Story = {
   name: 'Events',
-  play: async ({ canvas }) => {
+  play: async ({ canvas, globals }) => {
+    if (globals?.renderOnly) return
     const [area, confirmed] = canvas.getAllByRole(
       'textbox',
     ) as HTMLTextAreaElement[]

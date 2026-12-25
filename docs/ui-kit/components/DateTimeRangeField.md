@@ -354,6 +354,8 @@ function Booking() {
 
 ## API
 
+[Свойства DateTimeRangeField и значения по умолчанию](https://quarelle.github.io/ru/api/ui/functions/datetimerangefield/#props)
+
 `step` задаёт шаг минут списка и стрелок. `isDateDisabled` проверяет дни периода, `isTimeDisabled(day, time, { position, range })` — время начала или окончания, `isRangeDisabled` — весь период. При `loading` календарь ждёт доступность месяца. После `onValueCommitted` приложение может блокировать повторную правку через `pending`.
 
 Приложение хранит DateTimeRange. Пустое значение — `{ from: null, to: null }`. Обе даты локальные, без преобразования в UTC. Для одного момента используйте [DateTimeField](DateTimeField.md). Для периода без времени — [DateRangeField](DateRangeField.md). Для календаря без поля — [Calendar](Calendar.md).

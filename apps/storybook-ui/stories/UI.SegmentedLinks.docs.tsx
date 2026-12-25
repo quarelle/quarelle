@@ -1,7 +1,10 @@
-import type { ApiSections } from './DocsApi'
-import { apiFields as field } from './apiFields'
+import { uiPages } from '../../../tools/docs/ui-reference'
 import { Source } from '@storybook/addon-docs/blocks'
 import type { DocsStates, DocsTranslation } from './DocsText'
+import markdown from '../../../docs/ui-kit/components/SegmentedLinks.md?raw'
+import { componentGuide } from './componentGuide'
+
+const guide = componentGuide(markdown)
 
 const usage = (
   name: string,
@@ -43,42 +46,31 @@ const variantCode = (label1: string) => (
 )
 
 export const linksDocs = {
-  usage: { ru: 'Использование', en: 'Usage' },
+  usage: guide.usage,
   usageText: {
-    ru: 'Сегментированные ссылки позволяют переходить между связанными страницами и показывают текущее положение в разделе.',
+    ru: guide.description('Использование'),
     en: 'Segmented links let people navigate between related pages and show their current location.',
   },
   example: {
-    ru: usage('Отчёты', 'Обзор', 'Заказы', 'Склад'),
+    ru: <Source language="tsx" code={guide.example('Использование')} />,
     en: usage('Reports', 'Home', 'Orders', 'Stock'),
   },
-  variantCode: { ru: variantCode('Отчёты'), en: variantCode('Reports') },
-  variants: { ru: 'Варианты', en: 'Variants' },
+  variantCode: {
+    ru: <Source language="tsx" code={guide.example('Варианты')} />,
+    en: variantCode('Reports'),
+  },
+  variants: guide.variants,
   compare: {
-    ru: 'Выделение может обозначать текущую страницу или целый раздел. Для изменения настройки без перехода на другую страницу используйте `Segments`.',
+    ru: guide.description('Варианты'),
     en: 'The highlight can identify the current page or a broader section. Use `Segments` to change a setting without navigating away.',
   },
 } satisfies Record<string, DocsTranslation>
 export const states = {
-  longLabel: {
+  longLabel: guide.state({
     title: { ru: 'Если подпись не помещается', en: 'When a label overflows' },
-    description: {
-      ru: 'Ширину каждого сегмента задаёт самая длинная подпись. Оставляйте место для полных названий страниц на всех языках. Если ширина ограничена, наведите указатель на сокращённую ссылку или перейдите к ней клавишей Tab, чтобы прочитать название целиком. Ссылки должны различаться без подсказки. Для длинных названий используйте список ссылок с переносом текста.',
-      en: 'The longest label sets the width of each segment. Allow enough space for page names in every language. When space is limited, hover over a clipped link or press Tab to focus it and read the full name. Keep links distinct without relying on tooltips. Use a list of links that can wrap for long names.',
-    },
-    example: {
-      ru: `<div style={{ maxWidth: 240 }}>
-  <SegmentedLinks
-    aria-label="Отчёты"
-    currentHref={path}
-    options={[
-      { href: '/reports/', label: 'Отчёт за июнь' },
-      { href: '/reports/orders/', label: 'Заказы за июнь' },
-      { href: '/reports/stock/', label: 'Остатки на 30 июня' },
-    ]}
-  />
-</div>`,
-      en: `<div style={{ maxWidth: 240 }}>
+    description:
+      'The longest label sets the width of each segment. Allow enough space for page names in every language. When space is limited, hover over a clipped link or press Tab to focus it and read the full name. Keep links distinct without relying on tooltips. Use a list of links that can wrap for long names.',
+    example: `<div style={{ maxWidth: 240 }}>
   <SegmentedLinks
     aria-label="Reports"
     currentHref={path}
@@ -89,81 +81,34 @@ export const states = {
     ]}
   />
 </div>`,
-    },
-  },
-  keyboard: {
+  }),
+  keyboard: guide.state({
     title: { ru: 'Фокус и переход', en: 'Focus and navigation' },
-    description: {
-      ru: 'Tab и Shift+Tab перемещают фокус между ссылками. Текущая страница остаётся выделенной, пока пользователь не откроет другую ссылку клавишей Enter.',
-      en: 'Tab and Shift+Tab move focus between links. The current page stays highlighted until the user follows another link with Enter.',
-    },
-    example: {
-      ru: `<ReportNavigation path="/reports/" />`,
-      en: `<ReportNavigation path="/reports/" />`,
-    },
-  },
-  section: {
+    description:
+      'Tab and Shift+Tab move focus between links. The current page stays highlighted until the user follows another link with Enter.',
+    example: `<ReportNavigation path="/reports/" />`,
+  }),
+  section: guide.state({
     title: { ru: 'Текущий раздел', en: 'Current section' },
-    description: {
-      ru: 'Для текущей страницы используйте `aria-current="page"`. Если открыта вложенная страница, можно выделить родительский раздел. Для этого передайте его адрес в `currentHref` и задайте `aria-current="location"`.',
-      en: 'Use `aria-current="page"` for the current page. On a nested page, you can highlight its parent section by passing the section address to `currentHref` and setting `aria-current="location"`.',
-    },
-    example: {
-      ru: `<SegmentedLinks
-  aria-label="Отчёты"
-  aria-current="location"
-  currentHref="/reports/orders/"
-  options={pages}
-/>`,
-      en: `<SegmentedLinks
+    description:
+      'Use `aria-current="page"` for the current page. On a nested page, you can highlight its parent section by passing the section address to `currentHref` and setting `aria-current="location"`.',
+    example: `<SegmentedLinks
   aria-label="Reports"
   aria-current="location"
   currentHref="/reports/orders/"
   options={pages}
 />`,
-    },
-  },
-  unmatched: {
+  }),
+  unmatched: guide.state({
     title: { ru: 'Нет текущей ссылки', en: 'No matching link' },
-    description: {
-      ru: 'Если `currentHref` не совпадает с адресом ни одной ссылки, выделения нет. Это позволяет сохранить навигацию на странице, у которой нет собственного пункта в группе.',
-      en: 'When `currentHref` matches none of the links, the group has no highlight. This keeps navigation available on pages without a corresponding link.',
-    },
-    example: {
-      ru: `<SegmentedLinks
-  aria-label="Отчёты"
-  currentHref="/reports/search/"
-  options={pages}
-/>`,
-      en: `<SegmentedLinks
+    description:
+      'When `currentHref` matches none of the links, the group has no highlight. This keeps navigation available on pages without a corresponding link.',
+    example: `<SegmentedLinks
   aria-label="Reports"
   currentHref="/reports/search/"
   options={pages}
 />`,
-    },
-  },
+  }),
 } satisfies DocsStates
 
-export const api = {
-  SegmentedLinks: {
-    'aria-label': [
-      'Доступное имя области навигации.',
-      'Accessible name of the navigation region.',
-    ],
-    currentHref: [
-      'Адрес текущей ссылки. Должен совпадать с href нужного пункта.',
-      'Current address. Match it to the href of the active link.',
-    ],
-    options: ['Ссылки в порядке отображения.', 'Links in display order.'],
-    'aria-current': [
-      'Выберите page для страницы, location для позиции внутри неё.',
-      'Use page for a page or location for a position within it.',
-      "'page'",
-    ],
-  },
-  LinkOption: {
-    href: field.link.href,
-    label: ['Видимый текст ссылки.', 'Visible link text.'],
-    onClick: field.link.onClick,
-  },
-} satisfies ApiSections
+export const api = uiPages.SegmentedLinks

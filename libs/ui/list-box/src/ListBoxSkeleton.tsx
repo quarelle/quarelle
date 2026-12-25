@@ -7,6 +7,7 @@ import { PopupSkeletonRows } from '../../popup/src/results/PopupSkeletonRows'
 import hidden from '../../styles/src/visuallyHidden.module.css'
 /** Accessible name of the loading status. */
 export interface ListBoxSkeletonProps {
+  /** Accessible loading label. */
   label: string
 }
 const widths = ['64%', '43%', '57%', '36%']
@@ -44,7 +45,6 @@ function skeletonRows(popup?: boolean, count?: number) {
     />
   )
 }
-
 /** Placeholder for the first page of options. */
 export function ListBoxSkeleton({
   label,
@@ -70,7 +70,6 @@ export function ListBoxSkeleton({
     </div>
   )
 }
-
 /** Placeholder for the first page of options. */
 export const PublicListBoxSkeleton: (
   props: ListBoxSkeletonProps,

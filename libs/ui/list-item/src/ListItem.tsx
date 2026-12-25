@@ -5,23 +5,21 @@ import { useId, useRef, useState } from 'react'
 import { useUiIcons } from '../../icons/src/uiIcons'
 import { isKeyboardInput, Tooltip } from '../../tooltip/src/Tooltip'
 import styles from './ListItem.module.css'
-
 /** One record. A surrounding list owns list semantics and focus after removal. */
 export interface ListItemProps {
-  /** Non-interactive content naming the primary action. */
+  /** Title and accessible name of the primary button. */
   title: ReactNode
-  /** Non-interactive description of the record. */
+  /** Description below the title. */
   children?: ReactNode
-  /** Decorative content before the title, hidden from assistive technology. */
+  /** Decorative leading content hidden from screen readers. */
   start?: ReactNode
-  /** Non-interactive metadata between the title and actions. */
+  /** Metadata before the buttons. */
   end?: ReactNode
-  /** Independent buttons, outside the primary button. */
+  /** Independent buttons with accessible names. */
   actions?: ReactNode
-  /** Makes the record actionable without capturing clicks on its buttons. */
+  /** Adds a primary button and handles activation of the entry. */
   onAction?: (event: MouseEvent<HTMLButtonElement>) => void
 }
-
 /** Additional data for a list item rendered in a popup.
  * @inline
  */
@@ -33,7 +31,6 @@ export interface ListItemRoleProps extends ListItemProps {
   /** Use intrinsic height instead of reserving two lines for the description. */
   fit?: boolean
 }
-
 /** A record with optional primary and secondary actions. */
 export function ListItem(props: ListItemProps) {
   return <Entry {...props} fit />

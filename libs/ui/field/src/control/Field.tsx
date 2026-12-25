@@ -76,10 +76,20 @@ export function useRoleField(
 }
 
 export interface FieldErrorProps extends HTMLAttributes<HTMLSpanElement> {
-  /** Show one line and reveal clipped text on hover or keyboard focus. */
+  /** ID referenced by the affected fields. */
+  id?: HTMLAttributes<HTMLSpanElement>['id']
+  /** Use alert to announce a new error. */
+  role?: HTMLAttributes<HTMLSpanElement>['role']
+  /** Validation message. */
+  children?: HTMLAttributes<HTMLSpanElement>['children']
+
+  /**
+   * Limits the message to one line and shows a tooltip only when clipped.
+   *
+   * @defaultValue `false`
+   */
   compact?: boolean
 }
-
 /** Error message below a field. Reference its `id` from the field's `aria-describedby`. */
 export const FieldError = ({
   compact,

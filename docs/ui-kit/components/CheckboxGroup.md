@@ -51,11 +51,18 @@ import { CheckboxGroup } from '@quarelle/ui'
 ```tsx
 const [channels, setChannels] = useState(['email'])
 
-<CheckboxGroup aria-label="Каналы уведомлений" lang="ru" value={channels} onValueChange={setChannels}>
-  <CheckboxGroup.Item value="email">По почте</CheckboxGroup.Item>
-  <CheckboxGroup.Item value="app">В приложении</CheckboxGroup.Item>
-  <CheckboxGroup.Item value="sms">По СМС</CheckboxGroup.Item>
-</CheckboxGroup>
+return (
+  <CheckboxGroup
+    aria-label="Каналы уведомлений"
+    lang="ru"
+    value={channels}
+    onValueChange={setChannels}
+  >
+    <CheckboxGroup.Item value="email">По почте</CheckboxGroup.Item>
+    <CheckboxGroup.Item value="app">В приложении</CheckboxGroup.Item>
+    <CheckboxGroup.Item value="sms">По СМС</CheckboxGroup.Item>
+  </CheckboxGroup>
+)
 ```
 
 ### Максимальное количество
@@ -95,11 +102,18 @@ const [channels, setChannels] = useState(['email'])
 ```tsx
 const maximum = reduced ? 1 : 3
 
-<CheckboxGroup aria-label="Каналы уведомлений" lang="ru" maxSelected={maximum} defaultValue={['email', 'app']}>
-  <CheckboxGroup.Item value="email">По почте</CheckboxGroup.Item>
-  <CheckboxGroup.Item value="app">В приложении</CheckboxGroup.Item>
-  <CheckboxGroup.Item value="sms">По СМС</CheckboxGroup.Item>
-</CheckboxGroup>
+return (
+  <CheckboxGroup
+    aria-label="Каналы уведомлений"
+    lang="ru"
+    maxSelected={maximum}
+    defaultValue={['email', 'app']}
+  >
+    <CheckboxGroup.Item value="email">По почте</CheckboxGroup.Item>
+    <CheckboxGroup.Item value="app">В приложении</CheckboxGroup.Item>
+    <CheckboxGroup.Item value="sms">По СМС</CheckboxGroup.Item>
+  </CheckboxGroup>
+)
 ```
 
 ### Отправка и сброс формы
@@ -203,6 +217,8 @@ const maximum = reduced ? 1 : 3
 ```
 
 ## API
+
+[Свойства CheckboxGroup и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/checkboxgroup/#props)
 
 Размер видимой подписи задаёт `--qrl-comp-choice-label-font-size`. По умолчанию это 13 px при корневых 16 px. Размер текста в ячейках таблицы на подпись не влияет. См. [миграцию темы](../reference/typography.md#миграция-темы).
 

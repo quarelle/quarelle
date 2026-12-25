@@ -26,18 +26,20 @@ function LanguageSection() {
 Нажмите на строку со стрелкой, чтобы перейти в раздел и вернуться назад. Недоступный переход сохраняет фокус с клавиатуры. Чтобы прочитать сокращённое значение, перейдите к строке клавишей Tab, наведите указатель или удерживайте значение полсекунды. В статичной строке Tab останавливается только на обрезанном значении.
 
 ```tsx
-<NavigationItem
-  title="Язык"
-  value="Русский"
-  disabled
-  onAction={openLanguages}
-/>
-<NavigationItem title="Язык" value="Русский" />
-<NavigationItem
-  title="Язык"
-  value="Английский (Великобритания)"
-  onAction={openLanguages}
-/>
+<>
+  <NavigationItem
+    title="Язык"
+    value="Русский"
+    disabled
+    onAction={openLanguages}
+  />
+  <NavigationItem title="Язык" value="Русский" />
+  <NavigationItem
+    title="Язык"
+    value="Английский (Великобритания)"
+    onAction={openLanguages}
+  />
+</>
 ```
 
 За смену уровня, загрузку раздела и восстановление фокуса после замены содержимого отвечает панель. Для строки с несколькими независимыми кнопками используйте [ListItem](ListItem.md), для команд меню — [Menu](Menu.md).
@@ -57,3 +59,7 @@ function LanguageSection() {
   onAction={openLanguages}
 />
 ```
+
+## API
+
+[Свойства NavigationItem и значения по умолчанию](https://quarelle.github.io/ru/api/ui/functions/navigationitem/#props)

@@ -205,7 +205,8 @@ export const ListItemActions: Story = {
       <DocumentItem {...defaults} />
     </UiCanvas>
   ),
-  play: async ({ canvas }) => {
+  play: async ({ canvas, globals }) => {
+    if (globals?.renderOnly) return
     const [open, star] = canvas.getAllByRole('button')
     await expect(open).toHaveAccessibleName()
     await expect(open).toHaveAccessibleDescription()

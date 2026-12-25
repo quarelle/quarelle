@@ -205,7 +205,8 @@ export const DateTimeFieldEvents: Story = {
       <Example events />
     </UiCanvas>
   ),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement, globals }) => {
+    if (globals?.renderOnly) return
     const d = canvasElement.querySelector<HTMLElement>('[data-segment="day"]')!
     d.focus()
     await userEvent.keyboard('{ArrowUp}')

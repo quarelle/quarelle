@@ -104,3 +104,7 @@ Default выделяет ссылку среди обычного текста. 
 - [TextLink.tsx](../../../libs/ui/text-link/src/TextLink.tsx) и [стили](../../../libs/ui/text-link/src/TextLink.module.css) следуют [ADR 0242](../../decisions/0242-text-links.md). Сайт применяет те же стили к статическим ссылкам [статей](../../../apps/docs/src/components/MarkdownContent.astro) и [футера](../../../apps/docs/src/components/Footer.astro).
 - Обычная ссылка использует `--qrl-comp-link-color` и `--qrl-comp-link-hover-color`. Для приглушённой ссылки проверьте `--qrl-comp-link-muted-color` и `--qrl-comp-segments-selected-color`. Сохраните видимость подчёркивания при фокусе в обеих темах.
 - В [UI.TextLink.stories.tsx](../../../apps/storybook-ui/stories/UI.TextLink.stories.tsx) измените в Playground подпись, адрес и оформление. В Variants сравните Default и Muted отдельно и внутри одного предложения. Проверьте обе ссылки при наведении и переходе по Tab и Shift+Tab. Проверьте адрес и открытие в новой вкладке.
+
+## API
+
+[Свойства TextLink и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/textlink/#props)

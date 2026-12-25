@@ -1,5 +1,9 @@
+import { DateRangeField } from '@quarelle/ui'
 import { WidthComparison } from './__mocks__/WidthComparison'
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type {
+  DemoMeta,
+  DemoStory,
+} from '../../../examples/storybook/shared/demoMeta'
 import { useArgs } from 'storybook/preview-api'
 import { expect, userEvent } from 'storybook/test'
 
@@ -20,6 +24,7 @@ import {
   Booking,
 } from './__mocks__/RangeExample'
 const meta = {
+  component: DateRangeField,
   title: 'Quarelle/UI Kit/DateRangeField',
   id: 'tessera-ui-daterangefield',
   args: {
@@ -38,9 +43,9 @@ const meta = {
       <Example {...args} />
     </UiCanvas>
   ),
-} satisfies Meta<Args>
+} satisfies DemoMeta<Args>
 export default meta
-type Story = StoryObj<typeof meta>
+type Story = DemoStory<typeof meta>
 export const DateRangeFieldPlayground: Story = {
   name: 'Playground',
   parameters: defaultControls(
@@ -98,7 +103,8 @@ export const DateRangeFieldEvents: Story = {
       <Example events />
     </UiCanvas>
   ),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement, globals }) => {
+    if (globals?.renderOnly) return
     const d = canvasElement.querySelector<HTMLElement>('[data-segment="day"]')!
     d.focus()
     await userEvent.keyboard('{ArrowUp}')

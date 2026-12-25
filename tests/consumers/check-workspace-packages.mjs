@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
 import {
+  copyFileSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -13,6 +14,7 @@ import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
+import { gzipSync } from 'node:zlib'
 import { chromium } from 'playwright'
 import { build, preview } from 'vite'
 import {
@@ -22,6 +24,7 @@ import {
 import { checkFormRegistries } from './check-form-registries.mjs'
 
 import { packageNames } from '../../tools/workspace/workspacePackages.ts'
+import { packageMaps, saveMaps } from '../../tools/build/sourceMaps.mjs'
 import { checkArchives } from './check-archives.mjs'
 const serve = process.argv.includes('--serve')
 if (serve) process.chdir(fileURLToPath(new URL('../../', import.meta.url)))
@@ -836,6 +839,57 @@ table.setSorting([{ id: 'name', desc: false }])
 const name: string | undefined = table.getRowSource().at(0)?.original.name
 `,
   )
+  // Compile the actual client examples without workspace paths or ambient
+  // feature declarations. Keep them out of the core-only type program.
+  const examples = []
+  for (const readme of ['README.md', 'README.ru.md']) {
+    const markdown = readFileSync(readme, 'utf8')
+    const blocks = [...markdown.matchAll(/^```tsx\r?\n([\s\S]*?)^```\r?$/gm)]
+    assert.ok(blocks.length, `Missing TSX example in ${readme}`)
+    for (const [index, [, code]] of blocks.entries()) {
+      const file = `${readme}.${index + 1}.tsx`
+      write(file, code)
+      examples.push(file)
+    }
+  }
+  for (const dir of ['apps/docs/snippets', 'examples/orders']) {
+    mkdirSync(join(app, dir), { recursive: true })
+    for (const file of readdirSync(dir).filter(name => /\.tsx?$/.test(name))) {
+      const path = join(dir, file)
+      copyFileSync(path, join(app, path))
+      examples.push(path)
+    }
+  }
+  if (local) {
+    // The IconButton guide and MUI adapter use optional dependencies from the workspace.
+    const { writeStoryExamples } = await import('./check-story-sources.mjs')
+    examples.push(...(await writeStoryExamples(app)))
+    const adapter = 'examples/storybook/shared/demos/material-combobox.tsx'
+    copyFileSync(adapter, join(app, 'material-combobox.tsx'))
+    examples.push('material-combobox.tsx')
+  }
+  run(process.execPath, [
+    resolve('node_modules/typescript/bin/tsc'),
+    '--ignoreConfig',
+    '--noEmit',
+    '--strict',
+    '--target',
+    'es2022',
+    '--module',
+    'esnext',
+    '--moduleResolution',
+    'bundler',
+    '--jsx',
+    'react-jsx',
+    '--types',
+    'react',
+    ...examples,
+  ])
+  console.log(
+    'Checked',
+    examples.length,
+    'examples against packed declarations',
+  )
   for (const mode of ['nodenext', 'node20']) {
     const flags = [
       resolve('node_modules/typescript/bin/tsc'),
@@ -993,7 +1047,7 @@ check().catch(error=>{console.error(error);process.exitCode=1})
       markup +
       '</div><script type="module" src="/main.js"></script>',
   )
-  for (const name of ['main.js', 'orders.jsx'])
+  for (const name of ['main.js', 'orders.jsx', 'export.jsx', 'flows.jsx'])
     write(name, readFileSync(resolve('apps/grid-e2e/src', name), 'utf8'))
   write(
     'probe.js',
@@ -1009,13 +1063,14 @@ import {quickSearch,QuickSearch,FilteredRowsCount} from '@quarelle/plugins'
 function SearchStatus(){return createElement('section',null,createElement(FilteredRowsCount))}
 function SearchToolbar(){return createElement(Toolbar,null,createElement(QuickSearch),createElement(Toolbar.Link,{href:'#directory'},'Directory'))}
 const host = document.body.appendChild(document.createElement('aside'))
+host.id = 'probe-portal'
 function SharedHeader(){
   const {locale}=useUiLocale()
   const portal=useUiPortalContainer()
   return locale==='ru-RU' && portal===host ? createElement(Skeleton) : 'Missing context'
 }
 function Probe(){
-const table=useCreateTable({locale:'ru-RU',enableKeyboardNavigation:true,data:[{id:'probe',name:'Test'}],columns:[{id:'name',accessorKey:'name',header:SharedHeader}],getRowId:row=>row.id,plugins:[quickSearch({toolbar:false,debounceMs:0})]})
+const table=useCreateTable({locale:'ru-RU',enableKeyboardNavigation:true,data:[{id:'probe',name:'Test'},{id:'other',name:'Other'}],columns:[{id:'name',accessorKey:'name',header:SharedHeader}],getRowId:row=>row.id,plugins:[quickSearch({toolbar:false,debounceMs:0})]})
 return createElement(DataGrid,{table,portalContainer:host,toolbar:SearchToolbar,statusBar:SearchStatus,components:{Field:ProductField,Skeleton:()=>createElement('b',null,'Shared context')}})
 }
 const probe=document.body.appendChild(document.createElement('div'))
@@ -1219,8 +1274,63 @@ globalThis.keep = [UiLocaleProvider, useCreateTable]
     configFile: false,
     root: app,
     logLevel: 'error',
-    build: { outDir: join(app, 'dist') },
+    plugins: [packageMaps(names, installed)],
+    build: { outDir: join(app, 'dist'), sourcemap: 'hidden' },
   })
+  const diagnostics = resolve('tmp/grid-e2e', local ? 'local' : 'installed')
+  // Rolldown's generated bootstrap has no original source. Keep its digest
+  // for V8 script identity without attributing any hits to library code.
+  const generated = {}
+  for (const chunk of result.output) {
+    if (
+      chunk.type !== 'chunk' ||
+      chunk.map ||
+      !/^assets\/rolldown-runtime-[\w-]+\.js$/.test(chunk.fileName)
+    )
+      continue
+    assert.ok(
+      chunk.moduleIds.every(
+        id => id.startsWith('\0') || id === 'rolldown:runtime',
+      ),
+      JSON.stringify(chunk.moduleIds),
+    )
+    generated[chunk.fileName] = {
+      version: 3,
+      names: [],
+      sources: [],
+      sourcesContent: [],
+      mappings: '',
+    }
+  }
+  const maps = saveMaps(
+    join(app, 'dist'),
+    join(diagnostics, 'source-maps.json'),
+    generated,
+  )
+  copyFileSync(
+    resolve('packages/plugins/.source-maps/worker.json'),
+    join(diagnostics, 'worker-map.json'),
+  )
+  const sources = Object.values(maps).flatMap(entry => entry.map.sources)
+  for (const area of ['grid', 'ui', 'plugins'])
+    assert.ok(
+      sources.some(
+        s => s.startsWith('libs/' + area + '/') && /\.tsx?$/.test(s),
+      ),
+      'Missing original ' + area + ' sources in consumer',
+    )
+  mkdirSync(join(diagnostics, 'scripts'), { recursive: true })
+  for (const chunk of result.output) {
+    if (chunk.type !== 'chunk') continue
+    assert.ok(
+      maps[chunk.fileName],
+      'Missing application map: ' + chunk.fileName,
+    )
+    writeFileSync(
+      join(diagnostics, 'scripts', maps[chunk.fileName].sha256 + '.js.gz'),
+      gzipSync(readFileSync(join(app, 'dist', chunk.fileName))),
+    )
+  }
   const virtualModules = result.output
     .flatMap(chunk => (chunk.type === 'chunk' ? chunk.moduleIds : []))
     .map(id => id.replaceAll('\\', '/'))
@@ -1249,11 +1359,19 @@ globalThis.keep = [UiLocaleProvider, useCreateTable]
     !process.argv.includes('--no-browser') ||
     process.argv.includes('--smoke')
   ) {
-    if (!serve && !process.argv.includes('--smoke')) {
+    if (!serve) {
       const browser = await chromium.launch()
       try {
-        await checkAdapterConsumer(app, browser)
-        await checkFormRegistries(join(app, 'node_modules/@quarelle'), browser)
+        const { checkChromiumCoverage } =
+          await import('./check-chromium-coverage.mjs')
+        await checkChromiumCoverage(browser)
+        if (!process.argv.includes('--smoke')) {
+          await checkAdapterConsumer(app, browser)
+          await checkFormRegistries(
+            join(app, 'node_modules/@quarelle'),
+            browser,
+          )
+        }
       } finally {
         await browser.close()
       }

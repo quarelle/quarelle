@@ -82,13 +82,7 @@ Default подходит для страницы или таблицы. В па�
 
 ## API
 
-| Свойство      | Назначение                           |
-| ------------- | ------------------------------------ |
-| `title`       | Обязательный заголовок               |
-| `description` | Пояснение или следующий шаг          |
-| `media`       | Необязательная иллюстрация           |
-| `action`      | Действие приложения                  |
-| `size`        | `default` по умолчанию или `compact` |
+[Свойства Stub и значения по умолчанию](https://quarelle.github.io/ru/api/ui/variables/stub/#props)
 
 `EmptyState` принимает свойства `Stub`, кроме `media`. У `LoadErrorState` вместо `media` и `action` есть `retryLabel`, `onRetry`, `pending` и `retryTestId`. Кнопка появляется при наличии подписи и обработчика.
 

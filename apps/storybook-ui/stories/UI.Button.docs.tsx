@@ -1,8 +1,11 @@
-import type { ApiSections } from './DocsApi'
-import { apiFields as field } from './apiFields'
+import { uiPages } from '../../../tools/docs/ui-reference'
 import { Source } from '@storybook/addon-docs/blocks'
 
 import type { DocsStates, DocsTranslation } from './DocsText'
+import markdown from '../../../docs/ui-kit/components/Button.md?raw'
+import { componentGuide } from './componentGuide'
+
+const guide = componentGuide(markdown)
 
 const code = (snippet: string) => <Source language="tsx" code={snippet} />
 
@@ -74,13 +77,16 @@ const links = (home: string, reference: string) =>
 </>`)
 
 export const buttonDocs = {
-  usage: { ru: 'Использование', en: 'Usage' },
+  usage: guide.usage,
   usageText: {
-    ru: 'Кнопка запускает действие, например отправку формы, сохранение изменений или открытие диалогового окна.',
+    ru: guide.description('Использование'),
     en: 'A button triggers an action, such as submitting a form, saving changes or opening a dialog.',
   },
-  example: { ru: usage('Сохранить'), en: usage('Save') },
-  variants: { ru: 'Варианты', en: 'Variants' },
+  example: {
+    ru: <Source language="tsx" code={guide.example('Использование')} />,
+    en: usage('Save'),
+  },
+  variants: guide.variants,
   outline: {
     ru: (
       <>
@@ -123,7 +129,7 @@ export const buttonDocs = {
     ),
   },
   variantCode: {
-    ru: variants('Сохранить'),
+    ru: <Source language="tsx" code={guide.example('Варианты')} />,
     en: variants('Save'),
   },
   hierarchy: { ru: 'Иерархия действий', en: 'Action hierarchy' },
@@ -132,12 +138,7 @@ export const buttonDocs = {
     en: 'Give at most one action per task an outline. When the goal is to publish a document, saving a draft is a secondary action. When browsing pages, both directions are equally important, so both buttons can use Ghost.',
   },
   hierarchyCode: {
-    ru: hierarchy(
-      'Опубликовать',
-      'Сохранить черновик',
-      'Предыдущая',
-      'Следующая',
-    ),
+    ru: <Source language="tsx" code={guide.example('Иерархия действий')} />,
     en: hierarchy('Publish', 'Save draft', 'Previous', 'Next'),
   },
   composition: { ru: 'Композиция', en: 'Composition' },
@@ -158,15 +159,18 @@ export const buttonDocs = {
       </>
     ),
   },
-  compositionCode: { ru: composition('Повторить'), en: composition('Retry') },
+  compositionCode: {
+    ru: <Source language="tsx" code={guide.example('Композиция')} />,
+    en: composition('Retry'),
+  },
   behavior: { ru: 'Поведение', en: 'Behavior' },
   longLabel: { ru: 'Длинная подпись', en: 'Long label' },
   wrapping: {
-    ru: 'Ширину кнопки и кнопки-ссылки задаёт содержимое. Если кнопки не помещаются рядом, разрешите им перейти на отдельные строки. Подпись переносится, только когда ширина самой кнопки или её контейнера ограничена.',
+    ru: guide.description('Длинная подпись'),
     en: 'Buttons and links styled as buttons size to their content. Let whole buttons move to the next line when space is tight. The label wraps only when the button or its container limits the available width.',
   },
   wrappingCode: {
-    ru: longLabel('Сохранить изменения для всех встреч'),
+    ru: <Source language="tsx" code={guide.example('Длинная подпись')} />,
     en: longLabel('Save changes to all meetings'),
   },
   links: { ru: 'Навигация', en: 'Navigation' },
@@ -187,12 +191,12 @@ export const buttonDocs = {
     ),
   },
   linkExamples: {
-    ru: links('Открыть MDN', 'Открыть справочник HTML в новой вкладке'),
+    ru: <Source language="tsx" code={guide.example('Навигация')} />,
     en: links('Open MDN', 'Open HTML reference in a new tab'),
   },
   asyncActions: { ru: 'Асинхронные действия', en: 'Asynchronous actions' },
   asyncText: {
-    ru: 'Приложение управляет индикацией загрузки. Выбор режима зависит от того, можно ли нажать кнопку повторно.',
+    ru: guide.description('Асинхронные действия'),
     en: 'The application controls the loading indicator. Choose a mode based on whether the button should remain actionable.',
   },
   mode: { ru: 'Режим', en: 'Mode' },
@@ -232,7 +236,7 @@ export const buttonDocs = {
     ),
   },
   keyboardCode: {
-    ru: code('<Button onClick={addRow}>Добавить строку</Button>'),
+    ru: <Source language="tsx" code={guide.example('Доступность')} />,
     en: code('<Button onClick={addRow}>Add row</Button>'),
   },
 } satisfies Record<string, DocsTranslation>
@@ -278,76 +282,33 @@ return (
 )`
 
 export const states = {
-  danger: {
+  danger: guide.state({
     title: { ru: 'Опасные действия', en: 'Destructive actions' },
-    description: {
-      ru: 'Для действий с необратимой потерей данных задайте `tone="danger"`. Перед удалением назовите строку и запросите подтверждение. Показывайте ожидание на кнопке подтверждения. У Ghost и Overlay красной становится подпись, у Outline ещё и рамка. При наведении у всех трёх вариантов появляется красная подсветка. Тень Overlay остаётся нейтральной. Во время загрузки индикатор сохраняет обычный цвет.',
-      en: 'Set `tone="danger"` for actions that permanently discard data. Identify the row and ask for confirmation before deleting it. Show progress on the confirmation button. Ghost and Overlay use a red label. Outline also has a red border. All three variants get a red tint on hover. The Overlay shadow stays neutral. The loading indicator keeps its usual color.',
-    },
-    example: {
-      ru: dangerExample('Удалить строку'),
-      en: dangerExample('Delete row'),
-    },
-  },
-  disabled: {
+    description:
+      'Set `tone="danger"` for actions that permanently discard data. Identify the row and ask for confirmation before deleting it. Show progress on the confirmation button. Ghost and Overlay use a red label. Outline also has a red border. All three variants get a red tint on hover. The Overlay shadow stays neutral. The loading indicator keeps its usual color.',
+    example: dangerExample('Delete row'),
+  }),
+  disabled: guide.state({
     title: { ru: 'Недоступность', en: 'Disabled state' },
-    description: {
-      ru: 'По умолчанию `disabled` блокирует действие и исключает кнопку из обхода по Tab. `focusableWhenDisabled` сохраняет возможность фокусировки. `tooltipWhenDisabled` также разрешает подсказку. Свяжите причину блокировки с кнопкой через `aria-describedby`.',
-      en: 'By default, `disabled` prevents activation and removes the button from the tab order. `focusableWhenDisabled` keeps it focusable. `tooltipWhenDisabled` also enables the tooltip. Associate the reason with the button using `aria-describedby`.',
-    },
-    example: {
-      ru: disabledExample(
-        'Выберите хотя бы одну строку',
-        'Выгрузить выбранные строки',
-      ),
-      en: disabledExample('Select at least one row', 'Export selected rows'),
-    },
-  },
-  pending: {
+    description:
+      'By default, `disabled` prevents activation and removes the button from the tab order. `focusableWhenDisabled` keeps it focusable. `tooltipWhenDisabled` also enables the tooltip. Associate the reason with the button using `aria-describedby`.',
+    example: disabledExample('Select at least one row', 'Export selected rows'),
+  }),
+  pending: guide.state({
     title: {
       ru: 'Блокировка повторного запуска',
       en: 'Preventing duplicate actions',
     },
-    description: {
-      ru: 'На время команды `pending` заменяет содержимое спиннером и блокирует повторный запуск. Кнопка сохраняет ширину и фокус. Если она открывает меню, `pending` блокирует открытие мышью и с клавиатуры. Она сообщает о занятости через `aria-busy` и о запрете повтора через `aria-disabled`. Снимите `pending` в `finally`. При ошибке сообщите причину рядом с данными или в уведомлении.',
-      en: 'Set `pending` to replace the content with a spinner and prevent duplicate calls. The button keeps its width and focus. If it triggers a menu, `pending` blocks both pointer and keyboard activation. It exposes `aria-busy` while the action runs and `aria-disabled` to indicate that another press is blocked. Clear `pending` in `finally`. Report errors near the affected data or in a notification.',
-    },
-    example: {
-      ru: pendingExample('Выгрузить отчёт'),
-      en: pendingExample('Export report'),
-    },
-  },
-  busy: {
+    description:
+      'Set `pending` to replace the content with a spinner and prevent duplicate calls. The button keeps its width and focus. If it triggers a menu, `pending` blocks both pointer and keyboard activation. It exposes `aria-busy` while the action runs and `aria-disabled` to indicate that another press is blocked. Clear `pending` in `finally`. Report errors near the affected data or in a notification.',
+    example: pendingExample('Export report'),
+  }),
+  busy: guide.state({
     title: { ru: 'Фоновая операция', en: 'Background work' },
-    description: {
-      ru: 'При `aria-busy` кнопка остаётся доступной. В покое виден спиннер. При наведении или фокусе с клавиатуры возвращается содержимое кнопки. Пока готовится отчёт, можно открыть панель выгрузки.',
-      en: 'With `aria-busy`, the button stays actionable. Hover or focus it with the keyboard to reveal its content in place of the spinner. You can open the export panel while the report is being prepared.',
-    },
-    example: {
-      ru: busyExample('Открыть панель выгрузки'),
-      en: busyExample('Open export panel'),
-    },
-  },
+    description:
+      'With `aria-busy`, the button stays actionable. Hover or focus it with the keyboard to reveal its content in place of the spinner. You can open the export panel while the report is being prepared.',
+    example: busyExample('Open export panel'),
+  }),
 } satisfies DocsStates
 
-const buttonContent = {
-  children: ['Подпись действия.', 'Action label.'],
-  variant: [
-    'Кнопка или ссылка с рамкой, без рамки или поверх содержимого.',
-    'Bordered, transparent or elevated appearance for actions and links.',
-    "'outline'",
-  ],
-  start: ['Содержимое перед подписью.', 'Content before the label.'],
-  end: ['Содержимое после подписи.', 'Content after the label.'],
-  tooltip: [
-    'Дополнительное пояснение при наведении и фокусе.',
-    'Additional information on hover and focus.',
-  ],
-  tooltipSide: field.tooltipSide,
-  tone: field.tone,
-} as const
-
-export const api = {
-  Button: { ...field.action, ...buttonContent },
-  ButtonLink: { ...field.link, ...buttonContent },
-} satisfies ApiSections
+export const api = uiPages.Button

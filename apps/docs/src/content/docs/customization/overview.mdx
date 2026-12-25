@@ -1,11 +1,12 @@
 ---
 title: Customization
-revision: 3
+revision: 4
 description: Five levels of customization, from theme tokens to your own widgets.
 sidebar:
   label: Overview
 ---
 
+import gridLocaleCode from '../../../../snippets/grid-locale.tsx?raw'
 import checkboxSkeletonCode from '../../../../snippets/checkboxSkeleton.ts?raw'
 import fieldCode from '../../../../snippets/product-field.tsx?raw'
 import timeCode from '../../../../snippets/product-time.tsx?raw'
@@ -320,7 +321,15 @@ In a custom settings section, status indicator or stub, replace `icon: 'download
 
 Remove `checkboxOutline`, `saveFailed`, `cancelAction` and `failureShow` from `icons`. Built-in controls never used these overrides. If a custom action referenced one of these icons by name, supply its own icon, for example `icon: { key: 'failureShow', fallback: LocateFixed }` with `LocateFixed` imported from `lucide-react`. Translations and callbacks are unchanged.
 
-Set `locale` in `useCreateTable` to format data for a region. Date filters, filter summaries and date editors use the same region unless you set `dateLocale` to a BCP 47 tag such as `fr-FR`. Both default to `en-US` when omitted. Set the time zone with `timeZone`. Translate calendar commands and states with the `calendar.*` keys in `localization`.
+### Language and region
+
+Pass your application's Russian dictionary as `DataGrid.localization`. If you previously supplied only `locale: 'ru-RU'`, add `lang: 'ru'` to `useCreateTable`. The language controls message grammar and built-in UI Kit commands. The application still supplies grid translations, including `calendar.*`. Missing translations use English grammar.
+
+<Code code={gridLocaleCode} lang="tsx" title="grid-locale.tsx" />
+
+This grid uses Russian grammar, US number formatting and British dates. `locale` controls numbers. `dateLocale` overrides the region for formatted dates, calendars, clocks, filters and summaries. `timeZone` determines how instants are displayed and where days start. Calendar dates and local times without offsets keep their values.
+
+The grid inherits omitted settings from a `UiLocaleProvider` around the component calling the hook. Defaults are English, `en-US` and the system time zone. When only a language is set it also supplies the region. Dates default to the general region.
 
 - <StoryLink
     id="tessera-customization-components--components-mui-icons"

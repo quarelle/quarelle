@@ -32,8 +32,16 @@ function Warehouse() {
 Для одного склада передайте ключ или null. Для нескольких включите multiple и передайте массив ключей. Подпись над списком должна объяснять, сколько пунктов можно выбрать. Чтобы прочитать сокращённое название без выбора, наведите на него указатель или удерживайте полсекунды.
 
 ```tsx
-<ListBox label="Склад" options={options} value={key} onValueChange={setKey} />
-<ListBox multiple label="Склады" options={options} value={keys} onValueChange={setKeys} />
+<>
+  <ListBox label="Склад" options={options} value={key} onValueChange={setKey} />
+  <ListBox
+    multiple
+    label="Склады"
+    options={options}
+    value={keys}
+    onValueChange={setKeys}
+  />
+</>
 ```
 
 ## Композиция
@@ -268,32 +276,11 @@ Tab переводит фокус на список. Стрелки вверх �
 
 ## API
 
+[Свойства ListBox и значения по умолчанию](https://quarelle.github.io/ru/api/ui/functions/listbox/#props)
+
 `record` хранит исходную запись. `getOptionContent({ option, selected, disabled })` возвращает `{ start, description, end }` или `null`. Опишите пункт строкой в `description`.
 
-- `id` — идентификатор списка для aria-controls поля поиска.
-- `busy` — обновление без блокировки выбора.
-- `ListBoxSkeletonProps.label` — доступная подпись загрузки.
-
-- `label` — Доступное имя списка.
-- `lang` — Язык сообщений об ограничениях.
-- `aria-describedby` — Идентификаторы элементов с пояснениями.
-- `aria-invalid` — Ошибка приложения.
-- `options` — Пункты в порядке отображения.
-- `multiple` — Разрешает несколько отметок.
-- `value` — Ключ или null. При multiple массив ключей.
-- `onValueChange` — Получает следующий ключ или массив ключей.
-- `query` — Текст для подсветки в подписях.
-- `virtualized` — Отрисовка видимой части длинного списка.
-- `minSelected` — Минимум для множественного выбора.
-- `maxSelected` — Максимум для множественного выбора.
-- `required` — При multiple нужен хотя бы один пункт.
-
-## ListBoxOption
-
-- `value` — Уникальный ключ. Строки, числа и логические значения различаются.
-- `label` — Текст пункта.
-- `disabled` — Пропустить при выборе и навигации.
-- `record` — исходная запись, доступная в функции оформления.
+Свяжите внешний поиск со списком через `aria-controls` и `id`. Передавайте разные ключи пунктов. Строка `"1"` и число `1` обозначают разные варианты.
 
 ## Переход с Checklist
 

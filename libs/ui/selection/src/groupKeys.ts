@@ -4,9 +4,23 @@ import type { Key } from '../../selection-model/src'
 type Serialize<K> = (key: K) => string
 
 export type GroupFormProps<K extends Key> = [K] extends [string]
-  ? { name?: string; getFormValue?: Serialize<K> }
-  : | { name?: never; getFormValue?: Serialize<K> }
-    | { name: string; getFormValue: Serialize<K> }
+  ? {
+      /** Field name submitted with the form. */
+      name?: string
+      /** Serializes a key for a named group. Required for numeric and boolean keys. */
+      getFormValue?: Serialize<K>
+    }
+  : | {
+        name?: never
+        /** Serializes a key for a named group. Required for numeric and boolean keys. */
+        getFormValue?: Serialize<K>
+      }
+    | {
+        /** Field name submitted with the form. */
+        name: string
+        /** Serializes a key for a named group. Required for numeric and boolean keys. */
+        getFormValue: Serialize<K>
+      }
 
 export type GroupChildren<K extends Key, Component> = [K, string] extends [
   string,

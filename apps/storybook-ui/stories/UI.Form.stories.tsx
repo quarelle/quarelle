@@ -1,6 +1,9 @@
 import { VariantGrid } from '../../../examples/storybook/shared/__mocks__/VariantGrid'
 import { useState } from 'react'
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type {
+  DemoMeta,
+  DemoStory,
+} from '../../../examples/storybook/shared/demoMeta'
 import { expect, userEvent } from 'storybook/test'
 import { Form, Button, DateField, TextField, Select } from '@quarelle/ui'
 import { UiCanvas } from '../../../examples/storybook/shared/__mocks__/UiCanvas'
@@ -11,12 +14,13 @@ import styles from './__mocks__/TextFieldExamples.module.css'
 const meta = {
   title: 'Quarelle/UI Kit/Form',
   id: 'tessera-ui-form',
-  component: Invite,
+  component: Form,
+  render: args => <Invite {...args} />,
   argTypes: { draft: { control: 'boolean' }, group: { control: 'boolean' } },
   parameters: noControls(),
-} satisfies Meta<typeof Invite>
+} satisfies DemoMeta<typeof Invite>
 export default meta
-type Story = StoryObj<typeof meta>
+type Story = DemoStory<typeof meta>
 
 function Invite({ draft, group }: { draft?: boolean; group?: boolean }) {
   const lang = useStoryLocale()
@@ -145,7 +149,8 @@ export const FormValidation: Story = {
       <Invite group />
     </UiCanvas>
   ),
-  play: async ({ canvas }) => {
+  play: async ({ canvas, globals }) => {
+    if (globals?.renderOnly) return
     await userEvent.click(
       canvas.getByRole('button', { name: /Пригласить|Invite/ }),
     )

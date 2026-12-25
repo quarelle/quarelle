@@ -75,7 +75,8 @@ export const CoreStateHoveredRow: StoryObj<StoryProps> = {
     height: '360',
     maxHeight: '360',
   },
-  play: async ({ canvasElement, id, parameters }) => {
+  play: async ({ canvasElement, id, parameters, globals }) => {
+    if (globals?.renderOnly) return
     await waitForRows(canvasElement)
     await userEvent.click(
       bodyRow(canvasElement, 'item-id-4').querySelector('[role="checkbox"]')!,
@@ -137,7 +138,8 @@ export const ColumnsStateResizeHandle: StoryObj<StoryProps> = {
     height: '300',
     maxHeight: '300',
   },
-  play: async ({ canvasElement, id, parameters }) => {
+  play: async ({ canvasElement, id, parameters, globals }) => {
+    if (globals?.renderOnly) return
     await waitForRows(canvasElement)
     const handle = (column: string) =>
       headCell(canvasElement, column).querySelector<HTMLElement>(

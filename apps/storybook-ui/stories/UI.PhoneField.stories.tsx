@@ -141,7 +141,8 @@ export const PhoneFieldPaste: Story = {
 }
 export const PhoneFieldEvents: Story = {
   name: 'Events',
-  play: async ({ canvas }) => {
+  play: async ({ canvas, globals }) => {
+    if (globals?.renderOnly) return
     const input = canvas.getByRole('textbox') as HTMLInputElement
     const initial = input.value
     await userEvent.click(input)

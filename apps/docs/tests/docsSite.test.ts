@@ -76,6 +76,8 @@ describe('Docs site', () => {
     const ids = new Set(pages().map(page => page.id))
     const russian = [...ids].filter(id => id.startsWith('ru/'))
     expect(russian.length).toBeGreaterThan(0)
+    for (const id of ids)
+      if (!id.startsWith('ru/')) expect(ids.has('ru/' + id), id).toBe(true)
     for (const id of russian)
       expect(ids.has(id.slice('ru/'.length)), id).toBe(true)
   })
@@ -179,6 +181,8 @@ describe('Docs site', () => {
     const icons = new Set(iconKeys().map(entry => entry.key))
     expect(variables.has('--qrl-comp-accent')).toBe(true)
     expect(labels.has('table')).toBe(true)
+    expect(labels.has('announceLoaded_one')).toBe(true)
+    expect(labels.has('cellSelection.announceCopy_one')).toBe(true)
     expect(labels.has('pagination.rowsPerPage')).toBe(true)
     expect(icons.has('drag')).toBe(true)
     const owners = new Set(
@@ -234,6 +238,32 @@ describe('Docs site', () => {
       }
     }
     expect(imports).toBeGreaterThan(0)
+  })
+
+  it('Quick Start and Grid Storybook use the same OrdersTable', () => {
+    const story = read(
+      'apps/storybook-grid/stories/DataGrid.Orders.stories.tsx',
+    )
+    expect(story).toContain(
+      "import { OrdersTable } from '../../../examples/orders/first-table'",
+    )
+    expect(story).toContain('<OrdersTable')
+    for (const locale of ['', 'ru/']) {
+      const base = locale + 'getting-started/'
+      const quickStart = read(
+        'apps/docs/src/content/docs',
+        base + 'quick-start.mdx',
+      )
+      expect(quickStart).toContain('examples/orders/first-table.tsx?raw')
+      expect(quickStart).toContain('examples/orders/first-orders.ts?raw')
+      expect(quickStart).toContain('tessera-datagrid-orders--orders-playground')
+      const installation = read(
+        'apps/docs/src/content/docs',
+        base + 'installation.mdx',
+      )
+      for (const name of ['core', 'plugins', 'core-runtime', 'plugins-runtime'])
+        expect(installation).toContain(`pnpm --dir packages/${name} pack `)
+    }
   })
 
   it('DC11: Pages содержит только сайт, ссылки открывают master в Chromatic или локальный Storybook', () => {

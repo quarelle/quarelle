@@ -10,9 +10,12 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { isValidElement } from 'react'
 import ts from 'typescript'
 import { uiValues as uiExports } from '../../../tests/integration/uiEntry'
-import { uiDocsApi } from '../../../tools/docs/ui-docs-api'
-import apiTypes from '../../../apps/storybook-ui/stories/uiApi.json'
-import { describe, expect, it, vi } from 'vitest'
+import { uiDocsApi, uiDocsProgram } from '../../../tools/docs/ui-docs-api'
+import { checkUiDefaults } from '../../docs/ui-defaults'
+import { componentGuide } from '../../../apps/storybook-ui/stories/componentGuide'
+import { uiPages } from '../../docs/ui-reference'
+import apiTypes from '../../docs/ui-reference/schema.json'
+import { beforeAll, describe, expect, it, vi } from 'vitest'
 
 function readDocs(path: string) {
   return read(path).replace(
@@ -631,10 +634,36 @@ describe('истории UI-примитивов', () => {
     },
   )
 
+  it('rejects ambiguous guide sections and missing TSX examples', () => {
+    const section = '## Example\r\n\r\nFirst.\r\n\r\nSecond.\r\n\r\n'
+    const code = '```tsx\r\n<Button />\r\n```\r\n'
+    const guide = componentGuide(section + code + 'Internal notes.')
+    expect(
+      guide.state({
+        title: { ru: 'Example', en: 'Example' },
+        description: 'Text',
+        example: 'Code',
+      }).description.ru,
+    ).toBe('First.\n\nSecond.')
+    expect(guide.example('Example')).toBe('<Button />')
+    expect(guide.example('Example', [['Button', 'Link']])).toBe('<Link />')
+    expect(() => guide.example('Example', [['Missing', 'Link']])).toThrow(
+      'missing example text',
+    )
+    expect(() => componentGuide(section).example('Example')).toThrow(
+      'missing TSX',
+    )
+    expect(() =>
+      componentGuide(section + section).description('Example'),
+    ).toThrow('found 2')
+    expect(() => guide.description('Unknown')).toThrow('found 0')
+  })
+
   it('UG9: «Использование» идёт сразу после названия в Docs и гайде', async () => {
     type Copy = {
       usage: { ru: string; en: string }
       usageText: { ru: string; en: string }
+      example: { ru: { props: { code: string } } }
     }
     const pages = import.meta.glob<Record<string, Copy>>(
       '../../../apps/storybook-ui/stories/UI.*.docs.tsx',
@@ -646,7 +675,7 @@ describe('истории UI-примитивов', () => {
         /^# [^\r\n]+\s+## <DocsText text=\{(\w+)\.usage\} \/>\s+<p>\s*<DocsText text=\{\1\.usageText\} \/>/m,
       )
       expect(start, name).toBeTruthy()
-      const { usage, usageText } = (await load())[start![1]!]
+      const { usage, usageText, example } = (await load())[start![1]!]
       expect(usage, name).toEqual({ ru: 'Использование', en: 'Usage' })
       for (const locale of ['ru', 'en'] as const) {
         const text = usageText[locale].trim()
@@ -665,38 +694,82 @@ describe('истории UI-примитивов', () => {
         '## Использование',
         usageText.ru,
       ])
+      expect(example.ru.props.code, name).toBe(
+        guide.split('```tsx\n')[1].split('\n```')[0].trim(),
+      )
     }
   })
 
+  describe('генератор UI Docs', () => {
+    let program: ts.Program
+    beforeAll(() => {
+      program = uiDocsProgram()
+    })
+
+    it('воспроизводит снимок типов, JSDoc и значений по умолчанию', () => {
+      expect(
+        apiTypes,
+        'Обновите типы через node tools/docs/ui-docs-api.ts',
+      ).toEqual(uiDocsApi(program))
+    })
+
+    it('отклоняет значение внутренней поверхности в публичном Tooltip', () => {
+      const stale = {
+        ...apiTypes,
+        Tooltip: {
+          ...apiTypes.Tooltip,
+          interactive: { defaultValue: 'false' },
+        },
+      }
+      expect(() => checkUiDefaults(program, stale)).toThrow(
+        /Tooltip\.interactive @defaultValue false ≠ true .*Tooltip\.tsx:\d+/,
+      )
+    })
+  })
+
   it('UG8: справочник Docs соответствует типам /ui и переведён на оба языка', async () => {
-    expect(
-      apiTypes,
-      'Обновите типы через node tools/docs/ui-docs-api.ts',
-    ).toEqual(uiDocsApi())
     const pages = import.meta.glob<{
-      api: Record<string, Record<string, readonly string[]>>
+      api: Record<string, Record<string, string | readonly [string, string]>>
     }>('../../../apps/storybook-ui/stories/UI.*.docs.tsx')
     const covered: string[] = []
     for (const [path, load] of Object.entries(pages)) {
       const { api } = await load()
       const name = path.split('UI.')[1]!.split('.')[0]!
       expect(api, path).toHaveProperty(name)
+      expect(api, path).toBe(uiPages[name as keyof typeof uiPages])
+      const guide = read('../../../docs/ui-kit/components/' + name + '.md')
+      expect(guide, name).toContain('/' + name.toLowerCase() + '/#props)')
+      expect(guide, name).not.toMatch(/^\| Свойство +\|/m)
       for (const [section, fields] of Object.entries(api)) {
         covered.push(section)
-        const schema = apiTypes[section as keyof typeof apiTypes]
+        const schema: Record<
+          string,
+          { description: string; required: boolean; translateDefault?: boolean }
+        > = apiTypes[section as keyof typeof apiTypes]
         expect(Object.keys(fields).sort(), section).toEqual(
           Object.keys(schema).sort(),
         )
-        for (const [key, translations] of Object.entries(fields)) {
-          for (const locale of [0, 1])
-            expect(
-              translations[locale]?.trim(),
-              section + '.' + key,
-            ).toBeTruthy()
+        for (const [key, translation] of Object.entries(fields)) {
+          const id = section + '.' + key
+          const prop = schema[key]
+          const [ru, value] =
+            typeof translation === 'string' ? [translation] : translation
+          expect(prop.description.trim(), id).toBeTruthy()
+          expect(ru.trim(), id).toBeTruthy()
+          expect(Boolean(value?.trim()), id).toBe('translateDefault' in prop)
+          if (prop.required) expect(prop, id).not.toHaveProperty('defaultValue')
         }
       }
     }
     expect(covered.sort()).toEqual(Object.keys(apiTypes).sort())
+    // Shared declarations must not obscure defaults set by individual components.
+    expect(apiTypes.Button.variant.defaultValue).toBe("'outline'")
+    expect(apiTypes.IconButton.variant.defaultValue).toBe("'ghost'")
+    expect(apiTypes.MenuItem.closeOnSelect.defaultValue).toBe('true')
+    expect(apiTypes.MenuCheckboxItem.closeOnSelect.defaultValue).toBe('false')
+    expect(apiTypes.SearchField.defaultValue.defaultValue).toBe("''")
+    expect(apiTypes.Tooltip.longPress.defaultValue).toBe('overflowOnly')
+    expect(apiTypes.ListBox.loadingState).not.toHaveProperty('defaultValue')
   })
 
   it('UG3: у Button есть гайд и живые примеры в Storybook Docs', () => {
@@ -772,6 +845,18 @@ describe('истории UI-примитивов', () => {
         false,
         ts.ScriptKind.TSX,
       )
+      const { diagnostics } = ts.transpileModule(code, {
+        fileName: 'example.tsx',
+        compilerOptions: {
+          jsx: ts.JsxEmit.Preserve,
+          target: ts.ScriptTarget.Latest,
+        },
+        reportDiagnostics: true,
+      })
+      expect(
+        diagnostics?.map(d => d.messageText),
+        path,
+      ).toEqual([])
       for (const statement of file.statements) {
         if (
           !ts.isImportDeclaration(statement) ||
@@ -808,7 +893,10 @@ describe('истории UI-примитивов', () => {
       if (isValidElement<{ code?: string; children?: unknown }>(value)) {
         if (value.props.code) check(value.props.code, path)
         visit(value.props.children, path)
-      } else if (typeof value === 'string' && value.includes('import ')) {
+      } else if (
+        typeof value === 'string' &&
+        (value.includes('import ') || path.includes('.example.'))
+      ) {
         check(value, path)
       } else if (value && typeof value === 'object') {
         for (const [key, child] of Object.entries(value))
@@ -980,6 +1068,9 @@ describe('истории UI-примитивов', () => {
           .split(/^#{2,4} /m)
           .find(text => text.split(/\r?\n/)[0] === state.title.ru)
         expect(section, name + '.' + id).toMatch(/\n[^#]*\S[\s\S]*?```tsx\s+\S/)
+        expect(section?.replaceAll('\r', ''), name + '.' + id).toContain(
+          '```tsx\n' + state.example.ru + '\n```',
+        )
       }
     }
   })

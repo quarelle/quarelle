@@ -1,10 +1,72 @@
 import { writeFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 import { format } from 'prettier'
+import { checkUiDefaults } from './ui-defaults.ts'
 
-// Use the same public declarations for Docs and the drift check. Never load TS in the preview.
-export function uiDocsApi() {
-  const program = ts.createProgram(['packages/ui/src/index.ts'], {
+// TypeScript orders union members by discovery order, which depends on the
+// other entry points in TypeDoc's program. Preserve nested unions and aliases.
+function stableUnion(text: string) {
+  if (!text.includes(' | ')) return text
+  const file = ts.createSourceFile(
+    'prop.ts',
+    'type Prop = ' + text,
+    ts.ScriptTarget.Latest,
+  )
+  const declaration = file.statements[0]
+  if (
+    !ts.isTypeAliasDeclaration(declaration) ||
+    !ts.isUnionTypeNode(declaration.type)
+  )
+    return text
+  return declaration.type.types
+    .map(type => type.getText(file))
+    .sort()
+    .join(' | ')
+}
+
+function propertyDocs(field: ts.Symbol) {
+  // Intersections also expose React's declaration. Use the local override.
+  let description: string | undefined
+  for (const declaration of [...(field.declarations ?? [])].reverse()) {
+    if (declaration.getSourceFile().isDeclarationFile) continue
+    const doc = ts.getJSDocCommentsAndTags(declaration).find(ts.isJSDoc)
+    const text = ts.getTextOfJSDocComment(doc?.comment)?.trim()
+    if (!text) continue
+    description ??= text
+    const tags = doc?.tags?.filter(item => item.tagName.text === 'defaultValue')
+    if (!tags?.length) continue
+    const value = ts.getTextOfJSDocComment(tags[0].comment)?.trim()
+    if (!value || tags.length > 1 || !(field.flags & ts.SymbolFlags.Optional)) {
+      throw new Error(
+        `Invalid @defaultValue for ${field.name} in ${declaration.getSourceFile().fileName}`,
+      )
+    }
+    const literal = /^`([^`]+)`$/.exec(value)
+    return {
+      description: text,
+      defaultValue: literal?.[1] ?? value,
+      ...(!literal && { translateDefault: true }),
+    }
+  }
+  if (description) return { description }
+  throw new Error(
+    'Missing JSDoc for ' +
+      field.name +
+      ' in ' +
+      field.declarations?.[0]?.getSourceFile().fileName,
+  )
+}
+
+export const uiEntry = fileURLToPath(
+  new URL('../../packages/ui/src/index.ts', import.meta.url),
+)
+export const uiSnapshot = fileURLToPath(
+  new URL('./ui-reference/schema.json', import.meta.url),
+)
+
+export function uiDocsProgram() {
+  return ts.createProgram([uiEntry], {
     target: ts.ScriptTarget.ESNext,
     module: ts.ModuleKind.ESNext,
     moduleResolution: ts.ModuleResolutionKind.Bundler,
@@ -13,8 +75,13 @@ export function uiDocsApi() {
     skipLibCheck: true,
     types: ['react'],
   })
+}
+
+export function uiDocsApi(program = uiDocsProgram()) {
   const checker = program.getTypeChecker()
-  const source = program.getSourceFile('packages/ui/src/index.ts')!
+  const source = program.getSourceFile(uiEntry)
+  if (!source)
+    throw new Error('Missing UI entry in the TypeScript program: ' + uiEntry)
   const exports = checker.getExportsOfModule(
     checker.getSymbolAtLocation(source)!,
   )
@@ -39,7 +106,14 @@ export function uiDocsApi() {
   function rows(type: ts.Type, native: string[] = [], omit: string[] = []) {
     const fields: Record<
       string,
-      { type: string; required: boolean; detail?: string }
+      {
+        type: string
+        required: boolean
+        detail?: string
+        description: string
+        defaultValue?: string
+        translateDefault?: boolean
+      }
     > = {}
     for (const field of type.getProperties()) {
       const name = field.name
@@ -63,7 +137,8 @@ export function uiDocsApi() {
         summary = summary
           .replace(/ \| undefined$/, '')
           .replace(/^\((\(.*?=>.*)\)$/, '$1')
-      summary = summary
+      summary = stableUnion(summary)
+        .replace(/^(Serialize<(?:K|Value)>)(?: \| \1)+$/, '$1')
         .replaceAll(
           'ReactElement<unknown, string | JSXElementConstructor<any>>',
           'ReactElement',
@@ -71,16 +146,14 @@ export function uiDocsApi() {
         .replace('MaxWidth<string | number>', "CSSProperties['maxWidth']")
         .replaceAll('"', "'")
       const typeLabel = summary
-        .replace(
-          /^Serialize<(K|Value)>( \| Serialize<\1>)*$/,
-          '(key: $1) => string',
-        )
+        .replace(/^Serialize<(K|Value)>$/, '(key: $1) => string')
         .replace(/^GroupChildren<.*>$/, 'ReactNode | ((Item) => ReactNode)')
         .replace(
           /eventDetails: \{.*?\}\) => void$/,
           'eventDetails: ChangeEventDetails) => void',
         )
       fields[name] = {
+        ...propertyDocs(field),
         type: typeLabel,
         required,
         ...(typeLabel === summary ? {} : { detail: summary }),
@@ -99,7 +172,7 @@ export function uiDocsApi() {
     'autoComplete',
     'lang',
   ]
-  return {
+  const api = {
     Button: rows(
       button.types.find(type => type !== link)!,
       ['disabled', 'type', 'onClick', 'aria-busy'],
@@ -236,12 +309,13 @@ export function uiDocsApi() {
     EmptyState: rows(props('EmptyStateProps')),
     LoadErrorState: rows(props('LoadErrorStateProps')),
   }
+  checkUiDefaults(program, api)
+  return api
 }
 
 if (import.meta.main) {
-  const file = 'apps/storybook-ui/stories/uiApi.json'
   writeFileSync(
-    file,
+    uiSnapshot,
     await format(JSON.stringify(uiDocsApi()), { parser: 'json' }),
   )
 }

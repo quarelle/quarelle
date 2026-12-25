@@ -309,6 +309,8 @@ function Warehouse() {
 
 ## API
 
+[Свойства Combobox и значения по умолчанию](https://quarelle.github.io/ru/api/ui/functions/combobox/#props)
+
 `record` хранит исходную запись. `getOptionContent({ option, selected, disabled })` возвращает `{ start, description, end }` или `null`. Опишите пункт строкой в `description`. `getValueContent({ option })` возвращает `{ start }` или `null` и доступен только в одиночном режиме.
 
 `ComboboxProps<K>` принимает `label`, `options`, `value` и `onValueChange`. Ключи строковые, числовые или логические. При одиночном выборе пустое значение — `null`. При `multiple` передайте массив ключей. Необязательные `virtualized` и `multiple` по умолчанию выключены. Язык сообщений задаёт `lang`. Если его пропустить, компонент использует язык из `UiLocaleProvider`, затем ближайший HTML-атрибут `lang` и в последнюю очередь английский.
