@@ -155,7 +155,7 @@ beforeEach(() => {
 })
 afterEach(() => act(() => root.unmount()))
 
-describe('закрепление строк: движок (ADR 0241, §1–§3)', () => {
+describe('закрепление строк: движок (ADR 0241)', () => {
   it.each(['hide', 'keep'] as const)(
     'RPN2: with visibility %s the edges and the centre match the stock pinning feature, and a new pin does not rebuild the earlier stages',
     visibility => {
@@ -211,7 +211,7 @@ describe('закрепление строк: движок (ADR 0241, §1–§3)'
   })
 })
 
-describe('закрепление строк: разрешение и дети (ADR 0241, §4, §6)', () => {
+describe('закрепление строк: разрешение и дети (ADR 0241)', () => {
   it('RPN19: canPinRow blocks pinning and moving with its reason; a promise keeps the item waiting for the answer', async () => {
     let answer: ReturnType<NonNullable<RowPinningOptions['canPinRow']>> = false
     mount({
@@ -419,7 +419,7 @@ describe('закрепление строк: разрешение и дети (A
   })
 })
 
-describe('закрепление строк: серверная модель (ADR 0241, §10)', () => {
+describe('закрепление строк: серверная модель (ADR 0241)', () => {
   const warnings = captureInertWarnings()
   const NO_DATA: Item[] = []
   const serverItem = (id: string, name = `Name ${id}`): Item => ({

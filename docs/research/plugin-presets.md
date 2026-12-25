@@ -51,7 +51,7 @@
 | rowPinningModel           |             33 100 |                    61 684 |            35 |
 | rowPinning                |             43 926 |                   114 979 |            79 |
 
-Из 44 фабрик 30 включают модули lib/ui. Из 11 фабрик с суффиксом Model таких одна. rowPinningModel `src/lib/plugins/rowPinningModel/index.ts` отвечает за расположение закреплённых областей по [ADR 0241](../decisions/0241-row-pinning.md). BodyEdges `src/lib/plugins/rowPinningModel/BodyEdges.tsx` подключает Skeleton и LoadMoreError. При разделении сохранить геометрию, виртуализацию и навигацию в закреплённых областях, а оформление ожидания и повтора передавать извне.
+Из 44 фабрик 30 включают модули lib/ui. Из 11 фабрик с суффиксом Model таких одна. rowPinningModel `src/lib/plugins/rowPinningModel/index.ts` отвечает за расположение закреплённых областей по [ADR 0241](../handbook/pinned-rows.md). BodyEdges `src/lib/plugins/rowPinningModel/BodyEdges.tsx` подключает Skeleton и LoadMoreError. При разделении сохранить геометрию, виртуализацию и навигацию в закреплённых областях, а оформление ожидания и повтора передавать извне.
 
 Веса строк нельзя складывать или вычитать для оценки экономии приложения. Совместные сборки переиспользуют зависимости. Ноль в последнем столбце не исключает React, собственный JSX, внешний UI, CSS и зависимости деклараций. [Отдельный замер CSS](ui-kit-style-independence.md) уже показывает разницу между общим стилем пакета и отдельными исходными входами.
 

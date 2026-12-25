@@ -15745,6 +15745,174 @@
     {
       "id": "DC19",
       "record": "0113"
+    },
+    {
+      "id": "RPN1",
+      "record": "0241"
+    },
+    {
+      "id": "RPN2",
+      "record": "0241"
+    },
+    {
+      "id": "RPN3",
+      "record": "0241"
+    },
+    {
+      "id": "RPN4",
+      "record": "0241"
+    },
+    {
+      "id": "RPN5",
+      "record": "0241"
+    },
+    {
+      "id": "RPN6",
+      "record": "0241"
+    },
+    {
+      "id": "RPN7",
+      "record": "0241"
+    },
+    {
+      "id": "RPN8",
+      "record": "0241"
+    },
+    {
+      "id": "RPN9",
+      "record": "0241"
+    },
+    {
+      "id": "RPN10",
+      "record": "0241"
+    },
+    {
+      "id": "RPN11",
+      "record": "0241"
+    },
+    {
+      "id": "RPN12",
+      "record": "0241"
+    },
+    {
+      "id": "RPN13",
+      "record": "0241"
+    },
+    {
+      "id": "RPN14",
+      "record": "0241"
+    },
+    {
+      "id": "RPN15",
+      "record": "0241"
+    },
+    {
+      "id": "RPN16",
+      "record": "0241"
+    },
+    {
+      "id": "RPN17",
+      "record": "0241"
+    },
+    {
+      "id": "RPN18",
+      "record": "0241"
+    },
+    {
+      "id": "RPN19",
+      "record": "0241"
+    },
+    {
+      "id": "RPN20",
+      "record": "0241"
+    },
+    {
+      "id": "RPN21",
+      "record": "0241"
+    },
+    {
+      "id": "RPN22",
+      "record": "0241"
+    },
+    {
+      "id": "RPN23",
+      "record": "0241"
+    },
+    {
+      "id": "RPN24",
+      "record": "0241"
+    },
+    {
+      "id": "RPN25",
+      "record": "0241"
+    },
+    {
+      "id": "RPN26",
+      "record": "0241"
+    },
+    {
+      "id": "RPN27",
+      "record": "0241"
+    },
+    {
+      "id": "RPN28",
+      "record": "0241"
+    },
+    {
+      "id": "RPN29",
+      "record": "0241"
+    },
+    {
+      "id": "RPN30",
+      "record": "0241"
+    },
+    {
+      "id": "RPN31",
+      "record": "0241"
+    },
+    {
+      "id": "RPN32",
+      "record": "0241"
+    },
+    {
+      "id": "RPN33",
+      "record": "0241"
+    },
+    {
+      "id": "RPN34",
+      "record": "0241"
+    },
+    {
+      "id": "RPN35",
+      "record": "0241"
+    },
+    {
+      "id": "RPN37",
+      "record": "0241"
+    },
+    {
+      "id": "RPN38",
+      "record": "0241"
+    },
+    {
+      "id": "RPN39",
+      "record": "0241"
+    },
+    {
+      "id": "RPN40",
+      "record": "0241"
+    },
+    {
+      "id": "RPN41",
+      "record": "0241"
+    },
+    {
+      "id": "RPN42",
+      "record": "0241"
+    },
+    {
+      "id": "RPN43",
+      "record": "0241"
     }
   ],
   "scenarios": [
@@ -17892,6 +18060,76 @@
       "record": "0038",
       "id": "S3",
       "story": "PanelsNarrowStatusBar"
+    },
+    {
+      "record": "0241",
+      "id": "S1",
+      "story": "PinningToTop"
+    },
+    {
+      "record": "0241",
+      "id": "S2",
+      "story": "PinningToBottom"
+    },
+    {
+      "record": "0241",
+      "id": "S3",
+      "story": "PinningUnpin"
+    },
+    {
+      "record": "0241",
+      "id": "S4",
+      "story": "PinningLimit"
+    },
+    {
+      "record": "0241",
+      "id": "S5",
+      "story": "PinningFilterHide"
+    },
+    {
+      "record": "0241",
+      "id": "S6",
+      "story": "PinningKeep"
+    },
+    {
+      "record": "0241",
+      "id": "S7",
+      "story": "PinningServerSave"
+    },
+    {
+      "record": "0241",
+      "id": "S8",
+      "story": "PinningServerRefused"
+    },
+    {
+      "record": "0241",
+      "id": "S9",
+      "story": "PinningGroups"
+    },
+    {
+      "record": "0241",
+      "id": "S10",
+      "story": "PinningReorder"
+    },
+    {
+      "record": "0241",
+      "id": "S11",
+      "story": "PinningRestore"
+    },
+    {
+      "record": "0241",
+      "id": "S12",
+      "story": "ServerPinningRestore"
+    },
+    {
+      "record": "0241",
+      "id": "S13",
+      "story": "ServerPinningRemoved"
+    },
+    {
+      "record": "0241",
+      "id": "S14",
+      "story": "ServerPinningRefused"
     }
   ]
 }

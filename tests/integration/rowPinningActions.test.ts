@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 /**
- * Действия закрепления строк (ADR 0241, §4, §5, §7): причина предела со скрытыми строками
+ * Действия закрепления строк (ADR 0241): причина предела со скрытыми строками
  * (RPN38), «Открепить» при любом `canPinRow` (RPN39), отмена и замена ждущего `onRowPin`
  * (RPN40–RPN41), допустимое место при перетаскивании закреплённой строки (RPN42).
  * Запуск: npx vitest run --config vitest.node.config.ts rowPinningActions
@@ -87,7 +87,7 @@ const pins = (table: any) => table.atoms.rowPinning.get()
 
 beforeEach(() => vi.mocked(flashOutcome).mockClear())
 
-describe('закрепление строк: пункты меню (ADR 0241, §4)', () => {
+describe('закрепление строк: пункты меню (ADR 0241)', () => {
   it('RPN38: limit reason counts pins hidden by filter and on other pages, the server total, and skips zero parts', async () => {
     const { table, action } = build(
       [
@@ -183,7 +183,7 @@ describe('закрепление строк: пункты меню (ADR 0241, §
   })
 })
 
-describe('закрепление строк: ожидание onRowPin (ADR 0241, §5)', () => {
+describe('закрепление строк: ожидание onRowPin (ADR 0241)', () => {
   const waiting = (top = ['a', 'b'], maxPinnedRows = 5) => {
     const calls: {
       rowId: string
@@ -295,7 +295,7 @@ describe('закрепление строк: ожидание onRowPin (ADR 0241
   })
 })
 
-describe('закрепление строк: перетаскивание в области (ADR 0241, §7)', () => {
+describe('закрепление строк: перетаскивание в области (ADR 0241)', () => {
   it('RPN42: a pinned row may land only on a row of its own edge, while dragging and on drop', () => {
     const at = (side?: 'top' | 'bottom') => ({
       id: side ?? 'list',

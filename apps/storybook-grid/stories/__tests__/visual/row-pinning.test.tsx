@@ -173,7 +173,7 @@ const waitingPin = () => {
 
 afterEach(closeMenu)
 
-describe('закреплённые области (ADR 0241, §1, §8)', () => {
+describe('закреплённые области (ADR 0241)', () => {
   test('RPN1: a pinned row leaves the list for its edge and stays visible at any scroll position; without pins the body is the same as without the plugin', async () => {
     const bodyIds = () =>
       [...document.querySelectorAll('.data-grid__body [data-row-id]')].map(
@@ -399,7 +399,7 @@ describe('закреплённые области (ADR 0241, §1, §8)', () => {
   })
 })
 
-describe('пункты закрепления (ADR 0241, §4)', () => {
+describe('пункты закрепления (ADR 0241)', () => {
   test('RPN8: the row button, the row menu and the context menu pin a row by mouse and keyboard; `sides` leaves one edge', async () => {
     const both = await mount({
       pin: {},
@@ -503,7 +503,7 @@ describe('пункты закрепления (ADR 0241, §4)', () => {
   })
 })
 
-describe('движение и ожидание (ADR 0241, §5, §8)', () => {
+describe('движение и ожидание (ADR 0241)', () => {
   test('RPN16: pinning and unpinning slide the row to its new place; with reduced motion or row animation off it jumps', async () => {
     const slides = () =>
       rowEl('r4')
@@ -659,7 +659,7 @@ describe('движение и ожидание (ADR 0241, §5, §8)', () => {
   })
 })
 
-describe('группы, дерево и порядок (ADR 0241, §6–§7)', () => {
+describe('группы, дерево и порядок (ADR 0241)', () => {
   test('RPN21: a pinned leaf of a group or a tree has no indent or tree lines, and its tooltip gives the path', async () => {
     const grouped = await mount({
       pin: { initialRowPinning: { top: ['r1'], bottom: [] } },
@@ -746,7 +746,7 @@ describe('группы, дерево и порядок (ADR 0241, §6–§7)', (
   })
 })
 
-describe('серверная модель (ADR 0241, §10)', () => {
+describe('серверная модель (ADR 0241)', () => {
   test('RPN30: a failed getPinnedRows shows an error row with a retry in place of the row and never the old values', async () => {
     let fail = false
     let version = 1

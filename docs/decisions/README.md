@@ -248,7 +248,7 @@ _Контекст → Решение → Последствия_. Номера �
 | [0238](../handbook/state-and-updates.md) | Общая проекция ячейки для слотов правки (EPJ1) | Перенесён в handbook |
 | [0239](../handbook/state-and-updates.md) | Быстрая проверка активной позиции ячейки тела (NBJ1–NBJ2) | Перенесён в handbook |
 | [0240](../handbook/filtering-and-search.md) | Кэш числового форматирования холодного поиска (QTN1–QTN4) | Перенесён в handbook |
-| [0241](0241-row-pinning.md) | Закрепление строк сверху и снизу: плагины rowPinningModel и rowPinning, режим показа при фильтре и странице, `getPinnedRows` серверной модели (RPN1–RPN36) | Принято |
+| [0241](../handbook/pinned-rows.md) | Закрепление строк сверху и снизу: плагины rowPinningModel и rowPinning, режим показа при фильтре и странице, `getPinnedRows` серверной модели (RPN1–RPN36) | Перенесён в handbook |
 | [0242](../handbook/buttons-and-feedback.md) | Текстовые ссылки UI-кита | Перенесён в handbook |
 | [0243](../handbook/replacing-components-and-icons.md) | Компоненты дизайн-системы экземпляра таблицы и представления плагинов | Перенесён в handbook |
 | [0244](../handbook/filtering-and-search.md) | Публичные контроллеры поиска и пагинации | Перенесён в handbook |
