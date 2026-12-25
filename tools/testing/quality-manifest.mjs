@@ -8,9 +8,9 @@ const stages = [
   'light',
   'dark',
 ]
-const smoke = ['E01', 'E02', 'E06']
+const smoke = ['E01', 'E02', 'E06', 'E23']
 const full = Array.from(
-  { length: 22 },
+  { length: 24 },
   (_, i) => 'E' + String(i + 1).padStart(2, '0'),
 )
 

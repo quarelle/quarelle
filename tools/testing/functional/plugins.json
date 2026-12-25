@@ -2703,6 +2703,16 @@
           }
         ]
       },
+      "xlsx-view-download": {
+        "expect": "Экспорт отфильтрованной и отсортированной выборки скачивает книгу из Worker с её строками в порядке таблицы и типами данных",
+        "with": ["core.delivery", "plugins.search", "plugins.sorting"],
+        "tests": [{ "file": "apps/grid-e2e/e2e/export.spec.ts", "id": "E23" }]
+      },
+      "xlsx-empty-download": {
+        "expect": "Экспорт выборки без совпадений скачивает книгу только со строкой заголовков",
+        "with": ["core.delivery", "plugins.search"],
+        "tests": [{ "file": "apps/grid-e2e/e2e/export.spec.ts", "id": "E24" }]
+      },
       "worker-parity": {
         "expect": "Полученный от Worker Blob совпадает по байтам с обычной сериализацией XLSX",
         "tests": [

@@ -1399,7 +1399,7 @@ globalThis.keep = [UiLocaleProvider, useCreateTable]
             '--config',
             'apps/grid-e2e/playwright.config.ts',
             ...(process.argv.includes('--smoke')
-              ? ['--grep', 'E01|E02|E06']
+              ? ['--grep', 'E01|E02|E06|E23']
               : []),
           ],
           {

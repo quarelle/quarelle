@@ -256,7 +256,7 @@ it('keeps installed results independent of local attempts for all E2E IDs', () =
     { ...flow, key: 'npm', suite: 'playwright-installed', state: 'failed' },
   ])
   expect(result.delivery.map(row => row.id).sort()).toEqual(
-    Array.from({ length: 22 }, (_, i) => 'E' + String(i + 1).padStart(2, '0')),
+    Array.from({ length: 24 }, (_, i) => 'E' + String(i + 1).padStart(2, '0')),
   )
   expect(result.delivery.find(row => row.id === id)).toMatchObject({
     local: 'passed',
