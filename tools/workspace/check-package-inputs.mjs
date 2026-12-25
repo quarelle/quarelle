@@ -61,6 +61,7 @@ const projects = Object.values(sourceProjects).sort(
 for (const [name, files] of inputs) {
   const root = 'packages/' + name
   const build = JSON.parse(read(root + '/package.json')).nx.targets.build
+  assert.ok(build.outputs.includes('{projectRoot}/.source-maps'), name)
   const outputs = build.inputs.map(i => i.dependentTasksOutputFiles)
   if (name !== runtime)
     assert.ok(
@@ -103,6 +104,8 @@ for (const [name, files] of inputs) {
     'tools/build/build-workspace.mjs',
     'tools/build/browserEntries.ts',
     'tools/build/field-runtime.mjs',
+    'tools/build/sourceMaps.mjs',
+    'tools/build/sourceMapColumns.ts',
     'tsconfig.json',
     'browser-targets.ts',
     'pnpm-lock.yaml',

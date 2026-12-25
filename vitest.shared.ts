@@ -94,8 +94,8 @@ export function browserProject(
         'tests/**',
         'libs/**/test/**',
         'apps/storybook-grid/stories/__tests__/performance/**',
-        ...(process.env.QUARELLE_SEPARATE_GUIDES === '1'
-          ? ['**/guide-fresh.test.tsx']
+        ...(process.env.QUARELLE_COVERAGE
+          ? ['**/guide-*.test.tsx', '**/touch-guides.test.tsx']
           : []),
         // Касания — только в мобильной эмуляции `test:engines` (ADR 0084, CB4).
         MOBILE_SUITE,
@@ -126,11 +126,15 @@ export function browserProject(
   }
 }
 
+export function catalogGlobals(theme: 'light' | 'dark') {
+  return { theme, catalog: theme === 'light', renderOnly: theme === 'dark' }
+}
+
 export function storyProjects(app: 'grid' | 'ui') {
   const configDir = 'apps/storybook-' + app + '/.storybook'
   const storybookUrl = 'http://localhost:' + (app === 'grid' ? 6006 : 6007)
   // Каталог визуальных состояний (ADR 0093, VR1–VR2): каждая история — тест в
-  // Chromium: рендер, `play` и axe; светлая и тёмная тема — по проекту.
+  // Chromium: рендер и axe в обеих темах, действия в светлой.
   return (['light', 'dark'] as const).map(
     (theme): TestProjectInlineConfiguration => ({
       extends: true,
@@ -138,7 +142,7 @@ export function storyProjects(app: 'grid' | 'ui') {
         storybookTest({
           configDir,
           storybookUrl,
-          initialGlobals: { theme, catalog: true },
+          initialGlobals: catalogGlobals(theme),
         }),
       ],
       test: {

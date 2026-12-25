@@ -6,9 +6,12 @@ import {
   readdirSync,
   writeFileSync,
 } from 'node:fs'
-import { basename, join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import { createHash } from 'node:crypto'
 import { parseRequirements } from './requirements.ts'
+import { functionalCoverage } from './functionalCoverage.ts'
+import { codeMetrics, groups, readE2E } from './code-metrics.mjs'
+import { expectedAttempt, inspect, manifest } from './quality-manifest.mjs'
 
 const env = process.env
 const [out = 'tmp/quality', ...inputs] = process.argv.slice(2)
@@ -19,16 +22,76 @@ const sha = env.GITHUB_SHA || 'local'
 const cases = [],
   suites = [],
   issues = []
+const profile = env.QUALITY_PROFILE || 'manual'
+const expected = manifest(profile)
+const performance = []
+const profiles = new Map()
+const coverageFiles = new Map()
+const jobAttempts = new Map()
+const failures = new Set(['failed', 'timedOut', 'regression'])
+const incomplete = new Set(['missing', 'interrupted', 'pending', 'queued'])
 const number = n => (Number.isFinite(n) ? Math.round(n) : null)
 const read = file => JSON.parse(readFileSync(file, 'utf8'))
+function safe(label, fn, fallback) {
+  try {
+    return fn()
+  } catch (error) {
+    issues.push(label + ': ' + error.message)
+    return fallback
+  }
+}
+if (profile !== 'manual' && !expected.length)
+  issues.push('Unknown profile ' + profile)
+if (env.QUALITY_GROUP && expected.length && profile !== 'perf')
+  for (let n = Number(attempt); n > 1; n--) {
+    const names = safe(
+      'Attempt ' + n,
+      () =>
+        read('tmp/attempt-' + n + '.json').flatMap(page =>
+          page.jobs.map(j => j.name),
+        ),
+      [],
+    )
+    if (names.length) jobAttempts.set(n, names)
+    else issues.push('No job provenance for attempt ' + n)
+  }
 function record(suite, file, name, state, ms, attempts = 1, error = '') {
-  const id = name.match(/(?:^| > )([A-Z][A-Za-z]*-?\d+[a-z]?)[: ]/)?.[1]
+  // A test's own requirement takes precedence over its enclosing suites.
+  const id =
+    suite === 'performance'
+      ? undefined
+      : Array.from(
+          name.matchAll(/(?:^| > )([A-Z][A-Za-z]*-?\d+[a-z]?)[: ]/g),
+          match => match[1],
+        ).at(-1)
+  if (
+    ![
+      'passed',
+      'skipped',
+      'todo',
+      'improvement',
+      'unchanged',
+      'undetermined',
+    ].includes(state) &&
+    !failures.has(state) &&
+    !incomplete.has(state)
+  ) {
+    issues.push('Unknown state ' + state + ' in ' + suite)
+    state = 'missing'
+  }
+  if (
+    typeof file !== 'string' ||
+    typeof name !== 'string' ||
+    !Number.isInteger(attempts) ||
+    attempts < 0
+  )
+    throw Error('Invalid test identity or attempts in ' + suite)
   const detail = String(error).slice(0, 4000)
   const frame = detail.match(/(?:libs|apps|tools|tests)\/[^()\s]+:\d+:\d+/)?.[0]
   const key = createHash('sha256')
     .update(
       JSON.stringify([
-        suite.replace(/^(timings|fresh|engines-webkit)-\d+/, '$1'),
+        suite.replace(/^(timings|engines-webkit)-\d+/, '$1'),
         file,
         name,
       ]),
@@ -82,19 +145,25 @@ function playwright(suite, groups) {
             .flatMap(r => r.errors.map(e => e.stack || e.message))
             .join('\n'),
         )
+        cases.at(-1).testId = spec.id
+        cases.at(-1).playwrightAttempts = test.results.map(r => [
+          r.retry,
+          r.status,
+        ])
       }
     playwright(suite, group.suites || [])
   }
 }
-for (const arg of inputs) {
+function ingest(arg) {
   const retry = arg.startsWith('--rerun=')
   const input = retry ? arg.slice('--rerun='.length) : arg
   const before = cases.length
   if (!existsSync(input)) {
     if (input !== 'tmp/grid-e2e') issues.push('Missing: ' + input)
-    continue
+    return
   }
   const latest = new Map()
+  const valid = new Set()
   for (const path of readdirSync(input)) {
     const entry = /^(results-.+)-(\d+)$/.exec(path)
     if (entry)
@@ -106,59 +175,114 @@ for (const arg of inputs) {
   for (const path of readdirSync(input, { recursive: true }).sort()) {
     const artifact = /^(results-.+?)-(\d+)[/\\]/.exec(path)
     if (artifact && latest.get(artifact[1]) !== Number(artifact[2])) continue
+    const sourceAttempt = artifact ? Number(artifact[2]) : Number(attempt)
     const file = join(input, path)
     const name = basename(path)
-    if (artifact?.[1] === 'results-ci-guides' && !name.includes('-merge.'))
+    if (name === 'coverage-final.json' && basename(dirname(file)) === 'ast')
       continue
     if (
-      !/^(?:fresh-\d+|timings-[\w-]+|engines-[\w-]+|mobile|react18|browsers[\w-]*|results|compare)\.json(?:\.partial\.jsonl)?$/.test(
+      !/^(?:timings-[\w-]+|engines-[\w-]+|coverage-final|parity|mobile|react18|browsers[\w-]*|results|compare)\.json(?:\.partial\.jsonl)?$/.test(
         name,
       )
     )
       continue
+    const checkpoint = cases.length
     try {
       const partial = name.endsWith('.jsonl')
-      if (partial && existsSync(file.replace('.partial.jsonl', ''))) continue
-      const suite =
-        name === 'results.json'
+      if (partial && valid.has(file.slice(0, -'.partial.jsonl'.length)))
+        continue
+      const coverage = name === 'coverage-final.json'
+      const suite = coverage
+        ? (artifact?.[1].replace(/^results-ci-/, '') ??
+          'coverage-' + basename(join(file, '..')))
+        : name === 'results.json'
           ? 'playwright-' + basename(join(file, '..'))
           : name.split('.')[0]
+      if (env.QUALITY_GROUP && expected.length && !retry) {
+        const rule = expected.find(s => s.suite === suite)
+        if (
+          !rule ||
+          artifact?.[1] !== 'results-' + env.QUALITY_GROUP + '-' + rule.owner
+        ) {
+          issues.push('Unexpected source: ' + path)
+          continue
+        }
+        if (
+          sourceAttempt !==
+          expectedAttempt(rule.job, jobAttempts, Number(attempt))
+        ) {
+          issues.push('Stale result: ' + path)
+          continue
+        }
+      }
+      if (coverage) {
+        const group = suite.slice('coverage-'.length)
+        if (!suite.startsWith('coverage-') || !groups.includes(group))
+          throw Error('Unexpected coverage group ' + suite)
+        if (coverageFiles.has(group)) {
+          issues.push('Duplicate coverage group ' + group)
+          coverageFiles.set(group, null)
+        } else coverageFiles.set(group, file)
+        suites.push({ suite, count: 1, attempt: sourceAttempt })
+        continue
+      }
       const start = cases.length
       let elapsed
       if (partial) {
         issues.push('Interrupted: ' + path)
         for (const line of readFileSync(file, 'utf8').split('\n'))
-          if (line) vitest(suite, [JSON.parse(line)])
+          if (line)
+            safe('Partial module ' + path, () =>
+              vitest(suite, [JSON.parse(line)]),
+            )
       } else {
         const data = read(file)
         elapsed = data.elapsedMs || data.stats?.duration
         if (name === 'results.json') {
           playwright(suite, data.suites)
+          if (
+            !retry &&
+            ['playwright-local', 'playwright-installed'].includes(suite)
+          ) {
+            const mode = suite.slice('playwright-'.length)
+            if (profiles.has(mode)) {
+              issues.push('Duplicate E2E profile: ' + mode)
+              profiles.set(mode, null)
+            } else {
+              profiles.set(mode, {
+                directory: dirname(file),
+                results: cases.slice(start),
+              })
+            }
+          }
           for (const e of data.errors) issues.push(e.message || e.stack)
         } else if (name === 'compare.json') {
-          for (const r of data.results)
+          for (const r of data.results) {
+            const { caseId, key, medianA, medianB, ratio, verdict } = r
+            if (
+              !caseId ||
+              !key ||
+              !Number.isFinite(medianA) ||
+              !Number.isFinite(medianB)
+            )
+              throw Error('Invalid comparison')
+            performance.push({
+              caseId,
+              key,
+              medianA,
+              medianB,
+              ratio,
+              verdict,
+              ref: data.ref,
+            })
             record(
               'performance',
               data.ref || 'base',
-              r.caseId + ' · ' + r.key + ' ' + r.medianA + ' → ' + r.medianB,
+              r.caseId + ' · ' + r.key,
               r.verdict,
               null,
               1,
               JSON.stringify(r),
-            )
-        } else if (name.startsWith('fresh-')) {
-          if (data.current) issues.push('Interrupted: ' + data.current)
-          for (const id of data.stories) {
-            const title = data.names?.[id] || id
-            const failure = data.failed[title]
-            record(
-              suite,
-              id,
-              title,
-              failure ? 'failed' : 'passed',
-              data.durations[id],
-              1,
-              failure,
             )
           }
         } else {
@@ -178,12 +302,16 @@ for (const arg of inputs) {
             )
         }
       }
+      valid.add(file)
       suites.push({
         suite: retry ? suite + ' (rerun)' : suite,
+        attempt: sourceAttempt,
+        partial,
         ms: number(elapsed),
         count: cases.length - start,
       })
     } catch (error) {
+      if (existsSync(file + '.partial.jsonl')) cases.length = checkpoint
       issues.push('Invalid: ' + path + ' ' + error.message)
     }
   }
@@ -201,7 +329,7 @@ for (const arg of inputs) {
       }
       const [current] = prior
       const [next] = matches
-      if (next.state !== 'passed' && next.state !== 'failed') continue
+      if (next.state !== 'passed' && !failures.has(next.state)) continue
       if (current.state === 'passed' && next.state === 'passed') continue
       const previous = { ...current }
       Object.assign(current, next, {
@@ -213,8 +341,14 @@ for (const arg of inputs) {
     }
   }
 }
-const jobs = Object.entries(JSON.parse(env.QUALITY_JOBS || '{}')).map(
-  ([name, value]) => ({ name, result: value.result }),
+for (const arg of inputs) safe('Input ' + arg, () => ingest(arg))
+const jobs = safe(
+  'Jobs',
+  () =>
+    Object.entries(JSON.parse(env.QUALITY_JOBS || '{}')).map(
+      ([name, value]) => ({ name, result: value.result }),
+    ),
+  [],
 )
 for (const job of jobs)
   if (!['success', 'skipped'].includes(job.result))
@@ -224,53 +358,145 @@ const stateById = Map.groupBy(
   cases.filter(c => c.id),
   c => c.id,
 )
-const paused = new Set(
-  read('tools/testing/requirements-baseline.json')
-    .filter(e => e.kind === 'missing')
-    .map(e => e.id),
-)
-const requirements = readdirSync('docs/decisions')
-  .filter(p => /^0.*\.md$/.test(p))
-  .flatMap(p =>
-    parseRequirements(readFileSync(join('docs/decisions', p), 'utf8'), p),
-  )
-  .map(r => {
-    const states = stateById.get(r.id)?.map(c => c.state)
-    return {
-      ...r,
-      status: paused.has(r.id)
-        ? 'paused'
-        : r.planned
-          ? 'planned'
-          : states?.includes('failed')
-            ? 'failed'
-            : states?.includes('passed')
-              ? 'observed'
-              : r.coveredBy
-                ? 'indirect'
-                : r.tested
-                  ? 'unobserved'
-                  : 'review',
+const requirements = safe(
+  'Requirements',
+  () => {
+    const paused = new Set(
+      read('tools/testing/requirements-baseline.json')
+        .filter(e => e.kind === 'missing')
+        .map(e => e.id),
+    )
+    function status(r) {
+      if (paused.has(r.id)) return 'paused'
+      if (r.planned) return 'planned'
+      const states = stateById.get(r.id)?.map(c => c.state)
+      if (!states)
+        return r.coveredBy ? 'indirect' : r.tested ? 'unobserved' : 'review'
+      if (states.some(s => failures.has(s))) return 'failed'
+      if (states.every(s => s === 'passed')) return 'observed'
+      if (states.every(s => ['skipped', 'todo'].includes(s))) return 'skipped'
+      return 'incomplete'
     }
-  })
+    return readdirSync('docs/decisions')
+      .filter(p => /^0.*\.md$/.test(p))
+      .flatMap(p =>
+        parseRequirements(readFileSync(join('docs/decisions', p), 'utf8'), p),
+      )
+      .map(r => ({ ...r, status: status(r) }))
+  },
+  [],
+)
+const inventory = inspect(expected, suites, cases, issues)
+const react18 = inventory.find(row => row.suite === 'react18')
+if (react18?.status === 'present') {
+  const modes = new Map()
+  for (const test of cases) {
+    if (test.suite !== 'react18') continue
+    const match = /^react18(-legacy)?(-touch)? \(chromium\):(.+)$/.exec(test.file)
+    if (!match) continue
+    const identity = JSON.stringify([match[2], match[3], test.name])
+    const pair = modes.get(identity) ?? {}
+    const renderer = match[1] ? 'legacy' : 'modern'
+    if (pair[renderer]) issues.push('Duplicate React 18 case: ' + identity)
+    pair[renderer] = test.state
+    modes.set(identity, pair)
+  }
+  const probe = 'tools/react18/renderer.test.tsx'
+  for (const renderer of ['react18', 'react18-legacy']) {
+    if (!cases.some(t => t.suite === 'react18' &&
+        t.file === renderer + ' (chromium):' + probe && t.state === 'passed'))
+      react18.missing.push(renderer + ' renderer probe')
+  }
+  for (const [key, pair] of modes) {
+    if (!pair.modern || !pair.legacy ||
+        (['passed','failed'].includes(pair.modern) !== ['passed','failed'].includes(pair.legacy)))
+      react18.missing.push(key)
+  }
+  if (react18.missing.length) {
+    react18.status = 'incomplete'
+    issues.push('React 18 renderer matrix incomplete: ' + react18.missing.length)
+  }
+}
+const e2e = {}
+for (const [mode, input] of profiles) {
+  const item = inventory.find(row => row.suite === 'playwright-' + mode)
+  if (!input || (item && item.status !== 'present')) continue
+  const layer = safe(
+    'E2E coverage ' + mode,
+    () => readE2E(input.directory, mode, input.results),
+    null,
+  )
+  if (layer) e2e[mode] = layer
+  else if (item) item.status = 'incomplete'
+}
+const requiresBase = ['ci', 'release'].includes(profile)
+const producer = jobs.find(
+  job =>
+    job.name === 'coverage' ||
+    (profile === 'docker-verify-coverage' && job.name === 'verify-coverage'),
+)
+const code = safe(
+  'Code coverage',
+  () =>
+    codeMetrics(coverageFiles, env.QUALITY_BASE, issues, e2e, {
+      requiresBase,
+      producerFailed: !!producer && producer.result !== 'success',
+    }),
+  null,
+)
+for (const item of inventory) {
+  if (
+    item.suite.startsWith('coverage-') &&
+    item.status === 'present' &&
+    !code?.layers[item.suite.slice('coverage-'.length)]
+  )
+    item.status = 'invalid'
+}
+if (requiresBase && !code?.diff) issues.push('Diff coverage unavailable')
 const historyFile = join(out, 'history.json')
 let history = []
 if (existsSync(historyFile)) {
   try {
     history = read(historyFile)
-      .filter(h => h.run !== run || h.attempt !== attempt)
+      .filter(
+        h =>
+          h &&
+          typeof h.run === 'string' &&
+          (h.run !== run || h.attempt !== attempt),
+      )
       .slice(-29)
   } catch {
     issues.push('Invalid history')
   }
 }
-const failed = cases.filter(c =>
-  ['failed', 'timedOut', 'interrupted', 'missing', 'regression'].includes(
-    c.state,
-  ),
-)
+const failed = cases.filter(c => failures.has(c.state))
+const interrupted = cases.filter(c => incomplete.has(c.state))
+if (interrupted.length) issues.push('Incomplete records: ' + interrupted.length)
 const recovered = cases.filter(c => c.attempts > 1 && c.state === 'passed')
-const previous = history.at(-1)
+const previous = history.findLast(
+  h =>
+    h.complete &&
+    h.profile === profile &&
+    h.run !== run &&
+    Array.isArray(h.failures) &&
+    Array.isArray(h.executed),
+)
+// IDs are stable across renames only when unique within the project.
+const identities = Map.groupBy(cases, c => {
+  if (c.suite === 'performance') return JSON.stringify([c.suite, c.name])
+  const scope = c.suite.replace(/^(timings|engines-webkit)-\d+/, '$1')
+  const project = c.file.includes(':') ? c.file.split(':')[0] : ''
+  return JSON.stringify([scope, project, c.id ?? c.name])
+})
+for (const [identity, rows] of identities) {
+  const c = rows[0]
+  if (rows.length === 1)
+    c.key = createHash('sha256').update(identity).digest('hex').slice(0, 16)
+}
+for (const c of recovered)
+  c.trend = previous?.flaky?.includes(c.key)
+    ? 'repeated retry'
+    : 'passed after retry'
 for (const c of failed)
   c.trend = !previous
     ? 'no baseline'
@@ -279,7 +505,49 @@ for (const c of failed)
       : previous.executed?.includes(c.key)
         ? 'new'
         : 'no baseline'
+// Keep the raw test report available even if a catalog file is malformed.
+let functional = null
+try {
+  const catalog = Object.fromEntries(
+    ['core', 'plugins', 'ui'].map(area => [
+      area,
+      read(new URL('./functional/' + area + '.json', import.meta.url)),
+    ]),
+  )
+  functional = functionalCoverage(catalog, cases)
+  if (['release', 'docker-verify-coverage', 'docker-verify-release'].includes(profile)) {
+    const gaps = functional.scenarios.filter(s => !s.executed)
+    if (gaps.length) issues.push('Unverified functional scenarios: ' + gaps.map(s => s.id).join(', '))
+  }
+} catch (error) {
+  issues.push('Functional catalog: ' + error.message)
+}
 const summary = {
+  coverageVersion: 2,
+  profile,
+  complete: issues.length === 0 && cases.length > 0,
+  baseline: previous?.run ?? null,
+  skipped: cases.filter(c => ['skipped', 'todo'].includes(c.state)).length,
+  interrupted: interrupted.length,
+  flaky: recovered.map(c => c.key),
+  e2e: Object.entries(e2e).map(([mode, layer]) => ({
+    mode,
+    tests: layer.tests,
+    documents: layer.documents,
+    lines: layer.total.lines,
+    metrics: layer.total,
+    uniqueMetrics: code?.withE2E[mode]?.unique.total,
+    combinedMetrics: code?.withE2E[mode]?.total,
+    diffMetrics: code?.withE2E[mode]?.diff,
+    added: code?.withE2E[mode]?.unique.total.lines.covered,
+    combined: code?.withE2E[mode]?.total.lines,
+    diff: code?.withE2E[mode]?.diff?.lines,
+  })),
+  code: code?.complete ? code.combined.total : undefined,
+  codeComplete: code?.complete,
+  diff: code?.diff?.total,
+  functional: functional?.areas,
+  performance,
   run,
   attempt,
   sha,
@@ -290,29 +558,31 @@ const summary = {
   issues: issues.length,
   failures: failed.map(c => c.key),
   executed: cases
-    .filter(c => ['passed', 'failed'].includes(c.state))
+    .filter(
+      c =>
+        failures.has(c.state) ||
+        ['passed', 'improvement', 'unchanged'].includes(c.state),
+    )
     .map(c => c.key),
 }
 history.push(summary)
 const report = {
-  schema: 1,
+  schema: 2,
   summary,
-  history: history.map(
-    ({ run, attempt, sha, at, count, failed, recovered, issues }) => ({
-      run,
-      attempt,
-      sha,
-      at,
-      count,
-      failed,
-      recovered,
-      issues,
-    }),
-  ),
+  inventory,
+  e2e,
+  code,
+  history: history.map(h => ({
+    ...h,
+    executed: undefined,
+    failures: undefined,
+    flaky: undefined,
+  })),
   jobs,
   issues,
   suites,
   cases,
+  functional,
   requirements,
 }
 writeFileSync(historyFile, JSON.stringify(history))
@@ -327,6 +597,54 @@ writeFileSync(
     JSON.stringify(report).replaceAll('<', '\\u003c'),
   ),
 )
+const codeTable =
+  code || summary.e2e.length
+    ? [
+        '| Coverage | Lines | Branches | Functions | Statements |',
+        '| --- | --- | --- | --- | --- |',
+        ...Object.entries(
+          code
+            ? {
+                ...code.layers,
+                [code.complete ? 'Vitest combined' : 'Vitest partial']:
+                  code.combined,
+                ...(code.diff ? { 'Vitest diff': code.diff } : {}),
+              }
+            : {},
+        ).map(
+          ([label, row]) =>
+            '| ' +
+            label +
+            ' | ' +
+            Object.values(row.total)
+              .map(m => (m.total ? m.covered + '/' + m.total : '—'))
+              .join(' | ') +
+            ' |',
+        ),
+        ...summary.e2e.flatMap(
+          ({ mode, metrics, uniqueMetrics, combinedMetrics, diffMetrics }) =>
+            Object.entries({
+              E2E: metrics,
+              Unique: uniqueMetrics,
+              Combined: combinedMetrics,
+              Diff: diffMetrics,
+            })
+              .filter(([, row]) => row)
+              .map(
+                ([label, row]) =>
+                  '| ' +
+                  label +
+                  ' ' +
+                  mode +
+                  ' | ' +
+                  Object.values(row)
+                    .map(m => (m.total ? m.covered + '/' + m.total : '—'))
+                    .join(' | ') +
+                  ' |',
+              ),
+        ),
+      ].join('\n')
+    : ''
 const message =
   'Quality · ' +
   cases.length +
@@ -343,5 +661,7 @@ if (env.GITHUB_STEP_SUMMARY)
     env.GITHUB_STEP_SUMMARY,
     '## ' +
       message +
+      '\n\n' +
+      codeTable +
       '\n\nDownload the quality artifact and open index.html for details.\n',
   )

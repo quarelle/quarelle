@@ -18,3 +18,4 @@ apps/docs/src/content/docs/api
 apps/docs/src/generated
 
 apps/storybook-*/dist/
+packages/*/.source-maps/

@@ -4,7 +4,7 @@ set -eu
 parallel=1
 case "${1:-}" in
   prerelease|engines) export QUARELLE_RUN_ID="$(cat /proc/sys/kernel/random/uuid)" ;;
-  ci|verify-release)
+  ci|verify-release|verify-coverage)
     parallel=${QUARELLE_PARALLEL:-2}
     [[ "$parallel" =~ ^[1-4]$ ]] || { echo "Expected QUARELLE_PARALLEL=1..4" >&2; exit 2; }
     export QUARELLE_RUN_ID="$(cat /proc/sys/kernel/random/uuid)"
@@ -17,7 +17,7 @@ base=node_modules/.cache/contrast-reports
 export QUARELLE_TIMING_DIR="$base/$QUARELLE_RUN_ID"
 mkdir -p "$QUARELLE_TIMING_DIR"
 echo "Test reports: $QUARELLE_TIMING_DIR"
-if [[ ${1:-} == ci || ${1:-} == verify-release ]]; then
+if [[ ${1:-} == ci || ${1:-} == verify-release || ${1:-} == verify-coverage ]]; then
   # Freeze the previous successful profile for the whole graph, including merge.
   export QUARELLE_TIMING_PROFILE="$QUARELLE_TIMING_DIR/input.json"
   if [[ -f $base/latest.json ]]; then
@@ -29,24 +29,20 @@ fi
 
 # Keep existing entry points for targeted runs. The graph owns all checks.
 case "${1:-}" in
-  ci|prerelease|verify-release) target=$1 ;;
+  ci|prerelease|verify-release|verify-coverage) target=$1 ;;
   checks) target=ci-static,ci-packages ;;
   apps) target=ci-apps ;;
   engines) target=ci-browsers ;;
+  merge) exec node tools/testing/ci-shard.mjs merge ;;
   [1-4]) target=ci-shard-$1 ;;
-  guides)
-    case "${2:-}" in
-      [1-4]|merge) exec node tools/testing/ci-shard.mjs "$2" ;;
-      *) exit 2 ;;
-    esac ;;
-  *) echo 'Usage: run.sh {ci|prerelease|verify-release|apps|1|2|3|4|engines|checks|guides {1|2|3|4|merge}}' >&2; exit 2 ;;
+  *) echo 'Usage: run.sh {ci|prerelease|verify-release|verify-coverage|apps|1|2|3|4|merge|engines|checks}' >&2; exit 2 ;;
 esac
 
-if [[ $target == prerelease || $target == verify-release ]]; then
+if [[ $target == prerelease || $target == verify-release || $target == verify-coverage ]]; then
   node tools/testing/check-min-node.mjs
 fi
 
-if [[ $target == ci || $target == verify-release || $target == ci-static,* ]]; then
+if [[ $target == ci || $target == verify-release || $target == verify-coverage || $target == ci-static,* ]]; then
   git rev-parse --git-dir >/dev/null 2>&1 || git init --quiet
   export NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=4096}"
   if [[ -d /var/cache/quarelle-checks ]]; then
@@ -72,8 +68,18 @@ save_diagnostics() {
     if [[ -f /diagnostics/"$target-history.json" ]]; then cp /diagnostics/"$target-history.json" "$dest/history.json"; fi
     local outcome=success
     if [[ $result != 0 ]]; then outcome=failure; fi
-    if QUALITY_JOBS="{\"$target\":{\"result\":\"$outcome\"}}" node tools/testing/quality-report.mjs "$dest" "$QUARELLE_TIMING_DIR" tmp/grid-e2e &&
-      cp "$dest/history.json" "/diagnostics/$target-history.json"; then
+    local profile=manual
+    case "$target" in
+      ci|prerelease|verify-release|verify-coverage) profile="docker-$target" ;;
+    esac
+    local inputs=("$QUARELLE_TIMING_DIR" tmp/grid-e2e)
+    if [[ $target == verify-coverage && -d coverage ]]; then
+      inputs+=(coverage)
+      cp -r coverage "$dest/"
+    fi
+    if QUALITY_PROFILE="$profile" QUALITY_JOBS="{\"$target\":{\"result\":\"$outcome\"}}" node tools/testing/quality-report.mjs "$dest" "${inputs[@]}" &&
+      cp "$dest/history.json" "/diagnostics/$target-history.json" &&
+      { [[ $profile == manual ]] || node tools/testing/quality-gate.mjs "$dest/report.json"; }; then
       echo "Report: $dest/index.html"
     else
       echo "Quality report failed: $dest" >&2
@@ -90,7 +96,7 @@ save_diagnostics() {
 }
 trap save_diagnostics EXIT
 pnpm exec nx run-many -p @quarelle/workspace -t "$target" --parallel="$parallel" --output-style=static
-if [[ $target == ci || $target == verify-release ]]; then
+if [[ $target == ci || $target == verify-release || $target == verify-coverage ]]; then
   cp "$QUARELLE_TIMING_DIR/profile.json" "$base/$QUARELLE_RUN_ID.tmp"
   mv "$base/$QUARELLE_RUN_ID.tmp" "$base/latest.json"
 fi

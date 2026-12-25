@@ -69,6 +69,7 @@
           "{workspaceRoot}/libs/ui/**/tokens.css"
         ],
         "outputs": [
+          "{projectRoot}/.source-maps",
           "{projectRoot}/dist",
           "{projectRoot}/.field-build"
         ]

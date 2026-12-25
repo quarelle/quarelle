@@ -132,6 +132,26 @@ export const firstParamProps = (file: string, name: string) => {
   return param ? propsOfType(checker.getTypeOfSymbol(param)) : []
 }
 
+/** Значения, доступные потребителю после удаления типов TypeScript. */
+export const exportedValueNames = (file: string) => {
+  const { checker } = typeProgram()
+  return exportsOf(file)
+    .filter(symbol => {
+      if (!(symbol.flags & ts.SymbolFlags.Alias))
+        return symbol.flags & ts.SymbolFlags.Value
+      if (
+        symbol.declarations?.some(
+          decl =>
+            ts.isExportSpecifier(decl) &&
+            (decl.isTypeOnly || decl.parent.parent.isTypeOnly),
+        )
+      )
+        return false
+      return checker.getAliasedSymbol(symbol).flags & ts.SymbolFlags.Value
+    })
+    .map(symbol => symbol.name)
+}
+
 /** Экспортированные интерфейсы и псевдонимы объектных типов модуля. */
 export const exportedTypeNames = (file: string) =>
   exportsOf(file)

@@ -14,6 +14,7 @@ export default defineConfig({
   workers: 1,
   reporter: [
     ['line'],
+    ['./coverageReporter.ts'],
     ['json', { outputFile: resolve(directory, 'results.json') }],
     ['html', { outputFolder: resolve(directory, 'html'), open: 'never' }],
   ],

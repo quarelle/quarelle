@@ -39,6 +39,7 @@
           }
         ],
         "outputs": [
+          "{projectRoot}/.source-maps",
           "{projectRoot}/dist"
         ]
       }

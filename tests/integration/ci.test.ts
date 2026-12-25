@@ -9,10 +9,11 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { join, matchesGlob, resolve } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
+import { nodeProjects } from '../../vitest.node.config'
 import { missingMetadata } from '../../tools/testing/packageChecks'
 import { releaseNotes } from '../../tools/release/releaseTools'
 
@@ -59,12 +60,39 @@ const shard = source('tools/testing/ci-shard.mjs')
 const targets = JSON.parse(source('package.json')).nx.targets
 
 describe('CI', () => {
+  it('assigns each Node suite to exactly one project', () => {
+    for (const [file, owner] of [
+      ['libs/ui/button/test/button.test.ts', 'unit'],
+      ['apps/storybook-grid/unit/ssr.test.tsx', 'unit'],
+      ['tools/storybook/unit/catalog.test.ts', 'unit'],
+      ['tests/integration/ci.test.ts', 'integration'],
+      ['tests/architecture/coreLint.test.ts', 'architecture'],
+    ] as const) {
+      const owners = nodeProjects
+        .map(project => project.test!)
+        .filter(test =>
+          test.include!.some(pattern => matchesGlob(file, pattern)),
+        )
+        .map(test => test.name)
+      expect(owners, file).toEqual([owner])
+    }
+  })
+
   it('CI и локальные команды передают переменные, которые читают проверки', () => {
     const docker = source('tools/ci-linux/run.sh')
-    expect(shard).toContain("QUARELLE_SEPARATE_GUIDES: '1'")
+    expect(shard).not.toContain('guide-fresh')
     expect(docker).toContain('pnpm exec nx run-many')
+    expect(targets['verify-coverage'].dependsOn).toContain('verify-release')
+    for (const group of ['unit', 'integration', 'browser']) {
+      expect(targets['verify-coverage'].dependsOn).toContain('measure-' + group)
+      expect(targets['measure-' + group]).toMatchObject({
+        cache: false,
+        command: 'pnpm run coverage:' + group,
+      })
+    }
+    expect(docker).toContain('inputs+=(coverage)')
     expect(source('vitest.shared.ts')).toContain(
-      'process.env.QUARELLE_SEPARATE_GUIDES',
+      'process.env.QUARELLE_COVERAGE',
     )
     expect(source('tests/consumers/check-workspace-packages.mjs')).toContain(
       'process.env.QUARELLE_MIN_NODE',
@@ -78,7 +106,7 @@ describe('CI', () => {
     expect(docker).toContain('/var/cache/quarelle-checks/')
   })
 
-  it('retains failed shards, interrupted modules and guide checkpoints without double counting reruns', () => {
+  it('retains failed shards, interrupted modules without double counting reruns', () => {
     for (const file of ['ci.yml', 'prerelease.yml']) {
       const text = workflow(file)
       expect(jobOf(text, 'quality')).toContain('if: always()')
@@ -95,16 +123,32 @@ describe('CI', () => {
       for (const attempt of [1, 2]) {
         const dir = 'results-ci-shard-1-' + attempt
         mkdirSync(join(raw, dir), { recursive: true })
-        save(dir + '/fresh-1.json', {
-          stories: ['story'],
-          names: { story: 'Example' },
-          failed: { Example: '</script>' },
-          durations: { story: attempt },
+        save(dir + '/timings-1-integration.json', {
+          reason: 'failed',
+          files: [
+            {
+              key: 'integration:tests/integration/example.test.ts',
+              cases: [
+                {
+                  name: 'Example',
+                  state: 'failed',
+                  ms: attempt,
+                  failures: [{ message: '</script>' }],
+                },
+              ],
+            },
+          ],
         })
       }
       save('react18.json.partial.jsonl', {
         key: 'unit:case',
-        cases: [{ name: 'TQ10: test', state: 'passed', attempts: 2 }],
+        cases: [
+          {
+            name: 'EV5: hydration > WS4: initial render',
+            state: 'passed',
+            attempts: 2,
+          },
+        ],
       })
       const generate = (...extra: string[]) => {
         const result = spawnSync(
@@ -116,6 +160,7 @@ describe('CI', () => {
             env: {
               ...process.env,
               GITHUB_STEP_SUMMARY: '',
+              QUALITY_PROFILE: 'manual',
               QUALITY_JOBS: '{"browser":{"result":"cancelled"}}',
             },
           },
@@ -124,6 +169,15 @@ describe('CI', () => {
         return JSON.parse(readFileSync(join(out, 'report.json'), 'utf8'))
       }
       const report = generate()
+      expect(report.functional.scenarios).toContainEqual(
+        expect.objectContaining({
+          id: 'core.delivery.hydrate',
+          status: 'not-run',
+        }),
+      )
+      expect(report.requirements).toContainEqual(
+        expect.objectContaining({ id: 'WS4', status: 'observed' }),
+      )
       expect(report.summary).toMatchObject({
         count: 2,
         failed: 1,
@@ -171,6 +225,50 @@ describe('CI', () => {
       expect(generate('--rerun=' + retry).summary.failed).toBe(3)
     } finally {
       rmSync(root, { recursive: true, force: true })
+    }
+  })
+
+  it('requires both React 18 renderer probes and matching case inventories', () => {
+    const raw = mkdtempSync(join(tmpdir(), 'renderers-'))
+    const out = join(raw, 'out')
+    const file = (mode: string, path: string) => ({
+      key: mode + ' (chromium):' + path,
+      cases: [{ name: 'mount', state: 'passed' }],
+    })
+    const probe = 'tools/react18/renderer.test.tsx'
+    const files = [file('react18', probe), file('react18', 'grid.test.tsx')]
+    function inspect() {
+      writeFileSync(
+        join(raw, 'react18.json'),
+        JSON.stringify({ reason: 'passed', files }),
+      )
+      const result = spawnSync(
+        process.execPath,
+        ['tools/testing/quality-report.mjs', out, raw],
+        {
+          cwd: ROOT,
+          encoding: 'utf8',
+          env: {
+            ...process.env,
+            GITHUB_STEP_SUMMARY: '',
+            QUALITY_PROFILE: 'docker-prerelease',
+          },
+        },
+      )
+      expect(result.status, result.stderr).toBe(0)
+      const report = JSON.parse(readFileSync(join(out, 'report.json'), 'utf8'))
+      return report.inventory.find(
+        (row: { suite: string }) => row.suite === 'react18',
+      )
+    }
+    try {
+      expect(inspect().missing).toContain('react18-legacy renderer probe')
+      files.push(file('react18-legacy', probe))
+      expect(inspect().status).toBe('incomplete')
+      files.push(file('react18-legacy', 'grid.test.tsx'))
+      expect(inspect().status).toBe('present')
+    } finally {
+      rmSync(raw, { recursive: true, force: true })
     }
   })
 
@@ -224,11 +322,11 @@ describe('CI', () => {
       packages: 'ci-packages',
       docs: 'ci-apps',
       browsers: 'ci-browsers',
-      'guide-fresh': 'ci-tests --excludeTaskDependencies',
+      'shard-profile': 'ci-tests --excludeTaskDependencies',
     }))
       expect(jobOf(ci, job)).toContain('nx run @quarelle/workspace:' + target)
     expect(ci.match(/--excludeTaskDependencies/g)).toHaveLength(1)
-    expect(jobOf(ci, 'guide-fresh')).toContain('needs: test')
+    expect(jobOf(ci, 'shard-profile')).toContain('needs: test')
     expect(jobOf(ci, 'packages')).toContain(
       'ci-packages pre-packages --parallel=1',
     )
@@ -251,6 +349,7 @@ describe('CI', () => {
       'pnpm --dir apps/docs run test:search',
     )
     expect(jobOf(ci, 'docs')).toContain('browsers: chromium')
+    expect(targets['ci-static'].dependsOn).toContain('check-i18n')
     expect(targets['ci-static'].dependsOn).not.toContain('ci-inputs')
     expect(targets['ci-packages'].dependsOn).toContain('ci-inputs')
     expect(targets['ci-inputs'].dependsOn).toContain('ci-build')
@@ -273,16 +372,18 @@ describe('CI', () => {
     }
     expect(test).toContain('ci-shard-${{ matrix.shard }}')
     expect(test).toContain('fail-fast: false')
-    const merge = jobOf(workflow('ci.yml'), 'guide-fresh')
+    const merge = jobOf(workflow('ci.yml'), 'shard-profile')
     expect(test).toContain(
-      'guide-fresh-${{ github.run_id }}-${{ matrix.shard }}',
+      'shard-profile-${{ github.run_id }}-${{ matrix.shard }}',
     )
     expect(test).toContain('overwrite: true')
-    expect(merge).toContain('pattern: guide-fresh-${{ github.run_id }}-*')
+    expect(merge).toContain('pattern: shard-profile-${{ github.run_id }}-*')
     expect(merge).toContain("if: needs.test.result == 'success'")
     expect(merge).not.toMatch(/pattern: .*run_attempt/)
     expect(test).toContain('needs: shard-plan')
-    for (const job of [test, merge]) expect(job).toContain('name: shard-input')
+    expect(test).toContain('name: shard-input')
+    expect(merge).toContain('browsers: none')
+    expect(merge).not.toContain('name: shard-input')
     expect(source('tools/ci-linux/run.sh')).toContain('--parallel="$parallel"')
     expect(test).toContain('uses: ./.github/actions/diagnostics')
     const diagnostics = source('.github/actions/diagnostics/action.yml')
@@ -299,7 +400,7 @@ describe('CI', () => {
         join(fixture, 'vitest.mjs'),
         `
         const args=process.argv.slice(2)
-        console.log(JSON.stringify([args,process.env.QUARELLE_SEPARATE_GUIDES,process.env.VITE_CONTRAST_PART]))
+        console.log(JSON.stringify(args))
         if(args.includes('unit')) process.exitCode=1
       `,
       )
@@ -318,11 +419,12 @@ describe('CI', () => {
           .split(/\r?\n/)
           .map(line => JSON.parse(line)),
       ).toEqual([
-        [[...run, 'unit', '--project', 'touch*', flag], '', ''],
-        [[...run, 'browser (chromium)', flag], '1', ''],
-        [[...run, 'browser (chromium)', 'guide-fresh.test.tsx'], '', '2'],
-        [[...run, 'storybook-*-light (chromium)', flag], '', ''],
-        [[...run, 'storybook-*-dark (chromium)', flag], '', ''],
+        [...run, 'unit', flag],
+        [...run, 'integration', flag],
+        [...run, 'architecture', flag],
+        [...run, 'browser (chromium)', '--project', 'touch*', flag],
+        [...run, 'storybook-*-light (chromium)', flag],
+        [...run, 'storybook-*-dark (chromium)', flag],
       ])
     } finally {
       rmSync(dir, { recursive: true, force: true })
@@ -332,14 +434,8 @@ describe('CI', () => {
   it('При повторе шарда сверка использует текущие отчёты и не принимает неполное покрытие', () => {
     const dir = mkdtempSync(join(tmpdir(), 'quarelle-merge-'))
     try {
-      const fixture = join(dir, 'node_modules/vitest')
       const reports = join(dir, 'node_modules/.cache/contrast-reports/run-42')
-      mkdirSync(fixture, { recursive: true })
       mkdirSync(reports, { recursive: true })
-      writeFileSync(
-        join(fixture, 'vitest.mjs'),
-        '// Browser coverage is tested separately.',
-      )
       const save = (file: string, value: unknown) =>
         writeFileSync(join(reports, file), JSON.stringify(value))
       const merge = () =>
@@ -353,37 +449,35 @@ describe('CI', () => {
           },
         )
       for (const part of [1, 2, 3, 4]) {
-        save('fresh-' + part + '.json', {
-          stories: ['story-' + part],
-          durations: { ['story-' + part]: part },
-        })
-        for (const phase of ['unit', 'browser', 'guides', 'light', 'dark']) {
+        for (const phase of [
+          'unit',
+          'integration',
+          'architecture',
+          'browser',
+          'light',
+          'dark',
+        ]) {
           const file = 'timings-' + part + '-' + phase + '.json'
           const key = phase + '-' + part
           save(file, {
             elapsedMs: 100,
             files: [{ key, setupMs: 1, importMs: 2, testMs: 3 }],
           })
-          if (phase !== 'guides')
-            save(file + '.plan.json', {
-              part,
-              digest: phase,
-              size: 4,
-              selected: [key],
-            })
+          save(file + '.plan.json', {
+            part,
+            digest: phase,
+            size: 4,
+            selected: [key],
+          })
         }
       }
-      save('fresh-2.json', {
-        stories: ['story-2'],
-        durations: { 'story-2': 55 },
-      })
       const result = merge()
       expect(result.status, result.stderr).toBe(0)
       const profile = JSON.parse(
         readFileSync(join(reports, 'profile.json'), 'utf8'),
       )
-      expect(profile.guides['story-2']).toBe(55)
-      expect(Object.keys(profile.files)).toHaveLength(16)
+      expect(profile).not.toHaveProperty('guides')
+      expect(Object.keys(profile.files)).toHaveLength(24)
       expect(profile.files['browser-2']).toBe(6)
       save('timings-2-browser.json', { elapsedMs: 0, files: [] })
       expect(merge().stderr).toContain('Shard coverage mismatch')
@@ -408,7 +502,7 @@ describe('CI', () => {
       const merge = check('ci-shard.mjs', 'merge')
       expect(merge.status).not.toBe(0)
       for (const n of [1, 2, 3, 4])
-        expect(merge.stderr).toContain('fresh-' + n + '.json')
+        expect(merge.stderr).toContain('timings-' + n + '-browser.json')
       const runtime = check('check-min-node.mjs')
       expect(runtime.status).not.toBe(0)
       expect(runtime.stderr).toContain('Set QUARELLE_MIN_NODE')
@@ -667,4 +761,173 @@ describe('CI', () => {
       )
     }
   })
+})
+
+it('uploads reports before enforcing completeness and keeps parity diagnostics', () => {
+  const ci = workflow('ci.yml')
+  expect(jobOf(ci, 'coverage')).toContain('group: [unit, integration, browser]')
+  expect(jobOf(ci, 'quality')).toContain('QUALITY_BASE:')
+  expect(jobOf(workflow('prerelease.yml'), 'parity')).toContain('parity.json')
+  for (const name of ['ci.yml', 'prerelease.yml', 'perf.yml']) {
+    const yaml = workflow(name)
+    expect(yaml.lastIndexOf('quality-gate.mjs')).toBeGreaterThan(
+      yaml.lastIndexOf('actions/upload-artifact'),
+    )
+  }
+})
+
+it('compares stable IDs only against complete runs of the same profile', () => {
+  const root = mkdtempSync(join(tmpdir(), 'quality-baseline-'))
+  try {
+    const out = join(root, 'board')
+    const raw = join(root, 'raw')
+    mkdirSync(raw)
+    function collect(run: string, name: string, state: string) {
+      writeFileSync(
+        join(raw, 'timings-1-unit.json'),
+        JSON.stringify({
+          reason: state === 'failed' ? 'failed' : 'passed',
+          files: [{ key: 'unit:' + run + '.ts', cases: [{ name, state }] }],
+        }),
+      )
+      const child = spawnSync(
+        process.execPath,
+        ['tools/testing/quality-report.mjs', out, raw],
+        {
+          cwd: ROOT,
+          encoding: 'utf8',
+          env: {
+            ...process.env,
+            GITHUB_STEP_SUMMARY: '',
+            GITHUB_RUN_ID: run,
+            QUALITY_PROFILE: 'manual',
+            QUALITY_JOBS: '{}',
+          },
+        },
+      )
+      expect(child.status, child.stderr).toBe(0)
+      return JSON.parse(readFileSync(join(out, 'report.json'), 'utf8'))
+    }
+    const first = collect('first', 'A1: old title', 'passed')
+    const broken = collect('broken', 'A1: cancelled', 'interrupted')
+    expect(broken.summary).toMatchObject({
+      complete: false,
+      interrupted: 1,
+      failed: 0,
+    })
+    const last = collect('last', 'A1: new title', 'failed')
+    expect(last.summary.baseline).toBe('first')
+    expect(last.cases[0]).toMatchObject({
+      key: first.cases[0].key,
+      trend: 'new',
+    })
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+it('counts added line ranges only and ignores deleted ranges in diff coverage', () => {
+  const patch = [
+    'diff --git a/libs/a/src/a.ts b/libs/a/src/a.ts',
+    '+++ b/libs/a/src/a.ts',
+    '@@ -4,0 +5,2 @@',
+    '@@ -8,3 +10,0 @@',
+    '@@ -20 +19 @@',
+  ].join('\n')
+  const result = spawnSync(
+    process.execPath,
+    [
+      '--input-type=module',
+      '-e',
+      "import { changedLines } from './tools/testing/code-metrics.mjs'; " +
+        "console.log(JSON.stringify([...changedLines(process.argv[1]).get('libs/a/src/a.ts')]))",
+      patch,
+    ],
+    { cwd: ROOT, encoding: 'utf8' },
+  )
+  expect(result.status, result.stderr).toBe(0)
+  expect(JSON.parse(result.stdout)).toEqual([5, 6, 19])
+})
+
+it('preserves partial evidence and rejects stale artifacts from rerun jobs', () => {
+  const root = mkdtempSync(join(tmpdir(), 'quality-ci-'))
+  try {
+    const out = join(root, 'board')
+    const raw = join(root, 'raw')
+    const save = (owner: string, file: string, data: unknown) => {
+      const dir = join(raw, 'results-ci-' + owner + '-1')
+      mkdirSync(dir, { recursive: true })
+      writeFileSync(join(dir, file), JSON.stringify(data))
+    }
+    const result = {
+      reason: 'passed',
+      files: [{ key: 'unit:a', cases: [{ name: 'A1: old', state: 'passed' }] }],
+    }
+    save('shard-1', 'timings-1-unit.json', result)
+    save('shard-2', 'timings-2-unit.json', result)
+    const loc = { start: { line: 2, column: 0 }, end: { line: 2, column: 8 } }
+    for (const group of ['unit', 'integration', 'browser']) {
+      const id = group === 'unit' ? '1' : '5'
+      save('coverage-' + group, 'coverage-final.json', {
+        file: {
+          path: '/repo/libs/ui/button/src/Button.tsx',
+          statementMap: { [id]: loc },
+          s: { [id]: group === 'browser' ? 0 : 1 },
+          branchMap: { [id]: { type: 'if', loc, locations: [loc, loc] } },
+          b: { [id]: group === 'unit' ? [1, 0] : [0, 1] },
+          fnMap: {},
+          f: {},
+        },
+      })
+    }
+    mkdirSync(join(root, 'tmp'))
+    writeFileSync(
+      join(root, 'tmp/attempt-2.json'),
+      JSON.stringify([{ jobs: [{ name: 'Tests (shard 1/4)' }] }]),
+    )
+    const child = spawnSync(
+      process.execPath,
+      [join(ROOT, 'tools/testing/quality-report.mjs'), out, raw],
+      {
+        cwd: root,
+        encoding: 'utf8',
+        env: {
+          ...process.env,
+          GITHUB_STEP_SUMMARY: '',
+          GITHUB_RUN_ATTEMPT: '2',
+          QUALITY_GROUP: 'ci',
+          QUALITY_PROFILE: 'ci',
+          QUALITY_BASE: '',
+        },
+      },
+    )
+    expect(child.status, child.stderr).toBe(0)
+    const file = join(out, 'report.json')
+    const report = JSON.parse(readFileSync(file, 'utf8'))
+    expect(report.summary.complete).toBe(false)
+    expect(report.issues).toContainEqual(
+      expect.stringContaining('Stale result'),
+    )
+    expect(report.cases.map((c: { suite: string }) => c.suite)).toEqual([
+      'timings-2-unit',
+    ])
+    expect(report.code.complete).toBe(false)
+    expect(report.code.diff).toBeNull()
+    expect(report.code.withE2E).toEqual({})
+    expect(report.code.combined.total).toMatchObject({
+      lines: { covered: 1, total: 1 },
+      statements: { covered: 1, total: 1 },
+      branches: { covered: 2, total: 2 },
+    })
+    expect(report.inventory).toHaveLength(29)
+    expect(existsSync(join(out, 'index.html'))).toBe(true)
+    expect(
+      spawnSync(process.execPath, [
+        join(ROOT, 'tools/testing/quality-gate.mjs'),
+        file,
+      ]).status,
+    ).toBe(1)
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
 })

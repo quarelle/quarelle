@@ -9,18 +9,21 @@
 
 | Команда на хосте          | Сервис Compose | Проверки                                                                                                                |
 | ------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `pnpm run ci`             | tests          | Статика, пять пакетов, их стили, сайт, два Storybook, сверка каталогов, четыре шарда, гайды и короткая проверка движков |
+| `pnpm run ci`             | tests          | Статика, пять пакетов, их стили, сайт, два Storybook, сверка каталогов, четыре шарда, сверка полноты и короткая проверка движков |
 | `pnpm run prerelease`     | release        | Полная матрица движков, React 18 и проверка установки пакетов. Сборка пакетов входит в граф                             |
 | `pnpm run verify-release` | release        | Оба набора вместе с одной сборкой каждого пакета                                                                        |
+| `pnpm run verify-coverage` | release | Полная приёмка и три профиля Vitest с покрытием |
 
-Для обычного прогона выберите первую команду. Для полной приёмки достаточно
-третьей. Запускать все три по очереди не требуется.
+Для обычного прогона выберите первую команду. Для полной приёмки без измерения покрытия достаточно третьей. Для приёмки с покрытием выберите четвёртую. Каждая команда самостоятельна.
 
 ```sh
 docker compose -f tools/ci-linux/compose.yaml run --build --rm tests ci
 docker compose -f tools/ci-linux/compose.yaml run --build --rm release prerelease
 docker compose -f tools/ci-linux/compose.yaml run --build --rm release verify-release
+docker compose -f tools/ci-linux/compose.yaml run --build --rm release verify-coverage
 ```
+
+Профиль `docker-verify-coverage` требует отчёты unit, integration и browser, а также оба режима Playwright. Цели измерения выполняются без кэша и параллельного запуска. В каталог диагностики копируются `coverage/` и `grid-e2e/`, включая доступные результаты при падениях. Откройте `index.html` и вкладку Code Coverage. Для Diff нужна история Git, которой в образе нет. Эту проверку выполняет GitHub Actions.
 
 Сервис release добавляет в образ отдельный Node 22.12.0. Для запуска на хосте
 передайте абсолютный путь к нему через `QUARELLE_MIN_NODE`. Предрелизные проверки
@@ -75,7 +78,7 @@ docker compose -f tools/ci-linux/compose.yaml run --build --rm --entrypoint pnpm
 Каждая полная приёмка получает свой каталог в томе `contrast-reports`. Его путь
 выводится после `Test reports`. Файлы `timings-N-*.json` содержат длительности
 этапов, импорта, подготовки, тестов и отдельных кейсов в миллисекундах.
-В `fresh-N.json` указано время по ID гайда. В `*.plan.json` записано назначение
+Каждый шард содержит unit, integration, architecture, browser с touch и два этапа Storybook. В `*.plan.json` записано назначение
 файлов. Короткая проверка браузеров, React 18, полные движки и эмуляция записывают
 отдельные JSON. В профиле `profile.json` остаются веса для четырёх шардов.
 
@@ -93,7 +96,7 @@ docker compose -f tools/ci-linux/compose.yaml run --build --rm --entrypoint pnpm
 
 Том `quarelle-ci-linux-checks-cache` хранит кэши Prettier, ESLint и TypeScript
 между проектами Compose. После изменения lockfile или конфигурации проверок
-создаётся новый каталог кэша. После переименования первый запуск заполнит новый том. Прежний том не удаляется. Отчёты гайдов хранятся отдельно для каждого прогона.
+создаётся новый каталог кэша. После переименования первый запуск заполнит новый том. Прежний том не удаляется. Отчёты шардов хранятся отдельно для каждого прогона.
 
 ```sh
 docker compose -f tools/ci-linux/compose.yaml run --rm tests apps
@@ -105,17 +108,16 @@ docker compose -f tools/ci-linux/compose.yaml run --rm tests engines
 docker compose -f tools/ci-linux/compose.yaml run --rm tests checks
 ```
 
-После успешного завершения всех четырёх шардов выполните общую сверку гайдов.
-Для guide-fresh каждый ID назначается одному шарду по общему профилю. Общая сверка проверяет полноту охвата и отсутствие ошибок.
+После четырёх успешных шардов сверьте назначения и результаты модулей. Сведение не запускает браузер.
 
 ```sh
-docker compose -f tools/ci-linux/compose.yaml run --rm tests guides merge
+docker compose -f tools/ci-linux/compose.yaml run --rm tests merge
 ```
+
+[Распределение проверок и выборочное восстановление гайдов](../../docs/testing/coverage.md). Проверки контраста отложены.
 
 ### Переменные проверок
 
-CI и Docker задают `QUARELLE_SEPARATE_GUIDES=1`, когда проверки гайдов идут отдельно.
-Временно выполняется только проверка guide-fresh с объединением четырёх отчётов. Проверки контраста отложены.
 В prerelease путь к исполняемому файлу минимальной версии Node передаётся через `QUARELLE_MIN_NODE`.
 
 ### Производительность
@@ -153,6 +155,8 @@ GitHub Actions и Docker используют Ubuntu 24.04 и Node с точно
 ```sh
 node tools/testing/quality-report.mjs tmp/quality node_modules/.cache/contrast-reports/$QUARELLE_RUN_ID tmp/grid-e2e
 ```
+
+Для целей `ci`, `prerelease` и `verify-release` Docker сверяет отчёты с [профилем цели](../testing/quality-manifest.mjs). Если результат потерян или прерван, после сохранения отчёта контейнер возвращает ошибку. Адресные команды не требуют полного набора. Parity со свежей зависимостью запускается в GitHub Actions. [Измерения V8](../../docs/testing/coverage.md) в Docker запускаются отдельно.
 
 Для адресной перепроверки сохраните отчёты Vitest в другой каталог через `QUARELLE_TIMING_DIR`, сохранив имя профиля. При сборке сводки добавьте последним аргументом `--rerun=путь/к/повтору`. Сводка сопоставляет только точное совпадение окружения, файла и имени. Повторный успех сохраняет первую ошибку в Retries и исходную запись в `previous`. Пропуск не закрывает сбой. Неоднозначные совпадения попадают в Issues. Такой отчёт не меняет статус исходного прогона CI.
 

@@ -63,8 +63,10 @@ apps/docs/node_modules
 apps/docs/dist
 apps/docs/.astro
 apps/docs/src/content/docs/api
+apps/docs/src/content/docs/ru/api
 apps/docs/src/generated
 
 apps/storybook-*/dist/
 
 /apps/storybook-grid/generated/
+packages/*/.source-maps/

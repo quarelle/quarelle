@@ -1,0 +1,3120 @@
+{
+  "row-selection": {
+    "title": "Выбор строк",
+    "exports": [
+      "rowSelection",
+      "rowSelectionModel",
+      "ROW_SELECTION_COLUMN_ID",
+      "SelectedRowsCount"
+    ],
+    "reviewed": false,
+    "scenarios": {
+      "batch": {
+        "expect": "Приложение получает выбранные ключи со всех страниц, включая скрытые поиском",
+        "with": ["plugins.search", "plugins.pagination"],
+        "tests": [
+          {
+            "file": "apps/grid-e2e/e2e/flows.spec.ts",
+            "id": "E16"
+          }
+        ]
+      },
+      "all": {
+        "expect": "Выбор всех затрагивает и скрытые поиском записи",
+        "with": ["plugins.search"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/select-all-scope.test.tsx",
+            "id": "SE4"
+          }
+        ]
+      },
+      "filtered": {
+        "expect": "Выбор всех охватывает найденные строки на разных страницах",
+        "with": ["plugins.search", "plugins.pagination"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/select-all-scope.test.tsx",
+            "id": "SE2"
+          }
+        ]
+      },
+      "deferred": {
+        "expect": "Смена выборки отменяет ожидание загрузки страницы без изменения выбора",
+        "with": ["plugins.server", "plugins.pagination"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-page-selection.test.tsx",
+            "id": "PA4"
+          }
+        ]
+      },
+      "retry": {
+        "expect": "Ошибка загрузки страницы сохраняет выбор и допускает повтор",
+        "with": ["plugins.server", "plugins.pagination"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-page-selection.test.tsx",
+            "id": "PA5"
+          }
+        ]
+      },
+      "drag": {
+        "expect": "Перенос сохраняет выбор по идентификатору",
+        "with": ["plugins.row-drag"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/cross-plugin.test.tsx",
+            "id": "X1"
+          }
+        ]
+      },
+      "page": {
+        "expect": "Выбор строки возвращается на исходной странице",
+        "with": ["plugins.pagination"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/cross-plugin.test.tsx",
+            "id": "X7"
+          }
+        ]
+      },
+      "self": {
+        "expect": "Вложенные флажки в режиме self не меняют соседей и потомков",
+        "tests": [
+          {
+            "file": "tests/integration/nestedRowSelection.dom.test.tsx",
+            "id": "NS1"
+          }
+        ]
+      },
+      "child": {
+        "expect": "Выбор вложенного узла в режиме self не включает родителя или его промежуточное состояние",
+        "tests": [
+          {
+            "file": "tests/integration/nestedRowSelection.dom.test.tsx",
+            "id": "NS9"
+          }
+        ]
+      },
+      "current-page": {
+        "expect": "Выбрать всё затрагивает только текущую страницу",
+        "with": ["plugins.pagination"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/select-all-scope.test.tsx",
+            "id": "SE3"
+          }
+        ]
+      },
+      "header": {
+        "expect": "Смена страницы пересчитывает полное и частичное выделение",
+        "with": ["plugins.pagination"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-page-selection.test.tsx",
+            "id": "PA6"
+          }
+        ]
+      }
+    }
+  },
+  "expansion": {
+    "title": "Раскрытие",
+    "exports": ["rowExpanding", "rowExpandingModel", "ROW_EXPANDING_COLUMN_ID"],
+    "reviewed": false,
+    "scenarios": {
+      "leaf": {
+        "expect": "Пустой ответ превращает ветку в лист до замены данных",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/row-expanding-lazy.test.tsx",
+            "id": "RE23"
+          }
+        ]
+      },
+      "initial-failure": {
+        "expect": "Отказ первой загрузки сворачивает ветку и объявляет ошибку",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/row-expanding-lazy.test.tsx",
+            "id": "RE24"
+          }
+        ]
+      },
+      "lazy": {
+        "expect": "Узел с ещё не полученными детьми показывает переключатель",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/row-expanding-lazy.test.tsx",
+            "id": "RE17"
+          }
+        ]
+      },
+      "expand-all": {
+        "expect": "Раскрытие ленивого дерева запрашивает дочерние записи",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/expand-all.test.tsx",
+            "id": "EA3"
+          }
+        ]
+      },
+      "request": {
+        "expect": "Первое раскрытие вызывает загрузчик и отмечает строку занятой",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/row-expanding-lazy.test.tsx",
+            "id": "RE18"
+          }
+        ]
+      },
+      "sync": {
+        "expect": "Синхронный ответ сразу показывает дочерние строки",
+        "tests": [
+          {
+            "file": "tests/integration/lazyChildren.dom.test.tsx",
+            "id": "RE19"
+          }
+        ]
+      },
+      "cache": {
+        "expect": "Повторное раскрытие использует сохранённый ответ",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/row-expanding-lazy.test.tsx",
+            "id": "RE20"
+          }
+        ]
+      },
+      "group-depth": {
+        "expect": "При активной группировке дерево не запрашивает детей, ограничение глубины соблюдается",
+        "with": ["plugins.grouping"],
+        "tests": [
+          {
+            "file": "tests/integration/lazyChildren.dom.test.tsx",
+            "id": "RE29"
+          }
+        ]
+      }
+    }
+  },
+  "tree-lines": {
+    "title": "Иерархия",
+    "exports": ["treeLines"],
+    "reviewed": false,
+    "scenarios": {
+      "drop-preview": {
+        "expect": "Линии в превью серверного переноса совпадают с результатом броска",
+        "with": ["plugins.server", "plugins.row-drag"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-tree-lines.test.tsx",
+            "id": "TL13"
+          }
+        ]
+      },
+      "projection": {
+        "expect": "Проекция окна совпадает с полным обходом после переноса",
+        "tests": [
+          {
+            "file": "libs/plugins/features/tree-lines/test/treeLinesProjection.test.ts",
+            "id": "PV6"
+          }
+        ]
+      },
+      "server": {
+        "expect": "Линии и отступ смещаются вместе у строки и её скелета",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-tree-lines.test.tsx",
+            "id": "X13"
+          }
+        ]
+      },
+      "zoom": {
+        "expect": "Линии и дуги различимы при дробном масштабе",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/tree-lines-zoom.test.tsx",
+            "id": "TL7"
+          }
+        ]
+      },
+      "placeholders": {
+        "expect": "Загрузка блока сохраняет линии на месте скелетов",
+        "with": ["plugins.expansion", "core.virtualization"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-tree-lines.test.tsx",
+            "id": "TL10"
+          }
+        ]
+      },
+      "unknown": {
+        "expect": "При неизвестной длине ветви линия продолжается ниже последней загруженной записи",
+        "with": ["plugins.expansion"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-tree-lines.test.tsx",
+            "id": "TL11"
+          }
+        ]
+      }
+    }
+  },
+  "grouping": {
+    "title": "Группировка",
+    "exports": ["rowGrouping", "rowGroupingModel"],
+    "reviewed": false,
+    "scenarios": {
+      "tri-state": {
+        "expect": "Состояние флажка группы определяется потомками на всех страницах",
+        "with": ["plugins.row-selection", "plugins.pagination"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/group-selection.test.tsx",
+            "id": "CG3"
+          }
+        ]
+      },
+      "select": {
+        "expect": "Выбор доступен у строк данных и групп",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/group-selection.test.tsx",
+            "id": "CG1"
+          }
+        ]
+      },
+      "count": {
+        "expect": "Счётчик группы учитывает фильтры",
+        "with": ["plugins.filtering"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/group-row-count.test.tsx",
+            "id": "GC1"
+          }
+        ]
+      },
+      "ungroup": {
+        "expect": "Выбор работает при группировке и после её снятия",
+        "with": ["plugins.row-selection"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/cross-plugin.test.tsx",
+            "id": "X6"
+          }
+        ]
+      },
+      "descendants": {
+        "expect": "Флажок группы меняет выбор только у прошедших фильтр потомков",
+        "with": ["plugins.filtering", "plugins.row-selection"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/group-selection.test.tsx",
+            "id": "CG2"
+          }
+        ]
+      },
+      "hidden": {
+        "expect": "При отключении счётчика название группы остаётся без числа",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/group-row-count.test.tsx",
+            "id": "GC4"
+          }
+        ]
+      },
+      "loading": {
+        "expect": "Серверная группировка сохраняет предыдущие строки во время запроса",
+        "with": ["plugins.server"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-grouping.test.tsx",
+            "id": "GS3"
+          }
+        ]
+      },
+      "late-selection": {
+        "expect": "Поздно загруженные потомки выбранной группы наследуют выбор, снятие строки создаёт исключение",
+        "with": ["plugins.server", "plugins.row-selection"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-grouping.test.tsx",
+            "id": "GX3"
+          }
+        ]
+      }
+    }
+  },
+  "row-pinning": {
+    "title": "Закрепление строк",
+    "exports": ["rowPinning", "rowPinningModel"],
+    "reviewed": false,
+    "scenarios": {
+      "reservation": {
+        "expect": "Ожидающее открепление резервирует место до ответа, отказа или остановки",
+        "tests": [
+          {
+            "file": "tests/integration/rowPinningActions.test.ts",
+            "id": "RPN43"
+          }
+        ]
+      },
+      "limit": {
+        "expect": "Ограничение учитывает закрепления вне текущей выборки",
+        "tests": [
+          {
+            "file": "tests/integration/rowPinningActions.test.ts",
+            "id": "RPN38"
+          }
+        ]
+      },
+      "reorder": {
+        "expect": "Команда меняет порядок только в верхней области",
+        "with": ["plugins.row-drag"],
+        "tests": [
+          {
+            "file": "apps/grid-e2e/e2e/consumer.spec.ts",
+            "id": "E04"
+          }
+        ]
+      },
+      "release": {
+        "expect": "Достигнутый лимит закрепления не мешает открепить строку",
+        "tests": [
+          {
+            "file": "tests/integration/rowPinningActions.test.ts",
+            "id": "RPN39"
+          }
+        ]
+      },
+      "cancel": {
+        "expect": "Отмена ожидания сразу восстанавливает край и место строки",
+        "with": ["core.actions"],
+        "tests": [
+          {
+            "file": "tests/integration/rowPinningActions.test.ts",
+            "id": "RPN40"
+          }
+        ]
+      }
+    }
+  },
+  "text-wrap": {
+    "title": "Перенос текста",
+    "exports": ["textWrap"],
+    "reviewed": false,
+    "scenarios": {
+      "line-limit": {
+        "expect": "Лимит строк колонки и общий maxLines, доступ к обрезанному тексту",
+        "with": ["ui.tooltip"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/text-wrap.test.tsx",
+            "id": "AH6"
+          }
+        ]
+      },
+      "words": {
+        "expect": "Перенос сохраняет целые строки в доступной высоте",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/text-wrap.test.tsx",
+            "id": "AH1"
+          }
+        ]
+      },
+      "reset": {
+        "expect": "Сброс высоты возвращает расчёт по содержимому",
+        "tests": [
+          {
+            "file": "tests/integration/textWrapMeasure.dom.test.ts",
+            "id": "AH14"
+          }
+        ]
+      },
+      "tooltip": {
+        "expect": "Обрезанное многострочное значение доступно в подсказке",
+        "with": ["ui.tooltip"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/text-wrap.test.tsx",
+            "id": "AH2"
+          }
+        ]
+      },
+      "height": {
+        "expect": "Автоматическая высота учитывает самую высокую ячейку",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/text-wrap.test.tsx",
+            "id": "AH3"
+          }
+        ]
+      },
+      "absent": {
+        "expect": "Без плагина перенос не активируется",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/text-wrap.test.tsx",
+            "id": "AH4"
+          }
+        ]
+      }
+    }
+  },
+  "row-actions": {
+    "title": "Действия строки",
+    "exports": ["rowActions", "ROW_ACTIONS_COLUMN_ID"],
+    "reviewed": false,
+    "scenarios": {
+      "rejected-target": {
+        "expect": "При отказе действие строки подсвечивает корректную цель, в том числе из меню",
+        "with": ["plugins.menus", "core.actions"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/menu-target.test.tsx",
+            "id": "TG5"
+          }
+        ]
+      },
+      "nested": {
+        "expect": "Служебная колонка завершает ряд под вложенной шапкой",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/row-actions.test.tsx",
+            "id": "RA1"
+          }
+        ]
+      },
+      "mount": {
+        "expect": "Скрытая иконка монтируется при наведении на строку",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/row-reveal.test.tsx",
+            "id": "PS4"
+          }
+        ]
+      },
+      "layout": {
+        "expect": "Появление кнопок не сдвигает содержимое",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/row-reveal.test.tsx",
+            "id": "PS5"
+          }
+        ]
+      },
+      "keyboard": {
+        "expect": "Кнопки доступны через Tab и режим действий",
+        "with": ["core.keyboard"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/row-reveal.test.tsx",
+            "title": "PS6: клавиатура до кнопок строки работает как прежде: Tab и режим действия доходят до кнопки любой строки, её значок появляется с фокусом; с keyboardNavigation и без (keyboardNavigation вкл)"
+          },
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/row-reveal.test.tsx",
+            "title": "PS6: клавиатура до кнопок строки работает как прежде: Tab и режим действия доходят до кнопки любой строки, её значок появляется с фокусом; с keyboardNavigation и без (keyboardNavigation выкл)"
+          }
+        ]
+      },
+      "collapsed": {
+        "expect": "Свёрнутая колонка использует собственную ширину",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/row-actions.test.tsx",
+            "id": "RA2"
+          }
+        ]
+      }
+    }
+  },
+  "editing": {
+    "title": "Правка",
+    "exports": ["cellEditing"],
+    "reviewed": false,
+    "scenarios": {
+      "correct-invalid": {
+        "expect": "Неверное имя не сохраняется, исправленное переживает перезагрузку",
+        "tests": [
+          {
+            "file": "apps/grid-e2e/e2e/flows.spec.ts",
+            "id": "E12"
+          }
+        ]
+      },
+      "cancel-lookup": {
+        "expect": "Escape отменяет поиск в редакторе справочника без записи",
+        "with": ["plugins.search"],
+        "tests": [
+          {
+            "file": "apps/grid-e2e/e2e/flows.spec.ts",
+            "id": "E11"
+          }
+        ]
+      },
+      "keep-draft": {
+        "expect": "Черновик правки переживает смену страницы и сортировки",
+        "with": ["plugins.pagination", "plugins.sorting"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/action-sessions.test.tsx",
+            "id": "SS4"
+          }
+        ]
+      },
+      "commit": {
+        "expect": "Enter передаёт новое значение обработчику",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/cell-editing.test.tsx",
+            "id": "CE4"
+          }
+        ]
+      },
+      "escape": {
+        "expect": "Escape сообщает об отмене текущей сессии",
+        "with": ["plugins.row-drag", "plugins.column-drag"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/action-sessions.test.tsx",
+            "id": "SS2"
+          }
+        ]
+      },
+      "date": {
+        "expect": "Редактор открывает календарь в локали и часовом поясе таблицы",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/date-editor.test.tsx",
+            "id": "ED6"
+          }
+        ]
+      },
+      "overrides": {
+        "expect": "Подмена календаря и времени в обоих местах исключает загрузку встроенных видов",
+        "with": ["plugins.filtering", "core.adapters"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/date-roles.test.tsx",
+            "id": "DCR1"
+          }
+        ]
+      },
+      "stale": {
+        "expect": "Поиск сохраняет только актуальный ключ после позднего ответа",
+        "tests": [
+          {
+            "file": "apps/grid-e2e/e2e/consumer.spec.ts",
+            "id": "E08"
+          }
+        ]
+      },
+      "page": {
+        "expect": "Сохранение ячейки оставляет пользователя на текущей странице",
+        "with": ["plugins.pagination"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/cross-plugin.test.tsx",
+            "id": "X8"
+          }
+        ]
+      },
+      "allowed": {
+        "expect": "Кнопка правки доступна только в разрешённых ячейках",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/cell-editing.test.tsx",
+            "id": "CE1"
+          }
+        ]
+      },
+      "revoke": {
+        "expect": "Отзыв разрешения закрывает редактор без сохранения",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/action-sessions.test.tsx",
+            "id": "SS11"
+          }
+        ]
+      },
+      "decimal": {
+        "expect": "Число и числовая строка используют десятичный разделитель таблицы",
+        "with": ["core.locale"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/typed-editors.test.tsx",
+            "id": "ED4"
+          }
+        ]
+      },
+      "time": {
+        "expect": "Список времени первым обрабатывает Enter и Escape",
+        "with": ["ui.time"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/date-editor.test.tsx",
+            "id": "DCR3"
+          }
+        ]
+      },
+      "retry": {
+        "expect": "После отказа загрузки повтор позволяет выбрать и сохранить запись",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/option-editors.test.tsx",
+            "id": "ED8"
+          }
+        ]
+      },
+      "late": {
+        "expect": "Поздний ответ справочника не заменяет свежие варианты и сохранённую запись",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/option-editors.test.tsx",
+            "title": "lookup: a late response cannot replace the current options or change the saved record"
+          }
+        ]
+      },
+      "lookup-ime": {
+        "expect": "Подтверждение композиции не закрывает редактор справочника и не сохраняет строку",
+        "with": ["core.adapters"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/grid-combobox.test.tsx",
+            "title": "IME confirmation cannot save or close a lookup editor"
+          }
+        ]
+      },
+      "stale-error": {
+        "expect": "Ошибка старого запроса справочника после успешного нового поиска не заменяет актуальные варианты сообщением об ошибке",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/option-editors.test.tsx",
+            "title": "lookup ignores a late failure after a successful search"
+          }
+        ]
+      },
+      "lookup-retry": {
+        "expect": "Повтор с клавиатуры сохраняет запрос, выбор и фокус. Закрытие списка не записывает черновик",
+        "with": ["core.adapters", "core.keyboard"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/grid-combobox.test.tsx",
+            "title": "Combobox retries the same query, preserves the draft and handles nested Escape"
+          }
+        ]
+      },
+      "lookup-fresh": {
+        "expect": "Enter не записывает устаревший результат с тем же ключом до прихода новой выдачи",
+        "with": ["core.adapters"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/grid-combobox.test.tsx",
+            "title": "Combobox ignores stale Enter, then saves only a fresh result with the same key"
+          }
+        ]
+      },
+      "lookup-isolation": {
+        "expect": "Перевод фокуса отменяет запрос первого грида, а поздний ответ не подменяет выбор второго",
+        "with": ["core.adapters"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/grid-combobox.test.tsx",
+            "title": "Combobox isolates adjacent grids and cancels an outstanding request on focus transfer"
+          }
+        ]
+      },
+      "lookup-escape": {
+        "expect": "Первый Escape закрывает список в портале, второй отменяет правку",
+        "with": ["core.adapters", "core.keyboard"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/grid-combobox.test.tsx",
+            "title": "Combobox Escape closes the portaled list first and cancels the draft second"
+          }
+        ]
+      },
+      "lookup-clear": {
+        "expect": "Явная очистка множественного выбора сохраняет пустой массив при исходном null",
+        "with": ["core.adapters"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/grid-combobox.test.tsx",
+            "title": "Combobox explicit clear commits an empty array even when the initial value is null"
+          }
+        ]
+      },
+      "lookup-return": {
+        "expect": "Без навигации по ячейкам фокус возвращается кнопке правки",
+        "with": ["core.adapters", "core.keyboard"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/grid-combobox.test.tsx",
+            "title": "Combobox returns focus to the edit button without keyboard navigation"
+          }
+        ]
+      }
+    }
+  },
+  "writes": {
+    "title": "Массовая запись",
+    "exports": [],
+    "reviewed": false,
+    "scenarios": {
+      "invalid-text": {
+        "expect": "Неразбираемое значение отклоняется без записи в ячейку",
+        "with": ["plugins.clipboard"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/paste.test.tsx",
+            "id": "WR10"
+          }
+        ]
+      },
+      "parse": {
+        "expect": "Вставка разбирает текст по строкам и столбцам",
+        "tests": [
+          {
+            "file": "tests/integration/cellWrites.dom.test.tsx",
+            "id": "WR2"
+          }
+        ]
+      },
+      "unloaded": {
+        "expect": "Запись ожидает серверные строки и применяется после загрузки",
+        "with": ["plugins.server", "plugins.cell-selection"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-paste.test.tsx",
+            "id": "WR29"
+          }
+        ]
+      },
+      "fill": {
+        "expect": "Протяжка за границу загруженного блока догружает строки",
+        "with": ["plugins.server", "plugins.cell-selection"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-paste.test.tsx",
+            "id": "WR27"
+          }
+        ]
+      },
+      "limit": {
+        "expect": "Превышение лимита отклоняет запись",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/paste.test.tsx",
+            "id": "LM3"
+          }
+        ]
+      },
+      "cancel": {
+        "expect": "Возврат null из parseClipboard отменяет запись",
+        "with": ["plugins.clipboard"],
+        "tests": [
+          {
+            "file": "tests/integration/cellWrites.dom.test.tsx",
+            "id": "WR3"
+          }
+        ]
+      },
+      "focus": {
+        "expect": "Команда вставки в редакторе не запускает запись диапазона",
+        "with": ["plugins.clipboard"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/paste.test.tsx",
+            "id": "WR1"
+          }
+        ]
+      },
+      "handle": {
+        "expect": "Протяжка в режиме fill показывает рамку и записывает значения",
+        "with": ["plugins.cell-selection"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/fill.test.tsx",
+            "id": "WR22"
+          }
+        ]
+      },
+      "currency": {
+        "expect": "При вставке диапазона отклоняется только сумма в другой валюте",
+        "with": ["plugins.clipboard"],
+        "tests": [
+          {
+            "file": "tests/integration/cellWrites.dom.test.tsx",
+            "id": "GMC5"
+          }
+        ]
+      },
+      "unit": {
+        "expect": "Вставка сохраняет точную массу в тех же единицах и отклоняет несовместимые",
+        "with": ["plugins.clipboard"],
+        "tests": [
+          {
+            "file": "tests/integration/cellWrites.dom.test.tsx",
+            "id": "GMU4"
+          }
+        ]
+      },
+      "query-change": {
+        "expect": "Смена выборки до отправки отменяет вставку без записи. После отправки сохраняются исходные ID строк",
+        "with": ["plugins.server", "plugins.cell-selection"],
+        "tests": [
+          {
+            "file": "tests/integration/cellWrites.dom.test.tsx",
+            "id": "WR28"
+          }
+        ]
+      },
+      "group-targets": {
+        "expect": "Вставка пропускает строки групп и свёрнутых детей. Изменение ключа переносит строку в новую группу",
+        "with": ["plugins.grouping", "plugins.expansion"],
+        "tests": [
+          {
+            "file": "tests/integration/cellWrites.dom.test.tsx",
+            "id": "WR30"
+          }
+        ]
+      },
+      "inverse": {
+        "expect": "Обратный пакет с источником undo проходит через тот же канал с исходными типами значений",
+        "with": ["plugins.editing"],
+        "tests": [
+          {
+            "file": "tests/integration/cellWrites.dom.test.tsx",
+            "id": "WR32"
+          }
+        ]
+      }
+    }
+  },
+  "errors": {
+    "title": "Ошибки",
+    "exports": ["cellErrors"],
+    "reviewed": false,
+    "scenarios": {
+      "combined": {
+        "expect": "Одновременная ошибка данных и сохранения даёт один маркер с причиной отказа первой",
+        "with": ["plugins.editing"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/cell-issue.test.tsx",
+            "id": "OB8"
+          }
+        ]
+      },
+      "marker": {
+        "expect": "Маркер ячейки соответствует сообщению об ошибке",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/cell-errors.test.tsx",
+            "id": "ER1"
+          }
+        ]
+      },
+      "rejected": {
+        "expect": "Отказ сохранения значения виден в проблемной ячейке",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/cell-issue.test.tsx",
+            "id": "OB7"
+          }
+        ]
+      },
+      "invalid": {
+        "expect": "Ошибка приложения и отказ сохранения выставляют aria-invalid",
+        "with": ["plugins.editing"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/cell-errors.test.tsx",
+            "id": "ER3"
+          }
+        ]
+      },
+      "label": {
+        "expect": "Маркер ошибки получает подпись из словаря",
+        "with": ["core.locale"],
+        "tests": [
+          {
+            "file": "tests/integration/cellErrors.dom.test.tsx",
+            "id": "ER8"
+          }
+        ]
+      },
+      "independent": {
+        "expect": "Ошибка видна и без плагина редактирования",
+        "with": ["plugins.editing"],
+        "tests": [
+          {
+            "file": "tests/integration/cellErrors.dom.test.tsx",
+            "id": "ER10"
+          }
+        ]
+      },
+      "recalculate": {
+        "expect": "Отметки пересчитываются при смене данных, сортировке, пагинации и загрузке серверных строк",
+        "with": ["plugins.sorting", "plugins.pagination", "plugins.server"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/cell-errors.test.tsx",
+            "id": "ER6"
+          }
+        ]
+      }
+    }
+  },
+  "flash": {
+    "title": "Подсветка",
+    "exports": ["valueChangeFlash"],
+    "reviewed": false,
+    "scenarios": {
+      "changed-set": {
+        "expect": "Смена набора строк или функции агрегирования не вызывает вспышку итога",
+        "with": ["plugins.aggregation", "plugins.search"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/footer-total-flash.test.tsx",
+            "id": "VC22"
+          }
+        ]
+      },
+      "disabled": {
+        "expect": "Без активного плагина подсветка не появляется",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/value-change-flash.test.tsx",
+            "id": "VC1"
+          }
+        ]
+      },
+      "total": {
+        "expect": "Изменившийся итог подсвечивается после замены данных и ручной правки",
+        "with": ["plugins.aggregation", "plugins.editing"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/footer-total-flash.test.tsx",
+            "id": "VC21"
+          }
+        ]
+      },
+      "transaction": {
+        "expect": "Транзакция и замена данных подсвечивают только изменённые ячейки",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/value-change-flash.test.tsx",
+            "id": "VC2"
+          }
+        ]
+      },
+      "echo": {
+        "expect": "Подтверждение собственной правки не вызывает вспышку",
+        "with": ["plugins.editing"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/value-change-flash.test.tsx",
+            "id": "VC4"
+          }
+        ]
+      },
+      "initial": {
+        "expect": "Первое появление строки в окне не вызывает вспышку",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/value-change-flash.test.tsx",
+            "id": "VC5"
+          }
+        ]
+      }
+    }
+  },
+  "cell-selection": {
+    "title": "Выбор ячеек",
+    "exports": ["cellSelection", "cellSelectionModel", "hasSelectedCells"],
+    "reviewed": false,
+    "scenarios": {
+      "extend": {
+        "expect": "Протяжка маркера сохраняет исходный угол диапазона",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/cell-range-handle.test.tsx",
+            "id": "HN2"
+          }
+        ]
+      },
+      "default": {
+        "expect": "Служебные колонки исключены по умолчанию",
+        "tests": [
+          {
+            "file": "tests/integration/cellSelection.test.ts",
+            "id": "CRS21"
+          }
+        ]
+      },
+      "predicate": {
+        "expect": "Разрешающий предикат не включает служебные колонки",
+        "tests": [
+          {
+            "file": "tests/integration/cellSelection.test.ts",
+            "id": "CRS24"
+          }
+        ]
+      },
+      "pinned": {
+        "expect": "Диапазон не пересекает границу закреплённой области",
+        "with": ["plugins.row-pinning"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/cell-selection.test.tsx",
+            "id": "RPN25"
+          }
+        ]
+      },
+      "page": {
+        "expect": "Переход на другую страницу сбрасывает диапазон",
+        "with": ["plugins.pagination"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/cross-plugin.test.tsx",
+            "id": "X10"
+          }
+        ]
+      },
+      "restrict": {
+        "expect": "Предикат исключает запрещённые ячейки из выделения",
+        "tests": [
+          {
+            "file": "tests/integration/cellSelection.test.ts",
+            "id": "CRS22"
+          }
+        ]
+      },
+      "handle": {
+        "expect": "Маркер находится в правом нижнем углу активного диапазона",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/cell-range-handle.test.tsx",
+            "id": "HN1"
+          }
+        ]
+      },
+      "server": {
+        "expect": "Клик с модификаторами и протяжка работают в серверной модели",
+        "with": ["plugins.server"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-cell-selection.test.tsx",
+            "id": "XC2"
+          }
+        ]
+      }
+    }
+  },
+  "clipboard": {
+    "title": "Буфер",
+    "exports": ["cellRangesToTsv", "cellRangesToHtml"],
+    "reviewed": false,
+    "scenarios": {
+      "native-batch": {
+        "expect": "Прямоугольник из текста и чисел сохраняется одним пакетом после системной вставки",
+        "with": ["plugins.cell-selection", "plugins.editing"],
+        "tests": [
+          {
+            "file": "apps/grid-e2e/e2e/flows.spec.ts",
+            "id": "E15"
+          }
+        ]
+      },
+      "percent": {
+        "expect": "Перенос между двумя масштабами процентов сохраняет отображаемую долю",
+        "with": ["plugins.writes"],
+        "tests": [
+          {
+            "file": "tests/integration/cellWrites.dom.test.tsx",
+            "id": "GPC4"
+          }
+        ]
+      },
+      "text": {
+        "expect": "Разные диапазоны разделены пустой строкой в TSV",
+        "tests": [
+          {
+            "file": "tests/integration/cellSelection.test.ts",
+            "id": "CRS18"
+          }
+        ]
+      },
+      "html": {
+        "expect": "HTML экранирует значения и разделяет таблицы",
+        "tests": [
+          {
+            "file": "tests/integration/cellSelection.test.ts",
+            "id": "CRS19"
+          }
+        ]
+      },
+      "empty": {
+        "expect": "Пустые вложенные диапазоны не считаются выделением",
+        "tests": [
+          {
+            "file": "tests/integration/cellSelection.test.ts",
+            "id": "CRS20"
+          }
+        ]
+      },
+      "null": {
+        "expect": "Пустое значение копируется пустым полем",
+        "tests": [
+          {
+            "file": "tests/integration/cellSelection.test.ts",
+            "id": "CRS17"
+          }
+        ]
+      },
+      "quote": {
+        "expect": "Табуляция, кавычки и переносы строк экранируются",
+        "tests": [
+          {
+            "file": "tests/integration/cellSelection.test.ts",
+            "id": "CRS8"
+          }
+        ]
+      },
+      "precision": {
+        "expect": "HTML сохраняет точное значение числа",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/paste.test.tsx",
+            "id": "QCH1"
+          }
+        ]
+      },
+      "menu-paste": {
+        "expect": "Вставка через меню использует подходящий HTML или текст из того же элемента буфера",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/paste.test.tsx",
+            "id": "QCH6"
+          }
+        ]
+      },
+      "mismatch": {
+        "expect": "HTML проверяется на соответствие видимому числу",
+        "tests": [
+          {
+            "file": "tests/integration/cellWrites.dom.test.tsx",
+            "id": "QCH2"
+          }
+        ]
+      },
+      "local": {
+        "expect": "При вставке HTML между часовыми поясами сохраняются локальное время, явное смещение, момент и точное число, повреждённые даты и скрытые значения исключены",
+        "tests": [
+          {
+            "file": "tests/integration/cellWrites.dom.test.tsx",
+            "id": "QCH5"
+          }
+        ]
+      },
+      "local-format": {
+        "expect": "Форматирование локального времени без смещения сохраняет часы и календарный день независимо от зоны таблицы",
+        "tests": [
+          {
+            "file": "tests/integration/dataTypes.test.ts",
+            "id": "QCH3"
+          }
+        ]
+      },
+      "repeated": {
+        "expect": "HTML различает два вхождения повторяющегося часа и сохраняет локальную дату при переходе через полночь",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/paste.test.tsx",
+            "id": "QCH4"
+          }
+        ]
+      }
+    }
+  },
+  "menus": {
+    "title": "Меню",
+    "exports": [
+      "contextMenu",
+      "actionMenus",
+      "headerActionMenu",
+      "rowActionMenu"
+    ],
+    "reviewed": false,
+    "scenarios": {
+      "inside": {
+        "expect": "Контекстное меню внутри диапазона сохраняет множественное выделение",
+        "with": ["plugins.cell-selection"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/context-menu.test.tsx",
+            "id": "CM9"
+          }
+        ]
+      },
+      "context": {
+        "expect": "Контекстное меню подавляет нативное меню",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/context-menu.test.tsx",
+            "id": "CM2"
+          }
+        ]
+      },
+      "independent": {
+        "expect": "Меню строки и заголовка закрываются независимо",
+        "with": ["core.actions"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/cross-plugin.test.tsx",
+            "id": "X2"
+          }
+        ]
+      },
+      "nested": {
+        "expect": "Команда открывает вложенный раздел",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/menu-sections.test.tsx",
+            "id": "NM1"
+          }
+        ]
+      },
+      "copy": {
+        "expect": "При выборе ячеек в меню появляется копирование",
+        "with": ["plugins.cell-selection"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/context-menu.test.tsx",
+            "id": "CM11"
+          }
+        ]
+      },
+      "target": {
+        "expect": "Правый клик вне выделения сначала выбирает ячейку",
+        "with": ["plugins.cell-selection"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/context-menu.test.tsx",
+            "id": "CM7"
+          }
+        ]
+      },
+      "provider": {
+        "expect": "Без поставщика меню обычная команда остаётся доступной",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/action-menu-plugin.test.tsx",
+            "id": "OAM3"
+          }
+        ]
+      },
+      "failure": {
+        "expect": "Ошибка загрузки меню объявляется без открытия пустой панели",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/lazy-context-menu-error.test.tsx",
+            "id": "LZ10"
+          }
+        ]
+      }
+    }
+  },
+  "sorting": {
+    "title": "Сортировка",
+    "exports": ["columnSorting", "columnSortingModel"],
+    "reviewed": false,
+    "scenarios": {
+      "keep-on-error": {
+        "expect": "При отказе сервера политика revertOnReject=false сохраняет выбранную сортировку",
+        "with": ["plugins.server", "plugins.pagination"],
+        "tests": [
+          {
+            "file": "tests/integration/serverActions.dom.test.tsx",
+            "id": "SA10"
+          }
+        ]
+      },
+      "lookup": {
+        "expect": "Справочник сортируется по подписям",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-sorting-options.test.tsx",
+            "id": "OS8"
+          }
+        ]
+      },
+      "grouped": {
+        "expect": "Группы справочника упорядочены по подписям",
+        "with": ["plugins.grouping"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-sorting-options.test.tsx",
+            "id": "OS9"
+          }
+        ]
+      },
+      "move": {
+        "expect": "Сортировка сохраняется при переносе колонки",
+        "with": ["plugins.column-drag"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/cross-plugin.test.tsx",
+            "id": "X5"
+          }
+        ]
+      },
+      "cycle": {
+        "expect": "Третий клик снимает сортировку после двух направлений",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-sorting.test.tsx",
+            "id": "CS9"
+          }
+        ]
+      },
+      "required": {
+        "expect": "При запрете снятия направления чередуются без сброса",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-sorting.test.tsx",
+            "id": "CS10"
+          }
+        ]
+      },
+      "hint": {
+        "expect": "Подсказка сообщает следующее действие",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-sorting.test.tsx",
+            "id": "CS7"
+          }
+        ]
+      },
+      "rollback-page": {
+        "expect": "После отказа вместе с сортировкой восстанавливается страница. В управляемом режиме приходит обратное изменение",
+        "with": ["plugins.pagination", "core.actions"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-actions.test.tsx",
+            "id": "SA7"
+          }
+        ]
+      }
+    }
+  },
+  "column-pinning": {
+    "title": "Закрепление колонок",
+    "exports": ["columnPinning"],
+    "reviewed": false,
+    "scenarios": {
+      "mount": {
+        "expect": "Включение после монтирования открывает закрепление группы верхнего уровня",
+        "with": ["core.columns"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-pinning-nested.test.tsx",
+            "id": "CP16"
+          }
+        ]
+      },
+      "sides": {
+        "expect": "Две стороны открывают выбор, одна переключается напрямую",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-pinning-right.test.tsx",
+            "id": "CP20"
+          }
+        ]
+      },
+      "resize": {
+        "expect": "Изменение ширины пересчитывает смещение соседней колонки",
+        "with": ["plugins.sizing"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/cross-plugin.test.tsx",
+            "id": "X3"
+          }
+        ]
+      },
+      "selection": {
+        "expect": "Колонка выбора участвует в расчёте смещения",
+        "with": ["plugins.row-selection"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/cross-plugin.test.tsx",
+            "id": "X4"
+          }
+        ]
+      },
+      "right": {
+        "expect": "Закрепление справа помещает колонку у правой границы",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-pinning-right.test.tsx",
+            "id": "CP21"
+          }
+        ]
+      },
+      "leaf": {
+        "expect": "Отдельный лист группы нельзя закрепить независимо",
+        "with": ["core.columns"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-pinning-nested.test.tsx",
+            "id": "CP13"
+          }
+        ]
+      },
+      "footer": {
+        "expect": "Футер сохраняет закрепление с обеих сторон",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-pinning-footer.test.tsx",
+            "id": "CP31"
+          }
+        ]
+      }
+    }
+  },
+  "sizing": {
+    "title": "Размер колонок",
+    "exports": ["columnSizing"],
+    "reviewed": false,
+    "scenarios": {
+      "cancel-drag": {
+        "expect": "Escape при изменении ширины возвращает исходный размер",
+        "with": ["core.keyboard"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/action-sessions.test.tsx",
+            "id": "SS12"
+          }
+        ]
+      },
+      "drag": {
+        "expect": "Изменение ширины видно во время перемещения ручки",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-resizing.test.tsx",
+            "id": "CR6"
+          }
+        ]
+      },
+      "fit": {
+        "expect": "Автоподбор учитывает заголовок с действиями и видимые ячейки",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-autosize.test.tsx",
+            "id": "AZ1"
+          }
+        ]
+      },
+      "disabled": {
+        "expect": "При отключённом изменении ширины ручки отсутствуют",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-resizing.test.tsx",
+            "id": "CR1"
+          }
+        ]
+      },
+      "grip": {
+        "expect": "Ручка доступна только у изменяемой колонки",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-resizing.test.tsx",
+            "id": "CR2"
+          }
+        ]
+      },
+      "double-click": {
+        "expect": "Двойной клик подгоняет ширину и закрывает меню ручки",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-autosize.test.tsx",
+            "id": "AZ2"
+          }
+        ]
+      },
+      "menu": {
+        "expect": "Меню предлагает подгонку одной и всех колонок",
+        "with": ["plugins.menus"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-autosize.test.tsx",
+            "id": "AZ3"
+          }
+        ]
+      }
+    }
+  },
+  "visibility": {
+    "title": "Видимость",
+    "exports": [
+      "columnVisibility",
+      "useColumnVisibilityController",
+      "countViewSettingsValue"
+    ],
+    "reviewed": false,
+    "scenarios": {
+      "descendants": {
+        "expect": "Частично скрытая группа раскрывается целиком, повторное действие скрывает её",
+        "tests": [
+          {
+            "file": "tests/integration/columnVisibility.test.ts",
+            "id": "CV7"
+          }
+        ]
+      },
+      "reset": {
+        "expect": "Сброс видимости возвращает начальную конфигурацию колонок",
+        "tests": [
+          {
+            "file": "tests/integration/columnVisibility.test.ts",
+            "id": "CV11"
+          }
+        ]
+      },
+      "filtered-root": {
+        "expect": "Корень результатов поиска меняет только найденные колонки, сброс восстанавливает видимость и счётчик",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/feature-controllers.test.tsx",
+            "title": "Filtered visibility root toggles only matching leaves and resets"
+          }
+        ]
+      },
+      "last": {
+        "expect": "Последнюю колонку можно скрыть из меню",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/hide-all-columns.test.tsx",
+            "id": "HA1"
+          }
+        ]
+      },
+      "settings": {
+        "expect": "Плагин добавляет управление колонками в настройки",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-visibility.test.tsx",
+            "id": "CV1"
+          }
+        ]
+      },
+      "open": {
+        "expect": "Кнопка открывает список колонок",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-visibility.test.tsx",
+            "id": "CV2"
+          }
+        ]
+      },
+      "leaf": {
+        "expect": "Флажок скрывает и возвращает колонку",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-visibility.test.tsx",
+            "id": "CV5"
+          }
+        ]
+      },
+      "group": {
+        "expect": "Флажок группы отражает полную, частичную и нулевую видимость",
+        "tests": [
+          {
+            "file": "tests/integration/columnVisibility.test.ts",
+            "id": "CV6"
+          }
+        ]
+      },
+      "header-hide": {
+        "expect": "Меню заголовка скрывает колонку или группу и учитывает запрет скрытия",
+        "with": ["plugins.menus"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-visibility.test.tsx",
+            "id": "CV14"
+          }
+        ]
+      },
+      "pinned-return": {
+        "expect": "При повторном показе колонка возвращается в закреплённый блок",
+        "with": ["plugins.column-pinning"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-visibility.test.tsx",
+            "id": "CV15"
+          }
+        ]
+      },
+      "transforms": {
+        "expect": "Снятие фильтра и сортировки скрытой колонки согласовано с серверной страницей и моделью при отказе и успехе",
+        "with": [
+          "plugins.filtering",
+          "plugins.sorting",
+          "plugins.pagination",
+          "plugins.server"
+        ],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/hidden-column-transforms.test.tsx",
+            "id": "X12"
+          }
+        ]
+      }
+    }
+  },
+  "aggregation": {
+    "title": "Агрегации",
+    "exports": ["columnAggregation", "columnTotals"],
+    "reviewed": false,
+    "scenarios": {
+      "recalculate": {
+        "expect": "Сохранение правки пересчитывает значение футера",
+        "with": ["plugins.editing"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-totals.test.tsx",
+            "id": "CT13"
+          }
+        ]
+      },
+      "descendants": {
+        "expect": "Итог всех строк учитывает свёрнутых потомков после фильтра",
+        "tests": [
+          {
+            "file": "tests/integration/aggregationScope.dom.test.tsx",
+            "id": "AG1"
+          }
+        ]
+      },
+      "footer": {
+        "expect": "Функция агрегации формирует итог без пользовательского футера",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-totals.test.tsx",
+            "id": "CT2"
+          }
+        ]
+      },
+      "override": {
+        "expect": "Состояние переопределяет функцию колонки, null отключает итог",
+        "tests": [
+          {
+            "file": "tests/integration/columnAggregation.dom.test.tsx",
+            "id": "SU1"
+          }
+        ]
+      },
+      "groups": {
+        "expect": "Одна функция определяет итог и значения групп",
+        "with": ["plugins.grouping"],
+        "tests": [
+          {
+            "file": "tests/integration/columnAggregation.dom.test.tsx",
+            "id": "SU2"
+          }
+        ]
+      },
+      "footer-content": {
+        "expect": "Пользовательский футер получает итог и заменяет стандартное представление",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-totals.test.tsx",
+            "id": "CT3"
+          }
+        ]
+      },
+      "server-footer": {
+        "expect": "Новая выборка обновляет серверные итоги в стандартном и пользовательском футере",
+        "with": ["plugins.server", "plugins.grouping"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-grouping.test.tsx",
+            "id": "GS8"
+          }
+        ]
+      },
+      "scope": {
+        "expect": "Итог учитывает поиск и фильтрацию на всех страницах и не меняется от группировки",
+        "with": [
+          "plugins.search",
+          "plugins.filtering",
+          "plugins.pagination",
+          "plugins.grouping"
+        ],
+        "tests": [
+          {
+            "file": "tests/integration/columnTotals.dom.test.tsx",
+            "id": "CT4"
+          }
+        ]
+      },
+      "external": {
+        "expect": "Для серверной страницы и ленты локальный итог не вычисляется",
+        "with": ["plugins.pagination", "plugins.infinite-scroll"],
+        "tests": [
+          {
+            "file": "tests/integration/columnTotals.dom.test.tsx",
+            "id": "CT7"
+          }
+        ]
+      },
+      "tree-search": {
+        "expect": "При поиске по дереву итог по всем уровням включает предка совпавшей строки",
+        "with": ["plugins.expansion", "plugins.search"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/tree-totals.test.tsx",
+            "id": "AG3"
+          }
+        ]
+      }
+    }
+  },
+  "pagination": {
+    "title": "Страницы",
+    "exports": [
+      "pagination",
+      "paginationModel",
+      "Pagination",
+      "usePaginationController"
+    ],
+    "reviewed": false,
+    "scenarios": {
+      "late-page": {
+        "expect": "Переход на другую страницу отменяет запросы, поздний ответ не меняет кэш",
+        "with": ["plugins.server"],
+        "tests": [
+          {
+            "file": "tests/integration/serverPagination.dom.test.tsx",
+            "id": "SP3"
+          }
+        ]
+      },
+      "request-state": {
+        "expect": "Контроллер пагинации отражает ожидание, отмену и отказ серверного перехода",
+        "with": ["plugins.server"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/feature-controllers.test.tsx",
+            "id": "FCTL3"
+          }
+        ]
+      },
+      "edges": {
+        "expect": "Кнопки перехода недоступны на соответствующих границах",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/pagination.test.tsx",
+            "id": "PG2"
+          }
+        ]
+      },
+      "unknown": {
+        "expect": "Конец неизвестного набора обнаруживается после короткого блока",
+        "with": ["plugins.server"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-pagination.test.tsx",
+            "id": "SP4"
+          }
+        ]
+      },
+      "draft": {
+        "expect": "Черновик сохраняется при возвращении на страницу",
+        "with": ["plugins.editing", "plugins.server"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-pagination.test.tsx",
+            "id": "SP6"
+          }
+        ]
+      },
+      "reveal": {
+        "expect": "Переход к строке открывает её страницу",
+        "with": ["plugins.server", "core.layout"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-pagination.test.tsx",
+            "id": "SP7"
+          }
+        ]
+      },
+      "once": {
+        "expect": "Изменение страницы и размера происходит однократно, неверный индекс отклоняется",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/feature-controllers.test.tsx",
+            "id": "FCTL2"
+          }
+        ]
+      },
+      "keys": {
+        "expect": "Enter и пробел на номере запрашивают переход",
+        "with": ["core.keyboard"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/page-numbers.test.tsx",
+            "id": "PJ3"
+          }
+        ]
+      },
+      "loading": {
+        "expect": "Незагруженная страница сразу показывает скелеты",
+        "with": ["plugins.server", "core.loading"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-pagination.test.tsx",
+            "id": "SP2"
+          }
+        ]
+      }
+    }
+  },
+  "infinite-scroll": {
+    "title": "Дозагрузка",
+    "exports": ["infiniteScroll", "LoadedRowsCount"],
+    "reviewed": false,
+    "scenarios": {
+      "conditions": {
+        "expect": "Смена выборки отменяет запрос, поздний отказ не создаёт ошибку и объявление",
+        "with": ["plugins.sorting", "plugins.filtering", "plugins.search"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/infinite-scroll.test.tsx",
+            "id": "IS7"
+          }
+        ]
+      },
+      "remount": {
+        "expect": "Поздний отказ после повторного монтирования не снимает новое ожидание и не объявляет ошибку",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/infinite-scroll.test.tsx",
+            "title": "Remounted grid ignores the previous load failure during a new request"
+          }
+        ]
+      },
+      "count": {
+        "expect": "Счётчик различает известное и неизвестное количество строк и отключается настройкой",
+        "with": ["core.panels"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/infinite-scroll.test.tsx",
+            "id": "IS9"
+          }
+        ]
+      },
+      "inert-tail": {
+        "expect": "Скелеты хвоста исключены из фокуса, выбора, команд и дерева доступности",
+        "with": ["core.loading"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/infinite-scroll.test.tsx",
+            "id": "IS12"
+          }
+        ]
+      },
+      "threshold": {
+        "expect": "При достижении порога отправляется один запрос догрузки",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/infinite-scroll.test.tsx",
+            "id": "IS1"
+          }
+        ]
+      },
+      "tail": {
+        "expect": "Во время запроса после данных появляются скелеты",
+        "with": ["core.loading"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/infinite-scroll.test.tsx",
+            "id": "IS2"
+          }
+        ]
+      },
+      "append": {
+        "expect": "Новые строки заменяют хвост без сдвига фокуса и прокрутки",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/infinite-scroll.test.tsx",
+            "id": "IS3"
+          }
+        ]
+      },
+      "failure": {
+        "expect": "Отказ показывает блок ошибки в конце ленты",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/infinite-scroll.test.tsx",
+            "id": "IS4"
+          }
+        ]
+      },
+      "busy": {
+        "expect": "Повторное достижение края не запускает второй запрос",
+        "tests": [
+          {
+            "file": "tests/integration/infiniteScroll.test.tsx",
+            "id": "IS5"
+          }
+        ]
+      },
+      "finished": {
+        "expect": "После hasMore=false нет запросов и хвоста",
+        "tests": [
+          {
+            "file": "tests/integration/infiniteScroll.test.tsx",
+            "id": "IS6"
+          }
+        ]
+      }
+    }
+  },
+  "scroll": {
+    "title": "Прокрутка",
+    "exports": ["backToTop", "BackToTopButton", "BackToStartButton"],
+    "reviewed": false,
+    "scenarios": {
+      "axes": {
+        "expect": "Две ручные кнопки прокрутки изменяют только собственную ось",
+        "with": ["core.panels"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/panel-controls.test.tsx",
+            "title": "manual scroll buttons move only their own axis"
+          }
+        ]
+      },
+      "threshold": {
+        "expect": "Кнопка возврата появляется после порога и исчезает у начала",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/back-to-top.test.tsx",
+            "id": "BT1"
+          }
+        ]
+      },
+      "content": {
+        "expect": "После перехода наверх видны данные верхних строк",
+        "with": ["core.virtualization"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/back-to-top.test.tsx",
+            "id": "BT6"
+          }
+        ]
+      },
+      "horizontal": {
+        "expect": "Переход наверх сохраняет горизонтальную позицию",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/back-to-top.test.tsx",
+            "id": "BT7"
+          }
+        ]
+      },
+      "focus": {
+        "expect": "Кнопка остаётся в фокусе после перехода",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/back-to-top.test.tsx",
+            "id": "BT8"
+          }
+        ]
+      },
+      "stretched": {
+        "expect": "На растянутой области переход к строке, возврат наверх и смена сортировки используют виртуальные координаты",
+        "with": ["plugins.sorting", "plugins.server", "core.virtualization"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/scroll-stretch.test.tsx",
+            "id": "XS5"
+          }
+        ]
+      }
+    }
+  },
+  "failure-log": {
+    "title": "Журнал отказов",
+    "exports": ["failureLog", "FailureLogButton"],
+    "reviewed": false,
+    "scenarios": {
+      "show-target": {
+        "expect": "Переход из журнала к ещё не загруженной серверной строке",
+        "with": ["plugins.server"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/failure-log.test.tsx",
+            "id": "JR3"
+          }
+        ]
+      },
+      "keyboard": {
+        "expect": "Журнал поддерживает клавиатурный повтор и закрытие",
+        "with": ["core.keyboard"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/failure-log.test.tsx",
+            "id": "LITM5"
+          }
+        ]
+      },
+      "retry": {
+        "expect": "Повтор после сортировки сохраняет владельца нужной строки и переживает перезагрузку",
+        "with": ["plugins.editing", "plugins.sorting"],
+        "tests": [
+          {
+            "file": "apps/grid-e2e/e2e/consumer.spec.ts",
+            "id": "E06"
+          }
+        ]
+      },
+      "details": {
+        "expect": "Запись показывает действие, цель, причину и время",
+        "with": ["core.panels"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/failure-log.test.tsx",
+            "id": "JR2"
+          }
+        ]
+      },
+      "resolved": {
+        "expect": "Решённая ошибка исчезает, новая объявляется диктору",
+        "tests": [
+          {
+            "file": "tests/integration/failureLog.dom.test.tsx",
+            "id": "JR4"
+          }
+        ]
+      },
+      "labels": {
+        "expect": "Подписи журнала берутся из словаря",
+        "with": ["core.locale"],
+        "tests": [
+          {
+            "file": "tests/integration/failureLog.dom.test.tsx",
+            "id": "JR5"
+          }
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "title": "Черновики",
+    "exports": ["unsavedChanges", "UnsavedChangesButton"],
+    "reviewed": false,
+    "scenarios": {
+      "apply-open": {
+        "expect": "Применение всех черновиков при открытом редакторе",
+        "with": ["plugins.editing"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/manual-save.test.tsx",
+            "id": "DR18"
+          }
+        ]
+      },
+      "values": {
+        "expect": "Черновик отображается в ячейке отдельно от данных модели",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/manual-save.test.tsx",
+            "id": "DR15"
+          }
+        ]
+      },
+      "export": {
+        "expect": "Несохранённая строка доступна для навигации, но не попадает в экспорт и массовый выбор",
+        "with": ["plugins.export", "plugins.row-selection"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/row-drafts.test.tsx",
+            "id": "DR34"
+          }
+        ]
+      },
+      "range": {
+        "expect": "Видимый диапазон включает новую строку в обоих режимах данных",
+        "with": ["plugins.cell-selection"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/row-drafts.test.tsx",
+            "id": "DR40"
+          }
+        ]
+      },
+      "count": {
+        "expect": "Индикатор показывает число черновиков",
+        "with": ["core.panels"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/unsaved-changes.test.tsx",
+            "id": "DR11"
+          }
+        ]
+      },
+      "insert": {
+        "expect": "Изменения новой строки сохраняются в черновике вставки",
+        "with": ["plugins.editing"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/row-drafts.test.tsx",
+            "id": "DR29"
+          }
+        ]
+      },
+      "window": {
+        "expect": "При тысяче черновиков монтируются записи окна и запас",
+        "with": ["core.virtualization"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/unsaved-changes.test.tsx",
+            "id": "DR56"
+          }
+        ]
+      },
+      "across-pages": {
+        "expect": "Черновики переживают смену страницы и сортировки. Удаление строки снимает только её черновик",
+        "with": ["plugins.pagination", "plugins.sorting"],
+        "tests": [
+          {
+            "file": "tests/integration/manualSave.dom.test.tsx",
+            "id": "DR19"
+          }
+        ]
+      },
+      "batch-partial": {
+        "expect": "Частичный отказ пакета оставляет только отклонённую правку с ошибкой. Повтор применяет её отдельно",
+        "with": ["plugins.editing", "core.actions"],
+        "tests": [
+          {
+            "file": "tests/integration/manualSave.dom.test.tsx",
+            "id": "DR17"
+          }
+        ]
+      },
+      "apply-filters": {
+        "expect": "Применение черновиков отправляет пакет данных и условия фильтров без ожидания ответа на пакет",
+        "with": ["plugins.editing", "plugins.filtering"],
+        "tests": [
+          {
+            "file": "tests/integration/manualSave.dom.test.tsx",
+            "id": "DR24"
+          }
+        ]
+      }
+    }
+  },
+  "history": {
+    "title": "История",
+    "exports": [
+      "editHistory",
+      "useEditHistory",
+      "UndoButton",
+      "RedoButton",
+      "HistoryButton"
+    ],
+    "reviewed": false,
+    "scenarios": {
+      "conflict": {
+        "expect": "Отмена пропускает внешнее изменение ячейки, защищая новое значение",
+        "with": ["plugins.editing"],
+        "tests": [
+          {
+            "file": "tests/integration/editHistory.dom.test.tsx",
+            "id": "UD8"
+          }
+        ]
+      },
+      "record": {
+        "expect": "Операция записи создаёт одну запись истории",
+        "tests": [
+          {
+            "file": "tests/integration/editHistory.dom.test.tsx",
+            "id": "UD2"
+          }
+        ]
+      },
+      "shortcuts": {
+        "expect": "Сочетания отмены и возврата уступают редактору",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/edit-history.test.tsx",
+            "id": "UD13"
+          }
+        ]
+      },
+      "resort": {
+        "expect": "После пересортировки отмена и возврат восстанавливают диапазон",
+        "with": ["plugins.sorting", "plugins.cell-selection"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/edit-history.test.tsx",
+            "id": "UD45"
+          }
+        ]
+      },
+      "busy": {
+        "expect": "Подписчик useEditHistory отражает ожидание без смены позиции",
+        "with": ["core.reactivity"],
+        "tests": [
+          {
+            "file": "tests/integration/editHistory.dom.test.tsx",
+            "title": "useEditHistory notifies on busy changes without moving the rejected step"
+          }
+        ]
+      },
+      "pending": {
+        "expect": "До подтверждения записи в истории нет, отклонённые ячейки исключаются",
+        "with": ["plugins.editing"],
+        "tests": [
+          {
+            "file": "tests/integration/editHistory.dom.test.tsx",
+            "id": "UD3"
+          }
+        ]
+      },
+      "list": {
+        "expect": "Длинная история виртуализируется, подписи переносятся",
+        "with": ["core.virtualization"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/edit-history.test.tsx",
+            "id": "UD20"
+          }
+        ]
+      },
+      "lazy": {
+        "expect": "Отмена и повтор переноса строк работают в ленивом дереве, группировке и серверном режиме",
+        "with": [
+          "plugins.row-drag",
+          "plugins.expansion",
+          "plugins.grouping",
+          "plugins.server"
+        ],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/edit-history-rows.test.tsx",
+            "id": "UD29"
+          }
+        ]
+      },
+      "reload": {
+        "expect": "При отмене изменений вытесненной строки отказ загрузки оставляет запись доступной для повтора",
+        "with": ["plugins.server"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/edit-history.test.tsx",
+            "id": "UD10"
+          }
+        ]
+      },
+      "jump": {
+        "expect": "Переход к записи останавливается на первом отказе и доступен с клавиатуры",
+        "with": ["core.keyboard"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/edit-history.test.tsx",
+            "id": "UD19"
+          }
+        ]
+      },
+      "rewind": {
+        "expect": "Возврат к началу истории показывает ожидание и прерывается по отказу или отмене",
+        "with": ["core.actions"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/edit-history.test.tsx",
+            "id": "UD33"
+          }
+        ]
+      },
+      "restore-drafts": {
+        "expect": "Отмена сброса возвращает черновики без ложного сообщения о внешнем изменении",
+        "with": ["plugins.drafts"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/edit-history.test.tsx",
+            "id": "UD37"
+          }
+        ]
+      },
+      "transforms": {
+        "expect": "История переживает смену сортировки, условий, поиска, страницы и группы. Отмена пропускает удалённую строку",
+        "with": [
+          "plugins.filtering",
+          "plugins.search",
+          "plugins.pagination",
+          "plugins.grouping",
+          "plugins.sorting"
+        ],
+        "tests": [
+          {
+            "file": "tests/integration/editHistory.dom.test.tsx",
+            "id": "UD9"
+          }
+        ]
+      },
+      "discard-failure": {
+        "expect": "Сброс отклонённой правки через журнал и отмена сброса согласованы с историей",
+        "with": ["plugins.drafts", "plugins.failure-log"],
+        "tests": [
+          {
+            "file": "tests/integration/editHistory.dom.test.tsx",
+            "id": "AO13"
+          }
+        ]
+      }
+    }
+  },
+  "server": {
+    "title": "Серверная модель",
+    "exports": ["serverRowModel"],
+    "reviewed": false,
+    "scenarios": {
+      "return": {
+        "expect": "Ответ покинутого экрана не заменяет данные после повторного открытия",
+        "with": ["core.loading"],
+        "tests": [
+          {
+            "file": "apps/grid-e2e/e2e/flows.spec.ts",
+            "id": "E21"
+          }
+        ]
+      },
+      "stale-query": {
+        "expect": "Поздний ответ сервера не меняет результаты нового поиска",
+        "with": ["plugins.search"],
+        "tests": [
+          {
+            "file": "apps/grid-e2e/e2e/flows.spec.ts",
+            "id": "E14"
+          }
+        ]
+      },
+      "retry-first": {
+        "expect": "Повтор после 503 запрашивает исходный блок и показывает строки",
+        "with": ["core.loading"],
+        "tests": [
+          {
+            "file": "apps/grid-e2e/e2e/flows.spec.ts",
+            "id": "E13"
+          }
+        ]
+      },
+      "evicted": {
+        "expect": "Уход блока из виртуального окна прерывает запрос и исключает поздний ответ",
+        "with": ["core.virtualization"],
+        "tests": [
+          {
+            "file": "tests/integration/serverRowModel.test.ts",
+            "id": "SD8"
+          }
+        ]
+      },
+      "retry-window": {
+        "expect": "При возвращении в окно отказавший блок автоматически запрашивается один раз, затем требуется ручной повтор",
+        "tests": [
+          {
+            "file": "tests/integration/serverRowModel.test.ts",
+            "id": "SD39"
+          }
+        ]
+      },
+      "known": {
+        "expect": "При известном итоге высота учитывает незагруженные строки",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-row-model.test.tsx",
+            "id": "SD3"
+          }
+        ]
+      },
+      "retry": {
+        "expect": "Отказ сохраняет черновик фильтра для повторной отправки",
+        "with": ["plugins.filtering", "plugins.search"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-actions.test.tsx",
+            "id": "SA9"
+          }
+        ]
+      },
+      "reset": {
+        "expect": "Смена запроса или размера страницы возвращает на начало",
+        "with": [
+          "plugins.pagination",
+          "plugins.filtering",
+          "plugins.search",
+          "plugins.sorting"
+        ],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-pagination.test.tsx",
+            "id": "SP5"
+          }
+        ]
+      },
+      "params": {
+        "expect": "Запрос получает границы, сортировку, фильтры, поиск и сигнал отмены",
+        "with": ["plugins.filtering", "plugins.search", "plugins.sorting"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-row-model.test.tsx",
+            "id": "SD4"
+          }
+        ]
+      },
+      "anchor": {
+        "expect": "Транзакция сохраняет привязку прокрутки и активной ячейки к строке",
+        "with": ["core.rows"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-transactions.test.tsx",
+            "id": "RT8"
+          }
+        ]
+      },
+      "progress": {
+        "expect": "Ожидание серверного поиска показывается таблицей",
+        "with": ["core.loading"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-actions.test.tsx",
+            "id": "SA19"
+          }
+        ]
+      }
+    }
+  },
+  "filtering": {
+    "title": "Фильтры",
+    "exports": ["columnFiltering", "columnFilteringModel"],
+    "reviewed": false,
+    "scenarios": {
+      "interval": {
+        "expect": "Числовой интервал учитывает равенство на границе и открытый конец",
+        "tests": [
+          {
+            "file": "tests/integration/filtering.test.ts",
+            "id": "FL6"
+          }
+        ]
+      },
+      "text": {
+        "expect": "Текстовые операции не зависят от регистра",
+        "tests": [
+          {
+            "file": "tests/integration/filtering.test.ts",
+            "id": "FL4"
+          }
+        ]
+      },
+      "dates": {
+        "expect": "Условия дат учитывают тип колонки",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/filtering-dates.test.tsx",
+            "id": "DF1"
+          }
+        ]
+      },
+      "options": {
+        "expect": "Одиночный, множественный и удалённый справочники открывают панель вариантов своего типа",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/filtering-options.test.tsx",
+            "id": "SF1"
+          }
+        ]
+      },
+      "option-values": {
+        "expect": "Выбор и снятие в двух типах справочника меняют состав строк с учётом оператора и поиска",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/filtering-options.test.tsx",
+            "id": "SF6"
+          }
+        ]
+      },
+      "empty": {
+        "expect": "Оператор пустоты объединяет null, undefined и пустую строку",
+        "tests": [
+          {
+            "file": "tests/integration/filtering.test.ts",
+            "id": "FL5"
+          }
+        ]
+      },
+      "draft": {
+        "expect": "Незавершённый фильтр отмечен без наведения",
+        "with": ["plugins.drafts"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/filter-drafts.test.tsx",
+            "id": "DR6"
+          }
+        ]
+      },
+      "apply": {
+        "expect": "Серверная панель содержит явную команду применения",
+        "with": ["plugins.server"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/filter-apply.test.tsx",
+            "id": "FD1"
+          }
+        ]
+      },
+      "clock-enter": {
+        "expect": "Enter во втором списке времени не отправляет серверный фильтр до закрытия списка",
+        "with": ["ui.time", "core.keyboard"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/filtering-dates.test.tsx",
+            "id": "DCR4"
+          }
+        ]
+      }
+    }
+  },
+  "search": {
+    "title": "Поиск",
+    "exports": [
+      "quickSearch",
+      "quickSearchModel",
+      "QuickSearch",
+      "useQuickSearchController",
+      "FilteredRowsCount"
+    ],
+    "reviewed": false,
+    "scenarios": {
+      "custom-format": {
+        "expect": "При одинаковом числе пользовательский форматтер получает данные каждой строки",
+        "tests": [
+          {
+            "file": "tests/integration/quickSearchJoined.test.ts",
+            "id": "QTN3"
+          }
+        ]
+      },
+      "delay": {
+        "expect": "Ввод применяется сразу или по задержке и допускает очистку",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/feature-controllers.test.tsx",
+            "id": "FCTL1"
+          }
+        ]
+      },
+      "sorted": {
+        "expect": "Поиск сбрасывает страницу и сохраняет сортировку после очистки",
+        "with": ["plugins.pagination", "plugins.sorting"],
+        "tests": [
+          {
+            "file": "apps/grid-e2e/e2e/consumer.spec.ts",
+            "id": "E07"
+          }
+        ]
+      },
+      "repeated": {
+        "expect": "Одинаковые числа одной колонки форматируются один раз за проход",
+        "tests": [
+          {
+            "file": "tests/integration/quickSearchJoined.test.ts",
+            "id": "QTN1"
+          }
+        ]
+      },
+      "zero": {
+        "expect": "Поисковый текст сохраняет знак отрицательного нуля",
+        "tests": [
+          {
+            "file": "tests/integration/quickSearchJoined.test.ts",
+            "id": "QTN2"
+          }
+        ]
+      },
+      "hint": {
+        "expect": "Подсказка доступна как описание поля",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/quick-search-hint.test.tsx",
+            "id": "QS2"
+          }
+        ]
+      },
+      "invalidate": {
+        "expect": "Изменения данных, колонок и области поиска инвалидируют текст строки, включая изменение видимости",
+        "with": ["plugins.visibility", "core.locale"],
+        "tests": [
+          {
+            "file": "tests/integration/quickSearchJoined.test.ts",
+            "id": "QT4"
+          }
+        ]
+      }
+    }
+  },
+  "export": {
+    "title": "Экспорт",
+    "exports": [
+      "dataExport",
+      "dataExportModel",
+      "exportFormats",
+      "ExportButton"
+    ],
+    "reviewed": false,
+    "scenarios": {
+      "csv-download": {
+        "expect": "Из установленных пакетов скачивается один CSV с отфильтрованными строками в порядке сортировки, с BOM, CRLF и экранированием кавычек",
+        "with": ["core.delivery", "plugins.search", "plugins.sorting"],
+        "tests": [
+          {
+            "file": "apps/grid-e2e/e2e/export.spec.ts",
+            "id": "E09"
+          }
+        ]
+      },
+      "xlsx-download": {
+        "expect": "При активном поиске экспорт всех строк скачивает одну книгу из Worker с числами, процентным форматом и датами",
+        "with": ["core.delivery", "plugins.search"],
+        "tests": [
+          {
+            "file": "apps/grid-e2e/e2e/export.spec.ts",
+            "id": "E10"
+          }
+        ]
+      },
+      "worker-parity": {
+        "expect": "Полученный от Worker Blob совпадает по байтам с обычной сериализацией XLSX",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/export-xlsx-worker.test.ts",
+            "id": "XZ2"
+          }
+        ]
+      },
+      "worker-abort": {
+        "expect": "Отмена завершает Worker без скачивания файла",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/export-xlsx-worker.test.ts",
+            "id": "XZ3"
+          }
+        ]
+      },
+      "worker-fallback": {
+        "expect": "При блокировке запуска Worker основной поток формирует ту же книгу",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/export-xlsx-worker.test.ts",
+            "id": "XZ4"
+          }
+        ]
+      },
+      "async": {
+        "expect": "Скачивание ожидает асинхронный сериализатор",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/export-xlsx.test.tsx",
+            "id": "XL7"
+          }
+        ]
+      },
+      "unmount": {
+        "expect": "Уход со страницы отменяет запросы без скачивания",
+        "with": ["plugins.server"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-export.test.tsx",
+            "id": "XV11"
+          }
+        ]
+      },
+      "error": {
+        "expect": "Отказ блока оставляет причину и не создаёт файл",
+        "with": ["plugins.server"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-export.test.tsx",
+            "id": "XV7"
+          }
+        ]
+      },
+      "pinned": {
+        "expect": "Выгрузка выбранных закреплённых строк после фильтра и перехода страницы не теряет и не дублирует ключи",
+        "with": [
+          "plugins.row-pinning",
+          "plugins.row-selection",
+          "plugins.filtering",
+          "plugins.pagination"
+        ],
+        "tests": [
+          {
+            "file": "tests/integration/export.test.ts",
+            "title": "selected export retains pinned and off-page keys exactly once after filtering"
+          }
+        ]
+      },
+      "headless": {
+        "expect": "Выгрузка доступна без панели инструментов",
+        "with": ["core.panels"],
+        "tests": [
+          {
+            "file": "tests/integration/export.test.ts",
+            "id": "PB8"
+          }
+        ]
+      },
+      "excel": {
+        "expect": "Подключённый формат Excel доступен в панели и скачивает файл",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/export-xlsx.test.tsx",
+            "id": "XL9"
+          }
+        ]
+      },
+      "worker": {
+        "expect": "Без разрешения XLSX не запускает Worker",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/export-xlsx-worker.test.ts",
+            "id": "XZ1"
+          }
+        ]
+      },
+      "cancel": {
+        "expect": "Отмена или смена выборки прерывает запрос без скачивания",
+        "with": ["plugins.server"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-export.test.tsx",
+            "id": "XV6"
+          }
+        ]
+      },
+      "axes": {
+        "expect": "Панель различает отсутствующие и недоступные режимы. Выгрузка выбранных строк становится доступной после выбора",
+        "with": ["plugins.row-selection"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/export.test.tsx",
+            "id": "EX7"
+          }
+        ]
+      },
+      "remember": {
+        "expect": "Повторное открытие панели восстанавливает последний выбор этого экземпляра таблицы",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/export.test.tsx",
+            "id": "EX9"
+          }
+        ]
+      },
+      "complete": {
+        "expect": "После скачивания onExported получает настройки, формат, число строк, имя файла и колонки",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/export.test.tsx",
+            "id": "EX25"
+          }
+        ]
+      },
+      "aggregation": {
+        "expect": "Серверный запрос передаёт выбранные агрегаты по имени и исключает отключённый итог",
+        "with": ["plugins.aggregation", "plugins.server"],
+        "tests": [
+          {
+            "file": "tests/integration/columnAggregation.dom.test.tsx",
+            "id": "SU13"
+          }
+        ]
+      },
+      "selected-order": {
+        "expect": "Выгрузка страницы ограничена её строками, выбранные со всех страниц идут в порядке представления",
+        "with": [
+          "plugins.row-selection",
+          "plugins.sorting",
+          "plugins.pagination"
+        ],
+        "tests": [
+          {
+            "file": "tests/integration/export.test.ts",
+            "id": "EX16"
+          }
+        ]
+      }
+    }
+  },
+  "summary": {
+    "title": "Сводка",
+    "exports": ["statusSummary", "StatusSummaryButton"],
+    "reviewed": false,
+    "scenarios": {
+      "modes": {
+        "expect": "Переход из сводки в настройки и возврат фокуса в трёх режимах",
+        "with": [
+          "core.panels",
+          "plugins.pagination",
+          "plugins.infinite-scroll",
+          "plugins.visibility",
+          "plugins.search",
+          "plugins.row-selection",
+          "core.keyboard"
+        ],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/status-summary-navigation.test.tsx",
+            "title": "Status summary navigation in client mode"
+          },
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/status-summary-navigation.test.tsx",
+            "title": "Status summary navigation in pagination mode"
+          },
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/status-summary-navigation.test.tsx",
+            "title": "Status summary navigation in infinite mode"
+          }
+        ]
+      },
+      "custom": {
+        "expect": "Индикатор стороннего плагина получает локализованную подпись",
+        "tests": [
+          {
+            "file": "tests/integration/statusSummary.test.ts",
+            "id": "VW21"
+          }
+        ]
+      },
+      "preview": {
+        "expect": "Сводка удаляет дубли и упорядочивает источники до ограничения длины списка",
+        "tests": [
+          {
+            "file": "tests/integration/statusSummary.test.ts",
+            "title": "active preview IDs are deduplicated and ordered before the limit is applied"
+          }
+        ]
+      },
+      "sources": {
+        "expect": "Счётчик открывает активные источники, каждый сбрасывается независимо",
+        "with": ["plugins.filtering", "plugins.search", "core.panels"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/status-bar.test.tsx",
+            "id": "VW29"
+          }
+        ]
+      }
+    }
+  },
+  "row-drag": {
+    "title": "Перенос строк",
+    "exports": ["rowDragging", "ROW_DRAGGING_COLUMN_ID"],
+    "reviewed": false,
+    "scenarios": {
+      "persist": {
+        "expect": "Перенос указателем меняет порядок данных и сохраняется после перезагрузки",
+        "tests": [
+          {
+            "file": "apps/grid-e2e/e2e/flows.spec.ts",
+            "id": "E17"
+          }
+        ]
+      },
+      "group-failure": {
+        "expect": "Отказ переноса между группами возвращает строку и объявляет ошибку",
+        "with": ["plugins.grouping"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/row-group-move.test.tsx",
+            "id": "GM4"
+          }
+        ]
+      },
+      "window": {
+        "expect": "Перетаскивание пересекает границу окна с автопрокруткой",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/row-dragging-window.test.tsx",
+            "id": "D35"
+          }
+        ]
+      },
+      "page": {
+        "expect": "Перестановка внутри страницы не сбрасывает её",
+        "with": ["plugins.pagination"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/cross-plugin.test.tsx",
+            "id": "X9"
+          }
+        ]
+      },
+      "hold": {
+        "expect": "Автопрокрутка сохраняет место переноса при удержании",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/row-dragging-window.test.tsx",
+            "id": "D36"
+          }
+        ]
+      },
+      "group": {
+        "expect": "Перенос в соседнюю группу сообщает родителей и место назначения",
+        "with": ["plugins.grouping"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/row-group-move.test.tsx",
+            "id": "GM2"
+          }
+        ]
+      },
+      "query": {
+        "expect": "Серверная сортировка, фильтр и поиск блокируют перенос до очистки",
+        "with": [
+          "plugins.filtering",
+          "plugins.server",
+          "plugins.search",
+          "plugins.sorting"
+        ],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/server-row-dragging.test.tsx",
+            "id": "X15"
+          }
+        ]
+      }
+    }
+  },
+  "column-drag": {
+    "title": "Перенос колонок",
+    "exports": ["columnDragging"],
+    "reviewed": false,
+    "scenarios": {
+      "revert": {
+        "expect": "Серверный отказ возвращает лист или группу в исходную позицию",
+        "with": ["core.actions"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-drag-async.test.tsx",
+            "id": "CO3"
+          }
+        ]
+      },
+      "siblings": {
+        "expect": "Лист перемещается среди соседей своей группы",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-dragging-nested.test.tsx",
+            "id": "ND1"
+          }
+        ]
+      },
+      "async": {
+        "expect": "Обработчик завершения поддерживает асинхронную операцию",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-drag-async.test.tsx",
+            "id": "CO1"
+          }
+        ]
+      },
+      "group": {
+        "expect": "Группа переносится целым блоком среди соседей своего уровня",
+        "with": ["core.columns"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-dragging-nested.test.tsx",
+            "id": "ND2"
+          }
+        ]
+      },
+      "waiting": {
+        "expect": "Пока изменение ожидает ответа, заголовок занят",
+        "with": ["core.actions"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-drag-async.test.tsx",
+            "id": "CO2"
+          }
+        ]
+      },
+      "enabled": {
+        "expect": "Ручка доступна только у разрешённых колонок",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/column-dragging.test.tsx",
+            "id": "D16"
+          }
+        ]
+      }
+    }
+  },
+  "labels": {
+    "title": "Словари",
+    "exports": ["allLabelSets"],
+    "reviewed": false,
+    "scenarios": {
+      "editor-labels": {
+        "expect": "Редактор справочника использует собственные подписи и не заимствует их у фильтра",
+        "with": ["plugins.editing", "core.locale"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/option-editors.test.tsx",
+            "id": "ED19"
+          }
+        ]
+      },
+      "dictionary": {
+        "expect": "Публичный набор словарей включает модули плагинов и позволяет найти опечатку в ключе",
+        "with": ["core.locale"],
+        "tests": [
+          {
+            "file": "tests/integration/actionCatalog.dom.test.tsx",
+            "id": "AN16"
+          }
+        ]
+      },
+      "partial": {
+        "expect": "Общий словарь при одном подключённом плагине не вызывает предупреждений",
+        "with": ["core.locale"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/localization.test.tsx",
+            "id": "AN15"
+          }
+        ]
+      },
+      "unknown": {
+        "expect": "Неизвестный ключ ядра распознаётся как ошибка словаря",
+        "with": ["core.locale"],
+        "tests": [
+          {
+            "file": "tests/integration/actionCatalog.dom.test.tsx",
+            "id": "AN14"
+          }
+        ]
+      }
+    }
+  }
+}

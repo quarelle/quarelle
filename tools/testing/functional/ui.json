@@ -1,0 +1,2101 @@
+{
+  "locale": {
+    "title": "Локализация",
+    "exports": ["UiLocaleProvider"],
+    "reviewed": false,
+    "scenarios": {
+      "resume": {
+        "expect": "Снятие явного языка возвращает полю и открытой панели реакцию на HTML lang",
+        "with": ["ui.select", "ui.portals"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/ui-locale.test.tsx",
+            "title": "Removing a language override restores live HTML inheritance"
+          }
+        ]
+      },
+      "nested": {
+        "expect": "Вложенный словарь заменяет отдельные подписи с приоритетом явных значений",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/ui-locale.test.tsx",
+            "id": "UIL1"
+          }
+        ]
+      },
+      "portal": {
+        "expect": "Смена ближайшего HTML-языка достигает открытого портала",
+        "with": ["ui.portals"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/ui-locale.test.tsx",
+            "id": "UIL2"
+          }
+        ]
+      },
+      "regional": {
+        "expect": "Изменение языка сохраняет фокус, значения и региональный формат",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/ui-locale.test.tsx",
+            "id": "UIL3"
+          }
+        ]
+      },
+      "range-draft": {
+        "expect": "Смена языка провайдера во время частичного ввода периода сохраняет введённые сегменты и не подтверждает значение",
+        "with": ["ui.date-range"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/date-time-range-field.test.tsx",
+            "title": "provider language preserves unfinished end hours without committing"
+          }
+        ]
+      }
+    }
+  },
+  "portals": {
+    "title": "Порталы",
+    "exports": [
+      "UiPortalProvider",
+      "useUiPortalContainer",
+      "useNestedPopupRef"
+    ],
+    "reviewed": false,
+    "scenarios": {
+      "hosts": {
+        "expect": "Ближайший провайдер определяет контейнер панели и подсказки, закрытие не затрагивает соседний контейнер",
+        "with": ["ui.panels", "ui.tooltip"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/popover.test.tsx",
+            "title": "Nested and sibling portal providers isolate floating content"
+          }
+        ]
+      },
+      "nested": {
+        "expect": "Вложенная панель принимает фокус в родительской поверхности",
+        "with": ["ui.panels"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/nested-select.test.tsx",
+            "id": "NPL1"
+          }
+        ]
+      },
+      "layers": {
+        "expect": "Уровни панели и подсказки настраиваются независимо",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/popup-layers.test.tsx",
+            "id": "ZLY1"
+          }
+        ]
+      },
+      "escape": {
+        "expect": "Два Escape возвращают фокус сначала полю выбора, затем кнопке панели",
+        "with": ["ui.panels", "ui.select"],
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/nested-select.test.tsx",
+            "id": "DCMP21"
+          }
+        ]
+      },
+      "overlap": {
+        "expect": "Интерактивная подсказка остаётся поверх действия панели до закрытия",
+        "with": ["ui.panels", "ui.tooltip"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/popup-layers.test.tsx",
+            "id": "ZLY2"
+          }
+        ]
+      }
+    }
+  },
+  "buttons": {
+    "title": "Кнопки",
+    "exports": ["Button", "IconButton"],
+    "reviewed": false,
+    "scenarios": {
+      "link": {
+        "expect": "Кнопка с href активируется клавишей Enter как нативная ссылка",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/button.test.tsx",
+            "id": "BN14"
+          }
+        ]
+      },
+      "pending": {
+        "expect": "Ожидающая кнопка сохраняет возможность фокуса и доступное состояние",
+        "with": ["ui.progress"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/button-states.test.tsx",
+            "id": "BS1"
+          }
+        ]
+      },
+      "icon": {
+        "expect": "Размеры кнопки сохраняют центр иконки",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/button-interactions.test.tsx",
+            "id": "IXS1"
+          }
+        ]
+      },
+      "locked": {
+        "expect": "Ожидающая IconButton игнорирует клик, Enter и пробел",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/button-states.test.tsx",
+            "id": "BS2"
+          }
+        ]
+      },
+      "restore": {
+        "expect": "Завершение ожидания плавно возвращает содержимое",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/button-states.test.tsx",
+            "id": "BS19"
+          }
+        ]
+      },
+      "busy-lock": {
+        "expect": "Ожидание имеет приоритет над фоновым действием, а disabled сохраняется после завершения ожидания",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/state-priorities.test.tsx",
+            "title": "Busy actions respect pending and remain disabled when pending ends"
+          }
+        ]
+      }
+    }
+  },
+  "links": {
+    "title": "Ссылки",
+    "exports": ["TextLink"],
+    "reviewed": false,
+    "scenarios": {
+      "activation": {
+        "expect": "Ссылка принимает фокус через ref, Enter один раз вызывает обработчик, отмена сохраняет адрес",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/text-link.test.tsx",
+            "title": "TextLink forwards focus and respects cancelled keyboard activation"
+          }
+        ]
+      },
+      "wrap": {
+        "expect": "Длинная фраза и адрес переносятся без обрезки и лишней остановки Tab",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/text-link.test.tsx",
+            "id": "TLW1"
+          }
+        ]
+      },
+      "file": {
+        "expect": "В статье и футере длинное имя файла остаётся доступным целиком",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/text-link.test.tsx",
+            "id": "TLW2"
+          }
+        ]
+      }
+    }
+  },
+  "bubble": {
+    "title": "Счётчик",
+    "exports": ["Bubble"],
+    "reviewed": false,
+    "scenarios": {
+      "format-change": {
+        "expect": "Смена региона обновляет сокращение, сохраняя единственное точное число для диктора",
+        "with": ["ui.locale"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/bubble.test.tsx",
+            "title": "Compact Bubble follows provider locale without duplicating the exact count"
+          }
+        ]
+      },
+      "dot": {
+        "expect": "Точка скрывает переданное содержимое",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/bubble.test.tsx",
+            "id": "UIREV10"
+          }
+        ]
+      },
+      "width": {
+        "expect": "Соседний текст переносится без сжатия счётчика",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/bubble.test.tsx",
+            "id": "BWI1"
+          }
+        ]
+      },
+      "limits": {
+        "expect": "Пороги и компактные числа сохраняют точное значение обоих знаков",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/bubble.test.tsx",
+            "id": "BWI2"
+          }
+        ]
+      },
+      "content": {
+        "expect": "Нечисловое содержимое сохраняется, на пороге доступно точное значение",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/bubble.test.tsx",
+            "title": "Bubble preserves non-numeric children and exposes exact values at the limit"
+          }
+        ]
+      }
+    }
+  },
+  "tags": {
+    "title": "Теги",
+    "exports": ["Tag", "TagGroup"],
+    "reviewed": false,
+    "scenarios": {
+      "reflow": {
+        "expect": "Перенос тегов между строками не оставляет устаревшую геометрию",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/tag-motion.test.tsx",
+            "id": "TGM2"
+          }
+        ]
+      },
+      "rollback": {
+        "expect": "При отказе удаления восстанавливается только отклонённый тег",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/tag-motion.test.tsx",
+            "id": "TGM3"
+          }
+        ]
+      },
+      "focus": {
+        "expect": "Удаление закреплённой подписи сохраняет навигацию стрелками",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/tag-navigation.test.tsx",
+            "id": "TAG10"
+          }
+        ]
+      },
+      "backspace": {
+        "expect": "Backspace пропускает закреплённые подписи, стрелка позволяет прочитать их",
+        "with": ["ui.combobox"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/combobox.test.tsx",
+            "id": "CBO7"
+          }
+        ]
+      },
+      "keyboard": {
+        "expect": "Кнопки удаления доступны с клавиатуры",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/tag.test.tsx",
+            "id": "TGP1"
+          }
+        ]
+      },
+      "exit": {
+        "expect": "Уходящий тег сразу покидает клавиатурную навигацию",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/tag-motion.test.tsx",
+            "id": "TGM1"
+          }
+        ]
+      },
+      "controlled": {
+        "expect": "После внешнего удаления фокус переходит на соседний тег, при пустом выборе возвращается в поле",
+        "with": ["ui.combobox"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/tag-navigation.test.tsx",
+            "id": "CBO8"
+          }
+        ]
+      }
+    }
+  },
+  "segments": {
+    "title": "Сегменты",
+    "exports": ["Segments", "SegmentedLinks"],
+    "reviewed": false,
+    "scenarios": {
+      "radio": {
+        "expect": "Навигация в радиогруппе сохраняет единственное выбранное значение",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/segments.test.tsx",
+            "id": "SG1"
+          }
+        ]
+      },
+      "width": {
+        "expect": "Оба варианта растут по тексту до ограничения ширины",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/segments.test.tsx",
+            "id": "SLO1"
+          }
+        ]
+      },
+      "clipped": {
+        "expect": "Подсказка появляется только у обрезанной ссылки и не забирает фокус",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/segments.test.tsx",
+            "id": "SLO2"
+          }
+        ]
+      },
+      "links": {
+        "expect": "Tab проходит по ссылкам, Enter активирует текущую",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/segments.test.tsx",
+            "id": "SG8"
+          }
+        ]
+      },
+      "rapid": {
+        "expect": "Повторные переключения сохраняют фокус на активном сегменте",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/segments.test.tsx",
+            "id": "SG10"
+          }
+        ]
+      },
+      "view": {
+        "expect": "Смена представления оставляет дорожку доступной",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/segments.test.tsx",
+            "id": "SG11"
+          }
+        ]
+      }
+    }
+  },
+  "progress": {
+    "title": "Индикация",
+    "exports": ["Skeleton", "Spinner"],
+    "reviewed": false,
+    "scenarios": {
+      "action-name": {
+        "expect": "Спиннер действия сохраняет размер и доступное имя",
+        "with": ["ui.buttons"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/pending-motion.test.tsx",
+            "id": "PGL1"
+          }
+        ]
+      },
+      "default": {
+        "expect": "Скелет следует ширине контейнера и размеру текста",
+        "tests": [
+          {
+            "file": "tools/storybook/stories/__tests__/visual/skeleton-ui.test.tsx",
+            "id": "SKL1"
+          }
+        ]
+      },
+      "shape": {
+        "expect": "Выбранная форма и режим анимации сохраняются при подмене",
+        "tests": [
+          {
+            "file": "tools/storybook/stories/__tests__/visual/skeleton-ui.test.tsx",
+            "id": "SKL2"
+          }
+        ]
+      },
+      "size": {
+        "expect": "Диаметр и движение спиннера следуют настройкам",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/spinner-ui.test.tsx",
+            "id": "SPNR1"
+          }
+        ]
+      },
+      "geometry": {
+        "expect": "Скелеты сохраняют позиции профиля и действий",
+        "tests": [
+          {
+            "file": "tools/storybook/stories/__tests__/visual/skeleton-ui.test.tsx",
+            "id": "SKL3"
+          }
+        ]
+      },
+      "status": {
+        "expect": "Только спиннер с именем объявляет статус",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/spinner-ui.test.tsx",
+            "id": "SPNR2"
+          }
+        ]
+      }
+    }
+  },
+  "list": {
+    "title": "Списки",
+    "exports": ["ListBox", "ListBoxSkeleton"],
+    "reviewed": false,
+    "scenarios": {
+      "append": {
+        "expect": "Дозагрузка сохраняет виртуальное окно, исключает дубли и допускает повтор страницы",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/async-options.test.tsx",
+            "id": "ASL3"
+          }
+        ]
+      },
+      "initial": {
+        "expect": "Начальная загрузка списка допускает ошибку, повтор, пустой ответ и обновление",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/async-options.test.tsx",
+            "id": "ASL1"
+          }
+        ]
+      },
+      "limit": {
+        "expect": "После фильтрации нельзя обойти ограничение выбора",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/listBox.test.tsx",
+            "id": "LBR1"
+          }
+        ]
+      },
+      "resize": {
+        "expect": "Изменение высоты сохраняет видимую строку и конец списка",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/async-options.test.tsx",
+            "id": "VLH2"
+          }
+        ]
+      },
+      "end": {
+        "expect": "End и Enter позволяют выбрать последний элемент виртуального списка",
+        "tests": [
+          {
+            "file": "apps/grid-e2e/e2e/consumer.spec.ts",
+            "id": "E05"
+          }
+        ]
+      },
+      "growth": {
+        "expect": "Рост набора в десять раз не увеличивает число смонтированных элементов при том же окне",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/async-options.test.tsx",
+            "title": "virtual ListBox keeps the same window when the data grows tenfold"
+          }
+        ]
+      },
+      "explicit": {
+        "expect": "Клавиатурный выбор сохраняет тип ключа",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/listBox.test.tsx",
+            "id": "LBX1"
+          }
+        ]
+      },
+      "threshold": {
+        "expect": "Высокие строки изменяют порог дозагрузки и высоту заполнителя",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/async-options.test.tsx",
+            "id": "VLH3"
+          }
+        ]
+      },
+      "refresh": {
+        "expect": "Обновление и прокрутка сохраняют выбор",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/listBoxStates.test.tsx",
+            "id": "CKL1"
+          }
+        ]
+      },
+      "focus-selection": {
+        "expect": "Фокус и наведение не меняют выбранные и недоступные пункты",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/state-priorities.test.tsx",
+            "title": "Moving focus and hovering preserve selected and disabled options"
+          }
+        ]
+      }
+    }
+  },
+  "select": {
+    "title": "Выбор",
+    "exports": ["Select", "SelectTrigger"],
+    "reviewed": false,
+    "scenarios": {
+      "saving": {
+        "expect": "Сохранение допускает поиск, но блокирует выбор результата",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/async-options.test.tsx",
+            "title": "saving keeps Select searchable and blocks choosing the filtered result"
+          }
+        ]
+      },
+      "close": {
+        "expect": "Одиночный выбор закрывает список, множественный оставляет открытым",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/select.test.tsx",
+            "id": "SELX1"
+          }
+        ]
+      },
+      "busy": {
+        "expect": "Занятый триггер допускает клавиатурный выбор",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/selectTrigger.test.tsx",
+            "id": "STX2"
+          }
+        ]
+      },
+      "keyboard": {
+        "expect": "Escape сначала закрывает подсказку и только затем список",
+        "with": ["ui.tooltip"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/option-hint.test.tsx",
+            "title": "OLH2: Select dismisses the hint before closing"
+          }
+        ]
+      },
+      "hover": {
+        "expect": "Закрытие подсказки наведённого пункта сохраняет список",
+        "with": ["ui.tooltip"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/option-hint.test.tsx",
+            "id": "OLH4"
+          }
+        ]
+      },
+      "filter": {
+        "expect": "При фильтрации до пустой выдачи сохраняются выбранные ключи",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/select.test.tsx",
+            "id": "SELX2"
+          }
+        ]
+      },
+      "ref": {
+        "expect": "Ссылка триггера указывает на кнопку, в Ghost доступно начальное украшение",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/selectTrigger.test.tsx",
+            "id": "STX1"
+          }
+        ]
+      },
+      "independent": {
+        "expect": "Два списка с общими вариантами сохраняют независимый выбор",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/select.test.tsx",
+            "title": "Select instances sharing options keep separate selections"
+          }
+        ]
+      }
+    }
+  },
+  "combobox": {
+    "title": "Поиск с выбором",
+    "exports": ["Combobox"],
+    "reviewed": false,
+    "scenarios": {
+      "saving": {
+        "expect": "Ожидание защищает выбор при blur и запрещает удаление тега",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/async-options.test.tsx",
+            "title": "pending Combobox protects the selected value on blur and locks tag removal"
+          }
+        ]
+      },
+      "keys": {
+        "expect": "Ключи разных типов сохраняют идентичность",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/combobox.test.tsx",
+            "id": "CBX1"
+          }
+        ]
+      },
+      "clear": {
+        "expect": "После очистки активный пункт отсутствует до нового взаимодействия",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/combobox.test.tsx",
+            "id": "CBX4"
+          }
+        ]
+      },
+      "filter": {
+        "expect": "Очистка фильтра сохраняет множественный выбор",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/combobox.test.tsx",
+            "id": "CBP2"
+          }
+        ]
+      },
+      "composition": {
+        "expect": "Escape при IME сохраняет подсказку, затем закрывает подсказку и список по очереди",
+        "with": ["ui.tooltip"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/option-hint.test.tsx",
+            "title": "OLH2: Combobox dismisses the hint before closing"
+          }
+        ]
+      },
+      "long": {
+        "expect": "Длинные названия в обоих режимах оставляют место поиску",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/combobox.test.tsx",
+            "id": "CBO5"
+          }
+        ]
+      },
+      "resize": {
+        "expect": "Вход и выход меняют высоту без анимации всех тегов",
+        "with": ["ui.tags"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/combobox-motion.test.tsx",
+            "id": "CBM1"
+          }
+        ]
+      },
+      "window": {
+        "expect": "Описания и отметки сохраняются при смене виртуального окна",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/lookupContent.test.tsx",
+            "id": "LKP3"
+          }
+        ]
+      },
+      "save-clear": {
+        "expect": "При сохранении фокус возвращается с очистки без открытия списка или смены выбора",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/saving-focus.test.tsx",
+            "title": "Saving returns focus from single Combobox clear without opening the list or changing selection"
+          }
+        ]
+      },
+      "refresh-focus": {
+        "expect": "Обновление выдачи сохраняет фокус поля и не включает индикатор сохранения",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/pending-focus.test.tsx",
+            "title": "Combobox keeps the regular input focus while results refresh without a saving spinner"
+          }
+        ]
+      },
+      "spinner-tab": {
+        "expect": "Индикатор ожидания не перехватывает Tab и Shift+Tab",
+        "with": ["ui.progress"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/pending-focus.test.tsx",
+            "title": "Combobox spinner does not intercept Tab or Shift+Tab"
+          }
+        ]
+      }
+    }
+  },
+  "form": {
+    "title": "Форма",
+    "exports": ["Form"],
+    "reviewed": false,
+    "scenarios": {
+      "submit-once": {
+        "expect": "Пустая форма не отправляется, повторный Enter во время отправки не дублирует запрос, после 503 адрес сохраняется и повтор проходит успешно",
+        "with": ["ui.text", "ui.buttons"],
+        "tests": [
+          {
+            "file": "apps/grid-e2e/e2e/flows.spec.ts",
+            "id": "E22"
+          }
+        ]
+      },
+      "shadowed": {
+        "expect": "Поля с именем checkValidity и идентификатором elements не мешают проверке формы",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/form-validation.test.tsx",
+            "title": "named controls cannot shadow validation or the form control collection"
+          }
+        ]
+      },
+      "submit": {
+        "expect": "Кнопка, Enter и requestSubmit проверяют форму до отправки",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/form-validation.test.tsx",
+            "id": "UFM1"
+          }
+        ]
+      },
+      "focus": {
+        "expect": "Явная проверка не меняет фокус, отправка фокусирует первую ошибку",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/form-validation.test.tsx",
+            "id": "UFM2"
+          }
+        ]
+      },
+      "reset": {
+        "expect": "Сброс и явное отключение проверки корректно обрабатывают черновик",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/form-validation.test.tsx",
+            "id": "UFM3"
+          }
+        ]
+      },
+      "last": {
+        "expect": "При requestSubmit учитываются внешняя ошибка и последняя введённая цифра",
+        "with": ["ui.time", "ui.date", "ui.date-range"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/segmented-form.test.tsx",
+            "id": "SFM2"
+          }
+        ]
+      },
+      "waiting": {
+        "expect": "Ожидание доступности и отказ не позволяют отправить прежний день",
+        "with": ["ui.date", "ui.date-range"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/segmented-form.test.tsx",
+            "id": "SFM3"
+          }
+        ]
+      }
+    }
+  },
+  "field": {
+    "title": "Обвязка поля",
+    "exports": ["Field", "FieldError"],
+    "reviewed": false,
+    "scenarios": {
+      "slot-focus": {
+        "expect": "Смена дополнений сохраняет DOM-узел, ref, фокус и выделение",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/field.test.tsx",
+            "id": "FLD4"
+          }
+        ]
+      },
+      "content": {
+        "expect": "Поле принимает дополнения, сообщение об ошибке принимает содержимое",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/inline-composition.test.tsx",
+            "id": "UCT1"
+          }
+        ]
+      },
+      "motion": {
+        "expect": "Анимация сообщения не задерживает доступное объявление",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/field-motion.test.tsx",
+            "id": "FHM1"
+          }
+        ]
+      },
+      "validation": {
+        "expect": "Числовые поля и поля выбора анимируют сообщения валидации",
+        "with": ["ui.numbers"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/field-motion.test.tsx",
+            "id": "FHM2"
+          }
+        ]
+      },
+      "interrupt": {
+        "expect": "Прерванный переход продолжается с видимой высоты",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/field-motion.test.tsx",
+            "id": "FHM3"
+          }
+        ]
+      },
+      "inset": {
+        "expect": "Размеры контролов сохраняют симметрию краёв и интервал шаговых кнопок",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/field-geometry.test.tsx",
+            "id": "FGE1"
+          }
+        ]
+      }
+    }
+  },
+  "text": {
+    "title": "Текст",
+    "exports": ["TextField", "TextArea"],
+    "reviewed": false,
+    "scenarios": {
+      "line-endings": {
+        "expect": "Переносы, ограничение длины и сброс многострочного поля",
+        "with": ["ui.form"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/text-area.test.tsx",
+            "id": "TXA3"
+          }
+        ]
+      },
+      "labels": {
+        "expect": "Подпись, описание и ошибка связаны с полем",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/text-field.test.tsx",
+            "id": "TXFP1"
+          }
+        ]
+      },
+      "paragraphs": {
+        "expect": "Enter сохраняет разрывы строк",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/text-area.test.tsx",
+            "id": "TXA1"
+          }
+        ]
+      },
+      "ime": {
+        "expect": "Завершение композиции не дублирует подтверждение",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/text-field.test.tsx",
+            "id": "TXFP2"
+          }
+        ]
+      },
+      "growth": {
+        "expect": "Многострочное поле растёт до ограничения и уменьшается при удалении",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/text-area.test.tsx",
+            "id": "TXA2"
+          }
+        ]
+      },
+      "external": {
+        "expect": "Внешняя замена становится новой исходной строкой для отката",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/text-field.test.tsx",
+            "id": "TXFP5"
+          }
+        ]
+      },
+      "access-error": {
+        "expect": "Внешняя ошибка сохраняет связь с полем при смене режима доступа",
+        "with": ["ui.field"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/state-priorities.test.tsx",
+            "title": "An external error stays associated with the field across access modes"
+          }
+        ]
+      },
+      "reader": {
+        "expect": "При возврате к полю виртуальный диктор читает ошибку, а ожидание и завершение объявляет по одному разу",
+        "with": ["ui.buttons"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/ui-screen-reader.test.tsx",
+            "title": "Virtual reader reads the error on return and announces progress and completion once"
+          }
+        ]
+      }
+    }
+  },
+  "search": {
+    "title": "Поиск",
+    "exports": ["SearchField"],
+    "reviewed": false,
+    "scenarios": {
+      "line-breaks": {
+        "expect": "Замена и сброс удаляют переводы строк, поиск получает видимый текст только по Enter",
+        "with": ["ui.form"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/search-field.test.tsx",
+            "title": "Search normalizes line breaks on replacement and reset"
+          }
+        ]
+      },
+      "clear": {
+        "expect": "Очистка локализована и сохраняет фокус",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/search-field.test.tsx",
+            "id": "QSF1"
+          }
+        ]
+      },
+      "submit": {
+        "expect": "Enter не дублирует отправку, сброс не запускает поиск",
+        "with": ["ui.form"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/search-field.test.tsx",
+            "id": "QSF2"
+          }
+        ]
+      },
+      "escape": {
+        "expect": "Escape очищает до закрытия, обработанные клавиши игнорируются",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/search-field.test.tsx",
+            "id": "QSF3"
+          }
+        ]
+      },
+      "locked": {
+        "expect": "В заблокированных полях нет действия очистки",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/search-field.test.tsx",
+            "id": "QSF4"
+          }
+        ]
+      }
+    }
+  },
+  "phone": {
+    "title": "Телефон",
+    "exports": ["PhoneField"],
+    "reviewed": false,
+    "scenarios": {
+      "paste": {
+        "expect": "Международная вставка целиком, отказ и удаление",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/phone-field.test.tsx",
+            "id": "PHF3"
+          }
+        ]
+      },
+      "commit": {
+        "expect": "Телефон сохраняется один раз после композиции и принимает внешнее значение",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/phone-field.test.tsx",
+            "id": "PHF4"
+          }
+        ]
+      },
+      "validation": {
+        "expect": "После исправления ошибка исчезает",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/phone-field.test.tsx",
+            "id": "PHF10"
+          }
+        ]
+      },
+      "zero": {
+        "expect": "Форматирование сохраняет значимый ноль и все цифры",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/phone-field.test.tsx",
+            "id": "PHF1"
+          }
+        ]
+      },
+      "country": {
+        "expect": "Страну можно найти по имени, коду и ISO, смену можно отменить",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/phone-field.test.tsx",
+            "id": "PHF2"
+          }
+        ]
+      },
+      "flag": {
+        "expect": "Поздний ответ или отказ загрузки флага не меняет текущую страну",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/phone-flag.test.tsx",
+            "id": "PHF12"
+          }
+        ]
+      },
+      "ignored": {
+        "expect": "Отклонённая правка телефона не попадает в отправку формы или подтверждение",
+        "with": ["ui.form"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/text-form-edit.test.tsx",
+            "id": "TFE3"
+          }
+        ]
+      },
+      "rejected-paste": {
+        "expect": "После недопустимой вставки отправка блокируется до Escape или исправления",
+        "with": ["ui.form"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/text-form-edit.test.tsx",
+            "id": "TFE4"
+          }
+        ]
+      },
+      "popup-reset": {
+        "expect": "Сброс формы из открытого списка стран отменяет введённый номер",
+        "with": ["ui.form"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/text-form-edit.test.tsx",
+            "title": "Clicking reset from the country popup discards the number"
+          }
+        ]
+      }
+    }
+  },
+  "textarea-popover": {
+    "title": "Редактор в панели",
+    "exports": ["TextAreaPopover"],
+    "reviewed": false,
+    "scenarios": {
+      "delegate": {
+        "expect": "Подменённый редактор подтверждает один раз, стандартный открывается с сохранённым значением",
+        "with": ["core.adapters"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/text-area-popover.test.tsx",
+            "id": "UIKB24"
+          }
+        ]
+      },
+      "rollback": {
+        "expect": "Escape при IME сохраняет ввод, обычный Escape откатывает сессию",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/text-area-popover.test.tsx",
+            "id": "UIREV1"
+          }
+        ]
+      },
+      "outside": {
+        "expect": "Внешний клик подтверждает многострочный текст один раз",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/text-area-popover.test.tsx",
+            "id": "TAPV1"
+          }
+        ]
+      },
+      "adapters": {
+        "expect": "Поле и поверхность заменяются независимо и вместе",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/text-area-popover.test.tsx",
+            "id": "TAPV3"
+          }
+        ]
+      },
+      "endings": {
+        "expect": "Эквивалентные разделители строк не вызывают подтверждение",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/text-area-popover.test.tsx",
+            "id": "UIREV3"
+          }
+        ]
+      },
+      "focus": {
+        "expect": "Escape откатывает ввод и возвращает фокус",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/text-area-popover.test.tsx",
+            "id": "TAPV2"
+          }
+        ]
+      },
+      "nested": {
+        "expect": "При правке внутри PanelStack первый Escape отменяет текст и оставляет текущий раздел открытым",
+        "with": ["ui.panels"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/text-area-popover.test.tsx",
+            "title": "Escape dismisses the editor before leaving its PanelStack section"
+          }
+        ]
+      }
+    }
+  },
+  "numbers": {
+    "title": "Числа",
+    "exports": ["NumberField", "DecimalField"],
+    "reviewed": false,
+    "scenarios": {
+      "draft-locale": {
+        "expect": "Смена локали не переинтерпретирует незавершённое число",
+        "with": ["ui.locale"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/numeric-fields.test.tsx",
+            "id": "NUMF3"
+          }
+        ]
+      },
+      "invalid": {
+        "expect": "Ошибка видна до исправления значения",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/numeric-fields.test.tsx",
+            "id": "NUMF41"
+          }
+        ]
+      },
+      "cancel": {
+        "expect": "Escape отменяет всю серию шагов",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/numeric-fields.test.tsx",
+            "id": "NUMF27"
+          }
+        ]
+      },
+      "composition": {
+        "expect": "Оба вида чисел оставляют клавиши редактирования методу ввода",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/numeric-fields.test.tsx",
+            "title": "number leaves editing keys to the IME"
+          },
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/numeric-fields.test.tsx",
+            "title": "decimal leaves editing keys to the IME"
+          }
+        ]
+      },
+      "partial": {
+        "expect": "Частичное исправление сохраняет ошибку диапазона",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/numeric-fields.test.tsx",
+            "id": "NUMF42"
+          }
+        ]
+      },
+      "type": {
+        "expect": "Число и десятичная строка подтверждаются в исходных типах",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/numeric-fields.test.tsx",
+            "id": "NUMF1"
+          }
+        ]
+      },
+      "precision": {
+        "expect": "Стрелка и шаговая кнопка сохраняют точность и масштаб",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/numeric-fields.test.tsx",
+            "id": "NUMF2"
+          }
+        ]
+      }
+    }
+  },
+  "calendar": {
+    "title": "Календарь",
+    "exports": ["Calendar"],
+    "reviewed": false,
+    "scenarios": {
+      "unavailable": {
+        "expect": "Недоступный день и загрузка месяца блокируют выбор",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/calendar-public.test.tsx",
+            "id": "CALP3"
+          }
+        ]
+      },
+      "range": {
+        "expect": "Выделение включает обе границы периода",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/calendar-public.test.tsx",
+            "id": "CALP1"
+          }
+        ]
+      },
+      "invalid-input": {
+        "expect": "Некорректная дата не выделяет нормализованный день и не вызывает изменение значения",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/calendar-adapter.test.tsx",
+            "id": "CALP9"
+          }
+        ]
+      },
+      "month": {
+        "expect": "Видимый месяц меняется независимо от локальной даты",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/calendar-public.test.tsx",
+            "id": "CALP2"
+          }
+        ]
+      },
+      "corners": {
+        "expect": "На границах недель и месяцев сохраняются скругления",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/calendar-public.test.tsx",
+            "id": "CALP5"
+          }
+        ]
+      },
+      "width": {
+        "expect": "Сетка задаёт ширину, сокращение применяется только к длинным месяцам",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/calendar-public.test.tsx",
+            "id": "CALP6"
+          }
+        ]
+      },
+      "dst": {
+        "expect": "Переходы соблюдают локальные границы при смене времени",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/calendar-adapter.test.tsx",
+            "id": "CALP8"
+          }
+        ]
+      },
+      "middle": {
+        "expect": "Бывшая граница диапазона теряет скругление внутри периода",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/calendar-range.test.tsx",
+            "id": "PK23"
+          }
+        ]
+      },
+      "hints-loading": {
+        "expect": "Навигация пропускает заблокированные даты, загрузка убирает подсказки и прекращает запросы к ним",
+        "with": ["ui.tooltip"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/date-tooltips.test.tsx",
+            "id": "DTH2"
+          }
+        ]
+      }
+    }
+  },
+  "time": {
+    "title": "Время",
+    "exports": ["TimeField"],
+    "reviewed": false,
+    "scenarios": {
+      "minute": {
+        "expect": "Единственная доступная минута сохраняет возможность выбрать соответствующий период",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/segment-edit.test.tsx",
+            "id": "SEG5"
+          }
+        ]
+      },
+      "step": {
+        "expect": "Стрелки следуют шагу списка, ручной ввод допускает другие минуты",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/time-field.test.tsx",
+            "id": "TMF1"
+          }
+        ]
+      },
+      "session": {
+        "expect": "Список и сегменты образуют одну правку с общим откатом",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/time-field.test.tsx",
+            "id": "TMF2"
+          }
+        ]
+      },
+      "readonly": {
+        "expect": "Только чтение сохраняет фокусируемость, отключённое поле пропускается",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/time-field.test.tsx",
+            "id": "TMF3"
+          }
+        ]
+      },
+      "malformed": {
+        "expect": "Неверные части пусты, форма отклоняет некорректное значение",
+        "with": ["ui.form"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/segment-edit.test.tsx",
+            "id": "SEG4"
+          }
+        ]
+      }
+    }
+  },
+  "date": {
+    "title": "Дата",
+    "exports": ["DateField", "DateTimeField"],
+    "reviewed": false,
+    "scenarios": {
+      "pending-month": {
+        "expect": "Проверка дня после получения месяца, игнорирование отменённого ввода",
+        "with": ["ui.calendar"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/date-field.test.tsx",
+            "id": "DTF4"
+          }
+        ]
+      },
+      "locale": {
+        "expect": "Смена локали меняет порядок сегментов без изменения даты",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/date-field.test.tsx",
+            "id": "DTF1"
+          }
+        ]
+      },
+      "local": {
+        "expect": "Дата и время сохраняются при смене локали",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/date-time-field.test.tsx",
+            "id": "DTM1"
+          }
+        ]
+      },
+      "restore": {
+        "expect": "Выбор дня возвращает фокус, Escape восстанавливает значение",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/date-field.test.tsx",
+            "id": "DTF2"
+          }
+        ]
+      },
+      "session": {
+        "expect": "Календарь и часы подтверждаются и откатываются совместно",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/date-time-field.test.tsx",
+            "id": "DTM2"
+          }
+        ]
+      },
+      "invalid": {
+        "expect": "Невозможные и недоступные даты отклоняются, корректный високосный день принимается",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/date-field.test.tsx",
+            "id": "DTF3"
+          }
+        ]
+      },
+      "finish-saving": {
+        "expect": "Завершение сохранения учитывает оставшиеся блокировки и не забирает внешний фокус",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/saving-focus.test.tsx",
+            "title": "Finishing a save respects other locks and leaves external focus alone"
+          }
+        ]
+      }
+    }
+  },
+  "date-range": {
+    "title": "Периоды",
+    "exports": ["DateRangeField", "DateTimeRangeField"],
+    "reviewed": false,
+    "scenarios": {
+      "pending-month": {
+        "expect": "Отложенное подтверждение периода игнорирует ответ после отмены",
+        "with": ["ui.calendar"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/date-range-field.test.tsx",
+            "id": "DRF4"
+          }
+        ]
+      },
+      "focus": {
+        "expect": "Две даты выбираются в одной панели с возвратом фокуса",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/date-range-field.test.tsx",
+            "id": "DRF1"
+          }
+        ]
+      },
+      "clocks": {
+        "expect": "Календарь и оба списка времени составляют одну правку",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/date-time-range-field.test.tsx",
+            "id": "DTR1"
+          }
+        ]
+      },
+      "partial": {
+        "expect": "Незавершённое значение доступно для исправления после ухода",
+        "with": ["ui.date", "ui.time", "ui.form"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/segmented-form.test.tsx",
+            "id": "SFM1"
+          }
+        ]
+      },
+      "open": {
+        "expect": "Обе открытые границы допускают правку, откат и очистку",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/date-range-field.test.tsx",
+            "id": "DRF2"
+          }
+        ]
+      },
+      "navigate": {
+        "expect": "Стрелки переходят между границами, после смены локали обе даты отображают время в новом формате",
+        "with": ["ui.locale"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/date-time-range-field.test.tsx",
+            "id": "DTR2"
+          }
+        ]
+      },
+      "malformed": {
+        "expect": "Неверная дата не считается открытой границей",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/range-edit.test.tsx",
+            "id": "RFE3"
+          }
+        ]
+      },
+      "interior": {
+        "expect": "Обратный порядок и недоступный день внутри диапазона отклоняются",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/date-range-field.test.tsx",
+            "id": "DRF3"
+          }
+        ]
+      },
+      "reset-late": {
+        "expect": "После сброса формы запоздавший ответ не восстанавливает период.",
+        "with": ["ui.form", "ui.calendar"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/range-edit.test.tsx",
+            "title": "RFE2: reset and late month response date"
+          },
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/range-edit.test.tsx",
+            "title": "RFE2: reset and late month response date and time"
+          }
+        ]
+      }
+    }
+  },
+  "choice": {
+    "title": "Выбор состояния",
+    "exports": ["Checkbox", "CheckboxGroup", "Switch", "RadioGroup"],
+    "reviewed": false,
+    "scenarios": {
+      "required-switch": {
+        "expect": "Обязательный Switch связывается с ошибкой формы, после исправления описания сохраняются",
+        "with": ["ui.form"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/choice-form.test.tsx",
+            "title": "Form explains required Switch, preserves descriptions and clears errors"
+          }
+        ]
+      },
+      "independent": {
+        "expect": "Изменения флажков и радиогруппы не затрагивают выбор в ListBox с теми же вариантами",
+        "with": ["ui.list"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/selection.test.tsx",
+            "id": "SLP7"
+          }
+        ]
+      },
+      "composition": {
+        "expect": "Обработчики и ссылки работают вместе с состоянием выбора",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/choice-form.test.tsx",
+            "id": "CHCT1"
+          }
+        ]
+      },
+      "keys": {
+        "expect": "Отмена изменения сохраняет типы ключей",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/radio-form.test.tsx",
+            "id": "RGK1"
+          }
+        ]
+      },
+      "reset": {
+        "expect": "Сброс и отправка различают значения ключей",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/radio-form.test.tsx",
+            "id": "RGK2"
+          }
+        ]
+      },
+      "nested": {
+        "expect": "Вложенные флажки поддерживают Tab и управляемый выбор",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/checkboxGroup.test.tsx",
+            "id": "CBG1"
+          }
+        ]
+      },
+      "invalid": {
+        "expect": "Ошибка блокирует отправку до исправления и сохраняет фокус",
+        "with": ["ui.form"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/checkboxGroup.test.tsx",
+            "id": "CBG2"
+          }
+        ]
+      },
+      "serialize": {
+        "expect": "Сериализация ключей и сброс формы сохраняют начальный выбор",
+        "with": ["ui.form"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/checkboxGroup.test.tsx",
+            "id": "CBG3"
+          }
+        ]
+      }
+    }
+  },
+  "alert": {
+    "title": "Сообщения",
+    "exports": ["Alert"],
+    "reviewed": false,
+    "scenarios": {
+      "timer": {
+        "expect": "Таймер скрытия приостанавливается при наведении и фокусе",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/alert.test.tsx",
+            "id": "AO19"
+          }
+        ]
+      },
+      "resize": {
+        "expect": "Ширина и смена языка не сбрасывают фокус и явную вертикальную раскладку",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/alert.test.tsx",
+            "id": "ARF2"
+          }
+        ]
+      },
+      "actions": {
+        "expect": "Длинный перевод не скрывает действие и закрытие",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/alert.test.tsx",
+            "title": "ARF1: long translations keep the action and dismiss visible at 280 px"
+          },
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/alert.test.tsx",
+            "title": "ARF1: long translations keep the action and dismiss visible at 360 px"
+          },
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/alert.test.tsx",
+            "title": "ARF1: long translations keep the action and dismiss visible at 480 px"
+          }
+        ]
+      },
+      "unbroken": {
+        "expect": "Длинное слово в заголовке переносится без иконки и описания",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/alert.test.tsx",
+            "id": "ARF3"
+          }
+        ]
+      },
+      "exit": {
+        "expect": "При закрытии сохраняется последнее видимое содержимое",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/alert.test.tsx",
+            "id": "LE24"
+          }
+        ]
+      }
+    }
+  },
+  "stub": {
+    "title": "Заглушки",
+    "exports": ["Stub", "EmptyState", "LoadErrorState"],
+    "reviewed": false,
+    "scenarios": {
+      "empty-role": {
+        "expect": "Подмена пустого состояния в поиске и возврат стандартного представления",
+        "with": ["core.adapters", "ui.list"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/async-options.test.tsx",
+            "id": "UIKB30"
+          }
+        ]
+      },
+      "retry": {
+        "expect": "Повтор доступен только при наличии обработчика",
+        "with": ["ui.list"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/listBoxStates.test.tsx",
+            "id": "CKL2"
+          }
+        ]
+      },
+      "illustration": {
+        "expect": "Иллюстрация возвращается при увеличении доступного места",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/listBoxStates.test.tsx",
+            "id": "CKL4"
+          }
+        ]
+      },
+      "reason": {
+        "expect": "Компактная ошибка сохраняет причину и действие",
+        "with": ["ui.list"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/listBoxStates.test.tsx",
+            "id": "CKL5"
+          }
+        ]
+      },
+      "wrap": {
+        "expect": "Заголовок и повтор остаются доступны в низком контейнере",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/stubs.test.tsx",
+            "id": "ES20"
+          }
+        ]
+      },
+      "keyboard": {
+        "expect": "Только обрезанное описание получает Tab перед повтором и раскрывает текст",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/stubs.test.tsx",
+            "id": "ES21"
+          }
+        ]
+      },
+      "motion": {
+        "expect": "Описание и действие движутся вместе при смене видимости иллюстрации",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/stubs.test.tsx",
+            "id": "ES22"
+          }
+        ]
+      }
+    }
+  },
+  "tooltip": {
+    "title": "Подсказки",
+    "exports": ["Tooltip"],
+    "reviewed": false,
+    "scenarios": {
+      "readable": {
+        "expect": "Курсор может перейти с триггера на подсказку, если интерактивность не отключена",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/tooltip-lifecycle.test.tsx",
+            "id": "THC6"
+          }
+        ]
+      },
+      "description": {
+        "expect": "Подсказка дополняет существующее описание до загрузки",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/tooltip-lifecycle.test.tsx",
+            "id": "THC1"
+          }
+        ]
+      },
+      "escape": {
+        "expect": "Escape отменяет отложенное открытие",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/tooltip-lifecycle.test.tsx",
+            "id": "THC2"
+          }
+        ]
+      },
+      "clipping": {
+        "expect": "Только полное исчезновение якоря закрывает подсказку без прокрутки",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/tooltip-lifecycle.test.tsx",
+            "id": "THC4"
+          }
+        ]
+      },
+      "active": {
+        "expect": "Подсказка следует за текущим обрезанным элементом и учитывает закрытие",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/tooltip-lifecycle.test.tsx",
+            "id": "THC3"
+          }
+        ]
+      },
+      "exclusive": {
+        "expect": "Наведение и фокус сменяют друг друга без возврата старой подсказки",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/selectTrigger.test.tsx",
+            "id": "TEX1"
+          }
+        ]
+      },
+      "zero": {
+        "expect": "Число ноль отображается как содержимое",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/tooltip-lifecycle.test.tsx",
+            "id": "THC5"
+          }
+        ]
+      }
+    }
+  },
+  "panels": {
+    "title": "Панели",
+    "exports": ["Popover", "PanelStack"],
+    "reviewed": false,
+    "scenarios": {
+      "nested-escape": {
+        "expect": "Первое нажатие Escape откатывает поле внутри панели",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/popover.test.tsx",
+            "id": "POV5"
+          }
+        ]
+      },
+      "open": {
+        "expect": "Указатель, Enter и пробел открывают доступную панель",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/popover.test.tsx",
+            "id": "POV1"
+          }
+        ]
+      },
+      "back": {
+        "expect": "Возврат восстанавливает фокус на исходном переходе каждого уровня",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/panel-stack.test.tsx",
+            "id": "PSTK1"
+          }
+        ]
+      },
+      "composition": {
+        "expect": "Escape при композиции сохраняет раздел и родительскую панель",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/panel-stack.test.tsx",
+            "title": "Escape during composition preserves the panel and its parent"
+          }
+        ]
+      },
+      "outside": {
+        "expect": "Управляемая панель учитывает внешнее закрытие и клик снаружи",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/popover.test.tsx",
+            "id": "POV2"
+          }
+        ]
+      },
+      "limits": {
+        "expect": "Ширина триггера и явные ограничения учитываются у края окна",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/popover.test.tsx",
+            "id": "POV3"
+          }
+        ]
+      },
+      "reverse": {
+        "expect": "Обратный переход начинается с видимой высоты",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/panel-stack.test.tsx",
+            "id": "PSTK8"
+          }
+        ]
+      },
+      "prune": {
+        "expect": "Удаление ветви сокращает локальную историю",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/panel-stack.test.tsx",
+            "id": "UIREV5"
+          }
+        ]
+      },
+      "field-escape": {
+        "expect": "Первый Escape обрабатывает поле, следующий закрывает панель.",
+        "with": ["ui.text", "ui.phone"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/text-form-edit.test.tsx",
+            "title": "TFE2: TextField handles Escape before Popover"
+          },
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/text-form-edit.test.tsx",
+            "title": "TFE2: TextArea handles Escape before Popover"
+          },
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/text-form-edit.test.tsx",
+            "title": "TFE2: PhoneField handles Escape before Popover"
+          }
+        ]
+      }
+    }
+  },
+  "menu": {
+    "title": "Меню",
+    "exports": ["Menu"],
+    "reviewed": false,
+    "scenarios": {
+      "dynamic": {
+        "expect": "Изменение разделов при открытом меню сохраняет корневой пункт",
+        "tests": [
+          {
+            "file": "tools/storybook/stories/__tests__/visual/menu-section-ui.test.tsx",
+            "id": "MSEC7"
+          }
+        ]
+      },
+      "lost-trigger": {
+        "expect": "После блокировки или исчезновения триггера меню восстанавливает фокус в доступном месте",
+        "tests": [
+          {
+            "file": "tools/storybook/stories/__tests__/visual/menu-section-ui.test.tsx",
+            "id": "MSEC9"
+          }
+        ]
+      },
+      "back": {
+        "expect": "Клавиатура позволяет вернуться по одному уровню",
+        "tests": [
+          {
+            "file": "tools/storybook/stories/__tests__/visual/menu-section-ui.test.tsx",
+            "id": "MSEC1"
+          }
+        ]
+      },
+      "retry": {
+        "expect": "Во время загрузки доступен возврат, при ошибке повтор зависит от обработчика",
+        "tests": [
+          {
+            "file": "tools/storybook/stories/__tests__/visual/menu-section-ui.test.tsx",
+            "id": "MSEC2"
+          }
+        ]
+      },
+      "tree": {
+        "expect": "Поздний результат не возвращает исчезнувшую ветку",
+        "tests": [
+          {
+            "file": "tools/storybook/stories/__tests__/visual/menu-section-ui.test.tsx",
+            "id": "MSEC6"
+          }
+        ]
+      },
+      "check": {
+        "expect": "Флажок оставляет раздел открытым, команда закрывает его",
+        "tests": [
+          {
+            "file": "tools/storybook/stories/__tests__/visual/menu-section-ui.test.tsx",
+            "id": "MSEC3"
+          }
+        ]
+      },
+      "reopen": {
+        "expect": "При повторном открытии после закрытия виден корень",
+        "tests": [
+          {
+            "file": "tools/storybook/stories/__tests__/visual/menu-section-ui.test.tsx",
+            "id": "MSEC5"
+          }
+        ]
+      },
+      "roles": {
+        "expect": "Подмена оформления меню обновляется независимо",
+        "with": ["core.adapters"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/menu.test.tsx",
+            "id": "UIKB27"
+          }
+        ]
+      }
+    }
+  },
+  "items": {
+    "title": "Строки",
+    "exports": ["NavigationItem", "ListItem"],
+    "reviewed": false,
+    "scenarios": {
+      "clipped-value": {
+        "expect": "Подсказка доступна только при обрезке значения",
+        "with": ["ui.tooltip"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/navigation-item.test.tsx",
+            "id": "NVIT3"
+          }
+        ]
+      },
+      "actions": {
+        "expect": "Основное и дополнительное действия независимы",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/list-item.test.tsx",
+            "id": "LITM2"
+          }
+        ]
+      },
+      "wrap": {
+        "expect": "Перенос названия сохраняет стрелку на первой строке",
+        "with": ["ui.panels"],
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/navigation-item.test.tsx",
+            "id": "NVIT5"
+          }
+        ]
+      },
+      "back": {
+        "expect": "Клавиатура позволяет перейти в раздел и вернуться",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/navigation-item.test.tsx",
+            "id": "NVIT1"
+          }
+        ]
+      },
+      "disabled": {
+        "expect": "Статичный текст отличается от недоступного перехода",
+        "tests": [
+          {
+            "file": "apps/storybook-ui/stories/__tests__/visual/navigation-item.test.tsx",
+            "id": "NVIT2"
+          }
+        ]
+      },
+      "marker": {
+        "expect": "Статичная запись освобождает место маркера",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/list-item.test.tsx",
+            "id": "LITM1"
+          }
+        ]
+      },
+      "removal": {
+        "expect": "Подпись переносится, после удаления сохраняется доступный фокус",
+        "tests": [
+          {
+            "file": "apps/storybook-grid/stories/__tests__/visual/list-item.test.tsx",
+            "id": "LITM3"
+          }
+        ]
+      }
+    }
+  }
+}

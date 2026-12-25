@@ -1,3 +1,4 @@
+/* global document */
 import React, { useEffect, useState } from 'react'
 import { DataGrid, useCreateTable } from '@quarelle/core'
 import {
@@ -22,7 +23,9 @@ const columns = [
           '/api/owners?q=' + encodeURIComponent(query),
         )
         if (!response.ok) throw new Error('Lookup failed')
-        return response.json()
+        const options = await response.json()
+        document.documentElement.dataset.settled = 'owner:' + query
+        return options
       },
     },
   },
@@ -46,12 +49,15 @@ export function Orders() {
       failureLog(),
       cellEditing({
         searchDebounceMs: 0,
-        async onCellEdit({ value }) {
+        async onCellEdit({ rowId, value }) {
           const response = await fetch('/api/owner', {
             method: 'PUT',
-            body: JSON.stringify({ id: value.id }),
+            body: JSON.stringify({ rowId, ownerId: value.id }),
           })
-          if (!response.ok) throw new Error('Save refused')
+          if (!response.ok) {
+            await response.text()
+            throw new Error('Save refused')
+          }
           setData(await response.json())
         },
       }),

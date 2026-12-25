@@ -18,7 +18,15 @@ import {
   pluginOptionKeys,
   stockTableOptionKeys,
 } from '../architecture/layerRules'
-import { ENTRY, exportNames, typeProps } from '../architecture/publicTypes'
+import {
+  ENTRY,
+  exportedValueNames,
+  exportNames,
+  typeProps,
+} from '../architecture/publicTypes'
+import core from '../../tools/testing/functional/core.json'
+import plugins from '../../tools/testing/functional/plugins.json'
+import ui from '../../tools/testing/functional/ui.json'
 import { hostTable } from './tableHost'
 
 /** Локальное состояние плагина `definePlugin`: опция `on<plugin:id>Change`. */
@@ -65,6 +73,21 @@ const textFiles = (dir: string): string[] =>
 // Компилируется, только если `useCreateTable` принимает публичные записи (CK3).
 const acceptsTablePlugins = (plugins: readonly TablePlugin[]) => () =>
   useCreateTable({ columns: [], data: [] as { id: string }[], plugins })
+
+it(
+  'each public value has exactly one owner in the functional catalog',
+  () => {
+    for (const [file, entries] of [
+      [ENTRY.index, core],
+      [ENTRY.plugins, plugins],
+      [ENTRY.ui, ui],
+    ] as const) {
+      const owned = Object.values(entries).flatMap(feature => feature.exports)
+      expect(owned.sort(), file).toEqual(exportedValueNames(file).sort())
+    }
+  },
+  TYPES_TIMEOUT,
+)
 
 describe('контракт ядра (ADR 0164)', () => {
   it(

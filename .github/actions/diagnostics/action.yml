@@ -19,7 +19,6 @@ runs:
           tmp/grid-e2e/
           node_modules/.cache/ci-timings/
           node_modules/.cache/contrast-reports/*/timings-*.json*
-          node_modules/.cache/contrast-reports/*/fresh-*.json
           !node_modules/.cache/contrast-reports/*/timings-*.plan.json
         retention-days: 7
         include-hidden-files: true

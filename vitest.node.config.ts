@@ -1,10 +1,11 @@
 import { publicEntries } from './tools/build/publicEntries.ts'
 
-import { defineProject } from 'vitest/config'
+import { defineConfig, defineProject } from 'vitest/config'
 
-// Конфиг модульных тестов логики (tests/**) — проект `unit` в
-// vitest.config.ts, идёт в `npm test`. Отдельно: `npm test -- --project unit`.
-export function unitProject(include: string[]) {
+export function unitProject(
+  include: string[],
+  name: 'unit' | 'integration' | 'architecture' = 'unit',
+) {
   return defineProject({
     resolve: {
       alias: {
@@ -12,7 +13,7 @@ export function unitProject(include: string[]) {
       },
     },
     test: {
-      name: 'unit',
+      name,
       include,
       // Самопроверка perf:compare — настоящие прогоны, `npm run perf:selftest`.
       exclude: ['**/node_modules/**', 'tests/**/*.selftest.test.ts'],
@@ -23,8 +24,13 @@ export function unitProject(include: string[]) {
   })
 }
 
-export default unitProject([
-  'tests/**/*.test.{ts,tsx}',
-  'libs/*/**/test/**/*.test.{ts,tsx}',
-  '{apps/storybook-*,tools/storybook}/unit/**/*.test.{ts,tsx}',
-])
+export const nodeProjects = [
+  unitProject([
+    'libs/*/**/test/**/*.test.{ts,tsx}',
+    '{apps/storybook-*,tools/storybook}/unit/**/*.test.{ts,tsx}',
+  ]),
+  unitProject(['tests/integration/**/*.test.{ts,tsx}'], 'integration'),
+  unitProject(['tests/architecture/**/*.test.{ts,tsx}'], 'architecture'),
+]
+
+export default defineConfig({ test: { projects: nodeProjects } })

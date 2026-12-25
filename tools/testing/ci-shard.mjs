@@ -11,21 +11,29 @@ const part = process.argv[2]
 const merge = part === 'merge'
 if (!merge && !/^[1-4]$/.test(part ?? ''))
   throw new Error('Expected shard 1–4 or merge')
-const guideFiles = ['guide-fresh.test.tsx']
 const runId = process.env.QUARELLE_RUN_ID || 'manual'
 if (!/^[a-zA-Z0-9_-]+$/.test(runId)) throw Error('Invalid run ID')
 const root = 'node_modules/.cache/contrast-reports/' + runId
 const profile =
   process.env.QUARELLE_TIMING_PROFILE || 'tools/testing/shard-profile.json'
 mkdirSync(root, { recursive: true })
-const reports = n => [root + '/fresh-' + n + '.json']
-const phases = ['unit', 'browser', 'guides', 'light', 'dark']
+const projects = {
+  unit: 'unit',
+  integration: 'integration',
+  architecture: 'architecture',
+  browser: 'browser (chromium)',
+  light: 'storybook-*-light (chromium)',
+  dark: 'storybook-*-dark (chromium)',
+}
+const phases = Object.keys(projects)
 const timing = (n, stage) => root + '/timings-' + n + '-' + stage + '.json'
-let phase = 0
 
 // Run suites separately. Parallel tabs interfere with layout and motion checks.
-function run(project, args, env = {}) {
-  const output = timing(part, merge ? 'merge' : phases[phase++])
+function run(stage) {
+  const output = timing(part, stage)
+  const project = projects[stage]
+  const args = stage === 'browser' ? ['--project', 'touch*'] : []
+  args.push('--shard=' + part + '/4')
   rmSync(output, { force: true })
   rmSync(output + '.plan.json', { force: true })
   const result = spawnSync(
@@ -38,12 +46,6 @@ function run(project, args, env = {}) {
         QUARELLE_TIMING_PROFILE: profile,
         QUARELLE_TIMING_OUTPUT: output,
         QUARELLE_VITE_CACHE: 'node_modules/.vite-ci-' + part,
-        VITE_QRL_TIMING_PROFILE: profile,
-        VITE_QRL_RUN: runId,
-        VITE_QRL_REPORT_DIR: root,
-        QUARELLE_SEPARATE_GUIDES: '',
-        VITE_CONTRAST_PART: '',
-        ...env,
       },
     },
   )
@@ -53,34 +55,23 @@ function run(project, args, env = {}) {
 
 if (merge) {
   const missing = [1, 2, 3, 4]
-    .flatMap(reports)
+    .flatMap(n => phases.map(stage => timing(n, stage)))
     .filter(file => !existsSync(file))
   if (missing.length)
-    throw new Error('Missing guide reports: ' + missing.join(', '))
-  run('browser (chromium)', guideFiles, { VITE_CONTRAST_PART: 'merge' })
-  if (!process.exitCode) saveProfile()
+    throw Error('Missing shard reports: ' + missing.join(', '))
+  saveProfile()
 } else {
-  for (const file of reports(part)) rmSync(file, { force: true })
-  const shard = '--shard=' + part + '/4'
-  run('unit', ['--project', 'touch*', shard])
-  run('browser (chromium)', [shard], { QUARELLE_SEPARATE_GUIDES: '1' })
-  run('browser (chromium)', guideFiles, { VITE_CONTRAST_PART: part })
-  run('storybook-*-light (chromium)', [shard])
-  run('storybook-*-dark (chromium)', [shard])
+  for (const stage of phases) run(stage)
 }
 
 function saveProfile() {
   const inventories = new Map()
-  const files = Object.create(null),
-    guides = Object.create(null)
+  const files = Object.create(null)
   for (const n of [1, 2, 3, 4]) {
-    const report = JSON.parse(readFileSync(reports(n)[0], 'utf8'))
-    Object.assign(guides, report.durations)
     let elapsed = 0
     for (const stage of phases) {
       const result = JSON.parse(readFileSync(timing(n, stage), 'utf8'))
       elapsed += result.elapsedMs
-      if (stage === 'guides') continue
       const plan = JSON.parse(
         readFileSync(timing(n, stage) + '.plan.json', 'utf8'),
       )
@@ -106,20 +97,9 @@ function saveProfile() {
         )
       }
     }
-    console.log(
-      'Shard ' +
-        n +
-        ': ' +
-        Math.round(elapsed / 1000) +
-        ' s, ' +
-        report.stories.length +
-        ' guides',
-    )
+    console.log('Shard ' + n + ': ' + Math.round(elapsed / 1000) + ' s')
   }
   for (const [stage, { seen, size }] of inventories)
     if (seen !== size) throw Error('Missing test modules: ' + stage)
-  writeFileSync(
-    root + '/profile.json',
-    JSON.stringify({ files, guides }) + '\n',
-  )
+  writeFileSync(root + '/profile.json', JSON.stringify({ files }) + '\n')
 }

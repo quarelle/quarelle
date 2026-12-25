@@ -1,48 +1,30 @@
-import { test as base, expect, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
+import { navigate, test } from './fixture'
+import { editOwner, gate, names, orders, owner, settled, sort } from './grid'
 
-const test = base.extend<{ monitored: void }>({
-  monitored: [
-    async ({ page }, use) => {
-      const errors: string[] = []
-      page.on('pageerror', error => errors.push(error.message))
-      page.on('response', response => {
-        if (
-          response.status() >= 400 &&
-          new URL(response.url()).pathname !== '/api/owner'
-        )
-          errors.push(response.status() + ' ' + response.url())
-      })
-      await use()
-      expect(errors).toEqual([])
-    },
-    { auto: true },
-  ],
-})
-const names = (page: Page) =>
-  page.locator('#root .data-grid__body-row [data-column-id=name]')
-const sort = async (page: Page) => {
-  await page.getByRole('columnheader').first().hover()
-  await page.locator('.column-sort__button').first().click()
-}
 test('E01 installed SSR grid hydrates in place and sorts before loading other views', async ({
   page,
 }) => {
-  await page.goto('/')
+  const screens: string[] = []
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname
+    if (/\/(probe|draggable|orders|export|flows)-/.test(path))
+      screens.push(path)
+  })
+  await navigate(page, '/')
   await expect(names(page).first()).toHaveText('Order')
-  expect(
-    await page.evaluate(
-      () =>
-        performance
-          .getEntriesByType('resource')
-          .filter(entry => /probe-|draggable-|orders-/.test(entry.name)).length,
-    ),
-  ).toBe(0)
+  expect(screens).toEqual([])
   await sort(page)
   await expect(names(page).first()).toHaveText('Zebra')
+  expect(screens).toEqual([])
   await expect(page.locator('#root')).toHaveAttribute('data-hydrated', 'true')
+  await expect(page.locator('#root')).toHaveAttribute(
+    'data-header-preserved',
+    'true',
+  )
 })
 async function openContext(page: Page) {
-  await page.goto('/')
+  await navigate(page, '/')
   await page.getByRole('button', { name: 'Check context' }).click()
   await expect(page.getByText('Shared context', { exact: true })).toBeVisible()
 }
@@ -54,12 +36,20 @@ test('E02 custom toolbar shares the filter and field adapter', async ({
     '[role="toolbar"] [data-product-field] [data-testid="quick-search"]',
   )
   const count = page.getByTestId('filtered-rows-count')
-  await search.fill('Absent')
+  const results = page
+    .locator('[data-qrl-grid]')
+    .nth(1)
+    .locator('.data-grid__body-row [data-column-id=name]')
+  await search.fill('Test')
   await expect(count).toBeVisible()
-  await expect(page.getByText('Test', { exact: true })).toHaveCount(0)
+  await expect(count).toHaveText(/\b1\D+2\b/)
+  await expect(results).toHaveText(['Test'])
+  await search.fill('Absent')
+  await expect(count).toHaveText(/\b0\D+2\b/)
+  await expect(results).toHaveCount(0)
   await search.clear()
   await expect(count).toHaveCount(0)
-  await expect(page.getByText('Test', { exact: true })).toBeVisible()
+  await expect(results).toHaveText(['Test', 'Other'])
   await expect(page.getByRole('link', { name: 'Directory' })).toBeVisible()
   await expect(
     page.getByRole('checkbox', { name: 'Include totals' }),
@@ -76,85 +66,85 @@ test('E03 help returns focus to the second grid', async ({ page }) => {
   await page.keyboard.press('ControlOrMeta+Slash')
   const shortcuts = page.getByTestId('keyboard-shortcuts')
   await expect(shortcuts).toBeVisible()
+  await expect(
+    page.locator('#probe-portal').getByTestId('keyboard-shortcuts'),
+  ).toHaveCount(1)
+  await expect(shortcuts.locator('input')).toBeFocused()
   await page.keyboard.press('Escape')
   await expect(shortcuts).toHaveCount(0)
   await expect(cell).toBeFocused()
   await expect(names(page).first()).toHaveText('Order')
 })
 test('E04 pinned rows move in order', async ({ page }) => {
-  await page.goto('/')
+  await navigate(page, '/')
   await page.locator('#drag').click()
   const handles = page.getByRole('button', { name: 'Move row', exact: true })
   await handles.nth(1).waitFor({ state: 'attached' })
-  await expect(names(page).nth(0)).toHaveText('Order')
-  await expect(names(page).nth(1)).toHaveText('Zebra')
+  const pinned = page.locator('[data-body-edge="top"] [data-column-id=name]')
+  const center = page.locator('.data-grid__body [data-column-id=name]')
+  await expect(pinned).toHaveText(['Order', 'Zebra'])
+  await expect(center).toHaveText(['Third'])
   await handles.first().press('Enter')
   await page.locator('[data-item-id="moveDown"]').click()
-  await expect(names(page).nth(0)).toHaveText('Zebra')
-  await expect(names(page).nth(1)).toHaveText('Order')
+  await expect(pinned).toHaveText(['Zebra', 'Order'])
+  await expect(center).toHaveText(['Third'])
 })
 test('E05 virtual list reaches the final item', async ({ page }) => {
   await openContext(page)
   const list = page.getByRole('listbox', { name: 'Virtual list' })
+  await expect(
+    list.getByRole('option', { name: 'Item 1', exact: true }),
+  ).toBeVisible()
   await list.press('End')
   await expect(
     list.getByRole('option', { name: 'Item 999', exact: true }),
   ).toBeVisible()
-  expect(await list.getByRole('option').count()).toBeLessThan(1000)
+  // The integration suite measures window growth. Here the old window must go.
+  await expect(
+    list.getByRole('option', { name: 'Item 1', exact: true }),
+  ).toHaveCount(0)
   await list.press('Enter')
   await expect
     .poll(() => list.evaluate(el => el.closest('section')?.dataset.selected))
     .toBe('999')
 })
 
-const owner = (page: Page) =>
-  page.locator('.data-grid__body-row [data-column-id=owner]').first()
-async function orders(page: Page, failOnce = false) {
-  const rows = ['Gamma', 'Beta', 'Alpha', 'Beta extra'].map((name, i) => ({
-    name,
-    id: String(i),
-    owner: { id: 'old', name: 'Old' },
-  }))
-  const writes: string[] = []
-  await page.route('**/api/orders', route => route.fulfill({ json: rows }))
-  await page.route('**/api/owners?*', route =>
-    route.fulfill({ json: [{ id: 'ab', name: 'Abel' }] }),
-  )
-  await page.route('**/api/owner', async route => {
-    writes.push(route.request().postDataJSON().id)
-    if (failOnce && writes.length === 1) return route.fulfill({ status: 409 })
-    rows[0]!.owner = { id: writes.at(-1)!, name: 'Abel' }
-    await route.fulfill({ json: rows })
-  })
-  await page.goto('/?orders')
-  await expect(owner(page)).toHaveText('Old')
-  return writes
-}
-async function editOwner(page: Page) {
-  await owner(page).hover()
-  await owner(page).locator('.cell__button button').first().click()
-  const input = page.getByTestId('edit-select')
-  await expect(input).toBeFocused()
-  return input
-}
 test('E06 rejected save can be retried and persists after reload', async ({
   page,
+  expectFailure,
 }) => {
+  expectFailure('PUT', '/api/owner', 409)
   const writes = await orders(page, true)
-  await editOwner(page)
+  const change = { rowId: '1', ownerId: 'ab' }
+  const input = await editOwner(page, change.rowId)
+  await input.fill('ab')
   await page.getByTestId('edit-options').getByText('Abel').click()
-  await expect.poll(() => writes).toEqual(['ab'])
-  await page.getByTestId('failure-log-button').click()
-  await expect(page.getByTestId('failure-log')).toContainText('Save refused')
-  await page
-    .getByTestId('failure-log')
-    .locator('button[data-action=retry]')
-    .click()
-  await expect.poll(() => writes).toEqual(['ab', 'ab'])
-  await expect(owner(page)).toHaveText('Abel')
-  await page.reload()
-  await expect(owner(page)).toHaveText('Abel')
-  expect(writes).toEqual(['ab', 'ab'])
+  await expect.poll(() => writes).toEqual([change])
+  const journal = page.getByTestId('failure-log-button')
+  const log = page.getByTestId('failure-log')
+  await journal.click()
+  await expect(log).toContainText('Save refused')
+  await page.keyboard.press('Escape')
+  await expect(log).toBeHidden()
+  await sort(page)
+  await expect(names(page)).toHaveText(['Gamma', 'Beta extra'])
+  await journal.click()
+  await expect(log).toContainText('Save refused')
+  await log.locator('button[data-action=retry]').click()
+  await expect.poll(() => writes).toEqual([change, change])
+  async function checkOwners() {
+    await expect(owner(page, '1')).toHaveText('Abel')
+    await expect(owner(page, '0')).toHaveText('Old')
+  }
+  await checkOwners()
+  if (!(await log.isVisible())) await journal.click()
+  await expect(log).toBeVisible()
+  await expect(log).not.toContainText('Save refused')
+  await expect(log.locator('[data-action=retry]')).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await navigate(page)
+  await checkOwners()
+  expect(writes).toEqual([change, change])
 })
 test('E07 filtering resets the page and retains sorting', async ({ page }) => {
   await orders(page)
@@ -174,30 +164,32 @@ test('E08 obsolete owner response never replaces the latest match', async ({
   page,
 }) => {
   const writes = await orders(page)
-  let release!: () => void
-  const blocked = new Promise<void>(resolve => {
-    release = resolve
-  })
+  const { blocked, release } = gate()
   await page.route('**/api/owners?q=a', async route => {
     await blocked
     await route.fulfill({ json: [{ id: 'a', name: 'Alice' }] })
   })
-  const input = await editOwner(page)
-  await page.getByTestId('edit-options').getByText('Abel').waitFor()
-  const stale = page.waitForRequest('**/api/owners?q=a')
-  await input.fill('a')
-  await stale
-  const latest = page.waitForResponse('**/api/owners?q=ab')
-  await input.fill('ab')
-  await latest
-  const list = page.getByTestId('edit-options')
-  await expect(list.getByText('Abel')).toBeVisible()
-  const finished = page.waitForEvent('requestfinished', request =>
-    request.url().endsWith('?q=a'),
-  )
-  release()
-  await finished
-  await expect(list.getByText('Alice')).toHaveCount(0)
-  await input.press('Enter')
-  await expect.poll(() => writes).toEqual(['ab'])
+  try {
+    const input = await editOwner(page, '0')
+    await page.getByTestId('edit-options').getByText('Initial').waitFor()
+    const stale = page.waitForRequest('**/api/owners?q=a')
+    await input.fill('a')
+    await stale
+    const latest = page.waitForResponse('**/api/owners?q=ab')
+    await input.fill('ab')
+    await latest
+    const list = page.getByTestId('edit-options')
+    await expect(list.getByText('Abel')).toBeVisible()
+    release()
+    await settled(page, 'owner:a')
+    await expect(list.getByText('Alice')).toHaveCount(0)
+    await expect(list.locator('[data-highlighted]')).toHaveText('Abel')
+    const saved = page.waitForResponse('**/api/owner')
+    await input.press('Enter')
+    expect((await saved).status()).toBe(200)
+    await expect(owner(page, '0')).toHaveText('Abel')
+    await expect.poll(() => writes).toEqual([{ rowId: '0', ownerId: 'ab' }])
+  } finally {
+    release()
+  }
 })

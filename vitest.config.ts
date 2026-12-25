@@ -1,3 +1,4 @@
+import { nodeProjects } from './vitest.node.config.ts'
 import { TimedSequencer, timingReporter } from './tools/testing/ciTimings.ts'
 import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vitest/config'
@@ -57,7 +58,7 @@ export default defineConfig({
       },
       ...storyProjects('grid'),
       ...storyProjects('ui'),
-      './vitest.node.config.ts',
+      ...nodeProjects,
     ],
   },
 })

@@ -107,6 +107,7 @@
       placeholder="Filter by name, file, ID or error"
     /><span id="count"></span>
   </header>
+  <p id="coverage-note" hidden></p>
   <aside><table></table></aside>
   <footer><button id="more">Show more</button></footer>
   <script type="application/json" id="data">
@@ -120,6 +121,7 @@
       suites,
       issues,
       requirements,
+      functional,
       jobs,
       history: trend,
     } = report
@@ -139,8 +141,12 @@
       ' · ' +
       summary.at
     for (const [title, value] of Object.entries({
-      'Test and guide records': summary.count,
+      'Test records': summary.count,
+      Profile: summary.profile,
+      Complete: summary.complete ? 'Yes' : 'No',
       Failed: summary.failed,
+      Skipped: summary.skipped,
+      Interrupted: summary.interrupted,
       'Passed after retry': summary.recovered,
       'Job or report issues': summary.issues,
     })) {
@@ -157,33 +163,362 @@
       'trend',
       'detail',
     ]
+    const fraction = (n, total) =>
+      total
+        ? n + '/' + total + ' (' + ((100 * n) / total).toFixed(1) + '%)'
+        : '—'
+    const functionalRows = areas =>
+      (areas ?? []).flatMap(area =>
+        ['featureMetrics', 'scenarioMetrics'].map(key => {
+          const metrics = area[key]
+          return {
+            area: area.area,
+            level: key === 'featureMetrics' ? 'Features' : 'Scenarios',
+            reviewedGroups: fraction(area.reviewed, area.features),
+            ...Object.fromEntries(
+              ['mapped', 'executed', 'passed', 'flaky'].map(k => [
+                k,
+                fraction(metrics[k].count, metrics.total),
+              ]),
+            ),
+          }
+        }),
+      )
+    const code = report.code
+    const codeColumns = [
+      'layer',
+      'file',
+      'lines',
+      'branches',
+      'functions',
+      'statements',
+    ]
+    function codeRow(layer, row) {
+      return {
+        layer,
+        file: row.file ?? 'Total',
+        ...Object.fromEntries(
+          codeColumns
+            .slice(2)
+            .map(k => [
+              k,
+              row[k] ? fraction(row[k].covered, row[k].total) : '—',
+            ]),
+        ),
+      }
+    }
+    const layers = code
+      ? {
+          ...code.layers,
+          [code.complete ? 'Vitest combined' : 'Vitest partial']: code.combined,
+          ...(code.diff ? { ['diff from ' + code.base]: code.diff } : {}),
+        }
+      : {}
+    const e2eRows = []
+    const diagnostics = (code?.diagnostics ?? []).map(row => ({
+      mode: 'Vitest',
+      ...row,
+    }))
+    for (const [mode, layer] of Object.entries(report.e2e ?? {})) {
+      layers['E2E mapped · ' + mode] = layer
+      const union = code?.withE2E?.[mode]
+      if (union) {
+        layers['Vitest + ' + mode] = union
+        layers['Unique E2E · ' + mode] = union.unique
+        for (const { file, kind, unmatched, ambiguous } of union.diagnostics)
+          diagnostics.push({
+            mode,
+            file,
+            kind,
+            unmatched: unmatched.length,
+            ambiguous: ambiguous.length,
+          })
+        if (union.diff)
+          layers['Diff + ' + mode] = { total: union.diff, sources: [] }
+      }
+      const extra = new Map(union?.sources.map(s => [s.file, s.extra]))
+      for (const [file, lines] of Object.entries(layer.legacyOnly))
+        diagnostics.push({
+          mode,
+          file,
+          kind: 'Legacy only',
+          lines: lines.join(', '),
+        })
+      for (const row of layer.sources) {
+        if (row.astOnly.length)
+          diagnostics.push({
+            mode,
+            file: row.file,
+            kind: 'AST only',
+            lines: row.astOnly.join(', '),
+          })
+        e2eRows.push({
+          mode,
+          file: row.file,
+          mapped: fraction(row.lines.covered, row.lines.total),
+          additional: extra.get(row.file)?.join(', ') ?? '—',
+          missed: row.missed.join(', '),
+          executed: row.covered.join(', '),
+        })
+      }
+    }
+    const interactions = (functional?.scenarios ?? []).flatMap(s =>
+      s.participants.map(participant => ({
+        owner: s.feature,
+        participant,
+        scenario: s.id,
+        status: s.status,
+        recovered: s.recovered,
+        expect: s.expect,
+      })),
+    )
+    const scenarios = (functional?.scenarios ?? []).map(s => ({
+      ...s,
+      participants: s.participants.join(', '),
+      evidence: s.tests
+        .map(t =>
+          [
+            t.level,
+            t.project,
+            t.status,
+            t.recovered ? '(retry)' : '',
+            t.file,
+            t.id ?? t.title,
+          ].join(' '),
+        )
+        .join(' · '),
+    }))
+    const scenarioColumns = [
+      'id',
+      'status',
+      'executed',
+      'recovered',
+      'expect',
+      'participants',
+      'evidence',
+    ]
     const views = {
       Issues: [['issue'], issues.map(issue => ({ issue }))],
       Failures: [
         tests,
         cases.filter(t =>
-          [
-            'failed',
-            'timedOut',
-            'interrupted',
-            'missing',
-            'regression',
-          ].includes(t.state),
+          ['failed', 'timedOut', 'regression'].includes(t.state),
         ),
       ],
       Retries: [tests, cases.filter(t => t.attempts > 1)],
+      'React 18 createRoot': [tests, cases.filter(t => t.suite === 'react18' && /^react18(-touch)? \(chromium\):/.test(t.file))],
+      'React 18 legacy': [tests, cases.filter(t => t.suite === 'react18' && t.file.startsWith('react18-legacy'))],
       Jobs: [['name', 'result'], jobs],
-      Suites: [['suite', 'count', 'ms'], suites],
+      Suites: [['suite', 'attempt', 'count', 'ms'], suites],
+      'Not executed': [
+        tests,
+        cases.filter(t =>
+          [
+            'skipped',
+            'todo',
+            'pending',
+            'queued',
+            'missing',
+            'interrupted',
+          ].includes(t.state),
+        ),
+      ],
       Slowest: [tests, [...cases].sort((a, b) => b.ms - a.ms)],
-      Guides: [tests, cases.filter(t => t.suite.startsWith('fresh-'))],
+      ...Object.fromEntries(
+        ['unit', 'integration', 'architecture', 'browser', 'light', 'dark'].map(
+          stage => [
+            stage,
+            [tests, cases.filter(t => t.suite.endsWith('-' + stage))],
+          ],
+        ),
+      ),
+      Inventory: [['suite', 'status', 'attempt', 'missing'], report.inventory],
+      Functional: [
+        [
+          'area',
+          'level',
+          'mapped',
+          'executed',
+          'passed',
+          'flaky',
+          'reviewedGroups',
+        ],
+        functionalRows(functional?.areas),
+      ],
+      'Code Coverage': [
+        codeColumns,
+        [
+          ...Object.entries(layers).map(([k, v]) => codeRow(k, v.total)),
+          ...Object.entries(layers).flatMap(([k, v]) =>
+            v.sources.map(row => codeRow(k, row)),
+          ),
+        ],
+      ],
+      'E2E lines': [
+        ['mode', 'file', 'mapped', 'additional', 'missed', 'executed'],
+        e2eRows,
+      ],
+      'Coverage diagnostics': [
+        ['mode', 'file', 'kind', 'unmatched', 'shifted', 'ambiguous', 'lines'],
+        diagnostics,
+      ],
+      'E2E history': [
+        [
+          'run',
+          'profile',
+          'method',
+          'complete',
+          'mode',
+          'tests',
+          'documents',
+          'metric',
+          'mapped',
+          'added',
+          'combined',
+          'diff',
+        ],
+        trend.flatMap(h =>
+          (h.e2e ?? []).flatMap(row =>
+            Object.entries(row.metrics ?? { lines: row.lines }).map(
+              ([metric, value]) => {
+                const show = m => (m ? fraction(m.covered, m.total) : '—')
+                return {
+                  ...row,
+                  run: h.run,
+                  profile: h.profile,
+                  method:
+                    h.coverageVersion === 2
+                      ? 'AST v2'
+                      : row.metrics
+                        ? 'AST v1'
+                        : 'Map points',
+                  complete: h.complete,
+                  metric,
+                  mapped: show(value),
+                  added: row.metrics
+                    ? (row.uniqueMetrics?.[metric]?.covered ?? '—')
+                    : row.added,
+                  diff: show(
+                    row.metrics ? row.diffMetrics?.[metric] : row.diff,
+                  ),
+                  combined: show(
+                    row.metrics ? row.combinedMetrics?.[metric] : row.combined,
+                  ),
+                }
+              },
+            ),
+          ),
+        ),
+      ],
+      'Functional history': [
+        [
+          'run',
+          'profile',
+          'complete',
+          'area',
+          'level',
+          'mapped',
+          'executed',
+          'passed',
+          'flaky',
+        ],
+        trend.flatMap(h =>
+          functionalRows(h.functional).map(row => ({
+            ...row,
+            run: h.run,
+            profile: h.profile,
+            complete: h.complete,
+          })),
+        ),
+      ],
+      'Code history': [
+        [
+          'run',
+          'profile',
+          'method',
+          'complete',
+          'codeComplete',
+          ...codeColumns.slice(2),
+        ],
+        trend
+          .filter(h => h.code)
+          .map(h => ({
+            ...h,
+            method: h.coverageVersion ?? 1,
+            ...codeRow('combined', h.code),
+          })),
+      ],
+      Features: [
+        [
+          'id',
+          'title',
+          'reviewed',
+          'status',
+          'total',
+          'bound',
+          'executed',
+          'recovered',
+          'passed',
+          'exports',
+        ],
+        functional?.features ?? [],
+      ],
+      E2E: [
+        [
+          'id',
+          'scenario',
+          'local',
+          'localRecovered',
+          'installed',
+          'installedRecovered',
+        ],
+        [...(functional?.delivery ?? [])].sort((a, b) =>
+          a.id.localeCompare(b.id),
+        ),
+      ],
+      Scenarios: [scenarioColumns, scenarios],
+      Interactions: [
+        ['owner', 'participant', 'scenario', 'status', 'recovered', 'expect'],
+        interactions,
+      ],
+      'Needs attention': [
+        scenarioColumns,
+        scenarios.filter(s => s.status !== 'passed' || s.recovered),
+      ],
+      Gaps: [
+        scenarioColumns,
+        scenarios.filter(s =>
+          ['missing', 'ambiguous', 'not-run', 'skipped', 'incomplete'].includes(
+            s.status,
+          ),
+        ),
+      ],
       Requirements: [['id', 'status', 'adr', 'coveredBy'], requirements],
-      Performance: [tests, cases.filter(t => t.suite === 'performance')],
+      Performance: [
+        [
+          'run',
+          'ref',
+          'caseId',
+          'key',
+          'medianA',
+          'medianB',
+          'ratio',
+          'verdict',
+        ],
+        trend.flatMap(h =>
+          (h.performance ?? []).map(r => ({ ...r, run: h.run })),
+        ),
+      ],
       History: [
         [
           'at',
           'run',
           'attempt',
           'sha',
+          'profile',
+          'complete',
+          'skipped',
+          'interrupted',
           'count',
           'failed',
           'recovered',
@@ -200,6 +535,17 @@
       limit = 100
     function show() {
       const [columns, rows] = views[active]
+      const note = get('#coverage-note')
+      note.hidden = ![
+        'Code Coverage',
+        'E2E lines',
+        'Coverage diagnostics',
+        'E2E history',
+      ].includes(active)
+      note.textContent =
+        'E2E measures emitted browser code mapped to TS/TSX. Combined and Unique keep the Vitest ' +
+        'denominator. Unique counts additional hits only. Ambiguous and unmatched locations are ' +
+        'excluded from the gain. A dash means unavailable.'
       const q = get('input').value.trim().toLowerCase()
       const hits = q
         ? rows.filter(row =>
@@ -232,7 +578,16 @@
             add(info, 'pre', row[key])
           }
           if (
-            ['failed', 'regression', 'failure', 'cancelled'].includes(row[key])
+            [
+              'failed',
+              'timedOut',
+              'missing',
+              'interrupted',
+              'incomplete',
+              'regression',
+              'failure',
+              'cancelled',
+            ].includes(row[key])
           )
             td.className = 'bad'
         }

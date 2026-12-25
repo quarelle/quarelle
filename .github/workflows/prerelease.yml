@@ -30,6 +30,12 @@ jobs:
       - run: pnpm add -Dw @tanstack/react-table@^9 @tanstack/table-core@^9
       - run: pnpm list @tanstack/react-table @tanstack/table-core
       - run: pnpm run test:parity
+        env:
+          QUARELLE_TIMING_OUTPUT: node_modules/.cache/ci-timings/parity.json
+      - if: always()
+        uses: ./.github/actions/diagnostics
+        with:
+          suite: parity
 
   changes:
     name: New commits this week
@@ -105,7 +111,7 @@ jobs:
 
   quality:
     name: Quality report
-    needs: [parity, checks, react18, packages]
+    needs: [changes, parity, checks, react18, packages]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -120,19 +126,23 @@ jobs:
         with:
           pattern: results-pre-*
           path: tmp/raw
-      - name: Previous master history
+      - name: Resolve rerun provenance
+        if: always() && github.run_attempt > 1
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! previous=$(gh run list --workflow prerelease.yml --branch master --event schedule --limit 10 --json databaseId,status --jq '[.[] | select(.status=="completed")][0].databaseId // empty'); then
-            echo '::warning::No previous baseline available'
-            exit 0
-          fi
-          if [[ -n "$previous" && "$previous" != "$GITHUB_RUN_ID" ]]; then
-            gh run download "$previous" -n quality-pre-history -D tmp/board || echo '::notice::Previous history unavailable'
-          fi
+          mkdir -p tmp
+          for ((n=2; n<=GITHUB_RUN_ATTEMPT; n++)); do
+            gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$n/jobs?per_page=100" > "tmp/attempt-$n.json"
+          done
+      - name: Previous master history
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/testing/quality-history.sh prerelease.yml schedule quality-pre-history tmp/board
       - if: always()
         env:
+          QUALITY_PROFILE: ${{ github.event_name == 'schedule' && needs.changes.outputs.recent != 'true' && 'parity' || inputs.packages-in-barrier && 'pre-barrier' || 'pre' }}
           QUALITY_JOBS: ${{ toJSON(needs) }}
         run: node tools/testing/quality-report.mjs tmp/board tmp/raw
       - if: always()
@@ -149,3 +159,6 @@ jobs:
           name: quality-pre-history
           path: tmp/board/history.json
           overwrite: true
+      - name: Enforce report completeness
+        if: always()
+        run: node tools/testing/quality-gate.mjs tmp/board/report.json

@@ -28,10 +28,11 @@ const react18 = (name: string) =>
 
 const excluded = REACT18_EXCLUSIONS.map(exclusion => exclusion.file)
 
-const shared = {
-  setupFiles: ['./vitest.setup.ts'],
+const modes = ['react18', 'react18-legacy'] as const
+const shared = (name: typeof modes[number]) => ({
+  setupFiles: ['./vitest.setup.ts', ...(name === 'react18-legacy' ? ['./tools/react18/legacy.ts'] : [])],
   fileParallelism: false,
-}
+})
 
 export default defineConfig({
   ...base,
@@ -52,12 +53,13 @@ export default defineConfig({
   test: {
     ...suiteTimings('react18'),
     projects: [
-      {
-        extends: true,
+      ...modes.map(name => ({
+        extends: true as const,
         test: {
-          ...shared,
-          name: 'react18',
+          ...shared(name),
+          name,
           include: [
+            'tools/react18/renderer.test.tsx',
             '{tests,libs}/**/*.{test,spec}.{ts,tsx}',
             '{apps/storybook-*,tools/storybook}/stories/**/*.{test,spec}.{ts,tsx}',
           ],
@@ -77,11 +79,11 @@ export default defineConfig({
             provider: playwright({
               launchOptions: { channel: 'chromium', args: [EXPOSE_GC] },
             }),
-            instances: [{ browser: 'chromium' }],
+            instances: [{ browser: 'chromium' as const }],
             commands: testCommands,
           },
         },
-      },
+      })),
       {
         extends: true,
         test: {
@@ -96,11 +98,11 @@ export default defineConfig({
           },
         },
       },
-      {
-        extends: true,
+      ...modes.map(name => ({
+        extends: true as const,
         test: {
-          ...shared,
-          name: 'react18-touch',
+          ...shared(name),
+          name: name + '-touch',
           include: [TOUCH_SUITE],
           exclude: [...configDefaults.exclude, ...excluded],
           browser: {
@@ -113,11 +115,11 @@ export default defineConfig({
               },
               contextOptions: { hasTouch: true },
             }),
-            instances: [{ browser: 'chromium' }],
+            instances: [{ browser: 'chromium' as const }],
             commands: testCommands,
           },
         },
-      },
+      })),
     ],
   },
 })

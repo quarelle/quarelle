@@ -23,6 +23,7 @@ concurrency:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   compare:
@@ -65,6 +66,13 @@ jobs:
             pnpm run perf:compare "$REF" --install
           fi
       - if: always()
+        name: Previous performance history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/testing/quality-history.sh perf.yml schedule quality-perf-history performance-results/board
+      - if: always()
+        env:
+          QUALITY_PROFILE: perf
         run: node tools/testing/quality-report.mjs performance-results/board performance-results
       - if: always()
         uses: actions/upload-artifact@v4
@@ -72,3 +80,11 @@ jobs:
           name: perf-compare-${{ github.run_attempt }}
           path: performance-results/
           if-no-files-found: ignore
+      - if: always() && github.event_name == 'schedule' && github.ref == 'refs/heads/master'
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-perf-history
+          path: performance-results/board/history.json
+          overwrite: true
+      - if: always()
+        run: node tools/testing/quality-gate.mjs performance-results/board/report.json

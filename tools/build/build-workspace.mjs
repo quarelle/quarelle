@@ -5,12 +5,13 @@ import {
   readFileSync,
   writeFileSync,
 } from 'node:fs'
-import { basename, dirname, join, relative, resolve } from 'node:path'
+import { basename, dirname, join, relative, resolve, sep } from 'node:path'
 import ts from 'typescript'
 import { build } from 'vite'
 import { componentStyles } from './browserEntries.ts'
 import { BUILD_TARGET } from '../../browser-targets.ts'
 import { withExtensions } from './declarations.ts'
+import { saveMaps, workerMaps } from './sourceMaps.mjs'
 import { splitFields, emitFields } from './field-runtime.mjs'
 
 const root = resolve(import.meta.dirname, '../..')
@@ -25,6 +26,8 @@ const sharedPackage = project === dirname(primitives)
 if (!core && !ui && !plugins && !sharedPackage && !controls)
   throw Error('Run from a package directory')
 const outDir = join(project, 'dist')
+let fieldMaps = {}
+let workerMap
 const entries = { index: join(project, 'src/index.ts') }
 const bridge = '@quarelle/core-runtime/internal'
 const shared = new Map()
@@ -141,7 +144,7 @@ for (const statement of ts.createSourceFile(
     for (const item of statement.exportClause.elements)
       lucideNames.add(item.name.text)
 }
-function splitLucideImports(code, id) {
+function splitLucideImports(code, id, options) {
   if (
     sharedPackage ||
     (!id.endsWith('.tsx') && !id.endsWith('.ts')) ||
@@ -149,7 +152,7 @@ function splitLucideImports(code, id) {
   )
     return
   const source = ts.createSourceFile(id, code, ts.ScriptTarget.Latest)
-  let result = code
+  let result
   for (const node of [...source.statements].reverse()) {
     if (
       !ts.isImportDeclaration(node) ||
@@ -171,12 +174,10 @@ function splitLucideImports(code, id) {
     const imports = [`import { ${common.join(', ')} } from '${lucideEntry}'`]
     if (local.length)
       imports.push(`import { ${local.join(', ')} } from 'lucide-react'`)
-    result =
-      result.slice(0, node.getStart(source)) +
-      imports.join('\n') +
-      result.slice(node.end)
+    result ??= options.magicString
+    result.overwrite(node.getStart(source), node.end, imports.join('\n'))
   }
-  if (result !== code) return result
+  if (result) return { code: result }
 }
 const partition = {
   name: 'quarelle-package-boundaries',
@@ -207,7 +208,7 @@ const partition = {
   },
   generateBundle(_, bundle) {
     if (sharedPackage) splitFields(this, bundle, stage)
-    if (controls) emitFields(this, stage)
+    if (controls) fieldMaps = emitFields(this, stage)
     for (const chunk of Object.values(bundle)) {
       if (chunk.type !== 'chunk') continue
       if (
@@ -247,6 +248,14 @@ await build({
   root,
   publicDir: false,
   plugins: [partition, componentStyles()],
+  worker: {
+    plugins: () => [
+      workerMaps(outDir, entry => {
+        workerMap = entry
+      }),
+    ],
+    rolldownOptions: { output: { dir: outDir } },
+  },
   resolve: {
     alias: [
       {
@@ -260,6 +269,7 @@ await build({
   },
   build: {
     target: BUILD_TARGET,
+    sourcemap: 'hidden',
     cssCodeSplit: true,
     outDir,
     emptyOutDir: true,
@@ -271,6 +281,7 @@ await build({
         '.js',
     },
     rollupOptions: {
+      experimental: { nativeMagicString: true },
       external: [/^react(?:\/|$)/, /^react-dom(?:\/|$)/, /^@tanstack\//],
       output: {
         preserveModules: true,
@@ -280,6 +291,14 @@ await build({
     },
   },
 })
+saveMaps(outDir, join(project, '.source-maps/index.json'), fieldMaps)
+if (plugins) {
+  if (!workerMap) throw Error('Missing inline XLSX worker map')
+  writeFileSync(
+    join(project, '.source-maps/worker.json'),
+    JSON.stringify(workerMap),
+  )
+}
 for (const file of ['LICENSE', 'THIRD_PARTY_LICENSES.txt'])
   copyFileSync(join(root, file), join(outDir, file))
 
@@ -351,6 +370,25 @@ function emitDeclarations() {
     if (sharedPackage && typeof manifest.exports[key] === 'string') continue
     const entry = join(types, relative(root, path).replace(/\.ts$/, '.d.ts'))
     emit(entry)
+    if (plugins && name === 'index') {
+      // Registration can be erased from .d.ts even when it extends ColumnDef.
+      // Keep those augmentations reachable without adding runtime imports.
+      const imports = []
+      for (const [file, text] of emitted) {
+        if (
+          seen.has(file) ||
+          !file.startsWith(join(types, 'libs/plugins') + sep) ||
+          !/^declare module ['"]@tanstack\/react-table['"]/m.test(text)
+        )
+          continue
+        emit(file)
+        const spec = relative(dirname(entry), file)
+          .replaceAll('\\', '/')
+          .replace(/\.d\.ts$/, '.js')
+        imports.push(`import '${spec}'\n`)
+      }
+      appendFileSync(entry, imports.sort().join(''))
+    }
     // Дополнение PluginLabels должно попасть в модуль, объявляющий интерфейс.
     if (core && name === 'pluginLabels') continue
     const target = relative(outDir, entry)

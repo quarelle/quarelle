@@ -49,6 +49,8 @@
       "{workspaceRoot}/tools/build/declarations.ts",
       "{workspaceRoot}/tools/build/build-workspace.mjs",
       "{workspaceRoot}/tools/build/field-runtime.mjs",
+      "{workspaceRoot}/tools/build/sourceMaps.mjs",
+      "{workspaceRoot}/tools/build/sourceMapColumns.ts",
       "{workspaceRoot}/LICENSE",
       "{projectRoot}/THIRD_PARTY_LICENSES.txt",
       "{workspaceRoot}/THIRD_PARTY_LICENSES.txt"
