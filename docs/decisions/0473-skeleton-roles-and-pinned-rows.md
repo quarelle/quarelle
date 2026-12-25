@@ -2,7 +2,7 @@
 
 - **Слой:** L4, Grid UI. Представление строк согласует размеры заглушек с размещением закреплённых строк.
 
-Статус — принято. Уточняет [0241](0241-row-pinning.md), [0243](0243-design-system-components.md) и [0472](0472-private-adapter-types.md).
+Статус — принято. Уточняет [0241](0241-row-pinning.md), [0243](../handbook/replacing-components-and-icons.md) и [0472](../handbook/replacing-components-and-icons.md).
 
 По итогам [аудита](../research/grid-skeleton-usage.md) в UiComponents только Checkbox и IconButton объявляют статическое свойство skeleton. Остальные 18 прежних получателей необязательного свойства сохраняют сигнатуру адаптера без него. Один компонент с геометрией можно передать также в ToolbarButton. Пять прежних явных запретов сохраняются.
 

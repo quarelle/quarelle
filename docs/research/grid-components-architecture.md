@@ -2,7 +2,7 @@
 
 Решение по панелям принято в [ADR 0476](../handbook/layout-sizing-and-pinning.md). Ниже описано состояние до переноса. После переноса в components осталось 23 роли.
 
-Архитектурное ревью после [разбора поиска](search-field-ownership.md). Предложения не меняют [ADR 0243](../decisions/0243-design-system-components.md), [ADR 0465](../decisions/0465-grid-component-adapters.md) и текущий API. Проверены объявления, потребители, пути разрешения и существующие проверки в исходниках. Это не прогон визуальных тестов.
+Архитектурное ревью после [разбора поиска](search-field-ownership.md). Предложения не меняют [ADR 0243](../handbook/replacing-components-and-icons.md), [ADR 0465](../handbook/replacing-components-and-icons.md) и текущий API. Проверены объявления, потребители, пути разрешения и существующие проверки в исходниках. Это не прогон визуальных тестов.
 
 ## Вывод
 

@@ -1,6 +1,6 @@
 # Типы подмены Question и StatusIcon
 
-По [ADR 0471](../decisions/0471-question-status-icon-roles.md) отдельные экспорты QuestionProps и StatusIconProps из старого /ui удалены по примеру [CellIssue](../decisions/0470-cell-issue-role.md). Обе роли DataGrid.components сохранены.
+По [ADR 0471](../handbook/replacing-components-and-icons.md) отдельные экспорты QuestionProps и StatusIconProps из старого /ui удалены по примеру [CellIssue](../handbook/replacing-components-and-icons.md). Обе роли DataGrid.components сохранены.
 
 | Роль из @tessera-grid/core  | Кто передаёт параметры                                                                                                                  | Что важно сохранить                                                                                           |
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |

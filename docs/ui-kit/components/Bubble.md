@@ -155,7 +155,7 @@ export function BalanceChange({ delta }: { delta: number }) {
 
 В [Bubble.module.css](../../../libs/ui/bubble/src/Bubble.module.css) проверьте цвета тонов и
 `--qrl-comp-bubble-font-size`. При подмене роли сохраните `ref`, класс, стиль, атрибуты
-и содержимое на корневом элементе ([ADR 0243](../../decisions/0243-design-system-components.md)).
+и содержимое на корневом элементе ([Replacing components and icons](../../handbook/replacing-components-and-icons.md)).
 За положение на кнопке отвечает [IconButton](../../handbook/buttons-and-feedback.md).
 
 В [UI.Bubble.stories.tsx](../../../apps/storybook-ui/stories/UI.Bubble.stories.tsx) проверьте, что при

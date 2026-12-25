@@ -60,7 +60,7 @@ node tools/research/audit-module-map.mjs
 | columnFiltering |                      3 | Оболочка и обе ленивые панели получают FilterPanelProps из FilterPanel.types.ts                                     |
 | rowExpanding    |                      3 | Обработка ответов, сужение состояния и сверка строк читают RowExpandPending из types.ts без зависимости от фичи     |
 
-В core-runtime устранены четыре пары. Контексты Bubble, Skeleton и NavigationItem получают типы пропсов напрямую из контрактов своих компонентов. Ленивый TooltipImpl читает TooltipProps и TooltipSide из tooltipProps.ts без обратной зависимости от триггера. Реестр грида использует те же контракты. По образцу [ADR 0430](../decisions/0430-ui-role-contracts.md) проверка архивов требует единственного владельца деклараций и отсутствия JavaScript для этих модулей. Публичные импорты не меняются.
+В core-runtime устранены четыре пары. Контексты Bubble, Skeleton и NavigationItem получают типы пропсов напрямую из контрактов своих компонентов. Ленивый TooltipImpl читает TooltipProps и TooltipSide из tooltipProps.ts без обратной зависимости от триггера. Реестр грида использует те же контракты. По образцу [ADR 0430](../handbook/replacing-components-and-icons.md) проверка архивов требует единственного владельца деклараций и отсутствия JavaScript для этих модулей. Публичные импорты не меняются.
 
 ## Цикл внутри TanStack Virtual
 

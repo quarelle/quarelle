@@ -7,7 +7,7 @@ description: Выбор, разработка и ревью компоненто
 
 1. От корня откройте `AGENTS.md`, `docs/ui-kit/README.md` и `docs/architecture/ui-kit.md`. Найдите готовый компонент, его гайд в `docs/ui-kit/components`, главу `docs/handbook` или соответствующий ADR и ближайший рабочий пример. Выберите относящиеся к задаче стандарты и паттерны. Для компонента без ревью сверяйте фактическое поведение с историями и реализацией.
 2. Для повторяемого контрола проверьте публичный экспорт в `packages/ui/src/index.ts`. Специфичное представление оставьте владельцу функции. Определите владельца состояния, обработчики и клавиатурное поведение.
-3. Границу адаптера грида определите по `docs/architecture/component-overrides.md`. Проверьте роль в `libs/grid/rendering/src/controls/components.tsx` и правила `docs/decisions/0243-design-system-components.md`. Сохраните стандартное отображение и подмену. Перед изменением контракта следуйте согласованию из `AGENTS.md`.
+3. Границу адаптера грида определите по `docs/architecture/component-overrides.md`. Проверьте роль в `libs/grid/rendering/src/controls/components.tsx` и правила `docs/handbook/replacing-components-and-icons.md`. Сохраните стандартное отображение и подмену. Перед изменением контракта следуйте согласованию из `AGENTS.md`.
 
 ## При создании и ревью
 

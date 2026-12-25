@@ -1,6 +1,6 @@
 # Подмена редактора справочника в DataGrid
 
-Исследование для [сложных полей](grid-complex-field-roles.md). Роль `components.Combobox` принята в [ADR 0479](../decisions/0479-grid-combobox-role.md). Ниже приведены этапы исследования. Итоговый контракт описан в UiRoleProps. [Роль Select](../decisions/0478-grid-select-role.md) остаётся для коротких списков без поиска.
+Исследование для [сложных полей](grid-complex-field-roles.md). Роль `components.Combobox` принята в [ADR 0479](../handbook/replacing-components-and-icons.md). Ниже приведены этапы исследования. Итоговый контракт описан в UiRoleProps. [Роль Select](../handbook/replacing-components-and-icons.md) остаётся для коротких списков без поиска.
 
 ## Что получает адаптер
 

@@ -25,7 +25,7 @@ _Контекст → Решение → Последствия_. Номера �
 | [0015](../handbook/grouping-trees-and-totals.md) | Раскрытие строк: плагин rowExpanding (RE1–RE11) | Перенесён в handbook |
 | [0016](../handbook/grouping-trees-and-totals.md) | Группировка строк: плагин rowGrouping (RG1–RG11) | Перенесён в handbook |
 | [0017](../handbook/principles-and-tokens.md) | UI-компоненты: контракт и покрытие (IB/TT/SW/SK/PR/IC) | Перенесён в handbook |
-| [0018](0018-external-theming.md) | Внешняя темизация: переопределяемый слой токенов + тени (TH1–TH8) | Принято |
+| [0018](../handbook/themes.md) | Внешняя темизация: переопределяемый слой токенов + тени (TH1–TH8) | Перенесён в handbook |
 | [0019](../handbook/principles-and-tokens.md) | Архитектура токенов: 3 уровня `--qrl-ref/sys/comp` (T-R1–T-R10, TK1–TK4) | Перенесён в handbook |
 | [0020](../handbook/accessibility.md) | Доступность (a11y): роли, имена, индексы, axe (A1–A5) | Перенесён в handbook |
 | [0021](../handbook/keyboard.md) | Клавиатурная навигация: роль grid, roving tabindex и клавиши; с ADR 0170 — опция ядра `enableKeyboardNavigation` (KN1–KN14) | Перенесён в handbook |
@@ -97,7 +97,7 @@ _Контекст → Решение → Последствия_. Номера �
 | [0087](../handbook/accessibility.md) | Высокая контрастность: в `forced-colors` выбор и выделение — `Highlight`, подсветка — `Mark`, слои на масках (линии дерева, скелет, блик, вспышка) — `forced-color-adjust: none` и системные цвета, меню и примитивы различимы (HC1–HC13) | Перенесён в handbook |
 | [0088](0088-increased-contrast.md) | Повышенный контраст: тона грида из пяти рычагов, надстройка `prefers-contrast: more` и проп `contrast` поднимают рычаги, запасную рамку и тексты до 7:1, контур тоном линий там, где заливка за текстом не даёт 3:1 (MC1–MC11) | Принято |
 | [0089](0089-contrast-matrix.md) | Матрица контраста: WCAG AA (в повышенном контрасте — 7:1) по отрисованным состояниям тела, шапки, панелей и поповеров в двух темах, двух режимах и двух палитрах; axe `incomplete` на тексте — падение; база известных нарушений только сокращается (CX1–CX8) | Принято |
-| [0090](0090-theme-source-and-switching.md) | Источник темы и её смена: `colorMode` — `auto`, `light` или `dark`, `light` работает и под тёмным предком; грид гасит переходы на кадр смены — тема меняется в одном кадре; порталы и `color-scheme` следуют фактической теме; предупреждение о смеси палитр (TM1–TM12) | Принято |
+| [0090](../handbook/themes.md) | Источник темы и её смена: `colorMode` — `auto`, `light` или `dark`, `light` работает и под тёмным предком; грид гасит переходы на кадр смены — тема меняется в одном кадре; порталы и `color-scheme` следуют фактической теме; предупреждение о смеси палитр (TM1–TM12) | Перенесён в handbook |
 | [0091](../handbook/packages-and-boundaries.md) | Совместимость окружений: все браузерные наборы на React 18 (`test:react18`), StrictMode в тестах по умолчанию, SSR с гидратацией, `check:package` — архив пакета в фикстурах ESM, CJS, TS `node16` и `@types/react@18`, publint, arethetypeswrong, `'use client'` во входах (EV1–EV9) | Перенесён в handbook |
 | [0092](../handbook/how-we-measure-speed.md) | Утечки памяти: набор `memory/` в `npm test` — после размонтирования, пересоздания таблицы и долгой сессии грид собирается, а узлы, обработчики, куча и срезы store не растут (CDP и `WeakRef`, dev и прод); путь удержания при падении; страж кэшей (LK1–LK15) | Перенесён в handbook |
 | [0093](../handbook/how-we-test.md) | Каталог визуальных состояний: каждое видимое состояние — история Storybook; истории идут в `npm test` (addon-vitest, axe, `play`), детерминированный `preview`, псевдо-состояния, оси темы, палитры, контраста и ширины; снимки — Chromatic после CI (VR1–VR16) | Перенесён в handbook |
@@ -139,7 +139,7 @@ _Контекст → Решение → Последствия_. Номера �
 | [0129](../handbook/buttons-and-feedback.md) | Включённое состояние кнопок: бабл в базе `IconButton` — точка, число `count` на углу кнопки, свой значок `activeIcon`, `SlotAction.count` вместо `adornment`; раскрытие строки — не включённое; ожидание и отказ главнее бабла; состояние скринридеру — подписью (AV1–AV11) | Перенесён в handbook |
 | [0130](../handbook/how-we-test.md) | Перетаскивание в каталоге и близнецы шагов гайда: область `drag` реестра состояний шагами гайдов, близнец высокой контрастности у каждого шага гайда, перетаскивание из `play` событиями указателя, сценарии DnD на гайдах (DG1–DG7) | Перенесён в handbook |
 | [0131](../handbook/layout-sizing-and-pinning.md) | Высота таблицы: `height` числом, процентами и `'auto'`, `maxHeight`, умолчания `100%`; один раздел историй `Core/Sizing` с ADR 0077, рамка контейнера в историях (GH1–GH4) | Перенесён в handbook |
-| [0132](0132-key-value-localization.md) | Локализация словарём ключ-значение: значение подписи — строка-шаблон или функция, подстановки `{имя}`, формы числа суффиксами ключа по `Intl.PluralRules`, числа и списки по проп `locale`, составные подписи — отдельными ключами (LC1–LC11) | Принято |
+| [0132](../handbook/languages-and-formats.md) | Локализация словарём ключ-значение: значение подписи — строка-шаблон или функция, подстановки `{имя}`, формы числа суффиксами ключа по `Intl.PluralRules`, числа и списки по проп `locale`, составные подписи — отдельными ключами (LC1–LC11) | Перенесён в handbook |
 | [0133](../handbook/layout-sizing-and-pinning.md) | Скрытие всех колонок: последнюю колонку можно скрыть (снимает CV9), флажок «Все колонки» корнем дерева меню с линиями дерева, подвал «Выбрано: N колонок» и «Сбросить», один предел ширины поповеров (HA1–HA12) | Перенесён в handbook |
 | [0134](../handbook/waiting-errors-and-cancelling.md) | Вспышка итога на цели асинхронного действия: `arrived` синим, `accepted` зелёным, `reverted` красным ритмом кнопки-инициатора; публичный `table.flashOutcome` вне подсветки приложения, слой фона под текстом; правка ячейки, переносы, ленивые дети и `onExpandRow` — на одном механизме, токены прихода и сохранения удаляются (OF1–OF20) | Перенесён в handbook |
 | [0135](../handbook/buttons-and-feedback.md) | Кнопки грида 28px: свой токен `--qrl-comp-grid-button-size` у кнопок ячеек, шапки и строк (тулбар и панели — 32px), отступ у кнопки на краю — иконка на линии текста, вместимость шапки и ширина служебных колонок от размера из темы; ручки и флажок без изменений (GZ1–GZ12) | Перенесён в handbook |
@@ -198,7 +198,7 @@ _Контекст → Решение → Последствия_. Номера �
 | [0188](../handbook/server-side-data.md) | Охват страницы в «Выбрать всё» SSRM: строки страницы с догрузкой, без пагинации — весь итог | Перенесён в handbook |
 | [0189](../handbook/server-side-data.md) | Вложение, вынос и соседние группы в SSRM из меню ручки и клавишами | Перенесён в handbook |
 | [0190](../handbook/server-side-data.md) | Выгрузка в SSRM без серверного режима: страница и выборка с догрузкой до предела | Перенесён в handbook |
-| [0191](0191-palette-on-shadcn-and-tailwind.md) | Единая палитра: роли shadcn, значения Tailwind v4, правило ступеней и своё кольцо фокуса |
+| [0191](../handbook/themes.md) | Перенесён в handbook |
 | [0192](../handbook/server-side-data.md) | Перенесён в handbook |
 | [0193](../handbook/state-and-updates.md) | Перенесён в handbook |
 | [0194](../handbook/our-row-engine.md) | Перенесён в handbook |
@@ -250,7 +250,7 @@ _Контекст → Решение → Последствия_. Номера �
 | [0240](../handbook/filtering-and-search.md) | Кэш числового форматирования холодного поиска (QTN1–QTN4) | Перенесён в handbook |
 | [0241](0241-row-pinning.md) | Закрепление строк сверху и снизу: плагины rowPinningModel и rowPinning, режим показа при фильтре и странице, `getPinnedRows` серверной модели (RPN1–RPN36) | Принято |
 | [0242](../handbook/buttons-and-feedback.md) | Текстовые ссылки UI-кита | Перенесён в handbook |
-| [0243](0243-design-system-components.md) | Компоненты дизайн-системы экземпляра таблицы и представления плагинов | Принято |
+| [0243](../handbook/replacing-components-and-icons.md) | Компоненты дизайн-системы экземпляра таблицы и представления плагинов | Перенесён в handbook |
 | [0244](../handbook/filtering-and-search.md) | Публичные контроллеры поиска и пагинации | Перенесён в handbook |
 | [0245](../handbook/actions-and-menus.md) | Список продуктового Select внутри панели Tessera | Перенесён в handbook |
 | [0246](../handbook/actions-and-menus.md) | Продуктовое меню действий строки целиком | Перенесён в handbook |
@@ -263,7 +263,7 @@ _Контекст → Решение → Последствия_. Номера �
 | [0253](../handbook/buttons-and-feedback.md) | Положение Bubble относительно иконки | Перенесён в handbook |
 | [0254](../handbook/buttons-and-feedback.md) | Размер значка компактной IconButton | Перенесён в handbook |
 | [0255](../handbook/principles-and-tokens.md) | Публичные компоненты UI-кита по мере ревью | Перенесён в handbook |
-| [0256](0256-automatic-ui-styles.md) | Стили грида и самостоятельных компонентов | Принято |
+| [0256](../handbook/themes.md) | Стили грида и самостоятельных компонентов | Перенесён в handbook |
 | [0257](../handbook/buttons-and-feedback.md) | Ограничение числа в Bubble | Перенесён в handbook |
 | [0258](../handbook/popovers-and-tooltips.md) | Положение и поведение Tooltip | Перенесён в handbook |
 | [0259](../handbook/principles-and-tokens.md) | Разделы UI Kit и Grid UI в Storybook | Перенесён в handbook |
@@ -366,7 +366,7 @@ _Контекст → Решение → Последствия_. Номера �
 | [0356](../handbook/dates-and-time.md) | Ширина календаря при смене месяца | Перенесён в handbook |
 | [0357](../handbook/buttons-and-feedback.md) | Ширина индикатора Bubble | Перенесён в handbook |
 | [0358](../handbook/waiting-errors-and-cancelling.md) | Типографика сообщений Alert и Stub | Перенесён в handbook |
-| [0359](0359-ui-localization.md) | Язык и формат данных в UI Kit | Принято |
+| [0359](../handbook/languages-and-formats.md) | Язык и формат данных в UI Kit | Перенесён в handbook |
 | [0360](../handbook/text-and-number-fields.md) | Типы содержимого Field и SelectTrigger | Перенесён в handbook |
 | [0361](../handbook/text-and-number-fields.md) | Высота сообщений под полем | Перенесён в handbook |
 | [0362](../handbook/text-and-number-fields.md) | Отправка Form со встроенными ошибками | Перенесён в handbook |
@@ -398,13 +398,13 @@ _Контекст → Решение → Последствия_. Номера �
 | [0388](../handbook/waiting-errors-and-cancelling.md) | Независимое представление ошибки дозагрузки | Перенесён в handbook |
 | [0389](../handbook/popovers-and-tooltips.md) | Возврат к штатному виду внутри адаптера | Перенесён в handbook |
 | [0390](../handbook/principles-and-tokens.md) | Контекст Skeleton принадлежит UI Kit | Перенесён в handbook |
-| [0391](0391-button-role-contexts.md) | Контексты Button и IconButton | Принято |
+| [0391](../handbook/replacing-components-and-icons.md) | Контексты Button и IconButton | Перенесён в handbook |
 | [0392](../handbook/buttons-and-feedback.md) | Контексты Bubble и Tooltip | Перенесён в handbook |
 | [0393](../handbook/lists-and-selection.md) | Контекст роли Checkbox | Перенесён в handbook |
 | [0394](../handbook/popovers-and-tooltips.md) | Контексты редактора и поверхности Popover | Перенесён в handbook |
 | [0395](../handbook/popovers-and-tooltips.md) | Контексты представления меню | Перенесён в handbook |
 | [0396](../handbook/lists-and-selection.md) | Контексты пустого поиска и ошибки дозагрузки | Перенесён в handbook |
-| [0397](0397-alert-registry-boundary.md) | Контекст Alert и граница реестра DataGrid | Принято |
+| [0397](../handbook/replacing-components-and-icons.md) | Контекст Alert и граница реестра DataGrid | Перенесён в handbook |
 | [0398](../handbook/principles-and-tokens.md) | Общая тема UI Kit и расширение DataGrid | Перенесён в handbook |
 | [0399](../handbook/popovers-and-tooltips.md) | Область темы порталов UI Kit | Перенесён в handbook |
 | [0400](../handbook/principles-and-tokens.md) | Область стилей поиска и пауза индикаторов при прокрутке | Перенесён в handbook |
@@ -417,7 +417,7 @@ _Контекст → Решение → Последствия_. Номера �
 | [0407](../handbook/packages-and-boundaries.md) | Node 26 LTS, pnpm workspaces и Nx | Перенесён в handbook |
 | [0408](../handbook/packages-and-boundaries.md) | Пакеты ядра и общих контролов | Перенесён в handbook |
 | [0409](../handbook/packages-and-boundaries.md) | Границы справки, настроек вида и перетаскивания | Перенесён в handbook |
-| [0410](0410-component-theme-sources.md) | Владение токенами и загрузка общей темы | Принято |
+| [0410](../handbook/themes.md) | Владение токенами и загрузка общей темы | Перенесён в handbook |
 | [0411](../handbook/packages-and-boundaries.md) | Автоматическое подключение CSS компонентов | Перенесён в handbook |
 | [0412](../handbook/packages-and-boundaries.md) | Запуск Nx и проверка границ пакетов | Перенесён в handbook |
 | [0413](../handbook/packages-and-boundaries.md) | Общая реализация UI Primitives | Перенесён в handbook |
@@ -437,7 +437,7 @@ _Контекст → Решение → Последствия_. Номера �
 | [0427](../handbook/packages-and-boundaries.md) | Представления таблицы в grid/controls | Перенесён в handbook |
 | [0428](../handbook/packages-and-boundaries.md) | Тема таблицы и оформление порталов | Перенесён в handbook |
 | [0429](../handbook/packages-and-boundaries.md) | Направление зависимостей меню | Перенесён в handbook |
-| [0430](0430-ui-role-contracts.md) | Типы подмены полей и переключателей | Принято |
+| [0430](../handbook/replacing-components-and-icons.md) | Типы подмены полей и переключателей | Перенесён в handbook |
 | [0431](../handbook/why-tanstack.md) | Базовые типы TanStack и расширения Tessera | Перенесён в handbook |
 | [0432](../handbook/packages-and-boundaries.md) | Исходники, поставка и приложения Nx | Перенесён в handbook |
 | [0433](../handbook/packages-and-boundaries.md) | Имена публичного API и внутренних типов TypeScript | Перенесён в handbook |
@@ -457,36 +457,36 @@ _Контекст → Решение → Последствия_. Номера �
 | [0447](../handbook/actions-and-menus.md) | Запуск и отмена пользовательских действий | Перенесён в handbook |
 | [0448](../handbook/plugins.md) | Параметры и результат definePlugin | Перенесён в handbook |
 | [0449](../handbook/plugins.md) | Конфигурация definePlugin и вывод типа фабрики | Перенесён в handbook |
-| [0450](0450-calendar-intl.md) | Регион календаря и переводы команд | Принято |
-| [0451](0451-label-set-types.md) | Проверка ключей и параметров defineLabels | Принято |
+| [0450](../handbook/languages-and-formats.md) | Регион календаря и переводы команд | Перенесён в handbook |
+| [0451](../handbook/languages-and-formats.md) | Проверка ключей и параметров defineLabels | Перенесён в handbook |
 | [0452](../handbook/packages-and-boundaries.md) | Границы публичных типов локализации | Перенесён в handbook |
-| [0453](0453-label-ownership.md) | Владельцы подписей сводки и записи | Принято |
-| [0454](0454-theme-token-types.md) | Типы публичных токенов темы | Принято |
+| [0453](../handbook/languages-and-formats.md) | Владельцы подписей сводки и записи | Перенесён в handbook |
+| [0454](../handbook/themes.md) | Типы публичных токенов темы | Перенесён в handbook |
 | [0455](../handbook/popovers-and-tooltips.md) | Локальная тема таблицы и порталов | Перенесён в handbook |
-| [0456](0456-ui-theme-names.md) | Имена темы и порталов UI Kit | Принято |
-| [0457](0457-private-default-icons.md) | Встроенный набор иконок принадлежит гриду | Принято |
-| [0458](0458-lucide-runtime.md) | Общая реализация Lucide в раздельной поставке | Принято |
-| [0459](0459-plugin-icon-ownership.md) | Значки плагинов и подмены таблицы | Принято |
-| [0460](0460-icon-override-coverage.md) | Проверка подмены публичных иконок | Принято |
+| [0456](../handbook/themes.md) | Имена темы и порталов UI Kit | Перенесён в handbook |
+| [0457](../handbook/replacing-components-and-icons.md) | Встроенный набор иконок принадлежит гриду | Перенесён в handbook |
+| [0458](../handbook/replacing-components-and-icons.md) | Общая реализация Lucide в раздельной поставке | Перенесён в handbook |
+| [0459](../handbook/replacing-components-and-icons.md) | Значки плагинов и подмены таблицы | Перенесён в handbook |
+| [0460](../handbook/replacing-components-and-icons.md) | Проверка подмены публичных иконок | Перенесён в handbook |
 | [0461](../handbook/packages-and-boundaries.md) | Границы типов кнопки и тела плагина | Перенесён в handbook |
 | [0462](../handbook/why-tanstack.md) | Геометрия колонок и строк без публичного типа виртуализатора | Перенесён в handbook |
 | [0463](../handbook/lists-and-selection.md) | Публичный загрузчик справочника и внутренний адаптер | Перенесён в handbook |
 | [0464](../handbook/actions-and-menus.md) | Контракт навигации и время жизни перехода | Перенесён в handbook |
-| [0465](0465-grid-component-adapters.md) | Публичный контракт подмены компонентов грида | Принято |
+| [0465](../handbook/replacing-components-and-icons.md) | Публичный контракт подмены компонентов грида | Перенесён в handbook |
 | [0466](../handbook/actions-and-menus.md) | Действия заголовка вместо трёх отдельных кнопок | Перенесён в handbook |
 | [0467](../handbook/actions-and-menus.md) | Композиция команд через Toolbar.Button | Перенесён в handbook |
 | [0468](../handbook/actions-and-menus.md) | Кнопка раскрытия принадлежит плагину rowExpanding | Перенесён в handbook |
 | [0469](../handbook/layout-sizing-and-pinning.md) | Ручка изменения ширины принадлежит плагину columnSizing | Перенесён в handbook |
-| [0470](0470-cell-issue-role.md) | Типы подмены CellIssue через UiRoleProps | Принято |
-| [0471](0471-question-status-icon-roles.md) | Независимые контракты ролей Question и StatusIcon | Принято |
-| [0472](0472-private-adapter-types.md) | Внутренние типы адаптеров грида | Принято |
+| [0470](../handbook/replacing-components-and-icons.md) | Типы подмены CellIssue через UiRoleProps | Перенесён в handbook |
+| [0471](../handbook/replacing-components-and-icons.md) | Независимые контракты ролей Question и StatusIcon | Перенесён в handbook |
+| [0472](../handbook/replacing-components-and-icons.md) | Внутренние типы адаптеров грида | Перенесён в handbook |
 | [0473](0473-skeleton-roles-and-pinned-rows.md) | Геометрия скелетов и закреплённые строки | Принято |
 | [0474](../handbook/packages-and-boundaries.md) | Автоматическое подключение CSS без полных комплектов | Перенесён в handbook |
 | [0475](../handbook/packages-and-boundaries.md) | Удаление монолитной поставки | Перенесён в handbook |
 | [0476](../handbook/layout-sizing-and-pinning.md) | Прямые пропсы toolbar и statusBar в DataGrid | Перенесён в handbook |
 | [0477](../handbook/filtering-and-search.md) | Подмена однострочного поля грида | Перенесён в handbook |
-| [0478](0478-grid-select-role.md) | Выбор размера страницы и оператора фильтра | Принято |
-| [0479](0479-grid-combobox-role.md) | Подмена редактора справочника | Принято |
+| [0478](../handbook/replacing-components-and-icons.md) | Выбор размера страницы и оператора фильтра | Перенесён в handbook |
+| [0479](../handbook/replacing-components-and-icons.md) | Подмена редактора справочника | Перенесён в handbook |
 | [0480](../handbook/filtering-and-search.md) | Независимая подмена календаря и поля времени | Перенесён в handbook |
 | [0481](../handbook/filtering-and-search.md) | Поле поискового запроса | Перенесён в handbook |
 | [0482](../handbook/how-we-release.md) | Общий граф проверок Nx для GitHub Actions и Docker | Перенесён в handbook |

@@ -1,6 +1,6 @@
 # Подмена списков и календарей в DataGrid
 
-Продолжение [аудита однострочного поля](grid-input-roles.md) после [ADR 0477](../handbook/filtering-and-search.md). Исследование по исходникам и документации. Выбор размера страницы и оператора реализован по [ADR 0478](../decisions/0478-grid-select-role.md). Редактор справочников получил подмену по [ADR 0479](../decisions/0479-grid-combobox-role.md). Подмена даты и времени пока обсуждается.
+Продолжение [аудита однострочного поля](grid-input-roles.md) после [ADR 0477](../handbook/filtering-and-search.md). Исследование по исходникам и документации. Выбор размера страницы и оператора реализован по [ADR 0478](../handbook/replacing-components-and-icons.md). Редактор справочников получил подмену по [ADR 0479](../handbook/replacing-components-and-icons.md). Подмена даты и времени пока обсуждается.
 
 ## Какую задачу решает подмена
 
@@ -30,7 +30,7 @@
 
 Сейчас `components.Field` заменяет строку поиска. Для полной замены отдельной ячейки уже есть editor `src/lib/plugins/cellEditing/editors.tsx`. Приоритет по [ED3](../handbook/editing-drafts-and-undo.md) идёт от колонки к типу, затем к настройке cellEditing и штатному редактору. CellEditorProps `src/lib/plugins/cellEditing/types.ts` даёт черновик, ошибку и команды сессии, но готовой выдачи там нет.
 
-Внутренние хуки редактора `src/lib/plugins/cellEditing/useLookupEditor.ts` управляют запросом, доступностью вариантов, черновиком и сохранением. Оба используют общий с фильтром загрузчик `src/lib/shared/options/useLoadedOptions.ts`. [Браузерные тесты](../../apps/storybook-grid/stories/__tests__/visual/option-editors.test.tsx) проверяют ответы в обратном порядке и сохранение объектов из разных выдач. Подмена реализована по [ADR 0479](../decisions/0479-grid-combobox-role.md). Для фильтра отдельно оценить подмену встроенного списка.
+Внутренние хуки редактора `src/lib/plugins/cellEditing/useLookupEditor.ts` управляют запросом, доступностью вариантов, черновиком и сохранением. Оба используют общий с фильтром загрузчик `src/lib/shared/options/useLoadedOptions.ts`. [Браузерные тесты](../../apps/storybook-grid/stories/__tests__/visual/option-editors.test.tsx) проверяют ответы в обратном порядке и сохранение объектов из разных выдач. Подмена реализована по [ADR 0479](../handbook/replacing-components-and-icons.md). Для фильтра отдельно оценить подмену встроенного списка.
 
 ### Дата и время
 

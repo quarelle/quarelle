@@ -4,7 +4,7 @@
 
 После [ADR 0461](../handbook/packages-and-boundaries.md) из 169 имён убраны два типа кнопки, шесть дублей и внутренняя запись NavigationKeys. В ADR приведены замены для каждого импорта.
 
-После [ADR 0462](../handbook/why-tanstack.md) из корня также убран VirtualItem. По [ADR 0463](../handbook/lists-and-selection.md) скрыт общий адаптер загрузки справочника. В корневом входе собранного пакета 160 типов с учётом двух карт подмены из [ADR 0465](../decisions/0465-grid-component-adapters.md). По [ADR 0464](../handbook/actions-and-menus.md) WidgetNavigation сохраняет имя и явно задаёт три метода. Это сокращение поверхности поддержки. Удаление экспорта типа само по себе не уменьшает JavaScript.
+После [ADR 0462](../handbook/why-tanstack.md) из корня также убран VirtualItem. По [ADR 0463](../handbook/lists-and-selection.md) скрыт общий адаптер загрузки справочника. В корневом входе собранного пакета 160 типов с учётом двух карт подмены из [ADR 0465](../handbook/replacing-components-and-icons.md). По [ADR 0464](../handbook/actions-and-menus.md) WidgetNavigation сохраняет имя и явно задаёт три метода. Это сокращение поверхности поддержки. Удаление экспорта типа само по себе не уменьшает JavaScript.
 
 ## Что показала проверка
 

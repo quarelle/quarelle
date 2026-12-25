@@ -1,6 +1,6 @@
 # Автоматическое подключение CSS по используемым компонентам
 
-19 декабря 2026 года. Продолжение [аудита JS](ui-tree-shaking.md). Исследование будущего графа core + ui-primitives + ui. Поставка по [ADR 0256](../decisions/0256-automatic-ui-styles.md) и [ADR 0408](../handbook/packages-and-boundaries.md) остаётся прежней.
+19 декабря 2026 года. Продолжение [аудита JS](ui-tree-shaking.md). Исследование будущего графа core + ui-primitives + ui. Поставка по [ADR 0256](../handbook/themes.md) и [ADR 0408](../handbook/packages-and-boundaries.md) остаётся прежней.
 
 ## Результат внедрения
 

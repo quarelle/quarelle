@@ -1,6 +1,6 @@
 # Подмена короткого списка в DataGrid
 
-Продолжение [аудита сложных полей](grid-complex-field-roles.md). Решение принято в [ADR 0478](../decisions/0478-grid-select-role.md). Ниже описан исходный эксперимент. Реализацию проверяют [браузерные тесты](../../apps/storybook-grid/stories/__tests__/visual/grid-select.test.tsx).
+Продолжение [аудита сложных полей](grid-complex-field-roles.md). Решение принято в [ADR 0478](../handbook/replacing-components-and-icons.md). Ниже описан исходный эксперимент. Реализацию проверяют [браузерные тесты](../../apps/storybook-grid/stories/__tests__/visual/grid-select.test.tsx).
 
 ## Граница роли
 

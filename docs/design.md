@@ -1,6 +1,6 @@
 # Исторический образец Vercel Inspired
 
-В [ADR 0018](decisions/0018-external-theming.md) этот файл служил примером внешнего оформления. [Исходный образец](https://github.com/quarelle/quarelle/blob/3fda4e565031f0866d949c34c9b152551a85c4d4/docs/design.md) описывал сайт Vercel. Его палитра устарела для Quarelle по [ADR 0191](decisions/0191-palette-on-shadcn-and-tailwind.md).
+Этот файл служил примером внешнего оформления. [Исходный образец](https://github.com/quarelle/quarelle/blob/3fda4e565031f0866d949c34c9b152551a85c4d4/docs/design.md) описывал сайт Vercel. Его палитра устарела для Quarelle по [Themes](handbook/themes.md).
 
 Для текущих задач выбирайте материал по назначению.
 

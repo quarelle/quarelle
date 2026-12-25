@@ -67,4 +67,4 @@ export const messages: UiMessages = {
 | `messages?: UiMessages` | Частичный словарь переводов |
 | `children: ReactNode`   | Поддерево приложения        |
 
-[Все ключи и аргументы переводов](../../../libs/ui/locale/src/UiLocaleProvider.tsx) · [Интерактивный пример](../../../apps/storybook-ui/stories/standards/content.stories.tsx) · [ADR 0359](../../decisions/0359-ui-localization.md)
+[Все ключи и аргументы переводов](../../../libs/ui/locale/src/UiLocaleProvider.tsx) · [Интерактивный пример](../../../apps/storybook-ui/stories/standards/content.stories.tsx) · [Languages and formats](../../handbook/languages-and-formats.md)

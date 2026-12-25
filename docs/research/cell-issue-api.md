@@ -1,6 +1,6 @@
 # Типы подмены CellIssue
 
-По [ADR 0470](../decisions/0470-cell-issue-role.md) три отдельных экспорта удалены из старого входа /ui. Сохранены роль `DataGrid.components.CellIssue` и её параметры в `UiRoleProps` из `@tessera-grid/core` согласно [ADR 0465](../decisions/0465-grid-component-adapters.md).
+По [ADR 0470](../handbook/replacing-components-and-icons.md) три отдельных экспорта удалены из старого входа /ui. Сохранены роль `DataGrid.components.CellIssue` и её параметры в `UiRoleProps` из `@tessera-grid/core` согласно [ADR 0465](../handbook/replacing-components-and-icons.md).
 
 ## Кто передаёт данные
 

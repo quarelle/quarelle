@@ -310,7 +310,7 @@ dist/index.cjs`, `exports["."].require`. Если наш CJS-бандл во в�
   отдельный пакет, версия v9 таблицы на него не влияет.
 - **dnd-kit** ([ADR 0006](../handbook/drag-and-drop.md)) — независим (его
   апгрейд — отдельный пункт roadmap).
-- **Тема/CSS-переменные** ([ADR 0018](../decisions/0018-external-theming.md),
+- **Тема/CSS-переменные** ([ADR 0018](../handbook/themes.md),
   [0019](../handbook/principles-and-tokens.md)), **UI-примитивы Base UI**
   ([ADR 0017](../handbook/principles-and-tokens.md)), **иконки**, **a11y/клавиатура**
   ([ADR 0020](../handbook/accessibility.md)/[0021](../handbook/keyboard.md)) —

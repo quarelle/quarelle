@@ -57,7 +57,7 @@
 
 ### 1. Контракты без циклов
 
-После [ADR 0430](../decisions/0430-ui-role-contracts.md) CheckboxContext и TextAreaContext читают независимые типы. В графе групп UI нет циклов даже при учёте типов и стилей.
+После [ADR 0430](../handbook/replacing-components-and-icons.md) CheckboxContext и TextAreaContext читают независимые типы. В графе групп UI нет циклов даже при учёте типов и стилей.
 
 ### 2. Уточнить восемь связей между группами контролов
 
