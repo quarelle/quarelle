@@ -56,7 +56,7 @@ Chapters without a link are not written yet. The outline may change as we work t
 - [Text and number fields](text-and-number-fields.md)
 - [Dates and time](dates-and-time.md)
 - [Lists and selection](lists-and-selection.md)
-- Popovers and tooltips
+- [Popovers and tooltips](popovers-and-tooltips.md)
 - Long text and narrow spaces
 
 ### 7. Making it yours

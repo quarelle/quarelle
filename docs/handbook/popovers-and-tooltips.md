@@ -48,19 +48,19 @@ This is a deliberate exception to the accessibility guideline about hover (WCAG 
 
 ## Rules
 
-| Rule                                                    | Checked by                                                                                                                      |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Our popovers use the shared surface                     | [Popover kit tests](../../tests/integration/popupKit.test.ts), PK1                                                              |
-| A small hint doesn't block the button under it          | [Pass-through tests](../../apps/storybook-grid/stories/__tests__/visual/tooltip-pass-through.test.tsx), TP1                                                                     |
-| Only one automatic hint is open                         | [Select button tests](../../apps/storybook-ui/stories/__tests__/visual/selectTrigger.test.tsx), TEX1                                                                          |
-| Escape cancels a hint that is about to open             | [Tooltip tests](../../apps/storybook-ui/stories/__tests__/visual/tooltip-lifecycle.test.tsx), THC2                                                                            |
-| Cut-off text in a cell can be read with the keyboard    | [Cell hint tests](../../apps/storybook-grid/stories/__tests__/visual/overflow-tooltip.test.tsx), OT4 and FTP3                                                                   |
-| A popover fits the window and keeps its actions in reach | [Height tests](../../apps/storybook-grid/stories/__tests__/visual/popup-viewport.test.tsx), PVP1 and PVP3, [popover tests](../../apps/storybook-ui/stories/__tests__/visual/popover.test.tsx), POC2                           |
-| Escape closes one layer at a time                       | [Popover tests](../../apps/storybook-ui/stories/__tests__/visual/popover.test.tsx), POV4, [stack tests](../../apps/storybook-ui/stories/__tests__/visual/panel-stack.test.tsx), PSTK4                                       |
-| Going back restores focus and scrolling                 | [Stack tests](../../apps/storybook-ui/stories/__tests__/visual/panel-stack.test.tsx), PSTK3                                                                                   |
-| A panel outside the table has the theme                 | [Loading theme tests](../../apps/storybook-grid/stories/__tests__/visual/theming-loading.test.tsx), UIKB36                                                                      |
-| A replacement can draw our own component                | [Replacement tests](../../apps/storybook-grid/stories/__tests__/visual/role-delegation.test.tsx), UIKB9 to UIKB11                                                               |
-| Nothing needed to go on is only in a tooltip            | Review                                                                                                                          |
+| Rule                                                     | Checked by                                                                                                                                                                                          |
+| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Our popovers use the shared surface                      | [Popover kit tests](../../tests/integration/popupKit.test.ts), PK1                                                                                                                                  |
+| A small hint doesn't block the button under it           | [Pass-through tests](../../apps/storybook-grid/stories/__tests__/visual/tooltip-pass-through.test.tsx), TP1                                                                                         |
+| Only one automatic hint is open                          | [Select button tests](../../apps/storybook-ui/stories/__tests__/visual/selectTrigger.test.tsx), TEX1                                                                                                |
+| Escape cancels a hint that is about to open              | [Tooltip tests](../../apps/storybook-ui/stories/__tests__/visual/tooltip-lifecycle.test.tsx), THC2                                                                                                  |
+| Cut-off text in a cell can be read with the keyboard     | [Cell hint tests](../../apps/storybook-grid/stories/__tests__/visual/overflow-tooltip.test.tsx), OT4 and FTP3                                                                                       |
+| A popover fits the window and keeps its actions in reach | [Height tests](../../apps/storybook-grid/stories/__tests__/visual/popup-viewport.test.tsx), PVP1 and PVP3, [popover tests](../../apps/storybook-ui/stories/__tests__/visual/popover.test.tsx), POC2 |
+| Escape closes one layer at a time                        | [Popover tests](../../apps/storybook-ui/stories/__tests__/visual/popover.test.tsx), POV4, [stack tests](../../apps/storybook-ui/stories/__tests__/visual/panel-stack.test.tsx), PSTK4               |
+| Going back restores focus and scrolling                  | [Stack tests](../../apps/storybook-ui/stories/__tests__/visual/panel-stack.test.tsx), PSTK3                                                                                                         |
+| A panel outside the table has the theme                  | [Loading theme tests](../../apps/storybook-grid/stories/__tests__/visual/theming-loading.test.tsx), UIKB36                                                                                          |
+| A replacement can draw our own component                 | [Replacement tests](../../apps/storybook-grid/stories/__tests__/visual/role-delegation.test.tsx), UIKB9 to UIKB11                                                                                   |
+| Nothing needed to go on is only in a tooltip             | Review                                                                                                                                                                                              |
 
 ## Behaviour
 
