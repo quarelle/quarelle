@@ -163,6 +163,7 @@
 - [Совместное подключение плагинов в тестовых фикстурах](functional-pairs.md)
 - [Полнота функциональных сценариев](functional-scenario-review.md)
 - [Качество функциональных проверок Quarelle](functional-test-quality.md)
+- [Аудит записей ADR перед переносом в handbook](adr-audit.md)
 - [Промежуточные измерения приёмки покрытия](coverage-baseline.md)
 
 ## CI, E2E и отчётность
