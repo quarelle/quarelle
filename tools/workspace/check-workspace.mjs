@@ -128,7 +128,7 @@ requires('check-storybooks', [
 ])
 requires(
   'ci-tests',
-  [1, 2, 3, 4].map(n => 'ci-shard-' + n),
+  [1, 2, 3, 4, 5, 6, 7, 8].map(n => 'ci-shard-' + n),
 )
 requires('prerelease', ['pre-engines', 'pre-react18', 'pre-packages'])
 requires('ci-build', [

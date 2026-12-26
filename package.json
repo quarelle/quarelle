@@ -374,7 +374,11 @@
           "ci-shard-1",
           "ci-shard-2",
           "ci-shard-3",
-          "ci-shard-4"
+          "ci-shard-4",
+          "ci-shard-5",
+          "ci-shard-6",
+          "ci-shard-7",
+          "ci-shard-8"
         ]
       },
       "ci-shard-1": {
@@ -394,6 +398,26 @@
       },
       "ci-shard-4": {
         "command": "node tools/testing/ci-shard.mjs 4",
+        "cache": false,
+        "parallelism": true
+      },
+      "ci-shard-5": {
+        "command": "node tools/testing/ci-shard.mjs 5",
+        "cache": false,
+        "parallelism": true
+      },
+      "ci-shard-6": {
+        "command": "node tools/testing/ci-shard.mjs 6",
+        "cache": false,
+        "parallelism": true
+      },
+      "ci-shard-7": {
+        "command": "node tools/testing/ci-shard.mjs 7",
+        "cache": false,
+        "parallelism": true
+      },
+      "ci-shard-8": {
+        "command": "node tools/testing/ci-shard.mjs 8",
         "cache": false,
         "parallelism": true
       },

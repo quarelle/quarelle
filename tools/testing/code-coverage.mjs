@@ -9,11 +9,11 @@ const groups = {
 const [group, step] = process.argv.slice(2)
 if (!Object.hasOwn(groups, group))
   throw Error('Expected unit, integration or browser')
-if (step && (group !== 'browser' || !/^(?:[1-4]|merge)$/.test(step)))
-  throw Error('Expected browser part 1–4 or merge')
+if (step && (group !== 'browser' || !/^(?:[1-8]|merge)$/.test(step)))
+  throw Error('Expected browser part 1–8 or merge')
 
 // Chromium не выдерживает весь набор под V8 за один запуск: каждая часть начинает с нового.
-const parts = [1, 2, 3, 4]
+const parts = [1, 2, 3, 4, 5, 6, 7, 8]
 const root = 'node_modules/.cache/coverage-parts/'
 const blob = part => root + 'blobs/part-' + part + '.json'
 

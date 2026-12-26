@@ -7,12 +7,12 @@
 
 ## Общие цели Nx
 
-| Команда на хосте           | Сервис Compose | Проверки                                                                                                                         |
-| -------------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm run ci`              | tests          | Статика, пять пакетов, их стили, сайт, два Storybook, сверка каталогов, четыре шарда, сверка полноты и короткая проверка движков |
-| `pnpm run prerelease`      | release        | Полная матрица движков, React 18 и проверка установки пакетов. Сборка пакетов входит в граф                                      |
-| `pnpm run verify-release`  | release        | Оба набора вместе с одной сборкой каждого пакета                                                                                 |
-| `pnpm run verify-coverage` | release        | Полная приёмка и три профиля Vitest с покрытием                                                                                  |
+| Команда на хосте           | Сервис Compose | Проверки                                                                                                                          |
+| -------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm run ci`              | tests          | Статика, пять пакетов, их стили, сайт, два Storybook, сверка каталогов, восемь шардов, сверка полноты и короткая проверка движков |
+| `pnpm run prerelease`      | release        | Полная матрица движков, React 18 и проверка установки пакетов. Сборка пакетов входит в граф                                       |
+| `pnpm run verify-release`  | release        | Оба набора вместе с одной сборкой каждого пакета                                                                                  |
+| `pnpm run verify-coverage` | release        | Полная приёмка и три профиля Vitest с покрытием                                                                                   |
 
 Для обычного прогона выберите первую команду. Для полной приёмки без измерения покрытия достаточно третьей. Для приёмки с покрытием выберите четвёртую. Каждая команда самостоятельна.
 
@@ -80,7 +80,7 @@ docker compose -f tools/ci-linux/compose.yaml run --build --rm --entrypoint pnpm
 этапов, импорта, подготовки, тестов и отдельных кейсов в миллисекундах.
 Каждый шард содержит unit, integration, architecture, browser с touch и два этапа Storybook. В `*.plan.json` записано назначение
 файлов. Короткая проверка браузеров, React 18, полные движки и эмуляция записывают
-отдельные JSON. В профиле `profile.json` остаются веса для четырёх шардов.
+отдельные JSON. В профиле `profile.json` остаются веса для восьми шардов.
 
 Первый запуск делит работу по количеству. После успешной приёмки Docker атомарно
 обновляет `latest.json`. Следующая приёмка фиксирует его копию до запуска Nx.
@@ -92,7 +92,7 @@ docker compose -f tools/ci-linux/compose.yaml run --build --rm --entrypoint pnpm
 Этот вариант заменяет tests ci, если нужны отдельные процессы. Сначала соберите
 единый образ `docker compose -f tools/ci-linux/compose.yaml build tests`.
 Режим checks объединяет ci-static и ci-packages. Режим engines запускает короткую
-проверку движков. Для ручной серии задайте один уникальный QUARELLE_RUN_ID в окружении Compose для всех четырёх шардов и сведения. Без него используется общий каталог manual. Ручная серия берёт стартовый профиль из репозитория.
+проверку движков. Для ручной серии задайте один уникальный QUARELLE_RUN_ID в окружении Compose для всех восьми шардов и сведения. Без него используется общий каталог manual. Ручная серия берёт стартовый профиль из репозитория.
 
 Том `quarelle-ci-linux-checks-cache` хранит кэши Prettier, ESLint и TypeScript
 между проектами Compose. После изменения lockfile или конфигурации проверок
@@ -104,11 +104,15 @@ docker compose -f tools/ci-linux/compose.yaml run --rm tests 1
 docker compose -f tools/ci-linux/compose.yaml run --rm tests 2
 docker compose -f tools/ci-linux/compose.yaml run --rm tests 3
 docker compose -f tools/ci-linux/compose.yaml run --rm tests 4
+docker compose -f tools/ci-linux/compose.yaml run --rm tests 5
+docker compose -f tools/ci-linux/compose.yaml run --rm tests 6
+docker compose -f tools/ci-linux/compose.yaml run --rm tests 7
+docker compose -f tools/ci-linux/compose.yaml run --rm tests 8
 docker compose -f tools/ci-linux/compose.yaml run --rm tests engines
 docker compose -f tools/ci-linux/compose.yaml run --rm tests checks
 ```
 
-После четырёх успешных шардов сверьте назначения и результаты модулей. Сведение не запускает браузер.
+После восьми успешных шардов сверьте назначения и результаты модулей. Сведение не запускает браузер.
 
 ```sh
 docker compose -f tools/ci-linux/compose.yaml run --rm tests merge
@@ -146,7 +150,7 @@ docker rm quarelle-perf
 GitHub Actions и Docker используют Ubuntu 24.04 и Node с точностью до патча.
 При изменении `.nvmrc` обновите тег Node в Dockerfile, а при обновлении Playwright
 в lockfile — тег его Ubuntu-образа. Согласованность версий проверяет CI4.
-При ошибке скриншоты и вложения остаются в томе diagnostics в каталоге цели и контейнера. Для повторной попытки распределённого прогона создайте новый проект Compose и повторите все четыре шарда. Кэш Nx хранится в томе nx-cache этого проекта. Статические кэши используют общий том с блокировкой.
+При ошибке скриншоты и вложения остаются в томе diagnostics в каталоге цели и контейнера. Для повторной попытки распределённого прогона создайте новый проект Compose и повторите все восемь шардов. Кэш Nx хранится в томе nx-cache этого проекта. Статические кэши используют общий том с блокировкой.
 
 ### Разбор результатов
 

@@ -85,12 +85,12 @@ jobs:
     env:
       QUARELLE_TIMING_PROFILE: node_modules/.cache/shard-input/profile.json
       QUARELLE_RUN_ID: ${{ github.run_id }}-${{ github.sha }}
-    name: Tests (shard ${{ matrix.shard }}/4)
+    name: Tests (shard ${{ matrix.shard }}/8)
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
@@ -255,12 +255,12 @@ jobs:
 
   # Один браузер не выдерживает весь набор с покрытием: части идут в отдельных заданиях.
   coverage-part:
-    name: Code coverage (browser ${{ matrix.part }}/4)
+    name: Code coverage (browser ${{ matrix.part }}/8)
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4]
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup

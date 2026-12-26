@@ -28,12 +28,12 @@ export function manifest(profile) {
       'docker-verify-coverage',
     ].includes(profile)
   ) {
-    for (const n of [1, 2, 3, 4])
+    for (const n of [1, 2, 3, 4, 5, 6, 7, 8])
       for (const stage of stages)
         add(
           'timings-' + n + '-' + stage,
           'shard-' + n,
-          'Tests (shard ' + n + '/4)',
+          'Tests (shard ' + n + '/8)',
         )
     add('browsers', 'browsers', 'Firefox and WebKit')
     add('playwright-local', 'packages', 'Packages and styles', smoke)

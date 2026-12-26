@@ -7,10 +7,11 @@ import {
   writeFileSync,
 } from 'node:fs'
 
+const shards = [1, 2, 3, 4, 5, 6, 7, 8]
 const part = process.argv[2]
 const merge = part === 'merge'
-if (!merge && !/^[1-4]$/.test(part ?? ''))
-  throw new Error('Expected shard 1–4 or merge')
+if (!merge && !shards.includes(Number(part)))
+  throw new Error('Expected shard 1–' + shards.length + ' or merge')
 const runId = process.env.QUARELLE_RUN_ID || 'manual'
 if (!/^[a-zA-Z0-9_-]+$/.test(runId)) throw Error('Invalid run ID')
 const root = 'node_modules/.cache/contrast-reports/' + runId
@@ -33,7 +34,7 @@ function run(stage) {
   const output = timing(part, stage)
   const project = projects[stage]
   const args = stage === 'browser' ? ['--project', 'touch*'] : []
-  args.push('--shard=' + part + '/4')
+  args.push('--shard=' + part + '/' + shards.length)
   rmSync(output, { force: true })
   rmSync(output + '.plan.json', { force: true })
   const result = spawnSync(
@@ -54,7 +55,7 @@ function run(stage) {
 }
 
 if (merge) {
-  const missing = [1, 2, 3, 4]
+  const missing = shards
     .flatMap(n => phases.map(stage => timing(n, stage)))
     .filter(file => !existsSync(file))
   if (missing.length)
@@ -67,7 +68,7 @@ if (merge) {
 function saveProfile() {
   const inventories = new Map()
   const files = Object.create(null)
-  for (const n of [1, 2, 3, 4]) {
+  for (const n of shards) {
     let elapsed = 0
     for (const stage of phases) {
       const result = JSON.parse(readFileSync(timing(n, stage), 'utf8'))

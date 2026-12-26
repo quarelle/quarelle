@@ -369,7 +369,7 @@ describe('CI', () => {
     const shards = /shard: \[([^\]]+)\]/.exec(test)![1].split(',').map(Number)
     const count = shards.length
     expect(shards).toEqual(Array.from({ length: count }, (_, i) => i + 1))
-    expect(count).toBe(4)
+    expect(count).toBe(8)
     for (const n of shards) {
       const t = targets['ci-shard-' + n]
       expect(t.command).toBe('node tools/testing/ci-shard.mjs ' + n)
@@ -416,7 +416,7 @@ describe('CI', () => {
       )
       expect(result.status).toBe(1)
       expect(result.stderr).not.toContain('Error:')
-      const flag = '--shard=2/4'
+      const flag = '--shard=2/8'
       const run = ['run', '--project']
       expect(
         result.stdout
@@ -453,7 +453,7 @@ describe('CI', () => {
             encoding: 'utf8',
           },
         )
-      for (const part of [1, 2, 3, 4]) {
+      for (const part of [1, 2, 3, 4, 5, 6, 7, 8]) {
         for (const phase of [
           'unit',
           'integration',
@@ -471,7 +471,7 @@ describe('CI', () => {
           save(file + '.plan.json', {
             part,
             digest: phase,
-            size: 4,
+            size: 8,
             selected: [key],
           })
         }
@@ -482,7 +482,7 @@ describe('CI', () => {
         readFileSync(join(reports, 'profile.json'), 'utf8'),
       )
       expect(profile).not.toHaveProperty('guides')
-      expect(Object.keys(profile.files)).toHaveLength(24)
+      expect(Object.keys(profile.files)).toHaveLength(48)
       expect(profile.files['browser-2']).toBe(6)
       save('timings-2-browser.json', { elapsedMs: 0, files: [] })
       expect(merge().stderr).toContain('Shard coverage mismatch')
@@ -506,7 +506,7 @@ describe('CI', () => {
         )
       const merge = check('ci-shard.mjs', 'merge')
       expect(merge.status).not.toBe(0)
-      for (const n of [1, 2, 3, 4])
+      for (const n of [1, 2, 3, 4, 5, 6, 7, 8])
         expect(merge.stderr).toContain('timings-' + n + '-browser.json')
       const runtime = check('check-min-node.mjs')
       expect(runtime.status).not.toBe(0)
@@ -771,7 +771,7 @@ describe('CI', () => {
 it('uploads reports before enforcing completeness and keeps parity diagnostics', () => {
   const ci = workflow('ci.yml')
   expect(jobOf(ci, 'coverage')).toContain('group: [unit, integration]')
-  expect(jobOf(ci, 'coverage-part')).toContain('part: [1, 2, 3, 4]')
+  expect(jobOf(ci, 'coverage-part')).toContain('part: [1, 2, 3, 4, 5, 6, 7, 8]')
   // Объединение идёт и после упавшей части: иначе отчёт не узнает, чего не хватает.
   expect(jobOf(ci, 'coverage-browser')).toMatch(
     /name: Code coverage \(browser\)\n {4}needs: coverage-part\n {4}if: always\(\)/,
@@ -794,7 +794,7 @@ it('refuses to merge browser coverage when a part is missing', () => {
   try {
     const blobs = join(root, 'node_modules/.cache/coverage-parts/blobs')
     mkdirSync(blobs, { recursive: true })
-    for (const part of [1, 2, 4])
+    for (const part of [1, 2, 4, 5, 6, 7, 8])
       writeFileSync(join(blobs, 'part-' + part + '.json'), '')
     const merge = spawnSync(
       process.execPath,
@@ -961,7 +961,7 @@ it('preserves partial evidence and rejects stale artifacts from rerun jobs', () 
     mkdirSync(join(root, 'tmp'))
     writeFileSync(
       join(root, 'tmp/attempt-2.json'),
-      JSON.stringify([{ jobs: [{ name: 'Tests (shard 1/4)' }] }]),
+      JSON.stringify([{ jobs: [{ name: 'Tests (shard 1/8)' }] }]),
     )
     const child = spawnSync(
       process.execPath,
@@ -997,7 +997,7 @@ it('preserves partial evidence and rejects stale artifacts from rerun jobs', () 
       statements: { covered: 1, total: 1 },
       branches: { covered: 2, total: 2 },
     })
-    expect(report.inventory).toHaveLength(29)
+    expect(report.inventory).toHaveLength(53)
     expect(existsSync(join(out, 'index.html'))).toBe(true)
     expect(
       spawnSync(process.execPath, [

@@ -34,7 +34,7 @@ case "${1:-}" in
   apps) target=ci-apps ;;
   engines) target=ci-browsers ;;
   merge) exec node tools/testing/ci-shard.mjs merge ;;
-  [1-4]) target=ci-shard-$1 ;;
+  [1-8]) target=ci-shard-$1 ;;
   *) echo 'Usage: run.sh {ci|prerelease|verify-release|verify-coverage|apps|1|2|3|4|merge|engines|checks}' >&2; exit 2 ;;
 esac
 
