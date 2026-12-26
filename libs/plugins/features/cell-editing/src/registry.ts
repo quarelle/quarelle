@@ -121,7 +121,7 @@ export const cellEditing = definePlugin<CellEditingOptions>()({
   reconcile: reconcileEditSession,
   hooks: o => ({
     canEditCell: o.canEditCell ?? DEFAULT_CAN_EDIT_CELL,
-    onCellEdit: o.onCellEdit ?? (() => {}),
+    onCellEdit: o.onCellEdit,
     onEditCancel: o.onEditCancel,
     saveMode: o.saveMode,
     onCommitEdits: o.onCommitEdits,

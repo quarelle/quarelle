@@ -202,7 +202,7 @@ export interface CellEditingHooks extends CellEditHook {
    * away or as a promise — goes into the server row model cache. `signal` is aborted
    * when the user cancels the pending save.
    */
-  onCellEdit: (
+  onCellEdit?: (
     commit: CellEditCommit,
     context: { signal: AbortSignal },
   ) => object | void | Promise<unknown>

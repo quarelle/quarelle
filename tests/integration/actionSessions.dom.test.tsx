@@ -22,6 +22,7 @@ import {
   setEditDraft,
   startEditSession,
 } from '../../libs/plugins/features/cell-editing/src/session'
+import { __resetLogger } from '../../libs/runtime/diagnostics/src/logger'
 import { getColumnDraggingEvents } from '../../libs/plugins/features/column-dragging/src/getColumnDraggingEvents'
 
 ;(
@@ -374,5 +375,40 @@ describe('сессии действий', () => {
     expect(onCellEdit).not.toHaveBeenCalled()
     expect(onEditCancel).not.toHaveBeenCalled()
     expect(validate).not.toHaveBeenCalled()
+  })
+})
+
+describe('an edit without a way to save it', () => {
+  const unsaved = (args: Parameters<typeof cellEditing>[0]) => {
+    __resetLogger()
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const plugins = [cellEditing(args)]
+    for (const value of ['B', 'C']) {
+      render({ plugins })
+      startEdit()
+      act(() => setEditDraft(captured, value))
+      render({ plugins, probe: 'edit' })
+      key(container!.querySelector('input')!, 'Enter')
+    }
+    const messages = warn.mock.calls
+      .map(call => String(call[0]))
+      .filter(text => text.includes('the edit was not saved'))
+    warn.mockRestore()
+    __resetLogger()
+    unmount()
+    return messages
+  }
+
+  it('says so in the console once and names the missing argument', () => {
+    const [message, ...rest] = unsaved({ onCommitEdits: vi.fn() })
+    expect(message).toContain('onCellEdit')
+    expect(message).toContain("saveMode: 'manual'")
+    expect(rest).toEqual([])
+    expect(unsaved({})).toHaveLength(1)
+  })
+
+  it('stays quiet when the edit is saved or kept as a draft', () => {
+    expect(unsaved({ onCellEdit })).toEqual([])
+    expect(unsaved({ saveMode: 'manual', onCommitEdits: vi.fn() })).toEqual([])
   })
 })

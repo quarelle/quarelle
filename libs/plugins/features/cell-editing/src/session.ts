@@ -1025,6 +1025,13 @@ const submitValue = (
   const controller = new AbortController()
   // Эхо записи в данных — своё, не смена извне (ADR 0221, §1).
   const settleOwn = markOwnWrites(table, [{ rowId, columnId }])
+  if (!hooks.onCellEdit) {
+    logWarn(
+      table as never,
+      "cellEditing: the edit was not saved because there is no onCellEdit. Pass onCellEdit, or set saveMode: 'manual' to save drafts with onCommitEdits",
+      'cellEditing:noOnCellEdit',
+    )
+  }
   const result = hooks.onCellEdit?.(
     {
       rowId,

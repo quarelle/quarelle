@@ -1,6 +1,6 @@
 ---
 title: Editing and saving
-revision: 1
+revision: 2
 ---
 
 import { Code } from '@astrojs/starlight/components'
@@ -19,7 +19,7 @@ The table collects the edits and your application saves them. The `cellEditing` 
 | They check everything, then save it all | `saveMode: 'manual'`            | `onCommitEdits`                                     |
 
 :::caution
-In automatic mode, always pass `onCellEdit`. If you pass only `onCommitEdits`, an edit of a single cell isn't saved and the cell returns to its old value.
+In automatic mode, always pass `onCellEdit`. If you pass only `onCommitEdits`, an edit of a single cell isn't saved and the cell returns to its old value. During development, the console says so once.
 :::
 
 ## Save each cell
