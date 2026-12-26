@@ -20,6 +20,8 @@ permissions:
 
 env:
   QUALITY_GROUP: ci
+  # Выпуск собирает всё из исходников, без общего кэша.
+  NX_NO_CLOUD: ${{ inputs.release && 'true' || 'false' }}
 
 jobs:
   checks:
@@ -51,6 +53,8 @@ jobs:
           minimum-node: ${{ inputs.release && 'true' || 'false' }}
       - if: ${{ !inputs.release }}
         run: pnpm exec nx run @quarelle/workspace:ci-packages --parallel=1
+        env:
+          NX_CLOUD_ACCESS_TOKEN: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && secrets.NX_CLOUD_WRITE_TOKEN || secrets.NX_CLOUD_READ_TOKEN }}
       - if: inputs.release
         run: pnpm exec nx run-many -p @quarelle/workspace -t ci-packages pre-packages --parallel=1
       - if: always()
@@ -176,6 +180,8 @@ jobs:
         with:
           browsers: chromium
       - run: pnpm exec nx run @quarelle/workspace:ci-apps --parallel=1
+        env:
+          NX_CLOUD_ACCESS_TOKEN: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && secrets.NX_CLOUD_WRITE_TOKEN || secrets.NX_CLOUD_READ_TOKEN }}
       - if: inputs.release && vars.DOCS_PAGES_ENABLED == 'true'
         uses: actions/upload-artifact@v4
         with:
@@ -216,6 +222,8 @@ jobs:
           fi
       - name: Build Storybook with TurboSnap stats
         run: pnpm exec nx run @quarelle/storybook-${{ matrix.app }}:build-chromatic
+        env:
+          NX_CLOUD_ACCESS_TOKEN: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && secrets.NX_CLOUD_WRITE_TOKEN || secrets.NX_CLOUD_READ_TOKEN }}
       - name: Check published Storybook navigation
         run: node tools/docs/check-storybooks.mjs --chromatic ${{ matrix.app }}
       - name: Publish Storybook to Chromatic

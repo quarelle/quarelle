@@ -1009,3 +1009,29 @@ it('preserves partial evidence and rejects stale artifacts from rerun jobs', () 
     rmSync(root, { recursive: true, force: true })
   }
 })
+
+it('shares the Nx build cache between CI runs without letting PRs or releases rely on it', () => {
+  const nx = JSON.parse(source('nx.json'))
+  expect(nx.neverConnectToCloud).toBeUndefined()
+  expect(nx.nxCloudAccessToken).toBeUndefined()
+  const ci = workflow('ci.yml')
+  const steps = ci.split(/\n {6}- /)
+  const cached = steps.filter(step => step.includes('NX_CLOUD_ACCESS_TOKEN:'))
+  // Only the build steps see the token: the install step runs scripts of dependencies.
+  expect(cached).toHaveLength(3)
+  for (const job of ['packages', 'docs', 'chromatic'])
+    expect(jobOf(ci, job).split('NX_CLOUD_ACCESS_TOKEN:')).toHaveLength(2)
+  for (const step of cached) {
+    expect(step).toMatch(/nx run @quarelle\/.+:(ci-packages|ci-apps|build-)/)
+    // A pull request reads the shared cache. Only a push to master writes to it.
+    expect(step).toContain(
+      "NX_CLOUD_ACCESS_TOKEN: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && secrets.NX_CLOUD_WRITE_TOKEN || secrets.NX_CLOUD_READ_TOKEN }}",
+    )
+  }
+  // A release builds everything from source.
+  expect(ci).toMatch(
+    /\nenv:\n(?: {2}.*\n)* {2}NX_NO_CLOUD: \$\{\{ inputs\.release && 'true' \|\| 'false' \}\}\n/,
+  )
+  for (const name of ['docs.yml', 'perf.yml', 'prerelease.yml', 'release.yml'])
+    expect(workflow(name)).not.toContain('NX_CLOUD')
+})
