@@ -436,7 +436,7 @@ describe('dataExport — серверный режим и exportData', () => {
     ).toBeUndefined()
   })
 
-  it('EX30: table.exportData(arg) идёт тем же путём, что «Выгрузить»; недоступное значение или неизвестный набор — logError без выгрузки', async () => {
+  it('EX30: table.exportData(arg) идёт тем же путём, что «Выгрузить»; недоступное значение или неизвестный набор отклоняют промис с причиной, без выгрузки', async () => {
     const onExport = vi.fn()
     const error = vi.spyOn(console, 'error').mockImplementation(() => {})
     try {
@@ -462,15 +462,27 @@ describe('dataExport — серверный режим и exportData', () => {
       expect(onExport.mock.calls[2][0].settings.rows).toBe('selected')
       expect(onExport).toHaveBeenCalledTimes(3)
 
-      await table.exportData('nope')
-      await table.exportData({ format: 'xlsx' })
+      await expect(table.exportData('nope')).rejects.toThrow(
+        'dataExport: unknown preset "nope"',
+      )
+      await expect(table.exportData({ format: 'xlsx' })).rejects.toThrow(
+        'dataExport: format "xlsx" is not available',
+      )
       expect(onExport).toHaveBeenCalledTimes(3)
-      expect(error).toHaveBeenCalledTimes(2)
 
       // Ничего не выбрано — значение selected недоступно, выгрузки нет.
-      await serverTable({ onExport }).exportData({ rows: 'selected' })
+      await expect(
+        serverTable({ onExport }).exportData({ rows: 'selected' }),
+      ).rejects.toThrow('dataExport: no rows are selected')
+      // Значение запрещено приложением: причина — не пустой выбор.
+      await expect(
+        serverTable({ onExport, allow: { rows: ['all'] } }).exportData({
+          rows: 'selected',
+        }),
+      ).rejects.toThrow('dataExport: rows "selected" is not available')
       expect(onExport).toHaveBeenCalledTimes(3)
-      expect(error).toHaveBeenCalledTimes(3)
+      // Причину показывает приложение, второй раз в консоль она не пишется.
+      expect(error).not.toHaveBeenCalled()
     } finally {
       error.mockRestore()
     }
@@ -523,7 +535,7 @@ describe('dataExport — до прихода данных (ADR 0122)', () => {
       expect(onExported).toHaveBeenCalledTimes(1)
       expect(onExported.mock.calls[0][0].rowCount).toBe(0)
       expect(warn).toHaveBeenCalledTimes(1)
-      expect(warn.mock.calls[0][0]).toContain('до прихода данных')
+      expect(warn.mock.calls[0][0]).toContain('before the data arrived')
 
       // Данные пришли — предупреждения нет.
       warn.mockClear()

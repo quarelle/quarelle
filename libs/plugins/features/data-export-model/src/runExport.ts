@@ -82,7 +82,7 @@ const invoke = (
   const fail = (error: unknown) =>
     logError(
       table as never,
-      `dataExport: колбэк завершился ошибкой: ${error instanceof Error ? error.message : String(error)}`,
+      `dataExport: a callback failed: ${error instanceof Error ? error.message : String(error)}`,
     )
   try {
     const result = context ? callback?.(request, context) : callback?.(request)
@@ -263,13 +263,20 @@ export const exportByArg = (
   arg?: string | Partial<ExportSettings>,
   outcome?: ActionReport,
 ): Promise<void> => {
-  const settings = settingsFromArg(table, arg)
+  let settings: ExportSettings | undefined
+  try {
+    settings = settingsFromArg(table, arg)
+  } catch (error) {
+    const rejected = Promise.reject<void>(error)
+    if (outcome) reportOutcome(table, outcome, rejected)
+    return rejected
+  }
   if (!settings) return Promise.resolve()
   // Явный вызов приложения не блокируется, но до данных файл выйдет пустым (ADR 0122, TF12).
   if (isSkeletonShown(table) && whereOf(table, settings) === 'client') {
     logWarn(
       table as never,
-      'dataExport: выгрузка до прихода данных — в файле будет только шапка',
+      'dataExport: exported before the data arrived, so the file has only the header',
       'dataExport:beforeData',
     )
   }

@@ -1213,7 +1213,7 @@ describe('канал действий (ADR 0125)', () => {
     let api!: {
       scrollToRow: (id: string) => Promise<boolean>
       highlight: (target: unknown) => unknown
-      exportData: (arg?: string) => unknown
+      exportData: (arg?: string | { format: string }) => unknown
       setColumnFilters: (filters: unknown) => void
     }
     const CoreGrid = ({ loadError }: { loadError?: unknown }) => {
@@ -1296,11 +1296,16 @@ describe('канал действий (ADR 0125)', () => {
       .spyOn(HTMLAnchorElement.prototype, 'click')
       .mockImplementation(() => {})
     vi.spyOn(URL, 'createObjectURL').mockImplementation(() => 'blob:al25')
-    await api.exportData('csv')
+    await api.exportData({ format: 'csv' })
+    expect(csv).toHaveBeenCalled()
     expect(lastOf('dataExportModel', 'exportData')).toMatchObject({
       source: 'api',
-      detail: 'csv',
+      detail: { format: 'csv' },
     })
+    await expect(api.exportData('missing')).rejects.toThrow('unknown preset')
+    await expect
+      .poll(() => lastOf('dataExportModel', 'exportDataRejected'))
+      .toMatchObject({ source: 'auto' })
     csv.mockRestore()
     vi.restoreAllMocks()
   })

@@ -2,7 +2,7 @@
  * Оси настроек выгрузки (ADR 0044, §2, §6, §7): какие значения присутствуют по
  * активным плагинам, какие разрешены `allow`, начальные значения, место выполнения.
  */
-import { logError, logWarn } from '../../../../runtime/diagnostics/src/logger'
+import { logWarn } from '../../../../runtime/diagnostics/src/logger'
 import { dataModeOf } from '../../../../grid/engine/src/rows/dataMode'
 import {
   type PluginDiagnostic,
@@ -195,7 +195,18 @@ export const applyPreset = (
       : base.format,
 })
 
-/** Аргумент `table.exportData`: настройки по умолчанию, объект осей или id набора (EX30). */
+/** `selected` недоступно только потому, что ничего не выбрано. */
+const isSelectionEmpty = (
+  rows: Choice<ExportRows>[],
+  allowed: readonly ExportRows[] | undefined,
+) =>
+  rows.some(item => item.value === 'selected' && !item.reason) &&
+  (allowed === undefined || allowed.includes('selected'))
+
+/**
+ * Аргумент `table.exportData`: настройки по умолчанию, объект осей или id набора (EX30).
+ * Недоступные настройки — исключение: причину показывает приложение.
+ */
 export const settingsFromArg = (
   table: unknown,
   arg?: string | Partial<ExportSettings>,
@@ -203,19 +214,18 @@ export const settingsFromArg = (
   const config = exportConfigOf(table)
   const axes = resolveAxes(table)
   if (!config || !axes) return undefined
-  const fail = (message: string) => {
-    logError(table as never, `dataExport: ${message}`)
-    return undefined
+  const fail = (message: string): never => {
+    throw new Error(`dataExport: ${message}`)
   }
 
   const defaults = resolveSettings(axes)
-  if (!defaults) return fail('нет доступных настроек выгрузки')
+  if (!defaults) return fail('no rows, columns or format are available')
 
   if (typeof arg === 'string') {
     const preset = config.presets?.find(candidate => candidate.id === arg)
     return preset
       ? applyPreset(axes, defaults, preset)
-      : fail(`набор «${arg}» неизвестен`)
+      : fail(`unknown preset "${arg}"`)
   }
   if (arg === undefined) return defaults
 
@@ -226,7 +236,11 @@ export const settingsFromArg = (
   ]
   for (const [axis, choices, value] of checks) {
     if (value !== undefined && !isEnabled(choices, value)) {
-      return fail(`значение «${value}» оси «${axis}» недоступно`)
+      return fail(
+        value === 'selected' && isSelectionEmpty(axes.rows, config.allow?.rows)
+          ? 'no rows are selected'
+          : `${axis} "${value}" is not available`,
+      )
     }
   }
   return resolveSettings(axes, arg)
@@ -272,7 +286,7 @@ export const warnUnusablePresets = (
     if (!usable) {
       logWarn(
         table as never,
-        `dataExport: набор «${preset.id}» задаёт недоступное значение оси`,
+        `dataExport: preset "${preset.id}" uses a value that is not available`,
         `dataExport:preset:${preset.id}`,
       )
     }

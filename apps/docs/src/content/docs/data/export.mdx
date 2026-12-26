@@ -1,6 +1,6 @@
 ---
 title: Export
-revision: 1
+revision: 2
 ---
 
 import { Code } from '@astrojs/starlight/components'
@@ -71,7 +71,7 @@ If the file takes minutes, let the server send it later, for example by email. T
 <Code code={button} lang="tsx" title="export-button.tsx" />
 
 - **A failure rejects the promise.** Show the reason yourself, because only the built-in button reports it.
-- **A choice that isn't available creates no file.** The promise still resolves, and the reason is only in the console. Turn the button off while nothing is selected.
+- **A choice that isn't available rejects too.** This happens when no rows are selected, or when the preset is unknown. The reason in the error is in English and meant for developers, so show your own text. Better still, turn the button off while nothing is selected.
 - **To let people stop an export,** call `table.cancelPending({ kind: 'export' })`. The `signal` is aborted, no file is downloaded, and the promise resolves.
 
 `onExported` runs after the browser downloads a file. It receives the choices, the number of rows and the file name.
