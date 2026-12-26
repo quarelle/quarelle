@@ -36,14 +36,14 @@ const CORE_SLICES: readonly string[] = [
 
 /** Плагины, чьи аргументы принимают срез. */
 const SLICE_OWNERS: Record<string, string> = {
-  sorting: 'columnSortingModel или columnSorting',
-  pagination: 'paginationModel или pagination',
-  columnFilters: 'columnFilteringModel или columnFiltering',
-  globalFilter: 'quickSearchModel или quickSearch',
-  grouping: 'rowGroupingModel или rowGrouping',
-  expanded: 'rowExpandingModel или rowExpanding',
-  rowSelection: 'rowSelectionModel или rowSelection',
-  cellSelection: 'cellSelectionModel или cellSelection',
+  sorting: 'columnSortingModel or columnSorting',
+  pagination: 'paginationModel or pagination',
+  columnFilters: 'columnFilteringModel or columnFiltering',
+  globalFilter: 'quickSearchModel or quickSearch',
+  grouping: 'rowGroupingModel or rowGrouping',
+  expanded: 'rowExpandingModel or rowExpanding',
+  rowSelection: 'rowSelectionModel or rowSelection',
+  cellSelection: 'cellSelectionModel or cellSelection',
 }
 
 /** Колбэки плагинов без среза. */
@@ -85,11 +85,11 @@ export const foreignSliceMessage = (path: string): string => {
   const owner = slice ? SLICE_OWNERS[slice] : undefined
   if (owner) {
     const cap = slice!.charAt(0).toUpperCase() + slice!.slice(1)
-    return `${path} не применяется: срез плагина задаётся аргументами фабрики — ${slice}, on${cap}Change, initial${cap} у ${owner} (ADR 0120)`
+    return `${path} has no effect: pass a plugin slice in the factory arguments — ${slice}, on${cap}Change, initial${cap} of ${owner}`
   }
   const callbackOwner = CALLBACK_OWNERS[name]
   if (callbackOwner) {
-    return `${path} не применяется: это аргумент плагина — ${callbackOwner}({ ${name} }) (ADR 0120)`
+    return `${path} has no effect: it is a plugin argument — ${callbackOwner}({ ${name} })`
   }
-  return `${path} не применяется: ядро принимает только срезы колонок (columnVisibility, columnOrder, columnPinning, columnSizing) и их колбэки (ADR 0120)`
+  return `${path} has no effect: the core accepts only the column slices (columnVisibility, columnOrder, columnPinning, columnSizing) and their callbacks`
 }

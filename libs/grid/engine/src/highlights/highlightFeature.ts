@@ -398,7 +398,7 @@ export const highlight = (
   if (!TONE.test(tone)) {
     logWarn(
       table as Parameters<typeof logWarn>[0],
-      `[quarelle] highlight: недопустимое имя тона «${tone}» — нужны [a-z0-9-]`,
+      `highlight: invalid tone name "${tone}" — use [a-z0-9-]`,
       `highlight-tone:${tone}`,
     )
     return NOOP

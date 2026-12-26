@@ -74,7 +74,9 @@ describe('Включённое состояние кнопок (ADR 0129)', () =
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     const button = () => host.querySelector('button')!
     const warnings = () =>
-      warn.mock.calls.filter(([message]) => String(message).includes('AV8'))
+      warn.mock.calls.filter(([message]) =>
+        String(message).includes('active changed'),
+      )
 
     show(<Kit label="Filter" active={false} />)
     show(<Kit label="Filter" active />)

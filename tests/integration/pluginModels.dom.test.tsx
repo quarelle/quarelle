@@ -237,7 +237,7 @@ describe('плагины модели и интерфейса (ADR 0120)', () =>
     render(() => [rowExpanding({ initialExpanded: true })])
     expect(rows()).toEqual(DEPTH_1)
     expect(warn).not.toHaveBeenCalledWith(
-      expect.stringContaining('аргументы модели'),
+      expect.stringContaining('model arguments'),
     )
     act(() => root!.unmount())
     root = undefined
@@ -249,7 +249,7 @@ describe('плагины модели и интерфейса (ADR 0120)', () =>
     expect(rows()).toEqual(ROOTS)
     expect(warn).toHaveBeenCalledWith(
       expect.stringContaining(
-        'аргументы модели у rowExpanding не действуют: в наборе есть явная rowExpandingModel',
+        'model arguments of rowExpanding have no effect: the set has an explicit rowExpandingModel',
       ),
     )
     act(() => root!.unmount())
@@ -262,7 +262,7 @@ describe('плагины модели и интерфейса (ADR 0120)', () =>
     ])
     expect(rows()).toEqual(DEPTH_1)
     expect(warn).not.toHaveBeenCalledWith(
-      expect.stringContaining('аргументы модели'),
+      expect.stringContaining('model arguments'),
     )
     act(() => root!.unmount())
     root = undefined
@@ -322,11 +322,11 @@ describe('плагины модели и интерфейса (ADR 0120)', () =>
     const messages = warn.mock.calls.map(([message]) => String(message))
     const about = (text: string) =>
       messages.filter(message => message.includes(text))
-    expect(about('state.sorting не применяется')).toHaveLength(1)
+    expect(about('state.sorting has no effect')).toHaveLength(1)
     expect(about('state.sorting')[0]).toContain(
-      'columnSortingModel или columnSorting',
+      'columnSortingModel or columnSorting',
     )
-    expect(about('handlers.onSortingChange не применяется')).toHaveLength(1)
+    expect(about('handlers.onSortingChange has no effect')).toHaveLength(1)
     expect(about('handlers.onRowOrderChange')[0]).toContain(
       'rowDragging({ onRowOrderChange })',
     )
@@ -579,7 +579,7 @@ describe('плагины модели и интерфейса (ADR 0120)', () =>
       root = undefined
     }
     expect(warn).not.toHaveBeenCalledWith(
-      expect.stringContaining('аргументы модели'),
+      expect.stringContaining('model arguments'),
     )
 
     const model = (args: Record<string, unknown>): PluginEntry => ({
@@ -596,7 +596,7 @@ describe('плагины модели и интерфейса (ADR 0120)', () =>
       ['second', undefined],
     ])
     expect(mismatches.map(modelArgsMismatchMessage)).toEqual([
-      'аргументы модели у second не действуют: treeModel уже включил first со своими аргументами; задайте их у одного интерфейса или явной treeModel',
+      'model arguments of second have no effect: first already included treeModel with its own arguments; set them on one plugin or on an explicit treeModel',
     ])
   })
 })

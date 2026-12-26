@@ -226,7 +226,7 @@ export const useTableEffects = (
     for (const violation of lifetimeViolations) {
       logWarn(
         host,
-        `${violation} — договор на время жизни таблицы: смена после монтирования не применяется; пересоздайте таблицу (key)`,
+        `${violation} is fixed for the lifetime of the table: a change after mount has no effect; recreate the table (key)`,
         `lifetime:${violation}`,
       )
     }
@@ -247,7 +247,7 @@ export const useTableEffects = (
     }
     logWarn(
       host,
-      `дублирующиеся id плагинов: ${duplicateIds.join(', ')} — id ключует hooks-scope, локальный state и генерируемую фичу; коллизия перезапишет их (последний победил)`,
+      `duplicate plugin ids: ${duplicateIds.join(', ')} — hooks, local state and the generated feature are stored by id, so the last plugin overwrites the others`,
       `dup-plugin-id:${duplicateIds.join(',')}`,
     )
   }, [duplicateIds, host])
@@ -320,7 +320,7 @@ export const useTableEffects = (
     }
     logWarn(
       host,
-      `несколько владельцев cellSlot: ${cellSlotOwners.join(', ')} — владение ячейкой эксклюзивно; при одновременной активности внешний (первый) замещает контент, остальные не рендерятся`,
+      `several owners of cellSlot: ${cellSlotOwners.join(', ')} — a cell has one owner; when several are active, the first replaces the content and the others are not rendered`,
       `multi-cell-slot:${cellSlotOwners.join(',')}`,
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps -- держим по составу владельцев

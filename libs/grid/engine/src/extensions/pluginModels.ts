@@ -23,8 +23,8 @@ export const modelArgsMismatchMessage = ({
   over,
 }: ModelArgsMismatch): string =>
   over === undefined
-    ? `аргументы модели у ${includedBy} не действуют: в наборе есть явная ${modelId} — её аргументы главнее; задайте их у ${modelId}`
-    : `аргументы модели у ${includedBy} не действуют: ${modelId} уже включил ${over} со своими аргументами; задайте их у одного интерфейса или явной ${modelId}`
+    ? `model arguments of ${includedBy} have no effect: the set has an explicit ${modelId}, and its arguments win; set them on ${modelId}`
+    : `model arguments of ${includedBy} have no effect: ${over} already included ${modelId} with its own arguments; set them on one plugin or on an explicit ${modelId}`
 
 const modelArgsKey = (entry: PluginEntry): string | undefined => {
   const { enabled: _enabled, ...args } = (entry.args ?? {}) as Record<

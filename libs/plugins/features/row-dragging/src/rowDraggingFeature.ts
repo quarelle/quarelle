@@ -129,7 +129,7 @@ export const canMoveInLazyTree = (table: unknown) =>
 export const warnLazyTree = (table: unknown) =>
   logWarn(
     table as LoggerHost,
-    'rowDragging: перенос в ленивом дереве требует onRowDragEnd — ленивые дети не тянутся, вложение в ленивую группу недопустимо',
+    'rowDragging: moving rows in a lazy tree needs onRowDragEnd; lazy children are never dragged, and nothing can be dropped into a lazy group',
     'rowDragging:lazyTree',
   )
 

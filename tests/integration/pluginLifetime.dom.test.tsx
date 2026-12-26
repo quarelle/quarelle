@@ -99,7 +99,7 @@ describe('договоры на время жизни таблицы', () => {
     expect(captured.getRowModel().rows).toHaveLength(60)
     expect(
       warnings().some(
-        text => text.includes('pagination') && text.includes('добавлен'),
+        text => text.includes('pagination') && text.includes('added'),
       ),
     ).toBe(true)
   })

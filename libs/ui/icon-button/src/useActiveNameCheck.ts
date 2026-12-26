@@ -29,7 +29,7 @@ export const useActiveNameCheck = (
     }
     logWarn(
       {},
-      `Кнопка «${name ?? ''}»: active сменился, а доступное имя нет — скринридер не узнает о включённом состоянии. Передайте его в label или aria-label (ADR 0129, AV8).`,
+      `button "${name ?? ''}": active changed but the accessible name did not, so a screen reader does not learn about the new state; put it in label or aria-label`,
       `active-name:${name ?? ''}`,
     )
   }, [active, name, hasState])

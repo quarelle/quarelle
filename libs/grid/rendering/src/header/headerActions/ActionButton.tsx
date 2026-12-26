@@ -53,7 +53,7 @@ export const ActionButton = ({
   if (syncDisabled === 'async') {
     logWarn(
       context.table,
-      `Действие «${action.id}»: асинхронный disabled поддержан только в меню — инлайн-кнопка заблокирована (ADR 0078).`,
+      `action "${action.id}": an async disabled works only in a menu, so the inline button is disabled`,
       `async-disabled-inline:${action.id}`,
     )
   }

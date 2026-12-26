@@ -403,7 +403,7 @@ describe('серверная модель строк на таблице (ADR 01
       ).toBe(true)
     }
     for (const id of paged) {
-      expect(warnings().some(text => text.includes(`${id} инертен`))).toBe(
+      expect(warnings().some(text => text.includes(`${id} is inert`))).toBe(
         false,
       )
     }

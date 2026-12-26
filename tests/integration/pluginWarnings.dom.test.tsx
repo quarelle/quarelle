@@ -74,7 +74,7 @@ describe('владельцы cellSlot', () => {
 describe('коллизия id плагинов', () => {
   it('DP5: дубль id плагинов даёт один дев-варн с этим id; разные id — без варна', () => {
     const plugin = (id: string) => ({ id })
-    const duplicate = warningsAbout('дублирующиеся id', [
+    const duplicate = warningsAbout('duplicate plugin ids', [
       plugin('a'),
       plugin('b'),
       plugin('a'),
@@ -82,7 +82,7 @@ describe('коллизия id плагинов', () => {
     expect(duplicate).toHaveLength(1)
     expect(duplicate[0]).toContain('a')
     expect(
-      warningsAbout('дублирующиеся id', [plugin('a'), plugin('b')]),
+      warningsAbout('duplicate plugin ids', [plugin('a'), plugin('b')]),
     ).toEqual([])
   })
 })

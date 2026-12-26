@@ -203,7 +203,7 @@ export const rowExpanding = definePlugin<RowExpandingOptions>()({
             row.table,
             'rowExpanding',
             'grouping',
-            'при активной группировке раскрытием владеет rowGrouping, maxDepth и enabled игнорируются',
+            'rowGrouping controls expanding while grouping is active; maxDepth and enabled are ignored',
           )
         }
         return canDefault

@@ -130,7 +130,7 @@ export const createPluginErrorRegistry = (
       const { logLevel = 'error' } = (table as LoggerHost).options ?? {}
       logError(
         { options: { logLevel } },
-        `${pluginId} упал: ${message}`,
+        `${pluginId} crashed: ${message}`,
         `${pluginId}:error`,
       )
     },
@@ -172,23 +172,23 @@ export const resolvePluginDiagnostics = (
   })
 
 const INERT_MESSAGES: Record<string, string> = {
-  multiLevelHeader: 'под многоуровневой шапкой не поддержан',
-  grouping: 'при активной группировке управление переходит к rowGrouping',
-  sorting: 'при активной сортировке порядком строк владеет сортировка',
+  multiLevelHeader: 'not supported under a multi-level header',
+  grouping: 'rowGrouping is in control while grouping is active',
+  sorting: 'sorting decides the order of rows while it is active',
   noToolbar:
-    'тулбар запрещён (enableToolbar: false) — у плагина нет поверхности',
+    'the toolbar is turned off (enableToolbar: false), so the plugin has no place to show',
   noStatusBar:
-    'нижняя панель запрещена (enableStatusBar: false) — у плагина нет поверхности',
-  noFooter: 'футер запрещён (enableFooter: false) — у плагина нет поверхности',
+    'the status bar is turned off (enableStatusBar: false), so the plugin has no place to show',
+  noFooter:
+    'the footer is turned off (enableFooter: false), so the plugin has no place to show',
   partialRows:
-    'у грида только часть строк: их сумма — не итог, покажите итог сервера своим footer',
-  noActions: 'нечего показать: ни один плагин не добавил действий',
-  noRowCount:
-    'в серверном режиме нужен rowCount (0, пока ответ сервера не пришёл)',
+    'the grid holds only some of the rows, so their sum is not the total; show the total from the server in your own footer',
+  noActions: 'nothing to show: no plugin added actions',
+  noRowCount: 'server mode needs rowCount (0 until the server answers)',
   addedAfterMount:
-    'добавлен в plugins после монтирования: TanStack v9 собирает фичи в конструкторе, плагин не подключится — держите его в наборе с enabled: false или пересоздайте таблицу (key)',
+    'added to plugins after mount: TanStack v9 collects features in the constructor, so the plugin is not connected; keep it in the set with enabled: false or recreate the table (key)',
   removedAfterMount:
-    'удалён из plugins после монтирования: фича осталась в таблице и выключена как enabled: false — держите плагин в наборе с enabled: false или пересоздайте таблицу (key)',
+    'removed from plugins after mount: the feature stays in the table and is turned off as with enabled: false; keep the plugin in the set with enabled: false or recreate the table (key)',
 }
 
 /**
@@ -203,6 +203,6 @@ export const warnPluginInert = (
 ): void =>
   logWarn(
     table as Parameters<typeof logWarn>[0],
-    `${pluginId} инертен: ${detail}`,
+    `${pluginId} is inert: ${detail}`,
     `${pluginId}:${reason}`,
   )

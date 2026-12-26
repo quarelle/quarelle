@@ -90,7 +90,7 @@ const canPin = ({ column, table }: HeaderComponentProps): boolean => {
       table,
       'columnPinning',
       'multiLevelHeader',
-      'под многоуровневой шапкой закрепляется только группа верхнего уровня; enablePinning листа игнорируется (включите leafPinning)',
+      'under a multi-level header only a top-level group can be pinned; enablePinning of a leaf column is ignored (turn on leafPinning)',
     )
   }
   return false

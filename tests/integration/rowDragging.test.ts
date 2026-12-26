@@ -151,7 +151,7 @@ describe('rowDragging', () => {
     expect(table.getRowModel().rows[0].getCanDrag()).toBe(false)
     table.getRowModel().rows[1].getCanDrag()
     expect(warnings()).toHaveLength(1)
-    expect(warnings()[0]).toContain('сортировк')
+    expect(warnings()[0]).toContain('sorting')
   })
 })
 

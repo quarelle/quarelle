@@ -195,9 +195,9 @@ describe('итоги колонок (ADR 0184)', () => {
     })
     expect(total()).toBeUndefined()
     expect(diagnosis('columnTotals')?.reason).toBe('partialRows')
-    expect(warnings().some(text => text.includes('columnTotals инертен'))).toBe(
-      true,
-    )
+    expect(
+      warnings().some(text => text.includes('columnTotals is inert')),
+    ).toBe(true)
   })
 
   it('CT8: в серверной модели строк плагин ничего не считает — футер и getColumnTotal берут totals ответа', async () => {
