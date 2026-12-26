@@ -13,7 +13,7 @@ import { getDisplayColumns } from '../../columns/displayColumns'
 import { isFooterInline } from '../../footer'
 import { useTableState } from '../../state/reactivity'
 import { isFocusLost } from './actions'
-import { trackingOf } from './focus'
+import { keepFocusPlace, trackingOf } from './focus'
 import { ensureCellVisible } from '../../scroll/geometry'
 import { getHeaderOwner } from './header'
 import {
@@ -176,13 +176,20 @@ export const useKeyboardNavigationCellBinding = (
 ): KeyboardNavigationCell | null => {
   const t = table as NavTable
   const ref = useRef<HTMLDivElement>(null)
+  const place = useRef(rowIndex)
 
   useIsomorphicLayoutEffect(() => {
     const el = ref.current
+    const moved = place.current !== rowIndex
+    place.current = rowIndex
+    if (moved && isActive === false && el && el === document.activeElement) {
+      keepFocusPlace(t, el)
+    }
     if (!isActive || !el) {
       return
     }
     const tracking = trackingOf(t)
+    tracking.cell = el
     // Фокус потерян вместе с размонтированным узлом (напр. после сортировки) —
     // вернуть его активной ячейке.
     const lostFocus =

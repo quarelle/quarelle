@@ -5,6 +5,7 @@ import { render } from 'vitest-browser-react'
 import { describe, expect, test, vi } from 'vitest'
 
 import { useCreateTable, DataGrid, type ActiveCell } from '@quarelle/core'
+import { cellEditing, columnSorting } from '@quarelle/plugins'
 import { StoryComponent } from '../../DataGridStory'
 import type { StoryProps } from '../../DataGridStory.types'
 import { normalizeArgs } from '../../__mocks__/utils/normalizeArgs'
@@ -748,5 +749,75 @@ describe('Клавиатурная навигация — опция ядра (A
     await press('{ArrowDown}')
     expect(document.querySelector('[data-kn-active]')).toBeNull()
     expect(navToggle.stores.size).toBe(created)
+  })
+})
+
+let sorted: any
+
+const SortedNavigation = ({ data = NAV_DATA }: { data?: typeof NAV_DATA }) => {
+  sorted = useCreateTable({
+    columns: NAV_COLUMNS,
+    data,
+    getRowId: row => row.id,
+    enableKeyboardNavigation: true,
+    plugins: SORTED_PLUGINS,
+  })
+  return (
+    <div style={{ height: 300 }}>
+      <DataGrid table={sorted as never} />
+    </div>
+  )
+}
+const SORTED_PLUGINS = [columnSorting(), cellEditing()]
+
+const rowOf = (cell: Element) =>
+  cell.closest(BODY_ROW)?.getAttribute('data-row-id')
+
+describe('Keyboard navigation — the application moves rows', () => {
+  test('sorting from code keeps the focus in its place on the screen, and the arrows go on from there', async () => {
+    await render(<SortedNavigation />)
+    await userEvent.click(bodyCellAt(0, 'name'))
+    await expect.poll(active).toBe(bodyCellAt(0, 'name'))
+
+    sorted.setSorting([{ id: 'rank', desc: true }])
+    await expect.poll(() => rowOf(bodyCellAt(0, 'name'))).toBe('3')
+    await expect.poll(active).toBe(bodyCellAt(0, 'name'))
+    expect(tabStops()).toEqual([bodyCellAt(0, 'name')])
+
+    await press('{ArrowDown}')
+    await expect.poll(active).toBe(bodyCellAt(1, 'name'))
+  })
+
+  test('new data above the row takes the focus along with the row', async () => {
+    const screen = await render(<SortedNavigation />)
+    await userEvent.click(bodyCellAt(1, 'name'))
+    await expect.poll(active).toBe(bodyCellAt(1, 'name'))
+    const focused: (string | null | undefined)[] = []
+    const track = () => focused.push(rowOf(active()))
+    document.addEventListener('focusin', track)
+    await screen.rerender(
+      <SortedNavigation
+        data={[{ id: '0', name: 'Z', rank: 0 }, ...NAV_DATA]}
+      />,
+    )
+    await expect.poll(() => rowOf(bodyCellAt(2, 'name'))).toBe('2')
+    await nextFrame()
+    document.removeEventListener('focusin', track)
+    expect(active()).toBe(bodyCellAt(2, 'name'))
+    expect(focused.filter(id => id !== '2')).toEqual([])
+  })
+
+  test('sorting from code leaves an open editor with its row', async () => {
+    await render(<SortedNavigation />)
+    await userEvent.click(bodyCellAt(0, 'name'))
+    await press('{Enter}')
+    await expect.poll(() => active().tagName).toBe('INPUT')
+    const editor = active()
+
+    sorted.setSorting([{ id: 'rank', desc: true }])
+    await expect.poll(() => rowOf(bodyCellAt(0, 'name'))).toBe('3')
+    await nextFrame()
+    expect(active()).toBe(editor)
+    expect(rowOf(editor)).toBe('1')
   })
 })

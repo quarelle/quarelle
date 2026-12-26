@@ -20,6 +20,8 @@ interface FocusTracking {
   pointer: boolean
   /** Строка/колонка, за которой активная ячейка следует после перестановки. */
   follow?: { rowId?: string; columnId?: string }
+  /** Узел активной ячейки. */
+  cell?: HTMLElement
 }
 
 const focusTracking = new WeakMap<object, FocusTracking>()
@@ -33,6 +35,25 @@ export const trackingOf = (table: NavTable): FocusTracking => {
     focusTracking.set(table.store, tracking)
   }
   return tracking
+}
+
+/**
+ * Строка уехала вместе с узлом, на котором фокус (сортировка из кода), а активная ячейка
+ * осталась на своём месте — фокус переходит к ней. Микрозадача: слежение за строкой при новых
+ * данных двигает активную ячейку в том же коммите, тогда фокус уже на месте.
+ */
+export const keepFocusPlace = (t: NavTable, moved: HTMLElement) => {
+  queueMicrotask(() => {
+    const { cell, follow } = trackingOf(t)
+    if (
+      follow ||
+      !cell?.isConnected ||
+      cell === moved ||
+      document.activeElement !== moved
+    )
+      return
+    cell.focus({ preventScroll: true })
+  })
 }
 
 /**
