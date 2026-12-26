@@ -1,8 +1,10 @@
 ---
 title: Panels, footer and totals
-revision: 2
+revision: 3
 ---
 
+import { Code } from '@astrojs/starlight/components'
+import budget from '../../../../snippets/department-budget.tsx?raw'
 import StoryLink from '../../../components/StoryLink.astro'
 
 The toolbar holds actions above the grid. The status bar gives feedback below it. Use a footer to align labels or totals with individual columns.
@@ -19,6 +21,16 @@ The toolbar holds actions above the grid. The status bar gives feedback below it
 Define the column aggregation function or supply known totals with `totals`.
 
 [Options columnTotals](../../api/plugins/variables/columntotals/)
+
+### Totals in a tree
+
+Usually the value of a parent already includes its children. That is why a total adds up only the top level. If each row holds only its own value, set `aggregationScope: 'all'` on the column:
+
+<Code code={budget} lang="tsx" title="department-budget.tsx" />
+
+Here a department's `people` already counts its teams, while `ownCosts` doesn't. With `'all'`, the total includes closed branches and leaves out the rows that a filter hides. The same option works for the totals of groups. To set it for every column, use `defaultColumn`.
+
+When children load on demand with `loadChildren`, the table can't know the whole sum. A column with `'all'` then shows no total. Pass the number from your server in `columnTotals({ totals })`.
 
 ### `columnAggregation`
 

@@ -1,7 +1,7 @@
 ---
 title: Column definitions
 description: Column definitions, values, headers and plugin capabilities, illustrated with a sales order list.
-revision: 3
+revision: 4
 ---
 
 import { Code } from '@astrojs/starlight/components'
@@ -10,6 +10,7 @@ import total from '../../../../snippets/order-total.ts?raw'
 import columns from '../../../../snippets/order-columns.ts?raw'
 import plugins from '../../../../snippets/order-plugins.ts?raw'
 import grid from '../../../../snippets/orders-grid.tsx?raw'
+import tickets from '../../../../snippets/ticket-columns.tsx?raw'
 
 Columns describe how a grid reads and presents its data. Pass an array of definitions to `useCreateTable({ columns, data })`. Quarelle uses those definitions to build headers and cells. For data columns, it also uses them to obtain the values that sorting and filtering operate on.
 
@@ -35,6 +36,24 @@ For a simple `accessorKey`, the field name serves as the column ID. Give a calcu
 ## Plugin capabilities
 
 A plugin adds a capability to the grid, and each column definition can refine its behavior. For example, `columnSorting()` adds sorting and `enableSorting: true` allows it on a particular column. The filtering plugin chooses operators based on the data type. Layout plugins let users pin columns while scrolling, resize or reorder them, and hide or restore them.
+
+## Values chosen from a list
+
+Records often store a key, such as `2` or `u17`, while people need to see a name. `lookup` connects the two. The data keeps its keys.
+
+<Code code={tickets} lang="tsx" title="ticket-columns.tsx" />
+
+- **People see and use the label.** Cells, sorting, quick search and export use the label. Saving and filters use the key.
+- **The editor and the filter offer the same list.** An option with `disabled: true` can't be chosen in the editor, but the filter still finds it in old records.
+- **`multiple: true`** is for a field that holds an array of keys.
+- **`loadOptions`** asks the server for a long list. It runs when the list opens and as the person types. Pass `context.signal` on, so that an old request stops. To wait for a pause in typing, set `searchDebounceMs` in `cellEditing`.
+- **`getOptionLabel`** gives the names for cells before any list is loaded. Without a name, the cell shows the key.
+
+To offer fewer options in some rows, add `isOptionAvailable: (option, row) => …` next to `options`. In `loadOptions`, `context.row` holds the record when `context.kind` is `'edit'`.
+
+For the order of the list itself, such as the stages of a sale, give the column its own `sortFn`.
+
+[Options ColumnLookup](../../api/core/type-aliases/columnlookup/)
 
 ## Example: an order list
 

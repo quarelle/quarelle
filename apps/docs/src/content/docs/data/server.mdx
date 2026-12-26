@@ -1,6 +1,6 @@
 ---
 title: Large tables and server data
-revision: 3
+revision: 4
 ---
 
 import { Code } from '@astrojs/starlight/components'
@@ -110,6 +110,10 @@ For larger files, set `dataMode: { export: 'server' }` and create the file on th
 ## Stop waiting
 
 People can cancel a pending operation in the table. To do it from code, call `table.cancelPending()`, or `table.cancelPending({ kind: 'server' })` for sorting, filters, search and pages only. The `signal` is aborted, and sorting returns to its previous state without an error message.
+
+## Page animations around a table
+
+The table draws its first screen in parts, so that the page can respond in between. It uses React transitions for this. If your page wraps the table in React's `<ViewTransition>`, each part can start your page animation. In this case, set `enableIncrementalRender: false`: the table then draws the screen in one step. Without `<ViewTransition>`, leave the option alone, because a large table opens more smoothly with it.
 
 ## Reference
 

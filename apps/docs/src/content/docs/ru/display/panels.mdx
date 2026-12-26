@@ -1,8 +1,10 @@
 ---
 title: Панели, подвал и итоги
-revision: 2
+revision: 3
 ---
 
+import { Code } from '@astrojs/starlight/components'
+import budget from '../../../../../snippets/department-budget.tsx?raw'
 import StoryLink from '../../../../components/StoryLink.astro'
 
 Верхняя панель содержит действия, строка статуса под таблицей показывает состояние, а подвал позволяет расположить подписи или итоги под соответствующими колонками.
@@ -19,6 +21,16 @@ import StoryLink from '../../../../components/StoryLink.astro'
 Определите функцию агрегации колонки или передайте известные итоги через `totals`.
 
 [Параметры columnTotals](../../api/plugins/variables/columntotals/)
+
+### Итоги в дереве
+
+Обычно значение родителя уже включает детей. Поэтому итог складывает только верхний уровень. Если в каждой строке хранится только её собственное значение, задайте колонке `aggregationScope: 'all'`:
+
+<Code code={budget} lang="tsx" title="department-budget.tsx" />
+
+Здесь `people` отдела уже учитывает его команды, а `ownCosts` — нет. С режимом `'all'` в итог входят свёрнутые ветки и не входят строки, скрытые фильтром. Параметр действует и на итоги групп. Чтобы задать его всем колонкам, используйте `defaultColumn`.
+
+Если дети загружаются по требованию через `loadChildren`, таблица не знает полной суммы. Тогда колонка с `'all'` не показывает итог. Передайте число с сервера в `columnTotals({ totals })`.
 
 ### `columnAggregation`
 
