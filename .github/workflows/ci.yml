@@ -343,9 +343,8 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
+      # Сверка покрытия разбирает исходники через TypeScript.
+      - uses: ./.github/actions/setup
       - uses: actions/download-artifact@v4
         with:
           pattern: results-ci-*

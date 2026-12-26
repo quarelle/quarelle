@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { globSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { sourceShape } from './coverageSource.mjs'
 import { e2eMetrics, owned } from './e2e-metrics.mjs'
 
 export const groups = ['unit', 'integration', 'browser']
@@ -11,7 +12,7 @@ const totals = () =>
   Object.fromEntries(kinds.map(k => [k, { covered: 0, total: 0 }]))
 
 // Istanbul numeric IDs are local to one transformation. Union source locations.
-function collect(target, data) {
+function collect(target, data, shape) {
   for (const [locations, counts] of [
     ['statementMap', 's'],
     ['fnMap', 'f'],
@@ -37,6 +38,7 @@ function collect(target, data) {
       (end.line === start.line && end.column <= start.column)
     )
   }
+  let imported = false
   function hit(kind, line, key, n, incomplete = false, anchor = key) {
     if (
       !Number.isInteger(line) ||
@@ -45,7 +47,16 @@ function collect(target, data) {
       n < 0
     )
       throw Error('Invalid counter ' + kind + ' ' + key)
+    if (imported) return
     const map = target[kind]
+    if (shape?.isLazyImport(anchor)) {
+      if (!shape.has(kind, anchor)) return
+      const known = map.values().find(value => value.anchor === anchor)
+      if (known) {
+        known.covered ||= n > 0
+        return
+      }
+    }
     const first = map.get(key)
     if (kind === 'lines') {
       map.set(key, { line, anchor, covered: n > 0 || !!first?.covered })
@@ -56,6 +67,7 @@ function collect(target, data) {
     let covered = n > 0
     if (first) {
       first.ambiguous = true
+      first.repeated = true
       if (covered) {
         const filled = first.filled ?? Number(first.covered)
         const slot = filled ? map.get(key + '#' + (filled + 1)) : first
@@ -68,28 +80,42 @@ function collect(target, data) {
       first.copies = (first.copies ?? 1) + 1
       key += '#' + first.copies
     }
-    map.set(key, { line, anchor, ambiguous: !!first || incomplete, covered })
+    map.set(key, {
+      line,
+      anchor,
+      ambiguous: !!first || incomplete,
+      repeated: !!first,
+      covered,
+    })
   }
   for (const [id, l] of Object.entries(data.statementMap)) {
+    imported = !!shape?.isImport(l.start)
+    const start = pos(l.start).join(':')
+    const anchor = shape?.statementAt(start) ?? start
     hit(
       'statements',
       l.start.line,
       location(l),
       data.s[id],
       uncertain(l),
-      pos(l.start).join(':'),
+      anchor,
     )
+    if (shape?.isLazyImport(anchor) && !shape.has('statements', anchor))
+      continue
     hit('lines', l.start.line, l.start.line, data.s[id])
   }
-  for (const [id, f] of Object.entries(data.fnMap))
+  for (const [id, f] of Object.entries(data.fnMap)) {
+    imported = !!shape?.isImport(f.loc.start)
     hit(
       'functions',
       f.loc.start.line,
       location(f.decl ?? f.loc) + '/' + location(f.loc),
       data.f[id],
       !f.decl || uncertain(f.decl) || uncertain(f.loc),
-      pos((f.decl ?? f.loc).start).join(':'),
+      // Начало объявления в Node и браузере разное, начало тела совпадает.
+      pos(f.loc.start).join(':'),
     )
+  }
   for (const [id, b] of Object.entries(data.branchMap)) {
     if (
       !Array.isArray(data.b[id]) ||
@@ -97,6 +123,7 @@ function collect(target, data) {
       b.locations.length !== data.b[id].length
     )
       throw Error('Invalid branch ' + id)
+    imported = !!shape?.isImport(b.loc.start)
     b.locations.forEach((l, i) => {
       const arm = l.start?.line ? l : b.loc
       const implicit =
@@ -309,44 +336,64 @@ function inventory() {
   return new Set(paths.map(p => p.replaceAll('\\', '/')).filter(owned))
 }
 
-function reconcile(layers, file, kind, diagnostics) {
+function reconcile(layers, file, kind, diagnostics, shape) {
   // The largest single inventory bounds the provisional denominator.
-  const sets = layers
-    .map(layer => layer.get(file)?.[kind])
-    .filter(Boolean)
-    .sort((a, b) => b.size - a.size)
+  const listed = layers
+    .map(layer => layer.get(file))
+    // A worker runs outside the page, so the browser layer has no record of it.
+    .filter(maps => maps && (maps.lines.size || !/\.worker\.tsx?$/.test(file)))
+  const damaged =
+    listed.some(maps => !maps.lines.size) &&
+    listed.some(maps => maps.lines.size)
+  const sets = listed.map(maps => maps[kind]).sort((a, b) => b.size - a.size)
   const result = new Map()
-  for (const [key, value] of sets[0]) result.set(key, { ...value })
-  if (sets.length < 2) return result
-  let byAnchor
+  for (const [key, value] of sets[0] ?? []) result.set(key, { ...value })
+  // One layer may omit a real place. Any other extra place is a mismatch.
+  const omitted = (anchor, others) =>
+    !damaged && !others.has(anchor) && !!shape?.has(kind, anchor)
+  const worst = { unmatched: 0, shifted: 0 }
   for (const incoming of sets.slice(1)) {
-    let anchors
-    let unmatched = result.size - incoming.size
+    const seen = new Set([...incoming.values()].map(v => v.anchor))
+    const known = new Set([...result.values()].map(v => v.anchor))
+    const absent = new Map(result)
+    const extra = []
+    let unmatched = 0
     let shifted = 0
-    for (const [key, hit] of incoming) {
-      let dest = result.get(key)
-      if (!dest) {
-        byAnchor ??= Map.groupBy([...result.values()], v => v.anchor)
-        anchors ??= Map.groupBy([...incoming.values()], v => v.anchor)
-        const candidates = byAnchor.get(hit.anchor)
-        if (
-          hit.ambiguous ||
-          candidates?.length !== 1 ||
-          candidates[0].ambiguous ||
-          anchors.get(hit.anchor).length !== 1
-        ) {
-          unmatched++
-          continue
-        }
-        dest = candidates[0]
-        shifted++
-      }
+    const join = (dest, hit) => {
       dest.covered ||= hit.covered
       dest.ambiguous ||= hit.ambiguous
     }
-    if (unmatched || shifted)
-      diagnostics.push({ file, kind, unmatched, shifted })
+    for (const [key, hit] of incoming) {
+      if (!absent.delete(key)) extra.push([key, hit])
+      else join(result.get(key), hit)
+    }
+    // Ranges differ at one start: pair them only when a single one is left.
+    const left = Map.groupBy([...absent.values()], v => v.anchor)
+    const right = Map.groupBy(extra, ([, v]) => v.anchor)
+    for (const [anchor, hits] of right) {
+      const candidates = left.get(anchor) ?? []
+      left.delete(anchor)
+      const [dest] = candidates
+      const [[, hit]] = hits
+      if (omitted(anchor, known))
+        for (const [key, value] of hits) result.set(key, { ...value })
+      else if (
+        hits.length === 1 &&
+        candidates.length === 1 &&
+        !hit.repeated &&
+        !dest.repeated
+      ) {
+        join(dest, hit)
+        shifted++
+      } else unmatched += Math.max(hits.length, candidates.length)
+    }
+    for (const [anchor, values] of left)
+      if (!omitted(anchor, seen)) unmatched += values.length
+    worst.unmatched = Math.max(worst.unmatched, unmatched)
+    worst.shifted = Math.max(worst.shifted, shifted)
   }
+  if (worst.unmatched || worst.shifted)
+    diagnostics.push({ file, kind, ...worst })
   return result
 }
 
@@ -357,6 +404,11 @@ export function codeMetrics(inputs, base, issues, e2e = {}, options = {}) {
   const layers = {}
   const inventories = []
   const diagnostics = []
+  const shapes = new Map()
+  const shapeOf = file => {
+    if (!shapes.has(file)) shapes.set(file, sourceShape(file))
+    return shapes.get(file)
+  }
   let complete = true
   function problem(message) {
     complete = false
@@ -381,7 +433,7 @@ export function codeMetrics(inputs, base, issues, e2e = {}, options = {}) {
           throw Error('Unexpected or duplicate source ' + path)
         const maps = blank()
         try {
-          collect(maps, source)
+          collect(maps, source, shapeOf(key))
         } catch (error) {
           throw Error(key + ': ' + error.message, { cause: error })
         }
@@ -415,7 +467,13 @@ export function codeMetrics(inputs, base, issues, e2e = {}, options = {}) {
   for (const file of new Set(inventories.flatMap(files => [...files.keys()]))) {
     const maps = blank()
     for (const kind of kinds)
-      maps[kind] = reconcile(inventories, file, kind, diagnostics)
+      maps[kind] = reconcile(
+        inventories,
+        file,
+        kind,
+        diagnostics,
+        shapeOf(file),
+      )
     combined.set(file, maps)
   }
   const unmatched = diagnostics.filter(d => d.unmatched)

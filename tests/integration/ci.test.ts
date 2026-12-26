@@ -780,6 +780,8 @@ it('uploads reports before enforcing completeness and keeps parity diagnostics',
     /coverage,\s+coverage-part,\s+coverage-browser,/,
   )
   expect(jobOf(ci, 'quality')).toContain('QUALITY_BASE:')
+  // Сверка покрытия разбирает исходники через TypeScript.
+  expect(jobOf(ci, 'quality')).toContain('uses: ./.github/actions/setup')
   expect(jobOf(workflow('prerelease.yml'), 'parity')).toContain('parity.json')
   for (const name of ['ci.yml', 'prerelease.yml', 'perf.yml']) {
     const yaml = workflow(name)
