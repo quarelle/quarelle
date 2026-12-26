@@ -835,7 +835,9 @@ describe('Контекстное меню, виртуализация, инла�
       expect(probes[0]!.signal.aborted).toBe(true)
       expect(
         warn.mock.calls.filter(call =>
-          String(call.join(' ')).includes('«archive»: асинхронный disabled'),
+          String(call.join(' ')).includes(
+            'action "archive": an async disabled',
+          ),
         ).length,
       ).toBe(1)
     } finally {
