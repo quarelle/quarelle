@@ -279,6 +279,8 @@ export const BodyRow = memo((props: BodyRowProps) => {
 
   // Раскрываемость — по ответу `hasChildren` (ADR 0193).
   const canExpand = usePredicateResult(() => row.getCanExpand?.() ?? false)
+  // Правило `canSelectRow` меняет выбор группы и «всё, кроме» без смены среза.
+  usePredicateResult(() => row.getIsSelected?.() ?? false)
   // Состояние раскрытия строки озвучивается, только если его можно менять (ADR 0119).
   const canToggle =
     canExpand && hasExpandToggle((row as { table: unknown }).table)

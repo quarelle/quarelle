@@ -74,6 +74,7 @@ const buildRowSelection = definePlugin<RowSelectionOptions>()({
     plugin: rowSelectionModel,
     keys: [
       'subRows',
+      'canSelectRow',
       'rowSelection',
       'onRowSelectionChange',
       'initialRowSelection',

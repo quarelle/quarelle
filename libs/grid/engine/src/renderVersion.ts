@@ -22,6 +22,10 @@ export const PluginRenderVersionContext =
 export const usePluginRenderVersionAtom = (): RenderVersionAtom =>
   useContext(PluginRenderVersionContext)
 
+/** Перерисовать компонент с каждой новой версией — когда ответ предиката дорого сравнивать. */
+export const usePredicateVersion = (): number =>
+  useSelector(useContext(PluginRenderVersionContext))
+
 /**
  * A `refreshOn` predicate at render time: `read` is called during render and
  * after each new version; the component re-renders only when the answer changes (`Object.is`).

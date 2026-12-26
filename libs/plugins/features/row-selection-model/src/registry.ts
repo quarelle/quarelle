@@ -39,6 +39,7 @@ import {
   clientGroupStateOf,
   groupingLength,
   isClientGroupRow,
+  isServerGroupRow,
   subRowsOf,
 } from './selectionHelpers'
 import { rowSelectionModelLabels } from './labels'
@@ -51,6 +52,12 @@ export interface RowSelectionModelOptions {
    * selected on its own; without it — checkboxes only on top-level rows.
    */
   subRows?: boolean | 'self'
+  /**
+   * Whether people can select a row; any row by default. A locked row has a disabled checkbox, and
+   * "Select all", groups and parents skip it. It isn't called for group rows. With rows on the
+   * server, "all except" can include locked rows, so apply the same rule there.
+   */
+  canSelectRow?: (row: Row<any, any>) => boolean
   /**
    * Selected rows by `id`, or "all except" `{ all, except, groups?, branches? }` of the server row
    * model, set by the application; without it the grid keeps
@@ -143,6 +150,21 @@ const enableRowSelection = (row: Row<any, any>): boolean => {
   return !isClientGroupRow(row) || clientGroupStateOf(row).rows.length > 0
 }
 
+/** То же с правилом приложения: оно решает о строках данных, не о группах. */
+const enableAllowedRows =
+  (canSelectRow: NonNullable<RowSelectionModelOptions['canSelectRow']>) =>
+  (row: Row<any, any>): boolean =>
+    enableRowSelection(row) &&
+    (isClientGroupRow(row) || isServerGroupRow(row) || canSelectRow(row))
+
+/** Строка, которую запретило правило приложения; о незагруженной строке грид не знает. */
+const lockedRow = (table: unknown) => (id: string) => {
+  const row = (table as { getRowSource?: () => RowSource<Row<any, any>> })
+    .getRowSource?.()
+    .byId(id)
+  return !!row && !row.getCanSelect()
+}
+
 /**
  * Каскад TanStack — в клиентском режиме; в серверной модели каскад ведёт дерево выбора
  * (ADR 0162, §2).
@@ -203,6 +225,8 @@ const rowSelectionModelEntry = definePlugin<RowSelectionModelOptions>()({
   labels: [rowSelectionModelLabels],
   features: rowSelectionModelFeatures,
   slices: ['rowSelection'],
+  // Правило влияет на отрисовку строк: новая ссылка — новый ответ.
+  refreshOn: ['canSelectRow'],
   reconcile: resetOnSelectionChange,
   setup: () => table => announceSelection(table),
   // Выключенная модель не показывает выбор: эффективный срез пуст, сохранённый не
@@ -230,6 +254,7 @@ const rowSelectionModelEntry = definePlugin<RowSelectionModelOptions>()({
             table ? rootRow(table) : undefined,
             table ? rowGroupOf(table) : undefined,
             table ? rowPathOf(table) : undefined,
+            table && o.canSelectRow ? lockedRow(table) : undefined,
           )
         : value
     },
@@ -237,7 +262,12 @@ const rowSelectionModelEntry = definePlugin<RowSelectionModelOptions>()({
   options: o => ({
     // При disabled — жёстко false (иначе present-but-disabled фича активна:
     // v9 фиксирует набор фич на маунте, гейт рантайм-тоггла — опцией).
-    enableRowSelection: o.enabled === false ? false : enableRowSelection,
+    enableRowSelection:
+      o.enabled === false
+        ? false
+        : o.canSelectRow
+          ? enableAllowedRows(o.canSelectRow)
+          : enableRowSelection,
     // `'self'` — флажки у вложенных строк без каскада (ADR 0162, §1).
     enableSubRowSelection: o.subRows === true ? enableSubRowSelection : false,
     rowSelectionSubRows: o.enabled === false ? false : (o.subRows ?? false),
@@ -256,7 +286,8 @@ const rowSelectionBody: BodyContributions = {
     id: 'rowSelectionModel',
     slices: ['rowSelection'],
     select: (_state, { row, navigation }) =>
-      navigation && (row.getCanSelect?.() ?? false)
+      // Запрещённую строку могло выбрать приложение — её выбор тоже озвучивается.
+      navigation && (row.getCanSelect?.() || row.getIsSelected?.())
         ? (row.getIsSelected?.() ?? false)
         : undefined,
     render: (selected: boolean | undefined) =>

@@ -11,6 +11,7 @@ import {
 } from '../../../../grid/engine/src/diagnostics/debugActions'
 import type { PluginCellProps } from '../../../../grid/engine/src/extensions/definePlugin'
 import { useLocalization } from '../../../../grid/engine/src/localization'
+import { usePredicateResult } from '../../../../grid/engine/src/renderVersion'
 import { useTableState } from '../../../../grid/engine/src/state/reactivity'
 import { useUiComponent } from '../../../../grid/rendering/src/controls/components'
 import { Checkbox as DefaultCheckbox } from '../../../../ui/checkbox/src/Checkbox'
@@ -37,6 +38,12 @@ export const RowSelectionComponent = ({
     canSelect: row.getCanSelect(),
     ...rowCheckboxOf(row),
   }))
+
+  // Новое правило `canSelectRow` меняет и флажки групп и родителей.
+  usePredicateResult(() => {
+    const { selected, indeterminate } = rowCheckboxOf(row)
+    return `${row.getCanSelect()}/${selected}/${indeterminate}`
+  })
 
   if (!isSelectableInList(row)) {
     return null

@@ -16,6 +16,7 @@ import {
   type PluginHeaderProps,
 } from '../../../../grid/engine/src/extensions/definePlugin'
 import { useLocalization } from '../../../../grid/engine/src/localization'
+import { usePredicateVersion } from '../../../../grid/engine/src/renderVersion'
 import { partialRowsReason } from '../../../../grid/engine/src/rows/dataMode'
 import {
   useKeyedSlice,
@@ -67,6 +68,9 @@ export const HeadSelectionComponent = ({
       state as unknown as Record<string, unknown>
     return [columnFilters, globalFilter, pagination, sorting]
   })
+
+  // Правило `canSelectRow` меняет состав строк охвата.
+  usePredicateVersion()
 
   const { onSelectAllRows } = hooks
   const partial = partialRowsReason(table)

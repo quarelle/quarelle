@@ -2,6 +2,7 @@
  * Общие хелперы rowSelection. Табличного `getCanSomeRowsSelect` нет — читаем
  * группировку из атома и считаем «есть ли выбираемые строки» инлайн.
  */
+import { commonOptionsOf } from '../../../../grid/engine/src/assembly/commonFeature'
 import { serverRowModelReason } from '../../../../grid/engine/src/extensions/pluginDiagnostics'
 import {
   groupKeysOf,
@@ -38,7 +39,10 @@ export interface ClientGroupState {
 }
 
 /** Группы проходятся один раз на значение среза и строку модели: флажки читают их часто. */
-const groupStates = new WeakMap<object, WeakMap<object, ClientGroupState>>()
+const groupStates = new WeakMap<
+  object,
+  WeakMap<object, ClientGroupState & { version: number | undefined }>
+>()
 const NO_SELECTION = {}
 
 /** Флажок группы — по её листьям, прошедшим фильтр (ADR 0185, §2). */
@@ -55,16 +59,20 @@ export const clientGroupStateOf = (row: Row<any, any>): ClientGroupState => {
     states = new WeakMap()
     groupStates.set(selection, states)
   }
+  // Правило `canSelectRow` меняет состав строк группы и без смены среза. Функция аргумента
+  // спрятана за постоянной обёрткой, новую ссылку выдаёт версия отрисовки.
+  const version = commonOptionsOf(row.table).pluginRenderVersion?.get()
   const known = states.get(row)
-  if (known) return known
+  if (known && known.version === version) return known
   const rows = row
     .getLeafRows()
     .filter(leaf => !isClientGroupRow(leaf) && leaf.getCanSelect())
   const chosen = rows.filter(leaf => selection[leaf.id]).length
-  const result: ClientGroupState = {
+  const result = {
+    version,
     rows,
     state: chosen === 0 ? 'none' : chosen === rows.length ? 'all' : 'some',
-  }
+  } satisfies ClientGroupState & { version: number | undefined }
   states.set(row, result)
   return result
 }

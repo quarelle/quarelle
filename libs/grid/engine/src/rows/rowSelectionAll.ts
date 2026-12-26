@@ -407,6 +407,8 @@ interface SelectionContext {
   groupOf?: (id: string) => string | undefined
   /** `id` предков строки дерева от корня (ADR 0162). */
   pathOf?: (id: string) => readonly string[]
+  /** Строка, которую «всё» не берёт: её запретило приложение. */
+  lockedOf?: (id: string) => boolean
 }
 
 /**
@@ -419,10 +421,14 @@ export const effectiveSelectionOf = (
   eligible?: (id: string) => boolean,
   groupOfRow?: (id: string) => string | undefined,
   pathOfRow?: (id: string) => readonly string[],
+  lockedRow?: (id: string) => boolean,
 ): RowSelectionState => {
   const cached = effective.get(value)
   if (cached) {
-    if (eligible) cached.holder.test = eligible
+    if (eligible) {
+      cached.holder.test = eligible
+      cached.holder.lockedOf = lockedRow
+    }
     if (groupOfRow) cached.holder.groupOf = groupOfRow
     if (pathOfRow) cached.holder.pathOf = pathOfRow
     return cached.proxy
@@ -431,6 +437,7 @@ export const effectiveSelectionOf = (
     test: eligible,
     groupOf: groupOfRow,
     pathOf: pathOfRow,
+    lockedOf: lockedRow,
   }
   // Узел ветки — один раз на родителя строки и значение среза.
   const branchNodes = new Map<string, Node>()
@@ -469,6 +476,7 @@ export const effectiveSelectionOf = (
       value.branches?.length && holder.pathOf
         ? nodeOfParent(holder.pathOf(key))
         : nodeOfGroup(holder.groupOf?.(key))
+    if (node.all && holder.lockedOf?.(key)) return false
     return node.all !== node.except.includes(key)
   }
   const proxy = new Proxy({} as RowSelectionState, {

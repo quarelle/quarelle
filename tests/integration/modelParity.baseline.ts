@@ -61,6 +61,11 @@ export const MODEL_PARITY: ParityBase = {
       'subRows',
     ],
     differs: {
+      canSelectRow: {
+        reason:
+          '«Всё, кроме» в SSRM не перечисляет запрещённые строки: незагруженных клиент не знает, правило повторяет сервер',
+        adr: 148,
+      },
       selectAll: {
         reason:
           "`'currentPage'` в SSRM без пагинации действует как весь итог, строки страницы догружаются",
@@ -86,6 +91,11 @@ export const MODEL_PARITY: ParityBase = {
   rowSelectionModel: {
     same: ['enabled', 'subRows'],
     differs: {
+      canSelectRow: {
+        reason:
+          '«Всё, кроме» в SSRM не перечисляет запрещённые строки: незагруженных клиент не знает, правило повторяет сервер',
+        adr: 148,
+      },
       rowSelection: {
         reason:
           'В SSRM срез хранит и «всё, кроме» с узлами групп и веток: всех строк у клиента нет',

@@ -103,7 +103,9 @@ export const serverPageSelectionOf = (table: unknown) => {
       selected === selectable.length &&
       selected > 0,
     some: selected > 0,
-    disabled: indexes.length === 0,
+    disabled:
+      indexes.length === 0 ||
+      (rows.size === indexes.length && selectable.length === 0),
   }
 }
 

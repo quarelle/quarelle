@@ -4,7 +4,8 @@ import { render } from 'vitest-browser-react'
 import { describe, expect, onTestFinished, test, vi } from 'vitest'
 
 import { composed, selectedCountArgs, subRowSelectionArgs } from '../stories'
-import { ROW_SELECTION_COLUMN_ID } from '@quarelle/plugins'
+import { DataGrid, useCreateTable } from '@quarelle/core'
+import { ROW_SELECTION_COLUMN_ID, rowSelection } from '@quarelle/plugins'
 import { AXE_OPTIONS } from '../../../../../examples/storybook/shared/__tests__/visual/a11y-helpers'
 import { rowState } from '../helpers'
 import { tableLabels } from '../labels'
@@ -449,5 +450,100 @@ describe('Row Selection — selected count', () => {
     const { violations } = await axe.run(statusBar()!, AXE_OPTIONS)
     expect(violations).toEqual([])
     expect(counter()!.closest('[aria-live], [role="status"]')).toBeNull()
+  })
+})
+
+const ORDERS = [
+  { id: '1', status: 'new' },
+  { id: '2', status: 'archived' },
+  { id: '3', status: 'new' },
+]
+const ORDER_COLUMNS = [
+  { id: 'id', accessorKey: 'id', header: 'Order' },
+  { id: 'status', accessorKey: 'status', header: 'Status' },
+]
+
+const LockedOrders = ({
+  locked,
+  selected,
+}: {
+  locked: string
+  selected?: Record<string, true>
+}) => {
+  const table = useCreateTable({
+    columns: ORDER_COLUMNS,
+    data: ORDERS,
+    getRowId: row => row.id,
+    enableKeyboardNavigation: true,
+    plugins: [
+      rowSelection({
+        canSelectRow: row =>
+          locked !== 'all' &&
+          (row.original as { status: string }).status !== locked,
+        ...(selected ? { initialRowSelection: selected } : {}),
+      }),
+    ],
+  })
+  return (
+    <div style={{ height: 300 }}>
+      <DataGrid table={table as never} />
+    </div>
+  )
+}
+
+describe('Row Selection — rows locked by canSelectRow', () => {
+  const box = (container: HTMLElement, index: number) =>
+    rowsTopDown(container)[index]!.querySelector<HTMLElement>(CHECKBOX)!
+  const headBox = (container: HTMLElement) =>
+    container.querySelector<HTMLElement>(`${HEAD_CELL} ${CHECKBOX}`)!
+  const isDisabled = (cb: Element) => cb.hasAttribute('data-disabled')
+
+  test('the checkbox is disabled, Space does nothing, and "select all" takes the other rows', async () => {
+    const { container } = await render(<LockedOrders locked="archived" />)
+    await expect.poll(() => rowsTopDown(container)).toHaveLength(3)
+    expect([0, 1, 2].map(index => isDisabled(box(container, index)))).toEqual([
+      false,
+      true,
+      false,
+    ])
+    await userEvent.click(
+      rowsTopDown(container)[1]!.querySelector('[data-column-id="status"]') ??
+        page.getByText('archived').element(),
+    )
+    await userEvent.keyboard(' ')
+    expect(isChecked(box(container, 1))).toBe(false)
+    expect(rowsTopDown(container)[1]!.hasAttribute('aria-selected')).toBe(false)
+
+    await userEvent.click(headBox(container))
+    await expect
+      .poll(() => [0, 1, 2].map(index => isChecked(box(container, index))))
+      .toEqual([true, false, true])
+    expect(isChecked(headBox(container))).toBe(true)
+    expect(isIndeterminate(headBox(container))).toBe(false)
+  })
+
+  test('the checkboxes follow a new rule, also in the header', async () => {
+    const screen = await render(<LockedOrders locked="archived" />)
+    const { container } = screen
+    await expect.poll(() => isDisabled(box(container, 1))).toBe(true)
+    await screen.rerender(<LockedOrders locked="new" />)
+    await expect
+      .poll(() => [0, 1, 2].map(index => isDisabled(box(container, index))))
+      .toEqual([true, false, true])
+    expect(isDisabled(headBox(container))).toBe(false)
+    await screen.rerender(<LockedOrders locked="all" />)
+    await expect.poll(() => isDisabled(headBox(container))).toBe(true)
+  })
+
+  test('a locked row that the app selected stays selected and is announced as selected', async () => {
+    const { container } = await render(
+      <LockedOrders locked="archived" selected={{ '2': true }} />,
+    )
+    await expect.poll(() => rowsTopDown(container)).toHaveLength(3)
+    expect(isChecked(box(container, 1))).toBe(true)
+    expect(isDisabled(box(container, 1))).toBe(true)
+    expect(rowsTopDown(container)[1]!.getAttribute('aria-selected')).toBe(
+      'true',
+    )
   })
 })

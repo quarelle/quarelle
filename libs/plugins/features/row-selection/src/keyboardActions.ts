@@ -73,6 +73,11 @@ export const rowCheckboxOf = (row: Row<any, any>) => {
   }
 }
 
+/** Есть ли в ветке каскада выбранная строка, которую запретило приложение. */
+const lockedInBranch = (row: Row<any, any>): boolean =>
+  subRowsOf(row.table) === true &&
+  row.getLeafRows().some(each => !each.getCanSelect() && each.getIsSelected())
+
 /**
  * Переключить выбор строки и уведомить `onSelectRow` (общий путь клика и клавиши). Строка-
  * группа серверной группировки выбирает группу целиком; `onSelectRow` по её строкам не
@@ -120,6 +125,13 @@ export const toggleRowSelection = (
       row.id,
       !row.getIsSelected(),
       groupKeysOfRow(row),
+    )
+  } else if (row.getIsSelected() && lockedInBranch(row)) {
+    // Стоковый каскад снимает выбор и с запрещённых строк, а менять их может только приложение.
+    setScopeSelected(
+      row.table,
+      [row, ...row.getLeafRows()].filter(each => each.getCanSelect()),
+      false,
     )
   } else {
     row.getToggleSelectedHandler()(event)

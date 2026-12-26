@@ -1,11 +1,12 @@
 ---
 title: Selection and paste
-revision: 3
+revision: 4
 ---
 
 import { Code } from '@astrojs/starlight/components'
 import archive from '../../../../snippets/archive-orders.tsx?raw'
 import request from '../../../../snippets/selection-request.ts?raw'
+import locked from '../../../../snippets/locked-orders.tsx?raw'
 import budget from '../../../../snippets/budget-paste.tsx?raw'
 import StoryLink from '../../../components/StoryLink.astro'
 
@@ -31,6 +32,17 @@ The `selectAll` option of `rowSelection` sets which rows the checkbox in the hea
 
 A selected row stays selected when a filter hides it. Set `selectedCount: true` to show the number of selected rows below the table, including how many are hidden.
 
+## Lock some rows
+
+`canSelectRow` decides which rows people can select. In this example, archived orders are locked:
+
+<Code code={locked} lang="tsx" title="locked-orders.tsx" />
+
+- **The checkbox is disabled.** "Select all", row groups and parent rows skip locked rows. If every row is locked, the header checkbox is disabled too.
+- **In a tree, each row has its own answer.** A child of a locked parent can still be selected.
+- **Your app can still select a locked row.** It stays selected, and people can't clear it. "Select all" with rows from a server replaces it.
+- **The table asks only about rows, not about row groups.**
+
 ## Act on selected rows from a server
 
 When the server has the rows, the table can't list the IDs it has never received. "Select all" is then stored as "all except these":
@@ -49,7 +61,7 @@ The example shows one page of orders at a time. It can archive all of them witho
 - **Send the filter too.** "All" has no meaning without it. Here it is `status`. The server applies the filter, then removes the exceptions.
 - **Clear the selection when the filter changes.** Otherwise "all except" silently applies to the new result. In this example, render `<ArchiveOrders key={status} />`.
 - **Show the number before a dangerous action.** Rows may appear or disappear on the server before the request arrives, so return the real number of changed records.
-- **Check access on the server.** "All" can include records that this person may not change. The table has no option that locks single rows against selection.
+- **Check access on the server.** "All" can include records that this person may not change. If you use `canSelectRow`, apply the same rule on the server: the table can check only the rows it has loaded, so "all except" and the number of selected rows can include locked ones.
 
 With row groups or nested rows on the server, the value can also contain `groups` or `branches`. Each one describes a part of the table that differs from the level above it. Don't use the function above in this case: send the whole value, and let the closest group or parent decide for each row. The types [`RowSelectionGroup`](../../api/plugins/interfaces/rowselectiongroup/) and [`RowSelectionBranch`](../../api/plugins/interfaces/rowselectionbranch/) describe these parts.
 

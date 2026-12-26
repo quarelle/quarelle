@@ -16,6 +16,8 @@ Copying has its own trap. A cell shows `$1,234.50`, while the value is `1234.498
 
 **When the server has the rows, "all" is stored as "all except these".** The table can't list records it has never seen. The checkboxes still work, and clearing one adds an exception. The counter subtracts the exceptions from the total. If the filter changes, "all except" applies to the new result, so an app should show the count before a dangerous action. With local data, the chosen rows are fixed at the moment of the click.
 
+**An app can lock rows, and the lock is for people.** Locked rows have a disabled checkbox, and every bulk choice skips them. The app itself can still select one, for example to show a choice that was made earlier. With server data, "all except" doesn't list locked rows, because the table hasn't seen them all. The server applies the same rule.
+
 **A cell range has the same form everywhere.** It stores the positions of its corners, and the row IDs where they are known. An app reads it in one way, with local or server data. With local data, sorting moves the range together with its corner rows, and new data doesn't clear it. A new server query does.
 
 **A range can be corrected.** The active range has a small square in its corner that changes its size. After a touch, there are two circles in opposite corners instead, because otherwise a finger could not select a range at all: moving it scrolls the table. The last input decides which handles appear, so a laptop with a touch screen gets the right ones.
@@ -49,6 +51,7 @@ Copying has its own trap. A cell shows `$1,234.50`, while the value is `1234.498
 | "All except" never loads rows                                | [Server select-all tests](../../apps/storybook-grid/stories/__tests__/visual/select-all-server.test.tsx), SE6  |
 | The counter and the spoken message give the same number      | [Server select-all tests](../../apps/storybook-grid/stories/__tests__/visual/select-all-server.test.tsx), SE14 |
 | A range has one form in every data mode                      | [Range tests](../../tests/integration/unifiedRange.dom.test.tsx), UR1 and UR6                                  |
+| Bulk choices skip locked rows                                | [Locked row tests](../../tests/integration/canSelectRow.dom.test.tsx)                                          |
 | Service columns are never selected                           | [Cell selection tests](../../tests/integration/cellSelection.test.ts), CRS24                                   |
 | Every handle has a press area of at least 24×24              | [Range handle tests](../../apps/storybook-grid/stories/__tests__/visual/cell-range-handle.test.tsx), HN8       |
 | Hidden values in HTML are used only if they match the text   | [Paste tests](../../tests/integration/cellWrites.dom.test.tsx), QCH2 and QCH5                                  |
