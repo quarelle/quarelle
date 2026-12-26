@@ -392,6 +392,7 @@ export {
 } from '../../../libs/grid/engine/src/state/reactivity'
 export {
   usePredicateResult,
+  usePredicateVersion,
   type RenderVersionAtom,
 } from '../../../libs/grid/engine/src/renderVersion'
 export { recordRowChange } from '../../../libs/grid/engine/src/rows/rowChanges'
