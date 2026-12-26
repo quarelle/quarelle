@@ -397,7 +397,12 @@ it('maps only the winning attempt and adds only new executable lines to Vitest',
   save(browserPath, inconsistent)
   const conflict = report()
   expect(conflict.code.complete).toBe(false)
-  expect(conflict.issues).toContain('Incompatible Vitest source locations')
+  // The message names the files: the raw coverage is not always at hand.
+  expect(conflict.issues).toContainEqual(
+    expect.stringMatching(
+      /^Incompatible Vitest source locations: (libs|packages)\/\S+ \(\w+ \d+\)/,
+    ),
+  )
   save(browserPath, browser)
 
   const absent = join(checkout, 'libs/ui/button/src/unmeasured.ts')

@@ -418,8 +418,16 @@ export function codeMetrics(inputs, base, issues, e2e = {}, options = {}) {
       maps[kind] = reconcile(inventories, file, kind, diagnostics)
     combined.set(file, maps)
   }
-  if (diagnostics.some(d => d.unmatched))
-    problem('Incompatible Vitest source locations')
+  const unmatched = diagnostics.filter(d => d.unmatched)
+  if (unmatched.length)
+    problem(
+      'Incompatible Vitest source locations: ' +
+        unmatched
+          .slice(0, 5)
+          .map(d => `${d.file} (${d.kind} ${d.unmatched})`)
+          .join(', ') +
+        (unmatched.length > 5 ? `, ${unmatched.length - 5} more` : ''),
+    )
   let changed
   let diff = null
   if (options.producerFailed) problem('Coverage producer did not succeed')
