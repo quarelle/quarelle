@@ -64,7 +64,7 @@ const CORE_NAVIGATION: readonly KeyboardShortcutDefinition[] = [
   },
 ]
 
-/** Read the current grid's core and enabled-plugin shortcut definitions (ADR 0232). */
+/** Read the current grid's core and enabled-plugin shortcut definitions. */
 export const shortcutDefinitions = (
   table: unknown,
 ): KeyboardShortcutDefinition[] => {

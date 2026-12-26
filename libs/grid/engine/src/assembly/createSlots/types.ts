@@ -24,7 +24,7 @@ export interface ToolbarComponentProps {
 /** Props of a status bar component — like the toolbar, the whole table. */
 export type StatusBarComponentProps = ToolbarComponentProps
 /**
- * Props of a component at the end of the body (ADR 0081): rows outside the model repeat the
+ * Props of a component at the end of the body: rows outside the model repeat the
  * widths, pinning and column virtualization window of the body.
  */
 export interface BodyEndComponentProps {
@@ -43,7 +43,7 @@ export interface BodyEndComponentProps {
   }[]
   /** `aria-rowindex` of the row right after the last body row. */
   nextAriaRowIndex: number
-  /** Skeleton rows after the body — rendered like body rows (ADR 0170, §2). */
+  /** Skeleton rows after the body — rendered like body rows. */
   renderSkeletonRows: (request: SkeletonRowsRequest) => ReactNode
 }
 
@@ -86,11 +86,11 @@ export interface RegisterSlotParams<TContext extends object> {
    */
   align?: 'start' | 'end'
   /**
-   * Whether the entry makes the status bar appear (`statusBarSlot`, ADR 0082). `false` — the
+   * Whether the entry makes the status bar appear (`statusBarSlot`). `false` — the
    * entry renders in a status bar shown by other entries or the flag, but doesn't keep it shown.
    */
   showsPanel?: boolean
-  /** `id` of the owner plugin; the core sets it when folding plugins (error boundary, ADR 0037). */
+  /** `id` of the owner plugin; the core sets it when folding plugins (error boundary). */
   pluginId?: string
 }
 

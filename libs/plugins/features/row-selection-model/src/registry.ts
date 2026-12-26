@@ -47,13 +47,13 @@ export interface RowSelectionModelOptions {
   /** `false` disables the plugin. */
   enabled?: boolean
   /**
-   * Checkboxes on nested rows (ADR 0162): `true` — cascading to the subtree, `'self'` — each row is
+   * Checkboxes on nested rows: `true` — cascading to the subtree, `'self'` — each row is
    * selected on its own; without it — checkboxes only on top-level rows.
    */
   subRows?: boolean | 'self'
   /**
    * Selected rows by `id`, or "all except" `{ all, except, groups?, branches? }` of the server row
-   * model (ADR 0138, §9; ADR 0148; ADR 0162), set by the application; without it the grid keeps
+   * model, set by the application; without it the grid keeps
    * the slice.
    */
   rowSelection?: RowSelectionValue
@@ -73,7 +73,7 @@ declare module '@tanstack/react-table' {
 /* eslint-enable @typescript-eslint/no-unused-vars */
 
 /**
- * A client group row isn't in the slice (ADR 0185, §1): its leaves tell whether it's selected. The
+ * A client group row isn't in the slice: its leaves tell whether it's selected. The
  * fill, `aria-selected` and the checkbox read the regular row methods.
  */
 const rowGroupSelectionFeature: TableFeature = {

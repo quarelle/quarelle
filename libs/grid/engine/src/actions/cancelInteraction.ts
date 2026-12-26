@@ -6,7 +6,7 @@
 
 import { readPluginHooks } from '../extensions/definePlugin/channels'
 
-/** Why a session ended without a result (ADR 0040, §1). */
+/** Why a session ended without a result. */
 export type SessionCancelReason = 'cancel' | 'revoke' | 'unavailable'
 
 type HooksTable = { getHooks: () => unknown; atoms: object }

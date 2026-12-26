@@ -4,17 +4,17 @@ import { defineLabels } from '../../../../grid/engine/src/localization'
 export interface RowSelectionModelLabels {
   /** Announcement of the number of selected rows */
   announceSelection: (count: number) => string
-  /** "All selected except k" when the server doesn't know the data rows in the result set (ADR 0144, §5) */
+  /** "All selected except k" when the server doesn't know the data rows in the result set */
   selectedAllExcept: (count: number) => string
   selectedAllExceptShort: (count: number) => string
   /**
-   * Groups are selected without their row counts (ADR 0148, §3): "12 rows and 2 groups"; `groups`
+   * Groups are selected without their row counts: "12 rows and 2 groups"; `groups`
    * is the `selectedGroupsCount` label, with zero rows — only that
    */
   selectedRowsAndGroups: (count: number, groups: string) => string
   selectedRowsAndGroupsShort: (count: number, groups: string) => string
   selectedGroupsCount: (count: number) => string
-  /** Tree branches selected without their row counts (ADR 0162, §4): "2 branches" */
+  /** Tree branches selected without their row counts: "2 branches" */
   selectedBranchesCount: (count: number) => string
 }
 

@@ -19,7 +19,7 @@ import type { StubEntry } from '../stubs'
 import type { ViewSettingsSection } from '../panels/viewSettings'
 
 /**
- * A plugin entry written by an author (ADR 0164, §3): a fragment of the feature map, table
+ * A plugin entry written by an author: a fragment of the feature map, table
  * options, and declarative slots, actions and menus. `features` goes into `tableFeatures()`;
  * the rest is folded into table options (`foldEntries`).
  */
@@ -35,7 +35,7 @@ export interface TablePlugin<TFeatures extends object = object> {
   enabled?: boolean
   /** Table options of the feature (for example `{ enableSorting: true }`) — merged into `useTable` options. */
   options?: Record<string, unknown>
-  /** The model an interface plugin carries; the core expands it into its own entry (ADR 0120, §3). */
+  /** The model an interface plugin carries; the core expands it into its own entry. */
   model?: TablePlugin
   /**
    * Live slice of the plugin's business hooks (callbacks and flags), read through
@@ -48,27 +48,27 @@ export interface TablePlugin<TFeatures extends object = object> {
   slots?: PluginSlot[]
   /** Declarative slot actions (kebab or inline). */
   slotActions?: SlotAction[]
-  /** The plugin's empty-table stubs — registry entries (ADR 0123). */
+  /** The plugin's empty-table stubs — registry entries. */
   stubs?: StubEntry[]
-  /** The plugin's draft kinds (ADR 0178, §1). */
+  /** The plugin's draft kinds. */
   draftKinds?: DraftKind[]
-  /** Label sets of the plugin and of the shared modules it renders (ADR 0182, §8). */
+  /** Label sets of the plugin and of the shared modules it renders. */
   labels?: readonly LabelSet[]
-  /** The plugin's actions in the catalog: name → label or a reference (ADR 0182, §1). */
+  /** The plugin's actions in the catalog: name → label or a reference. */
   actions?: ActionLabels
-  /** Declarative context-menu items (ADR 0030). */
+  /** Declarative context-menu items. */
   contextMenuActions?: ContextMenuAction[]
-  /** Keyboard actions on cells (ADR 0021). */
+  /** Keyboard actions on cells. */
   keyboardActions?: KeyboardAction[]
-  /** What the plugin does to the data per column and how to remove it (ADR 0204, §2). */
+  /** What the plugin does to the data per column and how to remove it. */
   columnTransforms?: ColumnTransform[]
-  /** "View settings" sections (ADR 0215, §5). */
+  /** "View settings" sections. */
   viewSettingsSections?: ViewSettingsSection[]
   /** Active data indicators contributed to the status bar summary. */
   statusIndicators?: StatusIndicator[]
   /** A menu plugin's declaration: which slots get the kebab menu. */
   actionMenu?: ActionMenuDeclaration
-  /** Inert reason for `table.getPluginDiagnostics()` (ADR 0022). */
+  /** Inert reason for `table.getPluginDiagnostics()`. */
   diagnose?: PluginDiagnose
   /** The plugin's service column (for example, the expand or selection column). */
   column?: ServiceColumn
@@ -80,12 +80,12 @@ export interface TablePlugin<TFeatures extends object = object> {
    */
   setup?: (table: unknown) => void | (() => void)
   /**
-   * Narrows state slices by plugin parameters (ADR 0039, §4): "stored → allowed" per slice key.
+   * Narrows state slices by plugin parameters: "stored → allowed" per slice key.
    * The core gives TanStack the effective value without rewriting the stored one.
    */
   narrow?: Record<string, NarrowState>
   /**
-   * Reconciles plugin state with the table after every render (ADR 0040, §2): the core calls
+   * Reconciles plugin state with the table after every render: the core calls
    * it for every present entry, including disabled ones. It must be cheap when there is
    * nothing to reconcile.
    */

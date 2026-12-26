@@ -64,7 +64,7 @@ interface SearchHooks {
   onSearchChange?: SearchChangeHook
 }
 
-/** Where the grid searches — for the server, to search the same columns (ADR 0053). */
+/** Where the grid searches — for the server, to search the same columns. */
 export interface SearchScope {
   columnIds: string[]
 }

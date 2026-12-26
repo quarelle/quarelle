@@ -10,7 +10,7 @@ export interface ColumnSortingLabels {
   sortDescending: string
   /** Tooltip "clear sorting" */
   clearSort: string
-  /** Column menu item: the next multi-sort level (ADR 0231, §7) */
+  /** Column menu item: the next multi-sort level */
   addToSorting: string
   /**
    * Accessible name of a column's priority in multi-sort (`position` of `total`, 1-based). It
@@ -20,7 +20,7 @@ export interface ColumnSortingLabels {
   sortPriority: (position: number, total: number) => string
   /** Action: sort a column */
   actionSort: string
-  /** Transform kind in the list of the "Columns" menu (ADR 0204) */
+  /** Transform kind in the list of the "Columns" menu */
   transformName: string
   /** Ascending sort of a hidden column — in the accessible name of its item */
   transformAscending: string
@@ -28,7 +28,7 @@ export interface ColumnSortingLabels {
   transformDescending: string
   /** Sort priority of a hidden column (`position` of `total`) */
   transformPriority: (position: number, total: number) => string
-  /** Sort summary button in the toolbar and its popover title (ADR 0204, §5) */
+  /** Sort summary button in the toolbar and its popover title */
   sorting: string
   /** Remove a column's sort level in the summary */
   removeSort: (column: string) => string

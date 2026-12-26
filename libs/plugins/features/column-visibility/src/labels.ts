@@ -4,7 +4,7 @@ import { defineLabels } from '../../../../grid/engine/src/localization'
 export interface ColumnVisibilityLabels {
   /** Toolbar button and accessible name of the columns menu (`columnVisibility`) */
   columns: string
-  /** Short value of the "Columns" section of "View settings": nothing is hidden (ADR 0215) */
+  /** Short value of the "Columns" section of "View settings": nothing is hidden */
   columnsAllVisible: string
   /** Short value of the "Columns" section of "View settings": how many columns are hidden */
   columnsHiddenShort: (count: number) => string
@@ -24,13 +24,13 @@ export interface ColumnVisibilityLabels {
   hideColumn: string
   /** Kebab item of a nested header group: hide the group */
   hideGroup: string
-  /** Stub: all columns are hidden (ADR 0123) */
+  /** Stub: all columns are hidden */
   columnsHiddenTitle: string
   /** Action: show or hide a column */
   actionToggleColumn: string
-  /** Action: remove the sort, filter and grouping of a hidden column (ADR 0204, HT4) */
+  /** Action: remove the sort, filter and grouping of a hidden column */
   actionClearTransforms: string
-  /** A hidden column's item in the accessible name (ADR 0204, HT3) */
+  /** A hidden column's item in the accessible name */
   hiddenColumn: string
   /** Hint on a just-hidden column's item: its transforms (`list`) remain */
   transformsKept: (list: readonly string[], count: number) => string

@@ -52,8 +52,8 @@ export interface ColumnFilteringOptions extends Omit<
   filteredCount?: boolean
   /**
    * Business callback: the user changed column filters (after the debounce). With filters on the
-   * server (`dataMode`, ADR 0169) — a promise of the data request: the grid waits, a rejection
-   * marks the filter (ADR 0116).
+   * server (`dataMode`) — a promise of the data request: the grid waits, a rejection
+   * marks the filter.
    */
   onFilterChange?: FilterChangeHook
 }

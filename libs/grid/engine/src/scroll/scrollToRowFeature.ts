@@ -36,7 +36,7 @@ export interface ScrollToRowOptions {
   /** Expand the row's collapsed ancestors. */
   expandParents?: boolean
   /**
-   * Index of the row in the list if it isn't loaded yet (server row model, ADR 0138, §12):
+   * Index of the row in the list if it isn't loaded yet (server row model):
    * scrolls to it, then the row with this id must end up there.
    */
   index?: number

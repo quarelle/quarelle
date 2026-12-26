@@ -3,19 +3,19 @@ import { defineLabels } from '../../../../grid/engine/src/localization'
 
 export interface RowExpandingLabels {
   shortcutExpand: string
-  /** Name and tooltip of the expand button on a collapsed row (ADR 0015, RE13) */
+  /** Name and tooltip of the expand button on a collapsed row */
   expandRow: string
   /** Name and tooltip of the expand button on an expanded row */
   collapseRow: string
-  /** Name and tooltip of the button in the expand column header when some rows are collapsed (ADR 0160) */
+  /** Name and tooltip of the button in the expand column header when some rows are collapsed */
   expandAll: string
   /** Name and tooltip of the same button when everything is expanded */
   collapseAll: string
-  /** Failure text of loading a row's children when the server sent none (ADR 0054) */
+  /** Failure text of loading a row's children when the server sent none */
   loadChildrenFailed: string
   /** Announcement that expanding a row failed */
   announceExpandFailed: (error: string) => string
-  /** Announcement of a row's children arriving asynchronously (`0` — an empty answer, ADR 0056) */
+  /** Announcement of a row's children arriving asynchronously (`0` — an empty answer) */
   announceChildrenLoaded: (count: number) => string
   /** Hidden header labels of service columns (`label` of a `ServiceColumn` entry) */
   expandColumn: string

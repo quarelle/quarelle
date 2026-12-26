@@ -2,7 +2,7 @@
 import { defineLabels } from '../../../../grid/engine/src/localization'
 
 export interface ColumnFilteringLabels {
-  /** Transform kind in the list of the "Columns" menu (ADR 0204) */
+  /** Transform kind in the list of the "Columns" menu */
   transformName: string
   /** Filter of a hidden column — in the accessible name of its item */
   transformDescription: string
@@ -20,7 +20,7 @@ export interface ColumnFilteringLabels {
   filterTo: string
   /** Button that clears the column filter */
   filterReset: string
-  /** Filter panel button in server mode: submit the condition (ADR 0154) */
+  /** Filter panel button in server mode: submit the condition */
   filterApply: string
   /** Number field error: the input doesn't parse as a number */
   filterInvalidNumber: string
@@ -40,7 +40,7 @@ export interface ColumnFilteringLabels {
   filterAll: string
   filterYes: string
   filterNo: string
-  /** Date filter (ADR 0047): conditions, presets, time field, month paging */
+  /** Date filter: conditions, presets, time field, month paging */
   filterOn: string
   filterBefore: string
   filterAfter: string
@@ -54,7 +54,7 @@ export interface ColumnFilteringLabels {
   filterTime: string
   filterTimeFrom: string
   filterTimeTo: string
-  /** Option filter (ADR 0048): conditions, listbox, lookup loading */
+  /** Option filter: conditions, listbox, lookup loading */
   filterAnyOf: string
   filterAllOf: string
   filterNoneOf: string

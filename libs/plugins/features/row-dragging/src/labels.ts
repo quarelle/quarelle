@@ -4,7 +4,7 @@ import { defineLabels } from '../../../../grid/engine/src/localization'
 export interface RowDraggingLabels {
   shortcutMove: string
   shortcutNest: string
-  /** Refusal text of a row move when the server sent none (ADR 0112) */
+  /** Refusal text of a row move when the server sent none */
   moveRowFailed: string
   /** Announcement that a row move was refused */
   announceMoveFailed: (error: string) => string
@@ -15,14 +15,14 @@ export interface RowDraggingLabels {
   /** Row handle menu items; `indentRow` / `outdentRow` — nest into the group above / move out of the group */
   moveUp: string
   moveDown: string
-  /** Row handle menu in the server row model: to the ends of the list (ADR 0159, §6) */
+  /** Row handle menu in the server row model: to the ends of the list */
   moveToStart: string
   moveToEnd: string
-  /** Handle menu section with grouping (ADR 0186, §5). */
+  /** Handle menu section with grouping. */
   moveToGroup: string
   indentRow: string
   outdentRow: string
-  /** Handle menu with server grouping: an adjacent group (ADR 0189, §5). */
+  /** Handle menu with server grouping: an adjacent group. */
   moveToPreviousGroup: string
   moveToNextGroup: string
   /** Action: cancel a row move */

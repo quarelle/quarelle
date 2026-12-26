@@ -4,7 +4,7 @@ import { defineLabels } from '../../../../grid/engine/src/localization'
 export interface DataExportModelLabels {
   /** Action: export data (`exportData`) */
   exportData: string
-  /** Server row model export refused: more rows than the `maxLoadedRows` limit (ADR 0190) */
+  /** Server row model export refused: more rows than the `maxLoadedRows` limit */
   exportTooManyRows: (max: number) => string
 }
 

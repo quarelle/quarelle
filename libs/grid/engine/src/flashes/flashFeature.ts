@@ -28,7 +28,7 @@ import type {
 
 /**
  * Outcome: something appeared here, the server accepted the write, the grid reverted it; the
- * value changed from outside, went up, went down (ADR 0221).
+ * value changed from outside, went up, went down.
  */
 export type FlashOutcome =
   'arrived' | 'accepted' | 'reverted' | 'changed' | 'up' | 'down'

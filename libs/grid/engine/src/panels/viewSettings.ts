@@ -26,7 +26,7 @@ export interface ViewSettingsLevel {
   remove: (source: DebugActionSource) => void
 }
 
-/** A section panel: a lazy component with its own markup (ADR 0215, §3). */
+/** A section panel: a lazy component with its own markup. */
 export interface ViewSettingsPanelProps {
   table: unknown
 }

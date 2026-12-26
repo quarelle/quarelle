@@ -7,13 +7,13 @@ import type { CellWriteSource } from '../../../../grid/engine/src/actions/cellWr
 import type { CellEditHook } from '../../../cell-changes/src/cellHooks'
 
 /**
- * An edit session (ADR 0040, §2): the cell, the draft and the value at the start. It lives in
+ * An edit session: the cell, the draft and the value at the start. It lives in
  * the plugin's slice and survives the editor unmounting.
  */
 export interface EditSession {
   cell: { rowId: string; columnId: string }
   /**
-   * Draft in the column type (ADR 0175, §1); `undefined` — the typed text doesn't parse into
+   * Draft in the column type; `undefined` — the typed text doesn't parse into
    * the type.
    */
   draft: unknown
@@ -21,7 +21,7 @@ export interface EditSession {
   text: string
   /** Cell value at the start of the edit. */
   original: unknown
-  /** The edit was opened from an error: the server's refusal text (ADR 0041). */
+  /** The edit was opened from an error: the server's refusal text. */
   rejected?: { error: string }
   /** Error text of the last save: `validate` or type parsing. */
   invalid?: string
@@ -31,7 +31,7 @@ export interface EditSession {
 export type EditingCell = EditSession | null
 
 /**
- * A submitted cell (ADR 0041, §2): the save waits for the `onCellEdit` promise or was rejected.
+ * A submitted cell: the save waits for the `onCellEdit` promise or was rejected.
  * Separate from the active edit — other cells can be edited right away.
  */
 export interface SubmittedCell {
@@ -47,12 +47,12 @@ export interface SubmittedCell {
   error?: string
   /** Submission number: a late result of an earlier submission is ignored. */
   attempt: number
-  /** The apply or write operation in which the refusal arrived (ADR 0227, §3). */
+  /** The apply or write operation in which the refusal arrived. */
   batch?: string
 }
 
 /**
- * Outcome of the last draft apply (ADR 0227, §1): the alert follows it. A new apply replaces
+ * Outcome of the last draft apply: the alert follows it. A new apply replaces
  * the entry.
  */
 export interface ApplyOutcome {
@@ -72,7 +72,7 @@ export interface ApplyOutcome {
 }
 
 /**
- * A write operation batch waiting for an answer (ADR 0219, §10): one entry per batch with a map
+ * A write operation batch waiting for an answer: one entry per batch with a map
  * of cells by cell key, so a pending change doesn't rewrite the slice entry per cell.
  */
 export interface PendingPackage {
@@ -85,7 +85,7 @@ export interface CellEditingState {
   active: EditingCell
   submitted: Record<string, SubmittedCell>
   packages?: Readonly<Record<string, PendingPackage>>
-  /** Outcome of the last draft apply, until the alert is closed (ADR 0227, §1). */
+  /** Outcome of the last draft apply, until the alert is closed. */
   applied?: ApplyOutcome
 }
 
@@ -93,7 +93,7 @@ export interface CellEditingState {
 export interface CellEditCommit {
   rowId: string
   columnId: string
-  /** New value in the column type: a number, `Date`, record, array (ADR 0175, ED1). */
+  /** New value in the column type: a number, `Date`, record, array. */
   value: unknown
   /** The typed text; for an editor without a field — the value's text in the table's language. */
   text: string
@@ -103,7 +103,7 @@ export interface CellEditCommit {
   current?: unknown
 }
 
-/** Why an edit ended without saving (ADR 0040, §1). */
+/** Why an edit ended without saving. */
 export type EditCancelReason = SessionCancelReason | 'conflict'
 
 /** Data of an edit that ended without saving. */
@@ -119,11 +119,11 @@ export interface CellEditCancel {
   original: unknown
   /** The current value — for `conflict`. */
   current?: unknown
-  /** The server's refusal text — the draft was rejected (ADR 0041). */
+  /** The server's refusal text — the draft was rejected. */
   error?: string
 }
 
-/** What a cell editor receives (ADR 0175, §3). */
+/** What a cell editor receives. */
 export interface CellEditorProps {
   /** Draft in the column type: at the start — the cell value; survives scrolling. */
   value: unknown
@@ -151,7 +151,7 @@ export interface CellEditorProps {
  */
 export type CellEditor = (props: CellEditorProps) => ReactNode
 
-/** An edit of one cell in a save batch (ADR 0178, §5). */
+/** An edit of one cell in a save batch. */
 export interface CellEditBatchItem {
   rowId: string
   columnId: string
@@ -163,7 +163,7 @@ export interface CellEditBatchItem {
   original: unknown
 }
 
-/** A new row in the batch (ADR 0178, §7): a temporary id, values and a place. */
+/** A new row in the batch: a temporary id, values and a place. */
 export interface RowInsertBatchItem {
   /** Temporary id: the answer returns the saved row and failures by it. */
   rowId: string
@@ -176,9 +176,9 @@ export interface RowInsertBatchItem {
 
 /** A save batch: cell edits, new and removed rows. */
 export interface CellEditBatch {
-  /** Id of the cell write operation — a paste, clear, bulk edit (ADR 0219, §6). */
+  /** Id of the cell write operation — a paste, clear, bulk edit. */
   id?: string
-  /** Where the operation came from; none — "Apply" of drafts (ADR 0178). */
+  /** Where the operation came from; none — "Apply" of drafts. */
   source?: CellWriteSource
   cells: readonly CellEditBatchItem[]
   inserts?: readonly RowInsertBatchItem[]
@@ -198,18 +198,18 @@ export interface CellEditBatchResult {
 export interface CellEditingHooks extends CellEditHook {
   /**
    * Commits a new cell value. A promise is a save with a pending state: the cell waits for its
-   * outcome without blocking edits of other cells (ADR 0041). A saved row in the answer — right
-   * away or as a promise — goes into the server row model cache (ADR 0139). `signal` is aborted
-   * when the user cancels the pending save (ADR 0177, §8).
+   * outcome without blocking edits of other cells. A saved row in the answer — right
+   * away or as a promise — goes into the server row model cache. `signal` is aborted
+   * when the user cancels the pending save.
    */
   onCellEdit: (
     commit: CellEditCommit,
     context: { signal: AbortSignal },
   ) => object | void | Promise<unknown>
-  /** The edit ended without saving: Escape, or disallowed on the fly (ADR 0040). */
+  /** The edit ended without saving: Escape, or disallowed on the fly. */
   onEditCancel?: (end: CellEditCancel) => void
   /**
-   * Saving (ADR 0178, §5): `'auto'` (default) — a finished edit goes to `onCellEdit`;
+   * Saving: `'auto'` (default) — a finished edit goes to `onCellEdit`;
    * `'manual'` — it becomes a cell draft, saved by the `onCommitEdits` batch.
    */
   saveMode?: 'auto' | 'manual'
@@ -226,9 +226,9 @@ export interface CellEditingHooks extends CellEditHook {
    * `original`/`current` to `onCellEdit`; `'block'` — don't save, end with `conflict`.
    */
   onConflict?: 'commit' | 'block'
-  /** Typing pause before the lookup request in the options editor, ms (ADR 0175, ED18). */
+  /** Typing pause before the lookup request in the options editor, ms. */
   searchDebounceMs?: number
-  /** Default cell editor; the column's and its type's `editor` take precedence (ADR 0175, ED3). */
+  /** Default cell editor; the column's and its type's `editor` take precedence. */
   editor?: CellEditor
   /**
    * Error text for a value, or `null`/`undefined` if it's valid. The value is in the column
@@ -245,7 +245,7 @@ export interface CellEditingHooks extends CellEditHook {
    объявление, иначе declaration merging не склеится */
 declare module '../../../../grid/engine/src/values/dataTypes' {
   interface DataTypeFields<TData> {
-    /** Cell editor of the column or type; takes precedence over the plugin's `editor` argument (ADR 0175, ED3). */
+    /** Cell editor of the column or type; takes precedence over the plugin's `editor` argument. */
     editor?: CellEditor
   }
 }

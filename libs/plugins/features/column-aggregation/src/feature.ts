@@ -21,7 +21,7 @@ import type { DataTypeName } from '../../../../grid/engine/src/values/dataTypes'
 /** Column → function name; `null` — "No summary"; no key — the column's own function. */
 export type ColumnAggregationsState = Record<string, string | null>
 
-/** A custom summary function: a TanStack definition and the application's label (ADR 0230, §2). */
+/** A custom summary function: a TanStack definition and the application's label. */
 export interface ColumnAggregationFunction {
   /** Value over the rows of a group or the whole table. */
   aggregate: (context: {
@@ -87,7 +87,7 @@ declare module '@tanstack/react-table' {
 
 declare module '../../../../grid/engine/src/values/dataTypes' {
   interface DataTypeFields<TData> {
-    /** Summary functions for columns of the type (ADR 0230, §2). */
+    /** Summary functions for columns of the type. */
     aggregationFns?: readonly string[]
   }
 }

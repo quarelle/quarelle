@@ -80,7 +80,7 @@ const cellSelectionModelEntry = definePlugin<CellSelectionModelOptions>()({
   },
 })
 
-/** Cell state and the root's `aria-multiselectable` — as a body contribution (ADR 0170, §5). */
+/** Cell state and the root's `aria-multiselectable` — as a body contribution. */
 export const cellSelectionModel = withBody(
   cellSelectionModelEntry,
   cellSelectionModelBody,

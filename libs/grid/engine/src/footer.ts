@@ -1,4 +1,4 @@
-/** Footer row position (ADR 0118). */
+/** Footer row position. */
 export type FooterPosition = 'pinned' | 'inline'
 
 /** Положение футера таблицы: без опции — у низа области прокрутки. */

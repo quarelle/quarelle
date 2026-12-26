@@ -2,9 +2,9 @@
 import { defineLabels } from '../../../../grid/engine/src/localization'
 
 export interface ServerRowModelLabels {
-  /** Announcement of a server row model transaction: rows added (ADR 0157) */
+  /** Announcement of a server row model transaction: rows added */
   announceRowsAdded: (count: number) => string
-  /** Announcement of a server row model transaction: rows removed (ADR 0157) */
+  /** Announcement of a server row model transaction: rows removed */
   announceRowsRemoved: (count: number) => string
   /** Action: load a block of rows */
   actionLoadBlock: string

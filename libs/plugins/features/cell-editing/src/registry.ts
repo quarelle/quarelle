@@ -47,11 +47,11 @@ export interface CellEditingOptions {
   canEditCell?: (ctx: CellComponentProps) => boolean
   /** Commits a new cell value (a factory argument); read live. */
   onCellEdit?: CellEditingHooks['onCellEdit']
-  /** The edit ended without saving; receives the reason and the draft (ADR 0040). */
+  /** The edit ended without saving; receives the reason and the draft. */
   onEditCancel?: CellEditingHooks['onEditCancel']
-  /** `'manual'` — a finished edit becomes a draft, saved by a batch (ADR 0178, §5). */
+  /** `'manual'` — a finished edit becomes a draft, saved by a batch. */
   saveMode?: CellEditingHooks['saveMode']
-  /** Saves a batch of cell drafts in one call (ADR 0178, §5). */
+  /** Saves a batch of cell drafts in one call. */
   onCommitEdits?: CellEditingHooks['onCommitEdits']
   /** The value changed from outside during the edit: save it (default) or not. */
   onConflict?: CellEditingHooks['onConflict']
@@ -63,12 +63,12 @@ export interface CellEditingOptions {
   validate?: CellEditingHooks['validate']
   /**
    * Edit state controlled by the application: the open edit (`active`) and cells waiting for
-   * the server (ADR 0028, CE6; ADR 0171, §4).
+   * the server.
    */
   editing?: CellEditingState
   /** The edit state changed — open, draft input, close, server answer. */
   onEditingChange?: (next: CellEditingState) => void
-  /** Edit state at mount, when the application doesn't control it (EF10). */
+  /** Edit state at mount, when the application doesn't control it. */
   initialEditing?: CellEditingState
 }
 

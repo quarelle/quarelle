@@ -75,9 +75,9 @@ export interface ActionButtonProps
   children: ReactNode
 }
 /**
- * A button with a label (ADR 0097) built on Base UI Button: a rounded square; size, icon, shape
- * and palette use the same tokens as `IconButton` (ADR 0098); a pending action shows a spinner,
- * like the kit's other buttons (ADR 0127, ADR 0136).
+ * A button with a label built on Base UI Button: a rounded square; size, icon, shape
+ * and palette use the same tokens as `IconButton`; a pending action shows a spinner,
+ * like the kit's other buttons.
  */
 const ActionButton = forwardRef<HTMLButtonElement, ActionButtonProps>(
   (

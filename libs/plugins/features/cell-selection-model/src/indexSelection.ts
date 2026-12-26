@@ -25,7 +25,7 @@ import {
   type SelectionBounds,
 } from './selectionGeometry'
 
-/** A selection range: corner row indexes and their `id`s where the row is known (ADR 0180, §1). */
+/** A selection range: corner row indexes and their `id`s where the row is known. */
 export interface CellSelectionRange {
   anchorRowId?: string
   focusRowId?: string

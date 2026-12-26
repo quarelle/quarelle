@@ -9,7 +9,7 @@ import type {
 export interface ColumnSortingHooks {
   /**
    * The user changed a column's sort. In server mode a promise is the data request for it: the
-   * grid waits, a rejection reverts the sort (ADR 0116).
+   * grid waits, a rejection reverts the sort.
    */
   onToggleColumnSort: (
     id: string,

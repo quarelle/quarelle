@@ -3,7 +3,7 @@ import type { SessionCancelReason } from '../../../../grid/engine/src/actions/ca
 
 export interface ColumnSizingHooks {
   onColumnResizeEnd: (props: { id: string; width: number }) => void
-  /** The resize ended without a result (ADR 0040, §1). */
+  /** The resize ended without a result. */
   onColumnResizeCancel?: (end: {
     columnId: string
     reason: SessionCancelReason

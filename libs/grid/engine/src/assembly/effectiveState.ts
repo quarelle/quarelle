@@ -26,7 +26,7 @@ export interface NarrowContext {
  * Narrows a slice. `table` is the table instance or `null` (not created yet). Returns the same
  * value when there is nothing to narrow; `undefined` means it can't be computed without a table.
  * The core compares a result from the same value by fields: a value whose meaning isn't in its
- * fields (proxies, symbols) must be one object per stored value (ADR 0171, §1).
+ * fields (proxies, symbols) must be one object per stored value.
  */
 export type NarrowState = (
   value: any,

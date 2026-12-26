@@ -38,5 +38,5 @@ const textWrapEntry = definePlugin<TextWrapOptions>()({
         },
 })
 
-/** Cell attributes, the measurement probe and the root hook — as a body contribution (ADR 0170, §3). */
+/** Cell attributes, the measurement probe and the root hook — as a body contribution. */
 export const textWrap = withBody(textWrapEntry, textWrapBody)

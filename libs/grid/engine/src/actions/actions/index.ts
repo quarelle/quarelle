@@ -9,7 +9,7 @@ import { announcerLabels } from '../../accessibility/announcer'
 import { actionOwnerOf } from '../actionOwners'
 import { logWarn } from '../../../../../runtime/diagnostics/src/logger'
 
-/** Action id — the same pair as in a debug-action event (ADR 0125). */
+/** Action id — the same pair as in a debug-action event. */
 export interface ActionId {
   plugin: string
   action: string
@@ -20,7 +20,7 @@ export interface ActionRef extends ActionId {
   params?: Record<string, unknown>
 }
 
-/** Action label: one for every place the action is shown (ADR 0182, §3). */
+/** Action label: one for every place the action is shown. */
 export type ActionLabel = (
   labels: GridLabels,
   params?: Record<string, unknown>,
@@ -124,7 +124,7 @@ export const actionLabelOf = (
 export interface NamedAction<TCtx> {
   id: string
   /**
-   * Action label without context: listed in the catalog as `<owner>/<id>` (ADR 0182, §4).
+   * Action label without context: listed in the catalog as `<owner>/<id>`.
    */
   label?: ActionLabel
   /**

@@ -7,14 +7,14 @@ import type {
 
 export type { CellSelectionPredicateCell }
 
-/** Which pointers show the selection corner handle (ADR 0198). Both by default. */
+/** Which pointers show the selection corner handle. Both by default. */
 export interface CellSelectionHandleOptions {
   /** Mouse, touchpad, stylus: a square in the bottom-right corner. */
   mouse?: boolean
   /** Finger: circles in opposite corners. */
   touch?: boolean
   /**
-   * What dragging the square does (ADR 0219, §4): `'range'` changes the range, `'fill'` drags
+   * What dragging the square does: `'range'` changes the range, `'fill'` drags
    * values into cells. `'range'` by default; the finger circles always change the range.
    */
   mode?: 'range' | 'fill'
@@ -24,7 +24,7 @@ export interface CellSelectionHandleOptions {
   getFillValue?: FillValue
 }
 
-/** A fill cell for `getFillValue` (ADR 0219, WR26). */
+/** A fill cell for `getFillValue`. */
 export interface FillContext {
   /** Source values of the line along the fill axis. */
   values: readonly unknown[]
@@ -53,7 +53,7 @@ export interface CellSelectionHandle {
 }
 
 /**
- * Custom clipboard parsing on paste (ADR 0219, WR3): rows and cells of text, `null` cancels, a
+ * Custom clipboard parsing on paste: rows and cells of text, `null` cancels, a
  * promise is a pending state with cancel; `signal` is aborted when the wait is cancelled or a new
  * paste replaces it. `confirm()` asks the user "Paste?" in place of the pending alert: `true`
  * pastes, `false` refuses or cancels.
@@ -80,12 +80,12 @@ export interface CellSelectionOptions extends Omit<
   /** Copy doesn't put more selection rows than this into the clipboard. 10,000 by default. */
   maxCopyRows?: number
   /**
-   * Corner handle of the active range, used to stretch the range (ADR 0198). `false` — no
+   * Corner handle of the active range, used to stretch the range. `false` — no
    * handle. For mouse and finger by default.
    */
   handle?: false | CellSelectionHandleOptions
   /**
-   * Paste from the clipboard, cut and clear of the selection (ADR 0219): they write through the
+   * Paste from the clipboard, cut and clear of the selection: they write through the
    * editing plugin. `false` — none of them. `true` by default.
    */
   paste?: boolean

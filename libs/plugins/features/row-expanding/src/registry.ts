@@ -64,26 +64,26 @@ export interface RowExpandingOptions extends Omit<
   maxDepth?: number
   /**
    * `'auto'` (default) — the column is shown only when the data has expandable rows; `'always'` —
-   * always (server mode, ADR 0050).
+   * always (server mode).
    */
   column?: ServiceColumnMode
   /**
-   * The "Expand all / Collapse all" button in the expand column header (ADR 0160, §2); `false` —
+   * The "Expand all / Collapse all" button in the expand column header; `false` —
    * expanding only per row. Shown by default.
    */
   expandAll?: boolean
   /**
-   * A tree branch row stays under the header while its children are visible; nested ones stack
-   * (ADR 0160, §3). Off by default.
+   * A tree branch row stays under the header while its children are visible; nested ones stack.
+   * Off by default.
    */
   stickyRows?: boolean
   /** Row expand business callback (a factory argument); read live. */
   onExpandRow?: RowExpandingHooks['onExpandRow']
-  /** The row has children that aren't in `subRows` — `loadChildren` loads them (ADR 0054). */
+  /** The row has children that aren't in `subRows` — `loadChildren` loads them. */
   hasChildren?: RowExpandingHooks['hasChildren']
   /**
    * Loads a lazy row's children on every expand: an array — right away, a promise — after waiting.
-   * The grid keeps the last answer; caching is up to the application (ADR 0054).
+   * The grid keeps the last answer; caching is up to the application.
    */
   loadChildren?: RowExpandingHooks['loadChildren']
 }

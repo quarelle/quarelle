@@ -37,11 +37,11 @@ export interface RowSelectionOptions extends Omit<
 > {
   /** `false` disables the plugin. */
   enabled?: boolean
-  /** Selected row counter in the automatic status bar (ADR 0038); off by default. */
+  /** Selected row counter in the automatic status bar; off by default. */
   selectedCount?: boolean
   /** Overrides only the select-all control in this plugin. */
   components?: { HeaderCheckbox?: UiComponents['Checkbox'] }
-  /** What the header checkbox selects (ADR 0179); `'filtered'` by default. */
+  /** What the header checkbox selects; `'filtered'` by default. */
   selectAll?: SelectAllScope
   /**
    * The plugin's business callbacks, set directly in the factory arguments. Read live through

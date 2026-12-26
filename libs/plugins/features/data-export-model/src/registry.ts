@@ -37,7 +37,7 @@ export interface DataExportModelOptions {
   /** Overrides a cell's value in the export. */
   formatValue?: (context: ExportValueContext) => unknown
   /**
-   * Server export (`dataMode.export`, ADR 0169): the consumer performs it; a promise keeps the
+   * Server export (`dataMode.export`): the consumer performs it; a promise keeps the
    * export pending.
    */
   onExport?: ExportHooks['onExport']

@@ -141,8 +141,8 @@ export const getSkeletonTreeRows = (count: number): SkeletonTreeRow[] => {
 }
 
 /**
- * The first load is in progress: the grid and slot components show a skeleton (ADR 0060, SL21).
- * A failure without rows takes precedence — the error stub replaces the skeleton (ADR 0096, LE9).
+ * The first load is in progress: the grid and slot components show a skeleton.
+ * A failure without rows takes precedence — the error stub replaces the skeleton.
  */
 export const isSkeletonShown = (table: unknown): boolean => {
   const { options } = table as {

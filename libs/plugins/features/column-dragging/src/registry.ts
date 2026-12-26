@@ -25,15 +25,15 @@ export interface ColumnDraggingOptions {
   enabled?: boolean
   /**
    * A column was moved; a promise shows pending on the handle, a rejection returns the column
-   * to its previous neighbors (ADR 0114).
+   * to its previous neighbors.
    */
   onColumnDragEnd?: ColumnDraggingHooks['onColumnDragEnd']
   /**
    * Revert the move when the `onColumnDragEnd` promise rejects; `true` by default. `false` — the
-   * client keeps the new order, a mismatch with the server is allowed (ADR 0114).
+   * client keeps the new order, a mismatch with the server is allowed.
    */
   revertOnReject?: boolean
-  /** The drag was cancelled: Escape, a drop outside, disallowed on the fly, the column went away (ADR 0040). */
+  /** The drag was cancelled: Escape, a drop outside, disallowed on the fly, the column went away. */
   onColumnDragCancel?: ColumnDraggingHooks['onColumnDragCancel']
 }
 

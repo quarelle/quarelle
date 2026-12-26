@@ -7,15 +7,15 @@ export interface RowSelectionLabels {
   selectRow: string
   /** Accessible name of the select-all checkbox */
   selectAll: string
-  /** Accessible name of a group row checkbox: select the whole group (ADR 0148) */
+  /** Accessible name of a group row checkbox: select the whole group */
   selectGroup: string
-  /** Short counter forms in a narrow status bar (ADR 0083, TX6); never truncated */
+  /** Short counter forms in a narrow status bar; never truncated */
   selectedRowsShort: (count: number) => string
   selectedRowsHiddenShort: (count: number) => string
   /** Selected row counter in the status bar (`rowSelection({ selectedCount })`) */
   selectedRowsLabel: string
   selectedRows: (count: number) => string
-  /** Addition to the selected counter: selected rows hidden by a filter (ADR 0045) */
+  /** Addition to the selected counter: selected rows hidden by a filter */
   selectedRowsHidden: (count: number) => string
   /** Action: select all rows of the page */
   actionToggleAllPageRows: string

@@ -23,8 +23,7 @@ export interface RowSource<TRow = unknown> {
   at: (index: number) => TRow | undefined
   /**
    * Virtualizer key of a row — its index, not its id: the virtualizer asks for the keys of all
-   * rows on every count change, and the measured height stays with the place in the list
-   * (ADR 0138, §14).
+   * rows on every count change, and the measured height stays with the place in the list.
    */
   keyByIndex?: boolean
   /** Data row by id, including one not shown in the list (collapsed, on another page). */
@@ -33,14 +32,13 @@ export interface RowSource<TRow = unknown> {
   indexOf: (id: string) => number
   /** Data rows the grid has, including outside the list: another page, a collapsed branch. */
   loadedRows: () => Iterable<TRow>
-  /** The branch of an expanded row is waiting for the source's first answer (ADR 0155, §3). */
+  /** The branch of an expanded row is waiting for the source's first answer. */
   branchLoading?: (id: string) => boolean
   /** Cancels loading a branch: the user cancelled the expand. */
   cancelBranch?: (id: string) => void
   /**
    * Calls `done` on the first answer for a branch the user expanded; a cached branch, a failure,
-   * a request cancelled by the window or by collapsing, or a new result set — no call
-   * (ADR 0138, SD55–SD60).
+   * a request cancelled by the window or by collapsing, or a new result set — no call.
    */
   whenBranchArrives?: (
     id: string,
@@ -51,32 +49,32 @@ export interface RowSource<TRow = unknown> {
    * lines, row motion and the drop position in the body are not computed.
    */
   rows?: () => readonly TRow[]
-  /** Body row window with overscan, and fast scrolling (ADR 0008): the source loads by them. */
+  /** Body row window with overscan, and fast scrolling: the source loads by them. */
   observe?: (window: RowWindow) => void
   /** Failed parts of the list: the body renders an error row with retry in their place. */
   failures?: () => readonly RowFailure[]
   /**
-   * Failure when nothing is loaded: the error stub replaces the body (ADR 0096). The same object
+   * Failure when nothing is loaded: the error stub replaces the body. The same object
    * while the failure is the same.
    */
   loadError?: () => RowLoadError | undefined
   /**
-   * Sorting, filters, search or aggregates changed: the list starts over (ADR 0138, §6); `true`
+   * Sorting, filters, search or aggregates changed: the list starts over; `true`
    * means a new result set started.
    */
   sync?: () => boolean
   /**
    * Window rows for the current result set arrived; a failure carries the block's reason. A
-   * server action's promise instead of the application's answer (ADR 0116).
+   * server action's promise instead of the application's answer.
    */
   whenLoaded?: () => PromiseLike<void>
-  /** The new result set's window is still loading: previous rows stay under the refresh glow (ADR 0094). */
+  /** The new result set's window is still loading: previous rows stay under the refresh glow. */
   refreshing?: () => boolean
   /** Total for `aria-rowcount`, `-1` — unknown; takes precedence over the `getTotalRowCount` option. */
   total?: () => number
   /**
    * Tree `aria-*` of a row by index: level, position among siblings and their count — for rows
-   * not in the `rows` array (server row model, ADR 0138, §14).
+   * not in the `rows` array (server row model).
    */
   treeAria?: (index: number) =>
     | {
@@ -84,34 +82,33 @@ export interface RowSource<TRow = unknown> {
         posInSet: number
         /** An estimate from loaded rows when the total is unknown: lines, moves and nesting read it. */
         setSize: number
-        /** The set's total is known; otherwise the row has `aria-setsize="-1"` (ADR 0226, §3). */
+        /** The set's total is known; otherwise the row has `aria-setsize="-1"`. */
         sizeKnown?: boolean
       }
     | undefined
-  /** `id`s of a tree row's ancestors from the root (server row model, ADR 0162). */
+  /** `id`s of a tree row's ancestors from the root (server row model). */
   ancestors?: (id: string) => readonly string[]
   /**
    * Rows in a branch at all levels, at the root (`undefined`) — in the whole tree; unknown —
-   * `undefined` (server row model, ADR 0162).
+   * `undefined` (server row model).
    */
   subtreeSize?: (parentId: string | undefined) => number | undefined
   /**
-   * Tree lines of a row by index — from the layout, without walking rows (server row model,
-   * ADR 0161).
+   * Tree lines of a row by index — from the layout, without walking rows (server row model).
    */
   treeLines?: (
     index: number,
   ) => { depth: number; branch: string; open: boolean } | undefined
   /** Top-level rows: "Select all" in a tree totals them. */
   rootCount?: () => number
-  /** The top-level row total is known; without it the pager shows "of many" (ADR 0158, §4). */
+  /** The top-level row total is known; without it the pager shows "of many". */
   rootCountKnown?: () => boolean
   /**
-   * Running index of the source's first row: the source is a page of the list (ADR 0158), its
+   * Running index of the source's first row: the source is a page of the list, its
    * indexes start from the page start.
    */
   offset?: () => number
-  /** Indexes of top-level rows of the current page, from its start (ADR 0188). */
+  /** Indexes of top-level rows of the current page, from its start. */
   pageRootIndexes?: () => number[]
   /** The page holding the row with a running index; `undefined` — no such row. */
   pageOf?: (listIndex: number) => number | undefined
@@ -119,7 +116,7 @@ export interface RowSource<TRow = unknown> {
   listIndexOf?: (id: string) => number
   /**
    * Rows in branch `parentId` (without it — roots) and whether its total is known; a branch
-   * that isn't expanded gives `undefined` (ADR 0159, §4).
+   * that isn't expanded gives `undefined`.
    */
   branchSize?: (
     parentId: string | undefined,
@@ -128,7 +125,7 @@ export interface RowSource<TRow = unknown> {
   rowIn?: (parentId: string | undefined, index: number) => TRow | undefined
   /**
    * Moves a row to `index` in branch `parentId` (without it — among roots) right away, without a
-   * request (ADR 0159, §2, §4). A row not in the cache is placed from `stray.original` and its
+   * request. A row not in the cache is placed from `stray.original` and its
    * place `stray.from` closes; without them — `false`. A branch not loaded — `false`.
    */
   moveRow?: (
@@ -139,13 +136,13 @@ export interface RowSource<TRow = unknown> {
       from: { parentId?: string; index: number }
     },
   ) => boolean
-  /** Rows in a group by its group row (server grouping, ADR 0144); otherwise none. */
+  /** Rows in a group by its group row (server grouping); otherwise none. */
   groupChildCount?(row: TRow): number | undefined
-  /** Data rows in a group — for its label (ADR 0184, §8); unknown — `undefined`. */
+  /** Data rows in a group — for its label; unknown — `undefined`. */
   groupRowCount?(row: TRow): number | undefined
-  /** Column totals of the result set — from the server response (ADR 0144, §4). */
+  /** Column totals of the result set — from the server response. */
   totals?: () => Record<string, unknown> | undefined
-  /** Data rows in the result set with server grouping (ADR 0144, §5). */
+  /** Data rows in the result set with server grouping. */
   leafCount?: () => number | undefined
   /** Result set number: grows with new sorting, filters, search and cache reset. */
   epoch?: () => number
@@ -153,7 +150,7 @@ export interface RowSource<TRow = unknown> {
   version?: () => number
   /**
    * List changes after layout `version`, each in the indexes of the layout before it;
-   * `undefined` — the log doesn't remember it (ADR 0146, §6).
+   * `undefined` — the log doesn't remember it.
    */
   changesSince?: (version: number) => readonly RowListChange[][] | undefined
   /** Rows `[first, last]`: loaded ones right away, others by a request bypassing the window cache. */
@@ -163,16 +160,16 @@ export interface RowSource<TRow = unknown> {
     signal: AbortSignal,
   ) => Promise<readonly (TRow | undefined)[]>
   /**
-   * All rows of the list on all pages: loaded ones and the rest by a request bypassing the cache
-   * (ADR 0190). More rows than `limit` — `undefined`: a known total is checked before requests.
+   * All rows of the list on all pages: loaded ones and the rest by a request bypassing the cache.
+   * More rows than `limit` — `undefined`: a known total is checked before requests.
    */
   loadList?: (
     limit: number,
     signal: AbortSignal,
   ) => Promise<readonly TRow[] | undefined>
-  /** The source under the layer of rows before saving (ADR 0178, §7): data rows without new ones. */
+  /** The source under the layer of rows before saving: data rows without new ones. */
   base?: RowSource<TRow>
-  /** New rows of the layer and their places in the list; the change log doesn't know them (ADR 0178, DR50). */
+  /** New rows of the layer and their places in the list; the change log doesn't know them. */
   newRows?: () => readonly NewRowPlace[]
 }
 
@@ -230,7 +227,7 @@ export interface RowListChange {
   delta: number
 }
 
-/** Failure to load rows `[start, end)` (ADR 0138, §11). */
+/** Failure to load rows `[start, end)`. */
 export interface RowFailure {
   start: number
   end: number

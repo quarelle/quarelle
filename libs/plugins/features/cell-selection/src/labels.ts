@@ -14,19 +14,19 @@ export interface CellSelectionLabels {
   copy: string
   /** Announcement of copying the selection (`cells` is the cell count) */
   announceCopy: (cells: number) => string
-  /** Announcement of a pending copy: selection rows are loading (ADR 0146) */
+  /** Announcement of a pending copy: selection rows are loading */
   announceCopyLoading: (rows: number) => string
-  /** Copy refused: more selection rows than the `maxCopyRows` limit (ADR 0146) */
+  /** Copy refused: more selection rows than the `maxCopyRows` limit */
   copyTooManyRows: (rows: number, max: number) => string
-  /** Copy refused: the browser didn't allow writing to the clipboard (ADR 0146) */
+  /** Copy refused: the browser didn't allow writing to the clipboard */
   copyClipboardDenied: string
   /** Action: select cells */
   actionSelect: string
   /** Action: extend the selection */
   actionExtendSelection: string
-  /** Action: change the range with the corner handle (ADR 0198) */
+  /** Action: change the range with the corner handle */
   actionResizeRange: string
-  /** The "Paste", "Cut", "Clear" items (ADR 0219, WR17) */
+  /** The "Paste", "Cut", "Clear" items */
   paste: string
   cut: string
   clear: string
@@ -39,7 +39,7 @@ export interface CellSelectionLabels {
   fillRight: string
   /** Action: drag a value with the handle (WR16) */
   actionFill: string
-  /** Write refused in the server row model: more target rows than the `maxCopyRows` limit (ADR 0219, WR28) */
+  /** Write refused in the server row model: more target rows than the `maxCopyRows` limit */
   writeTooManyRows: (rows: number, max: number) => string
 }
 

@@ -28,9 +28,9 @@ export interface ServerRowModelOptions {
   blockSize?: number
   /** How many blocks to keep in the cache; long-unused ones beyond it are evicted. */
   maxBlocks?: number
-  /** Rows in a group — from the group row of the response (ADR 0144); read live. */
+  /** Rows in a group — from the group row of the response; read live. */
   getGroupChildCount?: ServerRowModelHooks['getGroupChildCount']
-  /** Data rows in a group for its label (ADR 0184); read live. */
+  /** Data rows in a group for its label; read live. */
   getGroupRowCount?: ServerRowModelHooks['getGroupRowCount']
 }
 

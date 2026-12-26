@@ -161,7 +161,7 @@ export type UseCreateTableParams<
     getSubRows?: (row: TData) => TData[] | undefined
 
     /**
-     * Column slices (ADR 0120, §4). A plugin's slice goes in its factory's arguments:
+     * Column slices. A plugin's slice goes in its factory's arguments:
      * `columnSorting({ sorting, onSortingChange })`.
      */
     state?: CoreTableState
@@ -170,7 +170,7 @@ export type UseCreateTableParams<
 
     /**
      * Defaults for columns that don't set their own: sizes extend the defaults (`minSize` 48,
-     * `maxSize` 750), `aggregationScope` — tree rows in aggregates (ADR 0229).
+     * `maxSize` 750), `aggregationScope` — tree rows in aggregates.
      */
     defaultColumn?: DefaultColumnSizing
   }

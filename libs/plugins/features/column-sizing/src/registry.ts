@@ -22,11 +22,11 @@ export interface ColumnSizingOptions {
   enabled?: boolean
   /** Business callback at the end of a resize (a factory argument); read live. */
   onColumnResizeEnd?: ColumnSizingHooks['onColumnResizeEnd']
-  /** The resize was cancelled: Escape, disallowed on the fly, the column went away (ADR 0040). */
+  /** The resize was cancelled: Escape, disallowed on the fly, the column went away. */
   onColumnResizeCancel?: ColumnSizingHooks['onColumnResizeCancel']
   /**
    * Fit columns to content when data arrives and on every new `data` reference, except columns
-   * the user resized (ADR 0217, §2).
+   * the user resized.
    */
   autosizeOnData?: boolean
 }

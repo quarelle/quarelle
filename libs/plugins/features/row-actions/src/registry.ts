@@ -26,7 +26,7 @@ export interface RowActionsPluginOptions {
   collapsedWidth?: number
   /**
    * `'auto'` (default) — the column is shown only when plugins added row actions; `'always'` —
-   * always (ADR 0050).
+   * always.
    */
   column?: ServiceColumnMode
 }

@@ -137,7 +137,7 @@ export interface ServiceColumnParts {
 
 /**
  * A service column in `definePlugin`: `cell`/`header` are typed by the plugin's `hooks` and
- * receive them without a scope string (ADR 0028, DP19, DP20).
+ * receive them without a scope string.
  */
 export interface PluginServiceColumn<THooks, TOptions = never> extends Omit<
   ServiceColumn,
@@ -147,7 +147,7 @@ export interface PluginServiceColumn<THooks, TOptions = never> extends Omit<
   header?: (props: PluginHeaderProps<THooks>) => ReactNode
   make: (parts: ServiceColumnParts) => ColumnDef<any, any, any>
   /**
-   * When the column is needed (ADR 0050); without the field — always. The application
+   * When the column is needed; without the field — always. The application
    * overrides it with the factory option `column: 'always'`.
    */
   presence?: ServicePresence<TOptions>
@@ -189,26 +189,26 @@ export interface DefinePluginConfig<
   /** A fragment of TanStack v9 stock features (→ `tableFeatures`). */
   features?: TFeatures
   /**
-   * Resolved table options (→ `useTable` options). Live (ADR 0039): the core rebuilds them
+   * Resolved table options (→ `useTable` options). Live: the core rebuilds them
    * when argument values change; functions from arguments arrive stable.
    */
   options?: (opts: PluginOptions<TOptions>) => TResolved
   /**
-   * Arguments fixed for the table's lifetime (ADR 0039): the value is taken at mount, a
+   * Arguments fixed for the table's lifetime: the value is taken at mount, a
    * change later is not applied and triggers a dev warning.
    */
   lifetime?: readonly Extract<keyof TOptions, string>[]
   /**
    * Function arguments that affect rendering (predicates): a new function reference
-   * re-renders cells (ADR 0039). `on*` callbacks are not included.
+   * re-renders cells. `on*` callbacks are not included.
    */
   refreshOn?: readonly Extract<keyof TOptions, string>[]
   /** Live slice of business callbacks; `undefined` keys are dropped. */
   hooks?: (opts: PluginOptions<TOptions>) => THooks
   /**
-   * Narrows state slices by arguments (ADR 0039, §4): "stored → allowed" per slice key; the
+   * Narrows state slices by arguments: "stored → allowed" per slice key; the
    * core gives TanStack the effective value without rewriting the stored one. A result with the
-   * same fields from the same value is replaced by the previous object (ADR 0171, §1).
+   * same fields from the same value is replaced by the previous object.
    */
   narrow?: (
     opts: PluginOptions<TOptions>,
@@ -220,18 +220,18 @@ export interface DefinePluginConfig<
    */
   state?: () => TState
   /**
-   * Name of the local slice in arguments (ADR 0171, §4): the plugin accepts `<name>`,
+   * Name of the local slice in arguments: the plugin accepts `<name>`,
    * `on<Name>Change` and `initial<Name>`, like TanStack slices. With `<name>` the application
    * owns the slice: a change from inside goes to the callback and shows with the new value.
    */
   stateName?: Extract<keyof TOptions, string>
   /**
    * TanStack slices the plugin accepts as arguments `<slice>`, `on<Slice>Change` and
-   * `initial<Slice>` (ADR 0120, §4).
+   * `initial<Slice>`.
    */
   slices?: readonly Extract<keyof TOptions, string>[]
   /**
-   * The model an interface plugin enables (ADR 0120, §3): its factory and the arguments the
+   * The model an interface plugin enables: its factory and the arguments the
    * interface passes to it; `enabled` is always passed.
    */
   model?: {
@@ -243,7 +243,7 @@ export interface DefinePluginConfig<
   /**
    * The plugin's declarative slots; a function when the slot set depends on factory arguments.
    * The component gets the plugin's channels (`hooks`, local `state`) typed from the
-   * declarations of the same call: a mismatch is a compile error (DP7).
+   * declarations of the same call: a mismatch is a compile error.
    */
   slots?:
     | PluginSlotDecl<THooks, NoInfer<TState>>[]
@@ -252,28 +252,28 @@ export interface DefinePluginConfig<
       ) => PluginSlotDecl<THooks, NoInfer<TState>>[])
   /** Declarative slot actions (an inline button or a kebab-menu item). */
   slotActions?: SlotAction[]
-  /** The plugin's empty-table stubs — registry entries (ADR 0123, ES14). */
+  /** The plugin's empty-table stubs — registry entries. */
   stubs?: StubEntry[]
-  /** The plugin's draft kinds: how to apply, discard and label them (ADR 0178, §1). */
+  /** The plugin's draft kinds: how to apply, discard and label them. */
   draftKinds?: DraftKind[]
   /**
-   * The plugin's label sets (ADR 0182, §8): `defineLabels` with the plugin id — table dictionary
+   * The plugin's label sets: `defineLabels` with the plugin id — table dictionary
    * keys `<id>.<key>` that the application translates through `localization`; and label sets of
    * shared modules the plugin renders.
    */
   labels?: readonly LabelSet[]
   /**
-   * The plugin's actions in the catalog (ADR 0182, §1): name → label; one action name for the
+   * The plugin's actions in the catalog: name → label; one action name for the
    * menu, the failure log, the unsaved-changes panel, announcements and the debug-action channel.
    */
   actions?: ActionLabels
-  /** Declarative context-menu items (ADR 0030). */
+  /** Declarative context-menu items. */
   contextMenuActions?: ContextMenuAction[]
-  /** Keyboard actions on cells (ADR 0021). */
+  /** Keyboard actions on cells. */
   keyboardActions?: KeyboardAction[]
-  /** What the plugin does to the data per column and how to remove it (ADR 0204, §2). */
+  /** What the plugin does to the data per column and how to remove it. */
   columnTransforms?: ColumnTransform[]
-  /** "View settings" sections: a short value, levels or a custom panel (ADR 0215, §5). */
+  /** "View settings" sections: a short value, levels or a custom panel. */
   viewSettingsSections?: ViewSettingsSection[]
   /** Active data indicators contributed to the status bar summary. */
   statusIndicators?: StatusIndicator[]
@@ -289,12 +289,12 @@ export interface DefinePluginConfig<
     opts: PluginOptions<TOptions>,
   ) => (table: unknown) => void | (() => void)
   /**
-   * Reconciles plugin state with the table after every render — also for a disabled plugin
-   * (ADR 0040, §2). Must be cheap when there is nothing to do.
+   * Reconciles plugin state with the table after every render — also for a disabled plugin.
+   * Must be cheap when there is nothing to do.
    */
   reconcile?: (table: unknown, context: PluginReconcileContext) => void
   /**
-   * Contribution to the grid body (ADR 0173): cell and row attributes and style variables
+   * Contribution to the grid body: cell and row attributes and style variables
    * selected from state, root attributes, events and hook, navigation keys. Names are only
    * `data-<id>-*`, `aria-*` and `--<id>-*`; an exception disables the contribution.
    */
@@ -311,8 +311,7 @@ export interface DefinePluginConfig<
 /**
  * The second step of `definePlugin`. Two signatures, so the slot component's hooks type comes
  * from the plugin: without `hooks` it is empty (a component expecting hooks is an error), with
- * `hooks` it is inferred from their declaration and from the components, and a mismatch fails
- * (DP7).
+ * `hooks` it is inferred from their declaration and from the components, and a mismatch fails.
  * @inline
  */
 interface PluginFactoryBuilder<TOptions extends OptionShape<TOptions>> {

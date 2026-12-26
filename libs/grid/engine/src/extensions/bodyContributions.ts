@@ -185,7 +185,7 @@ export interface PluginBodyEvents {
   /** The pointer entered another body cell. */
   hover?: BodyEventHandler<MouseEvent>
   copy?: BodyEventHandler<ClipboardEvent>
-  /** Paste and cut over the body (ADR 0219). */
+  /** Paste and cut over the body. */
   paste?: BodyEventHandler<ClipboardEvent>
   cut?: BodyEventHandler<ClipboardEvent>
   contextmenu?: BodyEventHandler<MouseEvent>
@@ -234,9 +234,9 @@ export interface PluginKeyContext {
   pageRows: number
 }
 
-/** Contribution to navigation keys (ADR 0170, §4). */
+/** Contribution to navigation keys. */
 export type PluginKeysBody = {
-  /** Shortcuts for the key summary (ADR 0232, KX18). */
+  /** Shortcuts for the key summary. */
   shortcuts?: readonly KeyboardShortcutDefinition[]
   /** Bindings that depend on the platform or enabled capabilities of this grid. */
   getShortcuts?: (
@@ -871,7 +871,7 @@ export interface PluginRowContext {
 export interface PluginTargetBody<TContext, TSelected = any> {
   /**
    * Table state keys that `select` reads, directly or through row and cell methods; the target
-   * re-renders only when they change. The plugin's own slice is included automatically (ADR 0195).
+   * re-renders only when they change. The plugin's own slice is included automatically.
    */
   slices: readonly string[]
   select: (state: Record<string, unknown>, context: TContext) => TSelected
@@ -885,7 +885,7 @@ export interface PluginRootBody {
   useRoot?: (props: PluginRootHookProps) => ReactNode | void
 }
 
-/** The `body` field of a `definePlugin` entry (ADR 0173). */
+/** The `body` field of a `definePlugin` entry. */
 export interface PluginBody {
   cell?: PluginTargetBody<PluginCellContext>
   row?: PluginTargetBody<PluginRowContext>

@@ -141,7 +141,7 @@ export const labelSetKeys = (set: LabelSet): string[] => {
 
 /**
  * Dictionary keys that neither the core nor the `sets` have. With `allLabelSets` it checks the
- * application's whole dictionary (ADR 0182, §9).
+ * application's whole dictionary.
  */
 export const unknownLabelKeys = (
   dictionary: object,

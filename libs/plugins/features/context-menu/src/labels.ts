@@ -5,11 +5,11 @@ export interface ContextMenuLabels {
   shortcutOpen: string
   /** Accessible name of the context menu (`aria-label` on `role="menu"`) */
   contextMenu: string
-  /** Cell menu item: retry a rejected save (ADR 0177, OB16). */
+  /** Cell menu item: retry a rejected save. */
   retrySave: string
-  /** Cell menu item: cancel a pending save (ADR 0177, OB16). */
+  /** Cell menu item: cancel a pending save. */
   cancelSave: string
-  /** Cell menu item on touch: a hint with the full truncated text (ADR 0231, §6). */
+  /** Cell menu item on touch: a hint with the full truncated text. */
   showFullText: string
 }
 

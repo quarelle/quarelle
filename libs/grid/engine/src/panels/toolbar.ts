@@ -10,7 +10,7 @@ import type { ToolbarSlot } from '../assembly/createSlots'
 
 export const DEFAULT_TOOLBAR_GROUP = 'default'
 
-/** Button position in the toolbar: overrides its slot's group, order and side (ADR 0205). */
+/** Button position in the toolbar: overrides its slot's group, order and side. */
 export interface ToolbarPlacement {
   /** Button group: built-in or the application's own. */
   group?: string

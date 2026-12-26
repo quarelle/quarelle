@@ -21,7 +21,7 @@ export interface ColumnTotalsOptions {
   enabled?: boolean
   /**
    * Column totals the application knows (usually from the server): shown instead of the plugin's
-   * computation, as text by the column type (ADR 0229, §6).
+   * computation, as text by the column type.
    */
   totals?: Record<string, unknown>
 }

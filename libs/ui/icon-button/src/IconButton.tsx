@@ -49,13 +49,13 @@ export interface ButtonTooltipProps {
    */
   tooltipWhenDisabled?: boolean
 }
-/** Action tone (ADR 0206): `danger` — the action irreversibly loses user data. */
+/** Action tone: `danger` — the action irreversibly loses user data. */
 export interface ToneProps {
   /** Use danger for actions that permanently discard data. */
   tone?: 'danger'
 }
 /**
- * Shared props of the kit's derived buttons (ADR 0128): busy state,
+ * Shared props of the kit's derived buttons: busy state,
  * the disabled tooltip and the tone — as in the base.
  */
 export interface DerivedButtonProps extends ButtonStatesProps, ToneProps {
@@ -65,7 +65,7 @@ export interface DerivedButtonProps extends ButtonStatesProps, ToneProps {
   'data-testid'?: string
 }
 /**
- * Active state of a button (ADR 0129): icon color and a badge — a dot or a number. Only a button
+ * Active state of a button: icon color and a badge — a dot or a number. Only a button
  * that is passed `active` has the badge node.
  */
 export interface ActiveProps {
@@ -216,7 +216,7 @@ export const SimpleIconButton = ({
   )
 }
 /**
- * The kit's icon button (ADR 0098) built on Base UI Button: default side `--qrl-comp-button-size`, icon
+ * The kit's icon button built on Base UI Button: default side `--qrl-comp-button-size`, icon
  * `--qrl-comp-button-icon-size` (suffixes `-compact` and `-xs` for smaller buttons),
  * shape `circle` or `square`, palette shared with `Button`;
  * `label` is the accessible name and the tooltip. Derived buttons are built from it.

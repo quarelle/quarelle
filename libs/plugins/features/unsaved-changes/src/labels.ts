@@ -2,7 +2,7 @@
 import { defineLabels } from '../../../../grid/engine/src/localization'
 
 export interface UnsavedChangesLabels {
-  /** Unsaved-changes panel (ADR 0178, §8): the toolbar button and the popover title. */
+  /** Unsaved-changes panel: the toolbar button and the popover title. */
   unsavedChanges: string
   /** Panel button with the number of drafts. */
   unsavedChangesButton: (count: number) => string
@@ -16,9 +16,9 @@ export interface UnsavedChangesLabels {
   /** Buttons at the bottom of the panel. */
   draftApplyAll: string
   draftDiscardAll: string
-  /** Hint of an entry's dot (ADR 0224). */
+  /** Hint of an entry's dot. */
   markHint: string
-  /** Scrolling to the entry's target failed (ADR 0227, §7). */
+  /** Scrolling to the entry's target failed. */
   targetNotFound: string
 }
 

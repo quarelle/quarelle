@@ -86,16 +86,16 @@ export type SlotActionMenuV9 = SlotActionMenu
 export type LogLevel = 'silent' | 'error' | 'warn' | 'info' | 'debug'
 
 // --- Опции фичи --------------------------------------------------------------
-/** Core options the application sets in `useCreateTable` (ADR 0164). */
+/** Core options the application sets in `useCreateTable`. */
 export interface CoreOptions {
   /**
-   * Where row operations run (ADR 0169): `'client'`, `'server'`, or per operation: `sorting`,
+   * Where row operations run: `'client'`, `'server'`, or per operation: `sorting`,
    * `filtering`, `search`, `pagination`, `export`; an operation not set runs on the client.
    * Read once at mount.
    */
   dataMode?: DataMode
   /**
-   * Rows on the server for the current query (ADR 0169, §4), after filters and search; `-1`
+   * Rows on the server for the current query, after filters and search; `-1`
    * means unknown. The pager, server row model, infinite scroll, `aria-rowcount` and "showing N
    * of M" read it through the core (`rowCountOf`).
    */
@@ -111,92 +111,92 @@ export interface CoreOptions {
   /** BCP 47 locale for formatted dates, calendars, time controls and date filters. Defaults to locale, then en-US. */
   dateLocale?: string
   /**
-   * Limits of one cell write operation (ADR 0223): above `confirm` the user is asked, above
+   * Limits of one cell write operation: above `confirm` the user is asked, above
    * `max` it is refused; 5,000 and 15,000 by default, `false` means no limits.
    */
   writeLimits?: WriteLimits | false
-  /** Custom column data types and overrides of built-in type fields (ADR 0172, §1). */
+  /** Custom column data types and overrides of built-in type fields. */
   dataTypes?: DataTypeRegistry
   /**
    * Time zone for dates (IANA or `'UTC'`): days, "today", presets and wall-clock time of the
-   * date filter and export; the browser's zone by default (ADR 0169, §5).
+   * date filter and export; the browser's zone by default.
    */
   timeZone?: string
   /**
-   * Data loading state (ADR 0106): `'initial'` shows the first-load skeleton (ADR 0060),
-   * `'refresh'` shows the refresh glow (ADR 0094), `false` means not loading.
+   * Data loading state: `'initial'` shows the first-load skeleton,
+   * `'refresh'` shows the refresh glow, `false` means not loading.
    */
   loading?: 'initial' | 'refresh' | false
   enableFooter?: boolean
   /**
-   * Footer row position (ADR 0118): `'pinned'` stays at the bottom of the scroll area,
+   * Footer row position: `'pinned'` stays at the bottom of the scroll area,
    * `'inline'` follows the last row and scrolls with the body.
    */
   footerPosition?: FooterPosition
-  /** Top toolbar: unset — shown when plugins add buttons, `true` — always, `false` — never (ADR 0046). */
+  /** Top toolbar: unset — shown when plugins add buttons, `true` — always, `false` — never. */
   enableToolbar?: boolean
-  /** Placement in the automatic toolbar. `false` leaves a custom ViewSettingsButton available (ADR 0443). */
+  /** Placement in the automatic toolbar. `false` leaves a custom ViewSettingsButton available. */
   viewSettingsToolbar?: ToolbarPlacement | false
-  /** Status bar: unset — shown when it has slots, `true` — always, `false` — never (ADR 0046). */
+  /** Status bar: unset — shown when it has slots, `true` — always, `false` — never. */
   enableStatusBar?: boolean
-  /** `false` — the core doesn't announce changes to screen readers (ADR 0032, W9). */
+  /** `false` — the core doesn't announce changes to screen readers. */
   enableAnnouncements?: boolean
   /**
-   * Keyboard navigation between cells (ADR 0021, ADR 0170): the `grid` (`treegrid`) role, roving
+   * Keyboard navigation between cells: the `grid` (`treegrid`) role, roving
    * `tabindex` and keys; without it the grid is `role="table"`.
    */
   enableKeyboardNavigation?: boolean
   /** Enable grid and plugin keyboard shortcuts. Defaults to true. Basic focus navigation stays available. */
   enableKeyboardShortcuts?: boolean
   /**
-   * Keyboard platform (ADR 0232, KX11): `apple` uses `Cmd` as the primary modifier, `other` uses
+   * Keyboard platform: `apple` uses `Cmd` as the primary modifier, `other` uses
    * `Ctrl`; `auto` (default) detects it from the browser.
    */
   keyboardPlatform?: KeyboardPlatformOption
-  /** Active cell controlled by the application — display indexes (KN31, ADR 0171, §4). */
+  /** Active cell controlled by the application — display indexes. */
   activeCell?: ActiveCell
   /** The active cell changed — by arrows, click or Tab. */
   onActiveCellChange?: (next: ActiveCell) => void
-  /** Active cell at mount, when the application doesn't control it (EF10). */
+  /** Active cell at mount, when the application doesn't control it. */
   initialActiveCell?: ActiveCell
-  /** Drafts controlled by the application (ADR 0178, §1): entered but not applied. */
+  /** Drafts controlled by the application: entered but not applied. */
   drafts?: readonly Draft[]
   /** Drafts changed — from inside the grid or through the table API. */
   onDraftsChange?: (next: readonly Draft[]) => void
   /** Drafts at mount, when the application doesn't control them. */
   initialDrafts?: readonly Draft[]
-  /** `false` — no tooltip on truncated cell text (ADR 0075). */
+  /** `false` — no tooltip on truncated cell text. */
   enableOverflowTooltip?: boolean
-  /** `false` — row model changes are instant, without motion (ADR 0107). */
+  /** `false` — row model changes are instant, without motion. */
   enableRowAnimation?: boolean
-  /** `false` — column order changes are instant, without motion (ADR 0115). */
+  /** `false` — column order changes are instant, without motion. */
   enableColumnAnimation?: boolean
   /**
    * `false` — the first render and a whole-window change happen in one pass, without React
-   * transitions: for an application with `<ViewTransition>` above the grid (ADR 0203).
+   * transitions: for an application with `<ViewTransition>` above the grid.
    */
   enableIncrementalRender?: boolean
   skeletonOptions?: SkeletonOptions
-  /** Delay and minimum display time of the refresh state with `loading: 'refresh'` (ADR 0094). */
+  /** Delay and minimum display time of the refresh state with `loading: 'refresh'`. */
   refreshOptions?: RefreshOptions
   /**
-   * Data load failure (ADR 0096): an `Error` or a string; `null` means no error. With data —
+   * Data load failure: an `Error` or a string; `null` means no error. With data —
    * a red light under the header and an alert; without data — the error stub.
    */
   loadError?: unknown
   /** Retries loading from the alert and the stub; a promise keeps the button pending. */
   onRetry?: () => unknown
-  /** The grid's debug-action channel: what the user, the application or the grid did (ADR 0125). */
+  /** The grid's debug-action channel: what the user, the application or the grid did. */
   onDebugAction?: OnDebugAction
-  /** A new failure in the failure registry (ADR 0177, §6) — for example, for your error tracker. */
+  /** A new failure in the failure registry — for example, for your error tracker. */
   onFailure?: (failure: Failure) => void
   /**
-   * The next `data` of a client transaction `table.applyRowTransaction` (ADR 0194, §4): the
+   * The next `data` of a client transaction `table.applyRowTransaction`: the
    * application puts it into `data`. Without a handler, a transaction is not applied in client
    * mode.
    */
   onDataChange?: (data: any[], transaction: RowTransaction) => void
-  /** Height of body, footer and skeleton rows, px; 50 by default, at least 40 (ADR 0077). */
+  /** Height of body, footer and skeleton rows, px; 50 by default, at least 40. */
   rowHeight?: number
   /** Height of each header row, px; same as `rowHeight` by default, at least 36. */
   headerHeight?: number

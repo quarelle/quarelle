@@ -8,7 +8,7 @@ import type { ColumnDef } from '../../../../types/src'
 import type { GridLabels } from '../../localization'
 import { withPluginBoundary } from '../../extensions/pluginBoundary'
 
-/** Hidden header label of a service column — a label of its owner (ADR 0182, §8). */
+/** Hidden header label of a service column — a label of its owner. */
 export type ServiceColumnLabel = (labels: GridLabels) => string
 
 /**
@@ -19,7 +19,7 @@ export interface ServiceColumn {
   /** Stable base id (visibility and pinning target it). */
   id: string
   make: () => ColumnDef<any, any, any>
-  /** `id` of the owner plugin; the core sets it when folding plugins (error boundary, ADR 0037). */
+  /** `id` of the owner plugin; the core sets it when folding plugins (error boundary). */
   pluginId?: string
   /** Placement in the column SET (not pinning). */
   side: 'leading' | 'trailing'
@@ -33,11 +33,11 @@ export interface ServiceColumn {
     side: 'start' | 'end'
     when: 'always' | 'with-user'
   }
-  /** Hidden header label (ADR 0165): the plugin takes it from its own labels. */
+  /** Hidden header label: the plugin takes it from its own labels. */
   label?: ServiceColumnLabel
-  /** Width follows the grid's button from the theme (ADR 0135). */
+  /** Width follows the grid's button from the theme. */
   controlSized?: boolean
-  /** The column takes the free space of the row (ADR 0025). */
+  /** The column takes the free space of the row. */
   fill?: boolean
 }
 

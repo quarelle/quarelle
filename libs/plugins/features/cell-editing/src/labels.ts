@@ -9,24 +9,24 @@ export interface CellEditingLabels {
   shortcutEdit: string
   shortcutToggle: string
   shortcutBulk: string
-  /** Date filter (ADR 0047): conditions, presets, time field, month paging */
+  /** Date filter: conditions, presets, time field, month paging */
   time: string
   /** Tooltip and accessible name of the cell edit button (`cellEditing`) */
   editCell: string
   /** Accessible name of the built-in cell editor field (`column` is the column name) */
   editCellValue: (column: string) => string
-  /** Edit field error: the input is not a number (ADR 0175, ED4) */
+  /** Edit field error: the input is not a number */
   editInvalidNumber: string
-  /** Edit field error: the input doesn't parse into the column type (ADR 0175, ED2) */
+  /** Edit field error: the input doesn't parse into the column type */
   editInvalidValue: string
-  /** Why an edit was rejected: the value changed during the edit (ADR 0175, ED22) */
+  /** Why an edit was rejected: the value changed during the edit */
   editConflict: string
-  /** Item of a search field that clears the cell value (ADR 0175, ED8) */
+  /** Item of a search field that clears the cell value */
   editClear: string
-  /** Edit field buttons on touch: save like Enter and cancel like Escape (ADR 0231, §8) */
+  /** Edit field buttons on touch: save like Enter and cancel like Escape */
   editDone: string
   editCancel: string
-  /** Option search in the cell editor (ADR 0175, ED19) */
+  /** Option search in the cell editor */
   editSearchOptions: string
   /** Cell editor: no options */
   editNoOptions: string
@@ -36,14 +36,14 @@ export interface CellEditingLabels {
   editOptionsError: string
   /** Cell editor: retry loading options */
   editRetry: string
-  /** Draft kind of a cell value in the unsaved-changes panel (ADR 0178, §5). */
+  /** Draft kind of a cell value in the unsaved-changes panel. */
   cellDraftKind: string
   /** Mark of an unsaved cell value: name and the "was, now" reason. */
   cellDraft: string
   cellDraftReason: (was: string, now: string) => string
   /** Revert an unsaved cell value. */
   cellDraftRollback: string
-  /** Rows before saving (ADR 0178, §7): kinds in the panel and revert in the actions column. */
+  /** Rows before saving: kinds in the panel and revert in the actions column. */
   rowInsertDraftKind: string
   rowDeleteDraftKind: string
   /** Summary of a new row in the panel: the first values and how many more (DR43). */
@@ -60,7 +60,7 @@ export interface CellEditingLabels {
   actionToggle: string
   /** Action: revert a new or removed row */
   actionRowDraftDiscard: string
-  /** Cell write actions (ADR 0219, §8) */
+  /** Cell write actions */
   actionPaste: string
   actionCut: string
   actionClear: string
@@ -80,7 +80,7 @@ export interface CellEditingLabels {
   announceWriteSaved: (name: string) => string
   /** Announcement: the operation's batch was not saved */
   announceWriteFailed: (name: string, error: string) => string
-  /** Apply outcome (ADR 0227, §1) — alert and announcement: everything was saved */
+  /** Apply outcome — alert and announcement: everything was saved */
   applySaved: (count: number) => string
   /** Apply outcome: part was refused — how many were saved out of the total */
   applyPartly: (saved: number, total: number) => string

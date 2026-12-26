@@ -18,7 +18,7 @@ import type { GridIcons } from './icons'
 import type { PluginDiagnostic } from '../../engine/src/extensions/pluginDiagnostics'
 
 /**
- * The table from `useCreateTable` (ADR 0091): typed by shape, without TanStack parameters — a
+ * The table from `useCreateTable`: typed by shape, without TanStack parameters — a
  * table with specific plugins and data isn't assignable to `Table<any, any>`.
  */
 export interface GridTableInstance {
@@ -47,12 +47,12 @@ export interface DataGridProps<D extends LabelDictionary = LabelDictionary> {
   /** The table instance returned by useCreateTable. */
   table: GridTableInstance
   /**
-   * Theme (ADR 0090): 'auto' follows `.dark` on an ancestor, 'light' and 'dark' are fixed.
+   * Theme: 'auto' follows `.dark` on an ancestor, 'light' and 'dark' are fixed.
    * @default 'auto'
    */
   colorMode?: ColorMode
   /**
-   * Increased contrast (ADR 0088): 'auto' follows the system setting prefers-contrast: more,
+   * Increased contrast: 'auto' follows the system setting prefers-contrast: more,
    * 'more' — always, 'standard' — never.
    * @default 'auto'
    */
@@ -71,7 +71,7 @@ export interface DataGridProps<D extends LabelDictionary = LabelDictionary> {
   portalContainer?: PortalContainer
   /**
    * Table labels: a template string with `{name}` or a function; word forms use
-   * `<key>_<form>` keys (ADR 0132).
+   * `<key>_<form>` keys.
    */
   localization?: ExactLabelDictionary<D>
   /**
@@ -82,7 +82,7 @@ export interface DataGridProps<D extends LabelDictionary = LabelDictionary> {
   /** number — max height in px; string — in percent. */
   maxHeight?: number | string
   /**
-   * Custom empty-table stubs by reason (ADR 0123): `noData`, `noColumns`, `columnsHidden`,
+   * Custom empty-table stubs by reason: `noData`, `noColumns`, `columnsHidden`,
    * `filtered`, `loadError` and plugin reasons — a node or a function of `{ action, error }`.
    * The grid decides which stub to show.
    */

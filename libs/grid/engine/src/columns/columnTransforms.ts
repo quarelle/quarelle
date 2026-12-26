@@ -21,7 +21,7 @@ export interface ColumnTransform {
   kind: string
   /** The column's transform; `undefined` means it doesn't affect the column. */
   of: (table: unknown, columnId: string) => ColumnTransformState | undefined
-  /** Kind name for the list — "sorting", "filter" (ADR 0204, §3). */
+  /** Kind name for the list — "sorting", "filter". */
   name: (labels: GridLabels) => string
   /** State for the accessible name — "descending, priority 2 of 3". */
   describe: (labels: GridLabels, state: ColumnTransformState) => string

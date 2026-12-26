@@ -9,7 +9,7 @@ import type { ReactNode } from 'react'
 
 import type { GridLabels } from './localization'
 
-/** A load failure as the grid sees it (ADR 0096). */
+/** A load failure as the grid sees it. */
 export interface StubLoadError {
   shown: boolean
   error: unknown

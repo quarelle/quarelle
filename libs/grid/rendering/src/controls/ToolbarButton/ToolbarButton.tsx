@@ -30,7 +30,7 @@ export interface ToolbarButtonProps
 }
 
 /**
- * A top toolbar button (ADR 0035): the kit's icon button (ADR 0098) with a tooltip and Base UI
+ * A top toolbar button: the kit's icon button with a tooltip and Base UI
  * Toolbar roving focus. Outside a toolbar it keeps native button navigation.
  */
 export const ToolbarButton = forwardRef<HTMLButtonElement, ToolbarButtonProps>(

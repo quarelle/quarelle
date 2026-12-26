@@ -23,7 +23,7 @@ export const usePluginRenderVersionAtom = (): RenderVersionAtom =>
   useContext(PluginRenderVersionContext)
 
 /**
- * A `refreshOn` predicate at render time (ADR 0193, RP1): `read` is called during render and
+ * A `refreshOn` predicate at render time: `read` is called during render and
  * after each new version; the component re-renders only when the answer changes (`Object.is`).
  */
 export const usePredicateResult = <T>(read: () => T): T =>

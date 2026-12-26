@@ -1,11 +1,11 @@
-/** Column defaults (ADR 0077): what the application passes extends the default sizes. */
+/** Column defaults: what the application passes extends the default sizes. */
 export interface DefaultColumnSizing {
   size?: number
   minSize?: number
   maxSize?: number
-  /** Flex column weight (ADR 0216): with `1`, columns share the table width. */
+  /** Flex column weight: with `1`, columns share the table width. */
   flex?: number
-  /** Tree rows the column aggregate adds up (ADR 0229): `'all'` means all nodes. */
+  /** Tree rows the column aggregate adds up: `'all'` means all nodes. */
   aggregationScope?: 'top' | 'all'
 }
 

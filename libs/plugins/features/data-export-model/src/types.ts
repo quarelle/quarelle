@@ -4,13 +4,13 @@ import type {
 } from '../../../../grid/engine/src/values/dataTypes'
 import type { RowSelectionValue } from '../../../../grid/engine/src/rows/rowSelectionAll'
 
-/** Values of the "Rows" axis (ADR 0044, §2). */
+/** Values of the "Rows" axis. */
 export type ExportRows = 'all' | 'view' | 'page' | 'selected'
 
 /** Values of the "Columns" axis. */
 export type ExportColumns = 'visible' | 'all'
 
-/** A column's data type as the sheet reads it (ADR 0172, DT17). */
+/** A column's data type as the sheet reads it. */
 export interface ExportColumnDataType {
   name: string
   base: BuiltInDataType
@@ -37,13 +37,13 @@ export interface ExportData {
   rows: unknown[][]
   /** Table locale used for measurement labels in XLSX. Defaults to en-US. */
   locale?: string
-  /** The table's time zone (`useCreateTable({ timeZone })`, ADR 0169); without it — the browser's. */
+  /** The table's time zone (`useCreateTable({ timeZone })`); without it — the browser's. */
   timeZone?: string
 }
 
 export type ExportContent = string | Uint8Array | Blob
 
-/** Context of an async export: `signal` is aborted on cancel (ADR 0153, §1). */
+/** Context of an async export: `signal` is aborted on cancel. */
 export interface ExportContext {
   signal: AbortSignal
 }
@@ -55,7 +55,7 @@ export interface ExportFormat {
   /** File extension without the dot. */
   extension: string
   mimeType: string
-  /** A promise — the export waits for it, the button shows pending (ADR 0073, §2). */
+  /** A promise — the export waits for it, the button shows pending. */
   serialize: (
     data: ExportData,
     context?: ExportContext,
@@ -98,19 +98,19 @@ export interface ExportRequest {
   /** Only for `rows: 'selected'` in server `onExport`: ids of all selected rows. */
   rowIds?: string[]
   /**
-   * Server row model only, in server `onExport` (ADR 0138, §10): the result set to export and the
+   * Server row model only, in server `onExport`: the result set to export and the
    * selection slice — selected `id`s or "all except". The "all except" slice also arrives without
-   * the server row model — with server pagination and infinite scroll (ADR 0179, §3).
+   * the server row model — with server pagination and infinite scroll.
    */
   query?: {
     sorting: unknown[]
     columnFilters: unknown[]
     globalFilter: string
-    /** Grouping columns by level (ADR 0144); empty without grouping. */
+    /** Grouping columns by level; empty without grouping. */
     grouping: string[]
     /** Column → the name of its `aggregationFn`; explicit string names only. */
     aggregations: Record<string, string>
-    /** Columns with `aggregationScope: 'all'` (ADR 0229). */
+    /** Columns with `aggregationScope: 'all'`. */
     aggregationScopes: Record<string, 'all'>
   }
   selection?: RowSelectionValue

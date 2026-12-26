@@ -31,14 +31,14 @@ export interface PaginationOptions extends Omit<
   /** Page size options (10/25/50/100 by default); `false` — no select. */
   pageSizes?: number[] | false
   /**
-   * Going to a page (ADR 0192): `'buttons'` — a row of numbers instead of the "first" and "last"
+   * Going to a page: `'buttons'` — a row of numbers instead of the "first" and "last"
    * buttons, `'input'` — a number field, `false` — only four buttons. `'buttons'` by default; in a
    * narrow bar and with an unknown total — four buttons.
    */
   pageNumbers?: PageNumbersMode
   /**
    * With pages from the server, a rejection of the `onPageChange` promise returns the previous page
-   * and its size (true by default); `false` — the new page stays (ADR 0116).
+   * and its size (true by default); `false` — the new page stays.
    */
   revertOnReject?: boolean
   /** Page change business callback (a factory argument); read live. */

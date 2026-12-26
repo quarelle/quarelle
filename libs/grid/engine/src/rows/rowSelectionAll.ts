@@ -21,7 +21,7 @@ export interface RowSelectionGroup {
 }
 
 /**
- * A tree branch node in the selection tree (ADR 0162, §2): nodes nest like the row tree — a
+ * A tree branch node in the selection tree: nodes nest like the row tree — a
  * branch node sits inside its parent's node.
  */
 export interface RowSelectionBranch {
@@ -36,8 +36,8 @@ export interface RowSelectionBranch {
 
 /**
  * Selection without listing rows: the whole result set is selected (`all`) except `except`, or
- * not selected except `except`; `groups` nodes are groups whose state differs from their parent
- * (ADR 0148); `branches` nodes are tree branches (ADR 0162). Group and branch nodes never
+ * not selected except `except`; `groups` nodes are groups whose state differs from their parent;
+ * `branches` nodes are tree branches. Group and branch nodes never
  * appear together.
  */
 export interface RowSelectionAll {

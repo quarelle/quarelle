@@ -6,7 +6,7 @@ import { getDisplayColumns } from '../columns/displayColumns'
 import { rowSourceOf } from '../rows/rowSource'
 
 /**
- * A rectangle of cells — the same shape as a selection range (ADR 0180, §6): row corners by
+ * A rectangle of cells — the same shape as a selection range: row corners by
  * `id` or index, columns by `id`. When both corner `id`s are set, the range follows the rows;
  * otherwise it follows the indexes.
  */

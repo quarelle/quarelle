@@ -28,7 +28,7 @@ export interface EditHistoryOptions {
   /** `false` disables the plugin. */
   enabled?: boolean
   /**
-   * Change kinds recorded in the history (ADR 0222, §16): `'edit'`, `'paste'`, `'row'`, `'app'`…;
+   * Change kinds recorded in the history: `'edit'`, `'paste'`, `'row'`, `'app'`…;
    * unset means all. What isn't recorded can't be undone.
    */
   sources?: readonly EditHistorySource[]
@@ -36,7 +36,7 @@ export interface EditHistoryOptions {
   canRecordChange?: (change: EditHistoryChange) => boolean
   /** Entry limit; the oldest one goes away. 30 by default. */
   limit?: number
-  /** Cells across all entries; the oldest go away. 50,000 by default (ADR 0223). */
+  /** Cells across all entries; the oldest go away. 50,000 by default. */
   maxCells?: number
   /** The cell changed from outside after the entry: skip it (default) or write over it. */
   conflict?: 'skip' | 'overwrite'

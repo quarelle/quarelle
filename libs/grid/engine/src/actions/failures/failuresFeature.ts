@@ -30,7 +30,7 @@ export interface Failure {
   /** One failure per object: a new failure of the same object replaces the entry. */
   key: string
   /**
-   * Catalog action (ADR 0182, §5): the log and announcements name the entry by its label in the
+   * Catalog action: the log and announcements name the entry by its label in the
    * current dictionary. Built-in code writes only this.
    */
   action?: ActionRef
@@ -44,14 +44,14 @@ export interface Failure {
   /** Retry — present only when the source can retry by itself. */
   retry?: () => unknown
   /**
-   * The entry stands for an unsaved edit: discards it; the entry goes away after the call
-   * (ADR 0227, §6). An entry without an edit has no such field — it can only be dismissed.
+   * The entry stands for an unsaved edit: discards it; the entry goes away after the call.
+   * An entry without an edit has no such field — it can only be dismissed.
    */
   discard?: () => void
   /** One apply: the log groups failures with the same `batch` and the same reason. */
   batch?: string
   /**
-   * Actions over a set of entries of one source in one call (ADR 0227, §4): the log calls the
+   * Actions over a set of entries of one source in one call: the log calls the
    * first entry's function with the keys of all entries of the same `owner`; without the field —
    * `retry`/`discard` of each entry.
    */
@@ -409,7 +409,7 @@ export const cellFailureOf = (
 ): Failure | undefined =>
   cellIndex(failures).get(cellFailureKey(rowId, columnId))
 
-/** A cell value failure — re-renders only that cell (ADR 0177, §5). */
+/** A cell value failure — re-renders only that cell. */
 export const useCellFailure = (
   table: unknown,
   rowId: string,

@@ -1,7 +1,7 @@
 import { useContext, type ComponentType, type Context } from 'react'
 import type { UiRoleComponent } from './roleTypes'
 
-/** Adapters own their focus target. Consumers pass the role's original ref (ADR 0243). */
+/** Adapters own their focus target. Consumers pass the role's original ref. */
 export function useOptionalRoleComponent<P>(
   context: Context<UiRoleComponent<P> | undefined>,
 ) {

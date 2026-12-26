@@ -24,7 +24,7 @@ export interface DataExportLabels {
   exportPage: string
   /** "Rows" axis: selected rows */
   exportSelected: string
-  /** "Rows" axis with infinite scroll and no server export: loaded rows (ADR 0081) */
+  /** "Rows" axis with infinite scroll and no server export: loaded rows */
   exportLoaded: (count: number) => string
   /** "Columns" axis: visible columns */
   exportColumnsVisible: string

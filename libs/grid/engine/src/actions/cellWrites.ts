@@ -4,7 +4,7 @@
  * операции и место исполнителя — его кладёт в опции таблицы плагин правки.
  */
 
-/** Where an operation came from: built-in triggers, the application, undo and redo (ADR 0222). */
+/** Where an operation came from: built-in triggers, the application, undo and redo. */
 export type CellWriteSource =
   | 'paste'
   | 'fill'
@@ -25,7 +25,7 @@ export interface WrittenCell {
   after: unknown
 }
 
-/** A row added or removed before saving (ADR 0222, §13): its values and place in the list. */
+/** A row added or removed before saving: its values and place in the list. */
 export interface WrittenRow {
   rowId: string
   change: 'insert' | 'delete'
@@ -42,7 +42,7 @@ export interface RowPlace {
   index: number
 }
 
-/** A row move (ADR 0222, §13). */
+/** A row move. */
 export interface WrittenMove {
   rowId: string
   from: RowPlace
@@ -50,7 +50,7 @@ export interface WrittenMove {
 }
 
 /**
- * Result of a write operation (ADR 0222, §2): what was saved and what was rejected. `'edit'` is a
+ * Result of a write operation: what was saved and what was rejected. `'edit'` is a
  * cell edit in the editor. `draft` means it was written as drafts in "Apply" mode, without the
  * server; `cancelled` means waiting was stopped, the result is unknown.
  */
@@ -69,7 +69,7 @@ export interface CellsWritten {
   move?: WrittenMove
   /** The move was rejected (§13). */
   failed?: boolean
-  /** "Apply" saved this many changes (ADR 0222, §14); set for source `'apply'`. */
+  /** "Apply" saved this many changes; set for source `'apply'`. */
   applied?: number
 }
 
@@ -118,7 +118,7 @@ export interface CellWriteOptions {
   source?: CellWriteSource
 }
 
-/** Limits of one cell write operation (ADR 0223, §1). */
+/** Limits of one cell write operation. */
 export interface WriteLimits {
   /** More cells than this — ask before writing. */
   confirm?: number
@@ -151,7 +151,7 @@ export interface CellWriteReport {
   skipped: number
   /** Text did not parse for the type or failed `validate`. */
   invalid: number
-  /** The operation exceeds the `max` limit — nothing was written (ADR 0223). */
+  /** The operation exceeds the `max` limit — nothing was written. */
   limited?: { count: number; max: number }
   /** The limit question was answered "no" — nothing was written. */
   declined?: boolean

@@ -6,7 +6,7 @@
 import type { MouseEvent, ReactNode, RefObject } from 'react'
 import type { MenuGroupModel } from '../menuModel'
 
-/** Resolved commands and navigation of a collapsed action menu (ADR 0246). */
+/** Resolved commands and navigation of a collapsed action menu. */
 interface ProductActionMenuProps {
   label: string
   open: boolean
@@ -59,7 +59,7 @@ export type HeaderActionSlot = 'leftHeaderSlot' | 'rightHeaderSlot'
  * контекстного меню (ADR 0030). Достаточно для `resolveMenuItems`; инлайн-подача
  * (кнопка в слоте) и `slot` живут в наследнике `SlotAction`.
  */
-/** Action tone (ADR 0206). */
+/** Action tone. */
 export type ActionTone = 'danger'
 
 export interface MenuAction<TCtx = any> extends NamedAction<TCtx> {
@@ -71,12 +71,12 @@ export interface MenuAction<TCtx = any> extends NamedAction<TCtx> {
   icon: (ctx: TCtx) => ReactNode
   /**
    * Selection handler (a click on the inline button or menu item). `event` is for modifiers.
-   * A promise is a long action: pending and failure show on the kebab and the item (ADR 0078).
+   * A promise is a long action: pending and failure show on the kebab and the item.
    */
   onSelect: (
     ctx: TCtx,
     event?: MouseEvent<HTMLButtonElement>,
-    /** `signal` is aborted when the user or the application cancels the action (ADR 0153). */
+    /** `signal` is aborted when the user or the application cancels the action. */
     context?: { signal: AbortSignal },
   ) => void | Promise<unknown>
   /** Whether the action applies in this context (`false` removes it entirely). */
@@ -84,18 +84,18 @@ export interface MenuAction<TCtx = any> extends NamedAction<TCtx> {
   /**
    * Whether the action is disabled (the item is inactive but visible) and why. A promise is
    * checked in the menu on kebab hover and open; `signal` is aborted on close, a rejected
-   * promise means the check failed (ADR 0078).
+   * promise means the check failed.
    */
   disabled?: (
     ctx: TCtx,
     signal: AbortSignal,
   ) => DisabledResult | Promise<DisabledResult>
   /**
-   * Outcome target (ADR 0152): a rejection of the `onSelect` promise flashes on it; while it is
+   * Outcome target: a rejection of the `onSelect` promise flashes on it; while it is
    * pending, its cells carry `aria-busy`. `defaultTarget` is the default target: the cell or the
    * selection for the context menu, none for kebabs and inline buttons. `false` — no target;
    * `'table'` — the action changes the whole table: a glow under the header, a failure shows as
-   * an alert (ADR 0155, §2).
+   * an alert.
    */
   target?: (
     ctx: TCtx,
@@ -109,7 +109,7 @@ export interface MenuAction<TCtx = any> extends NamedAction<TCtx> {
   ) => string | undefined
   /** Toggle state (pinned, sorted, grouped). */
   active?: (ctx: TCtx) => boolean
-  /** Has something not applied (ADR 0178, §3): a dot on the button, the button stays in the row. */
+  /** Has something not applied: a dot on the button, the button stays in the row. */
   draft?: (ctx: TCtx) => boolean
   /**
    * @deprecated For a permanently visible inline button use `revealOnHover: false`.
@@ -121,29 +121,29 @@ export interface MenuAction<TCtx = any> extends NamedAction<TCtx> {
   /** Optional title of the action's subgroup in the menu (`Menu.GroupLabel`). */
   menuGroupLabel?: (labels: GridLabels) => string
   /**
-   * A section: the item opens the next menu level, `onSelect` is not called (ADR 0079).
+   * A section: the item opens the next menu level, `onSelect` is not called.
    */
   submenu?: (ctx: TCtx, labels: GridLabels) => MenuSection<TCtx>
   /**
    * Value of a section item in small text before the chevron ("Pin … Left"); for a regular item —
-   * a second line under the label: what happens after selecting it (ADR 0204, HT5).
+   * a second line under the label: what happens after selecting it.
    */
   hint?: (ctx: TCtx, labels: GridLabels) => string | undefined
-  /** A shortcut like `Mod+Z` (Mod is Cmd on Apple and Ctrl elsewhere; ADR 0232, KX14). */
+  /** A shortcut like `Mod+Z` (Mod is Cmd on Apple and Ctrl elsewhere). */
   shortcut?: string
   /**
    * `false` — selecting doesn't close the menu (overrides the section default); an item with
-   * `active` becomes a menu checkbox (ADR 0079).
+   * `active` becomes a menu checkbox.
    */
   closeOnSelect?: boolean
   /**
-   * Tone (ADR 0206): `'danger'` — the action irreversibly loses user data; the menu item and the
+   * Tone: `'danger'` — the action irreversibly loses user data; the menu item and the
    * slot button are red even at rest. A function gives the tone by context.
    */
   tone?: ActionTone | ((ctx: TCtx) => ActionTone | undefined)
 }
 
-/** A menu section (ADR 0079): items right away, or a promise — then with a skeleton. */
+/** A menu section: items right away, or a promise — then with a skeleton. */
 export interface MenuSection<TCtx = any> {
   title: string
   /** Default for the section's items: `false` — selecting doesn't close the menu. */
@@ -153,7 +153,7 @@ export interface MenuSection<TCtx = any> {
 }
 
 /**
- * Why the action is disabled (ADR 0078): `done` — already done (a check mark), `forbidden` —
+ * Why the action is disabled: `done` — already done (a check mark), `forbidden` —
  * not allowed at all, for example no permission (a lock). `reason` is the tooltip text.
  */
 export interface DisabledState {
@@ -189,7 +189,7 @@ export interface SlotAction<
   placement?: 'auto' | 'menu'
   /** Class of the inline button — an escape hatch for plugin-specific presentation. */
   className?: (ctx: TCtx) => string | undefined
-  /** Number in the badge of an active INLINE button instead of a dot (ADR 0129). */
+  /** Number in the badge of an active INLINE button instead of a dot. */
   count?: (ctx: TCtx) => number | undefined
   /** Whether to show the INLINE presentation as a mini menu (popover) from `menuItems`. */
   inlineAsMenu?: (ctx: TCtx) => boolean
@@ -215,7 +215,7 @@ export interface ActionPanelControls {
 }
 
 /**
- * Cell selection summary for the context menu (ADR 0030). Lets an item gate itself on single
+ * Cell selection summary for the context menu. Lets an item gate itself on single
  * or multiple selection without a "menu A vs B" branch.
  */
 export interface CellSelectionSummary {
@@ -235,7 +235,7 @@ export interface ContextMenuContext extends CellComponentProps {
   selection: CellSelectionSummary
 }
 
-/** A context-menu action (ADR 0030): a menu descriptor without a slot or inline presentation. */
+/** A context-menu action: a menu descriptor without a slot or inline presentation. */
 export type ContextMenuAction = MenuAction<ContextMenuContext>
 
 /** An action in a column HEADER slot. */
@@ -261,7 +261,7 @@ export interface HeaderMenuItem {
   disabled?: boolean
   /** Whether the item is checked (a check mark). */
   active?: boolean
-  /** Section items: the item opens them instead of running (ADR 0186, §5). */
+  /** Section items: the item opens them instead of running. */
   items?: HeaderMenuItem[]
 }
 

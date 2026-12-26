@@ -1,17 +1,16 @@
 export const plugins: Record<string, string> = {
   "The value changed from outside during the edit: `'commit'` (default) — save and pass `original`/`current` to `onCellEdit`; `'block'` — don't save, end with `conflict`.":
     "Если значение изменилось извне во время редактирования, режим `'commit'` (по умолчанию) сохраняет правку и передаёт `original` и `current` в `onCellEdit`. Режим `'block'` завершает редактирование без сохранения с причиной `conflict`.",
-  'The edit ended without saving: Escape, or disallowed on the fly (ADR 0040).':
-    'Редактирование завершилось без сохранения по Escape или из-за отзыва разрешения (ADR 0040).',
-  "Saving (ADR 0178, §5): `'auto'` (default) — a finished edit goes to `onCellEdit`; `'manual'` — it becomes a cell draft, saved by the `onCommitEdits` batch.":
-    "Сохранение (ADR 0178, §5). В режиме `'auto'` (по умолчанию) завершённая правка передаётся в `onCellEdit`. В режиме `'manual'` она становится черновиком ячейки для пакетного сохранения через `onCommitEdits`.",
-  'Typing pause before the lookup request in the options editor, ms (ADR 0175, ED18).':
-    'Пауза ввода перед запросом к справочнику в редакторе вариантов, мс (ADR 0175, ED18).',
+  'The edit ended without saving: Escape, or disallowed on the fly.':
+    'Редактирование завершилось без сохранения по Escape или из-за отзыва разрешения.',
+  "Saving: `'auto'` (default) — a finished edit goes to `onCellEdit`; `'manual'` — it becomes a cell draft, saved by the `onCommitEdits` batch.":
+    "Сохранение. В режиме `'auto'` (по умолчанию) завершённая правка передаётся в `onCellEdit`. В режиме `'manual'` она становится черновиком ячейки для пакетного сохранения через `onCommitEdits`.",
+  'Typing pause before the lookup request in the options editor, ms.':
+    'Пауза ввода перед запросом к справочнику в редакторе вариантов, мс.',
   "Error text for a value, or `null`/`undefined` if it's valid. The value is in the column type, `text` is the typed text.":
     'Текст ошибки значения или `null` либо `undefined` для корректного значения. Значение имеет тип колонки, `text` содержит введённый текст.',
   'Action: change the edit draft': 'Изменение черновика правки.',
-  'Cell write actions (ADR 0219, §8)':
-    'Действия записи в ячейки (ADR 0219, §8).',
+  'Cell write actions': 'Действия записи в ячейки.',
   'Action: revert a new or removed row':
     'Откат добавления или удаления строки.',
   'Action: toggle a boolean value with a key':
@@ -37,29 +36,29 @@ export const plugins: Record<string, string> = {
     'При частичном отказе показывает количество сохранённых изменений из общего числа.',
   'Action of the partial-outcome alert without a log: apply the unsaved changes again':
     'Повторное применение несохранённых изменений из уведомления о частичном отказе при отсутствии журнала.',
-  'Apply outcome (ADR 0227, §1) — alert and announcement: everything was saved':
-    'Уведомление и объявление об успешном сохранении всех изменений (ADR 0227, §1).',
+  'Apply outcome — alert and announcement: everything was saved':
+    'Уведомление и объявление об успешном сохранении всех изменений.',
   'Action of the partial-outcome alert: open the failure log':
     'Открытие журнала ошибок из уведомления о частичном отказе.',
   'Mark of an unsaved cell value: name and the "was, now" reason.':
     'Имя метки несохранённого значения ячейки и пояснение «Было / Стало».',
-  'Draft kind of a cell value in the unsaved-changes panel (ADR 0178, §5).':
-    'Вид черновика значения ячейки на панели несохранённых изменений (ADR 0178, §5).',
+  'Draft kind of a cell value in the unsaved-changes panel.':
+    'Вид черновика значения ячейки на панели несохранённых изменений.',
   'Revert an unsaved cell value.': 'Откат несохранённого значения ячейки.',
   'Tooltip and accessible name of the cell edit button (`cellEditing`)':
     'Подсказка и доступное имя кнопки редактирования ячейки (`cellEditing`).',
   'Accessible name of the built-in cell editor field (`column` is the column name)':
     'Доступное имя поля встроенного редактора ячейки. Поле `column` содержит название колонки.',
-  'Item of a search field that clears the cell value (ADR 0175, ED8)':
-    'Пункт поискового поля для очистки ячейки (ADR 0175, ED8).',
-  'Why an edit was rejected: the value changed during the edit (ADR 0175, ED22)':
-    'Отказ в сохранении из-за изменения значения во время редактирования (ADR 0175, ED22).',
-  'Edit field buttons on touch: save like Enter and cancel like Escape (ADR 0231, §8)':
-    'Сенсорные кнопки редактора для сохранения по аналогии с Enter и отмены по аналогии с Escape (ADR 0231, §8).',
-  'Edit field error: the input is not a number (ADR 0175, ED4)':
-    'Ошибка редактора при вводе нечислового значения (ADR 0175, ED4).',
-  "Edit field error: the input doesn't parse into the column type (ADR 0175, ED2)":
-    'Ошибка преобразования ввода к типу колонки (ADR 0175, ED2).',
+  'Item of a search field that clears the cell value':
+    'Пункт поискового поля для очистки ячейки.',
+  'Why an edit was rejected: the value changed during the edit':
+    'Отказ в сохранении из-за изменения значения во время редактирования.',
+  'Edit field buttons on touch: save like Enter and cancel like Escape':
+    'Сенсорные кнопки редактора для сохранения по аналогии с Enter и отмены по аналогии с Escape.',
+  'Edit field error: the input is not a number':
+    'Ошибка редактора при вводе нечислового значения.',
+  "Edit field error: the input doesn't parse into the column type":
+    'Ошибка преобразования ввода к типу колонки.',
   'Cell editor: lookup options are loading':
     'Загрузка вариантов справочника в редакторе ячейки.',
   'Cell editor: no options': 'Отсутствие вариантов в редакторе ячейки.',
@@ -67,44 +66,42 @@ export const plugins: Record<string, string> = {
     'Ошибка загрузки вариантов справочника в редакторе ячейки.',
   'Cell editor: retry loading options':
     'Повторная загрузка вариантов в редакторе ячейки.',
-  'Option search in the cell editor (ADR 0175, ED19)':
-    'Поиск вариантов в редакторе ячейки (ADR 0175, ED19).',
-  'Rows before saving (ADR 0178, §7): kinds in the panel and revert in the actions column.':
-    'Несохранённые строки (ADR 0178, §7). Виды в панели и откат в колонке действий.',
+  'Option search in the cell editor': 'Поиск вариантов в редакторе ячейки.',
+  'Rows before saving: kinds in the panel and revert in the actions column.':
+    'Несохранённые строки. Виды в панели и откат в колонке действий.',
   'Summary of a new row in the panel: the first values and how many more (DR43).':
     'Сводка новой строки в панели с первыми значениями и количеством остальных (DR43).',
   "Why writing text was refused: it didn't parse for the type or failed validation":
     'Причина отказа в записи текста — несовместимость с типом или ошибка проверки.',
   'Whether to show the edit button for a cell context (always by default).':
     'Условие показа кнопки редактирования по контексту ячейки. По умолчанию видна всегда.',
-  'Edit state controlled by the application: the open edit (`active`) and cells waiting for the server (ADR 0028, CE6; ADR 0171, §4).':
-    'Управляемое приложением состояние редактирования включает открытую правку (`active`) и ячейки, ожидающие ответа сервера (ADR 0028, CE6 и ADR 0171, §4).',
+  'Edit state controlled by the application: the open edit (`active`) and cells waiting for the server.':
+    'Управляемое приложением состояние редактирования включает открытую правку (`active`) и ячейки, ожидающие ответа сервера.',
   "Custom cell editor; the column's and its type's `editor` take precedence, otherwise the built-in one for the type.":
     'Пользовательский редактор ячейки. Приоритет имеют настройки `editor` колонки и её типа. Запасной вариант — встроенный редактор типа.',
-  "Edit state at mount, when the application doesn't control it (EF10).":
-    'Начальное состояние редактирования при внутреннем управлении (EF10).',
+  "Edit state at mount, when the application doesn't control it.":
+    'Начальное состояние редактирования при внутреннем управлении.',
   'Commits a new cell value (a factory argument); read live.':
     'Подтверждает новое значение ячейки. Используется актуальный аргумент фабрики.',
-  'Saves a batch of cell drafts in one call (ADR 0178, §5).':
-    'Сохраняет пакет черновиков ячеек одним вызовом (ADR 0178, §5).',
+  'Saves a batch of cell drafts in one call.':
+    'Сохраняет пакет черновиков ячеек одним вызовом.',
   'The value changed from outside during the edit: save it (default) or not.':
     'Сохранять ли правку при внешнем изменении значения во время редактирования. По умолчанию сохраняется.',
-  'The edit ended without saving; receives the reason and the draft (ADR 0040).':
-    'При завершении редактирования без сохранения получает причину и черновик (ADR 0040).',
+  'The edit ended without saving; receives the reason and the draft.':
+    'При завершении редактирования без сохранения получает причину и черновик.',
   'The edit state changed — open, draft input, close, server answer.':
     'Состояние редактирования изменилось при открытии, вводе, закрытии или ответе сервера.',
-  "`'manual'` — a finished edit becomes a draft, saved by a batch (ADR 0178, §5).":
-    "При `'manual'` завершённая правка становится черновиком для пакетного сохранения (ADR 0178, §5).",
+  "`'manual'` — a finished edit becomes a draft, saved by a batch.":
+    "При `'manual'` завершённая правка становится черновиком для пакетного сохранения.",
   'Typing pause before the `loadOptions` lookup request in the editor, ms; without it — on every keystroke.':
     'Пауза ввода перед запросом `loadOptions` в редакторе, мс. По умолчанию запрос отправляется при каждом нажатии клавиши.',
   'Validates the value in the column type before committing: an error text blocks the commit.':
     'Проверяет значение в типе колонки перед подтверждением. Текст ошибки блокирует подтверждение.',
   "The plugin's slice: the active edit, submitted cells by cell key, and pending batches.":
     'Состояние плагина включает активную правку, отправленные ячейки по ключам и ожидающие пакеты.',
-  'Outcome of the last draft apply, until the alert is closed (ADR 0227, §1).':
-    'Результат последнего применения черновиков до закрытия уведомления (ADR 0227, §1).',
-  'What a cell editor receives (ADR 0175, §3).':
-    'Параметры редактора ячейки (ADR 0175, §3).',
+  'Outcome of the last draft apply, until the alert is closed.':
+    'Результат последнего применения черновиков до закрытия уведомления.',
+  'What a cell editor receives.': 'Параметры редактора ячейки.',
   'Saves a value in the column type.': 'Сохраняет значение в типе колонки.',
   "Saves the typed text: the column type parses it; if it doesn't parse — a field error.":
     'Сохраняет введённый текст после разбора по типу колонки. При неудаче показывает ошибку поля.',
@@ -123,13 +120,13 @@ export const plugins: Record<string, string> = {
     'Хук `cellErrors` возвращает текст ошибки ячейки или `undefined` при отсутствии ошибки.',
   'Error text of a cell by its context, or `undefined`; read live.':
     'Актуальный текст ошибки по контексту ячейки или `undefined`.',
-  'Which pointers show the selection corner handle (ADR 0198). Both by default.':
-    'Устройства ввода, для которых виден угловой маркер выделения (ADR 0198). По умолчанию оба вида.',
+  'Which pointers show the selection corner handle. Both by default.':
+    'Устройства ввода, для которых виден угловой маркер выделения. По умолчанию оба вида.',
   "Fill axes. `'xy'` by default.": "Оси заполнения. По умолчанию `'xy'`.",
   'Custom value of a fill cell; `ctx.skip` leaves the cell as is.':
     'Пользовательское значение для заполнения ячейки. При `ctx.skip` ячейка не изменяется.',
-  "What dragging the square does (ADR 0219, §4): `'range'` changes the range, `'fill'` drags values into cells. `'range'` by default; the finger circles always change the range.":
-    "Поведение квадратного маркера при перетаскивании (ADR 0219, §4). Режим `'range'` меняет диапазон, `'fill'` переносит значения в ячейки. По умолчанию `'range'`. Круглые сенсорные маркеры всегда меняют диапазон.",
+  "What dragging the square does: `'range'` changes the range, `'fill'` drags values into cells. `'range'` by default; the finger circles always change the range.":
+    "Поведение квадратного маркера при перетаскивании. Режим `'range'` меняет диапазон, `'fill'` переносит значения в ячейки. По умолчанию `'range'`. Круглые сенсорные маркеры всегда меняют диапазон.",
   'Mouse, touchpad, stylus: a square in the bottom-right corner.':
     'Квадрат в правом нижнем углу для мыши, тачпада и пера.',
   'Finger: circles in opposite corners.':
@@ -137,29 +134,29 @@ export const plugins: Record<string, string> = {
   'Action: extend the selection': 'Расширение выделения.',
   'Action: drag a value with the handle (WR16)':
     'Перетаскивание значения маркером (WR16).',
-  'Action: change the range with the corner handle (ADR 0198)':
-    'Изменение диапазона угловым маркером (ADR 0198).',
+  'Action: change the range with the corner handle':
+    'Изменение диапазона угловым маркером.',
   'Action: select cells': 'Выделение ячеек.',
   'Announcement of copying the selection (`cells` is the cell count)':
     'Объявление о копировании выделения. В `cells` передаётся число ячеек.',
-  'Announcement of a pending copy: selection rows are loading (ADR 0146)':
-    'Объявление об ожидании копирования при загрузке выделенных строк (ADR 0146).',
+  'Announcement of a pending copy: selection rows are loading':
+    'Объявление об ожидании копирования при загрузке выделенных строк.',
   'Announcement: only part of the clipboard rows was pasted — the table ended (WR8)':
     'Объявление о частичной вставке строк из буфера при достижении конца таблицы (WR8).',
   'The "Copy" item (context menu / selection actions)':
     'Пункт «Копировать» в контекстном меню или действиях выделения.',
-  "Copy refused: the browser didn't allow writing to the clipboard (ADR 0146)":
-    'Копирование отклонено из-за запрета браузера на запись в буфер обмена (ADR 0146).',
-  'Copy refused: more selection rows than the `maxCopyRows` limit (ADR 0146)':
-    'Копирование отклонено из-за превышения лимита выделенных строк `maxCopyRows` (ADR 0146).',
+  "Copy refused: the browser didn't allow writing to the clipboard":
+    'Копирование отклонено из-за запрета браузера на запись в буфер обмена.',
+  'Copy refused: more selection rows than the `maxCopyRows` limit':
+    'Копирование отклонено из-за превышения лимита выделенных строк `maxCopyRows`.',
   'The "Fill down" and "Fill right" items (WR19)':
     'Пункты «Заполнить вниз» и «Заполнить вправо» (WR19).',
-  'The "Paste", "Cut", "Clear" items (ADR 0219, WR17)':
-    'Пункты «Вставить», «Вырезать» и «Очистить» (ADR 0219, WR17).',
+  'The "Paste", "Cut", "Clear" items':
+    'Пункты «Вставить», «Вырезать» и «Очистить».',
   '"Paste" from the menu refused: the browser didn\'t allow reading the clipboard':
     'Вставка из меню отклонена из-за запрета браузера на чтение буфера обмена.',
-  'Write refused in the server row model: more target rows than the `maxCopyRows` limit (ADR 0219, WR28)':
-    'Запись в серверной модели отклонена из-за превышения лимита целевых строк `maxCopyRows` (ADR 0219, WR28).',
+  'Write refused in the server row model: more target rows than the `maxCopyRows` limit':
+    'Запись в серверной модели отклонена из-за превышения лимита целевых строк `maxCopyRows`.',
   'Narrows selection; service columns (actions) are never selectable, whatever the predicate.':
     'Ограничивает выделение. Служебные колонки действий недоступны для выделения независимо от предиката.',
   'Selection ranges set by the application; without it the grid keeps the slice.':
@@ -168,28 +165,28 @@ export const plugins: Record<string, string> = {
     'Выделение перетаскиванием мыши. По умолчанию `true`.',
   '`false` — the plugin is present but inert (present-but-disabled).':
     'При `false` плагин подключён, но неактивен.',
-  'Corner handle of the active range, used to stretch the range (ADR 0198). `false` — no handle. For mouse and finger by default.':
-    'Угловой маркер растягивания активного диапазона (ADR 0198). При `false` скрыт. По умолчанию доступен для мыши и пальца.',
+  'Corner handle of the active range, used to stretch the range. `false` — no handle. For mouse and finger by default.':
+    'Угловой маркер растягивания активного диапазона. При `false` скрыт. По умолчанию доступен для мыши и пальца.',
   "Copy doesn't put more selection rows than this into the clipboard. 10,000 by default.":
     'Максимальное число выделенных строк для копирования в буфер обмена. По умолчанию 10 000.',
   'Ctrl/Cmd adds or subtracts a separate rectangle. `true` by default.':
     'Ctrl/Cmd добавляет или исключает отдельный прямоугольник. По умолчанию `true`.',
   'Custom clipboard parsing on paste; takes precedence over the custom format and text.':
     'Пользовательский разбор вставляемых данных имеет приоритет над собственным форматом и текстом.',
-  'Paste from the clipboard, cut and clear of the selection (ADR 0219): they write through the editing plugin. `false` — none of them. `true` by default.':
-    'Вставка, вырезание и очистка выделения через плагин редактирования (ADR 0219). Значение `false` отключает все три операции. По умолчанию `true`.',
+  'Paste from the clipboard, cut and clear of the selection: they write through the editing plugin. `false` — none of them. `true` by default.':
+    'Вставка, вырезание и очистка выделения через плагин редактирования. Значение `false` отключает все три операции. По умолчанию `true`.',
   'Shift extends a rectangular range. `true` by default.':
     'Shift расширяет прямоугольный диапазон. По умолчанию `true`.',
   'A cell for the selectability predicate — a subset of the TanStack v9 cell.':
     'Часть свойств ячейки TanStack v9 для проверки возможности выделения.',
-  'A selection range: corner row indexes and their `id`s where the row is known (ADR 0180, §1).':
-    'Диапазон выделения включает индексы крайних строк и их `id` для известных строк (ADR 0180, §1).',
+  'A selection range: corner row indexes and their `id`s where the row is known.':
+    'Диапазон выделения включает индексы крайних строк и их `id` для известных строк.',
   'How the range changes the ranges before it; `include` by default.':
     'Способ применения диапазона к предыдущим диапазонам. По умолчанию `include`.',
-  'Result of a write operation (ADR 0222, §2): what was saved and what was rejected. `\'edit\'` is a cell edit in the editor. `draft` means it was written as drafts in "Apply" mode, without the server; `cancelled` means waiting was stopped, the result is unknown.':
-    "Результат записи (ADR 0222, §2) содержит сохранённые и отклонённые изменения. Значение `'edit'` обозначает правку в редакторе, `draft` — запись в черновики без обращения к серверу в режиме «Применить», `cancelled` — прекращение ожидания с неизвестным результатом.",
-  '"Apply" saved this many changes (ADR 0222, §14); set for source `\'apply\'`.':
-    "Число изменений, сохранённых командой «Применить» (ADR 0222, §14). Задаётся для источника `'apply'`.",
+  'Result of a write operation: what was saved and what was rejected. `\'edit\'` is a cell edit in the editor. `draft` means it was written as drafts in "Apply" mode, without the server; `cancelled` means waiting was stopped, the result is unknown.':
+    "Результат записи содержит сохранённые и отклонённые изменения. Значение `'edit'` обозначает правку в редакторе, `draft` — запись в черновики без обращения к серверу в режиме «Применить», `cancelled` — прекращение ожидания с неизвестным результатом.",
+  '"Apply" saved this many changes; set for source `\'apply\'`.':
+    "Число изменений, сохранённых командой «Применить». Задаётся для источника `'apply'`.",
   'The move was rejected (§13).': 'Перемещение отклонено (§13).',
   'The row move; absent on refusal, see `failed`.':
     'Перемещение строки. При отказе отсутствует, см. `failed`.',
@@ -199,8 +196,8 @@ export const plugins: Record<string, string> = {
     'Исполнитель подтвердил уникальность ключей записываемых ячеек.',
   "Functions the user chooses from in the column summary; take precedence over the type's list (SU3).":
     'Список функций сводки колонки для выбора пользователем. Имеет приоритет над списком типа (SU3).',
-  "A custom summary function: a TanStack definition and the application's label (ADR 0230, §2).":
-    'Пользовательская функция сводки объединяет определение TanStack и подпись приложения (ADR 0230, §2).',
+  "A custom summary function: a TanStack definition and the application's label.":
+    'Пользовательская функция сводки объединяет определение TanStack и подпись приложения.',
   'Value over the rows of a group or the whole table.':
     'Значение по строкам группы или всей таблицы.',
   "Column types whose list includes the function automatically; without them — only where it's named.":
@@ -232,14 +229,14 @@ export const plugins: Record<string, string> = {
     'При `false` плагин отключён и применяются собственные функции колонок.',
   'Custom functions by name; the name is sent to the server like built-in names.':
     'Пользовательские функции по имени. Имя передаётся серверу так же, как у встроенных функций.',
-  'A server refusal reverts the choice (true by default); `false` — the new choice stays (ADR 0116).':
-    'Откат выбора при отказе сервера включён по умолчанию. При `false` новый выбор сохраняется (ADR 0116).',
-  'The drag ended without reordering (ADR 0040, §1).':
-    'Перетаскивание завершено без изменения порядка (ADR 0040, §1).',
-  'A column was moved; a promise shows pending on the handle, a rejection returns the column to its previous neighbors (ADR 0114).':
-    'Колонка перемещена. Промис включает ожидание на ручке. При отклонении колонка возвращается к прежним соседям (ADR 0114).',
-  'The moved node — a leaf or a group (ADR 0052).':
-    'Перемещённый узел — конечная колонка или группа (ADR 0052).',
+  'A server refusal reverts the choice (true by default); `false` — the new choice stays.':
+    'Откат выбора при отказе сервера включён по умолчанию. При `false` новый выбор сохраняется.',
+  'The drag ended without reordering.':
+    'Перетаскивание завершено без изменения порядка.',
+  'A column was moved; a promise shows pending on the handle, a rejection returns the column to its previous neighbors.':
+    'Колонка перемещена. Промис включает ожидание на ручке. При отклонении колонка возвращается к прежним соседям.',
+  'The moved node — a leaf or a group.':
+    'Перемещённый узел — конечная колонка или группа.',
   'The new leaf order.': 'Новый порядок конечных колонок.',
   'Index among draggable leaves; for a group — that of its first leaf.':
     'Индекс среди перемещаемых конечных колонок. Для группы используется индекс первой из них.',
@@ -250,13 +247,13 @@ export const plugins: Record<string, string> = {
     'Объявление об отказе в перемещении колонки.',
   'Accessible names of drag handles — the reorder menu buttons':
     'Доступные имена ручек перетаскивания, открывающих меню изменения порядка.',
-  'Refusal text of a column move when the server sent none (ADR 0114)':
-    'Текст отказа в перемещении колонки при отсутствии сообщения сервера (ADR 0114).',
+  'Refusal text of a column move when the server sent none':
+    'Текст отказа в перемещении колонки при отсутствии сообщения сервера.',
   'Column handle menu items': 'Пункты меню ручки колонки.',
-  'The drag was cancelled: Escape, a drop outside, disallowed on the fly, the column went away (ADR 0040).':
-    'Перетаскивание отменено по Escape, при отпускании вне цели, отзыве разрешения или исчезновении колонки (ADR 0040).',
-  'Revert the move when the `onColumnDragEnd` promise rejects; `true` by default. `false` — the client keeps the new order, a mismatch with the server is allowed (ADR 0114).':
-    'Откат перемещения при отклонении промиса `onColumnDragEnd`. По умолчанию `true`. При `false` клиент сохраняет новый порядок, даже если он отличается от серверного (ADR 0114).',
+  'The drag was cancelled: Escape, a drop outside, disallowed on the fly, the column went away.':
+    'Перетаскивание отменено по Escape, при отпускании вне цели, отзыве разрешения или исчезновении колонки.',
+  'Revert the move when the `onColumnDragEnd` promise rejects; `true` by default. `false` — the client keeps the new order, a mismatch with the server is allowed.':
+    'Откат перемещения при отклонении промиса `onColumnDragEnd`. По умолчанию `true`. При `false` клиент сохраняет новый порядок, даже если он отличается от серверного.',
   'Action: remove all filters': 'Снятие всех фильтров.',
   'Action: remove a column filter': 'Снятие фильтра колонки.',
   'Action: set column filters': 'Настройка фильтров колонок.',
@@ -267,10 +264,10 @@ export const plugins: Record<string, string> = {
   'Accessible name of the filter button when the column filter is active':
     'Доступное имя кнопки при активном фильтре колонки.',
   'Boolean filter: no filter': 'Отсутствие фильтра для логического значения.',
-  'Option filter (ADR 0048): conditions, listbox, lookup loading':
-    'Условия, список и загрузка справочника в фильтре по вариантам (ADR 0048).',
-  'Filter panel button in server mode: submit the condition (ADR 0154)':
-    'Кнопка отправки условия в серверном режиме (ADR 0154).',
+  'Option filter: conditions, listbox, lookup loading':
+    'Условия, список и загрузка справочника в фильтре по вариантам.',
+  'Filter panel button in server mode: submit the condition':
+    'Кнопка отправки условия в серверном режиме.',
   'Condition select in the filter panel': 'Выбор условия в панели фильтра.',
   'Lower bound of the "between" condition': 'Нижняя граница условия «Между».',
   "Number field error: the input doesn't parse as a number":
@@ -284,8 +281,8 @@ export const plugins: Record<string, string> = {
     'Кнопка очистки одного фильтра в сводке.',
   'Filter of a hidden column — in the accessible name of its item':
     'Обозначение фильтра скрытой колонки в доступном имени пункта.',
-  'Transform kind in the list of the "Columns" menu (ADR 0204)':
-    'Вид преобразования в списке меню «Колонки» (ADR 0204).',
+  'Transform kind in the list of the "Columns" menu':
+    'Вид преобразования в списке меню «Колонки».',
   'Multi-sort fine-tuning.':
     'Дополнительные настройки сортировки по нескольким колонкам.',
   "Gesture that adds a column to the sort. `'shift'` (default) is the standard Shift+click; a custom function is any predicate (for example, touch `() => true`).":
@@ -306,34 +303,34 @@ export const plugins: Record<string, string> = {
     'Режим вывода из группы позволяет закрепить любой элемент под вложенным заголовком.',
   'Pinning business callback (a factory argument); read live.':
     'Актуальный обработчик закрепления из аргументов фабрики.',
-  'The resize ended without a result (ADR 0040, §1).':
-    'Изменение размера завершено без результата (ADR 0040, §1).',
+  'The resize ended without a result.':
+    'Изменение размера завершено без результата.',
   'Action: cancel a resize drag': 'Отмена изменения ширины перетаскиванием.',
-  'Autofit width to content (ADR 0217): handle menu and kebab items':
-    'Пункты подбора ширины по содержимому в меню ручки и меню «Ещё» (ADR 0217).',
+  'Autofit width to content: handle menu and kebab items':
+    'Пункты подбора ширины по содержимому в меню ручки и меню «Ещё».',
   'Width grip menu: menu name and items':
     'Название и пункты меню ручки изменения ширины.',
   'Accessible name of the column resize handle (`role="separator"`)':
     'Доступное имя ручки изменения ширины колонки (`role="separator"`).',
-  'Fit columns to content when data arrives and on every new `data` reference, except columns the user resized (ADR 0217, §2).':
-    'Подгонять ширину колонок под содержимое при поступлении данных и каждой смене ссылки `data`, кроме колонок, ширину которых пользователь задал вручную (ADR 0217, §2).',
-  'The resize was cancelled: Escape, disallowed on the fly, the column went away (ADR 0040).':
-    'Изменение ширины отменено клавишей Escape, из-за нового запрета или удаления колонки (ADR 0040).',
+  'Fit columns to content when data arrives and on every new `data` reference, except columns the user resized.':
+    'Подгонять ширину колонок под содержимое при поступлении данных и каждой смене ссылки `data`, кроме колонок, ширину которых пользователь задал вручную.',
+  'The resize was cancelled: Escape, disallowed on the fly, the column went away.':
+    'Изменение ширины отменено клавишей Escape, из-за нового запрета или удаления колонки.',
   'Business callback at the end of a resize (a factory argument); read live.':
     'Обработчик завершения изменения ширины из аргументов фабрики. Используется актуальная версия.',
-  "The user changed a column's sort. In server mode a promise is the data request for it: the grid waits, a rejection reverts the sort (ADR 0116).":
-    'Пользователь изменил сортировку колонки. В серверном режиме таблица ждёт выполнения промиса запроса данных и при отказе восстанавливает сортировку (ADR 0116).',
+  "The user changed a column's sort. In server mode a promise is the data request for it: the grid waits, a rejection reverts the sort.":
+    'Пользователь изменил сортировку колонки. В серверном режиме таблица ждёт выполнения промиса запроса данных и при отказе восстанавливает сортировку.',
   'Action: sort a column': 'Действие сортировки колонки.',
-  'Column menu item: the next multi-sort level (ADR 0231, §7)':
-    'Пункт меню колонки для добавления следующего уровня сортировки (ADR 0231, §7).',
+  'Column menu item: the next multi-sort level':
+    'Пункт меню колонки для добавления следующего уровня сортировки.',
   'Tooltip "clear sorting"': 'Подсказка «Сбросить сортировку».',
   "Remove a column's sort level in the summary":
     'Удаление уровня сортировки колонки в сводке.',
   'Clear all sorting in the summary': 'Сброс всей сортировки в сводке.',
   'Tooltip "sort ascending"': 'Подсказка «По возрастанию».',
   'Tooltip "sort descending"': 'Подсказка «По убыванию».',
-  'Sort summary button in the toolbar and its popover title (ADR 0204, §5)':
-    'Кнопка сводки сортировки на панели инструментов и заголовок её всплывающей панели (ADR 0204, §5).',
+  'Sort summary button in the toolbar and its popover title':
+    'Кнопка сводки сортировки на панели инструментов и заголовок её всплывающей панели.',
   "Accessible name of a column's priority in multi-sort (`position` of `total`, 1-based). It goes into the button's `aria-label` — screen readers don't read the numeric priority badge, so the sort order is spoken here.":
     'Доступное имя приоритета колонки при сортировке по нескольким колонкам (`position` из `total`, отсчёт с единицы). Входит в `aria-label` кнопки, поскольку экранные дикторы пропускают число на значке приоритета.',
   'Ascending sort of a hidden column — in the accessible name of its item':
@@ -352,18 +349,18 @@ export const plugins: Record<string, string> = {
     'Обработчик сортировки из аргументов фабрики. Используется актуальная версия.',
   'Allow removing the sort with a third click (true by default).':
     'Разрешить снятие сортировки третьим щелчком (по умолчанию true).',
-  'In server mode, a rejection of the `onToggleColumnSort` promise reverts the sort (true by default); `false` — the new sort stays (ADR 0116).':
-    'В серверном режиме при отклонении промиса `onToggleColumnSort` сортировка по умолчанию восстанавливается. При `false` сохраняется новый порядок (ADR 0116).',
-  "Column totals the application knows (usually from the server): shown instead of the plugin's computation, as text by the column type (ADR 0229, §6).":
-    'Итоги колонок от приложения, обычно полученные с сервера. Заменяют расчёт плагина и выводятся текстом по типу колонки (ADR 0229, §6).',
+  'In server mode, a rejection of the `onToggleColumnSort` promise reverts the sort (true by default); `false` — the new sort stays.':
+    'В серверном режиме при отклонении промиса `onToggleColumnSort` сортировка по умолчанию восстанавливается. При `false` сохраняется новый порядок.',
+  "Column totals the application knows (usually from the server): shown instead of the plugin's computation, as text by the column type.":
+    'Итоги колонок от приложения, обычно полученные с сервера. Заменяют расчёт плагина и выводятся текстом по типу колонки.',
   'The user showed or hid columns from the menu. For a group and "Show all" — one call with all affected leaves.':
     'Пользователь показал или скрыл колонки через меню. Для группы и команды «Показать все» обработчик получает все затронутые конечные колонки за один вызов.',
   'One displayed group, leaf or the root of a column visibility panel.':
     'Одна группа, конечная колонка или корень панели видимости колонок.',
   'Toggle the eligible leaves together. Returns only the changes applied.':
     'Переключает все доступные конечные колонки вместе. Возвращает только применённые изменения.',
-  'Action: remove the sort, filter and grouping of a hidden column (ADR 0204, HT4)':
-    'Снятие сортировки, фильтра и группировки скрытой колонки (ADR 0204, HT4).',
+  'Action: remove the sort, filter and grouping of a hidden column':
+    'Снятие сортировки, фильтра и группировки скрытой колонки.',
   'Action: show or hide a column': 'Показ или скрытие колонки.',
   'Tooltip of the eraser button on a hidden column: what applies to it now (`transforms`) and what pressing does':
     'Подсказка кнопки очистки скрытой колонки с действующими преобразованиями (`transforms`) и результатом нажатия.',
@@ -371,16 +368,15 @@ export const plugins: Record<string, string> = {
     'Корневой флажок дерева меню колонок для показа или скрытия всех колонок.',
   'Toolbar button and accessible name of the columns menu (`columnVisibility`)':
     'Кнопка панели инструментов и доступное имя меню колонок (`columnVisibility`).',
-  'Short value of the "Columns" section of "View settings": nothing is hidden (ADR 0215)':
-    'Краткий текст раздела «Колонки» в настройках представления, когда видны все колонки (ADR 0215).',
+  'Short value of the "Columns" section of "View settings": nothing is hidden':
+    'Краткий текст раздела «Колонки» в настройках представления, когда видны все колонки.',
   'Announcement: columns (`columns`) were hidden, their transforms (`list`) remain':
     'Объявление о скрытых колонках (`columns`) и сохранённых преобразованиях (`list`).',
   'Short value of the "Columns" section of "View settings": how many columns are hidden':
     'Число скрытых колонок в разделе «Колонки» настроек представления.',
-  'Stub: all columns are hidden (ADR 0123)':
-    'Заглушка при скрытии всех колонок (ADR 0123).',
-  "A hidden column's item in the accessible name (ADR 0204, HT3)":
-    'Пункт скрытой колонки в доступном имени (ADR 0204, HT3).',
+  'Stub: all columns are hidden': 'Заглушка при скрытии всех колонок.',
+  "A hidden column's item in the accessible name":
+    'Пункт скрытой колонки в доступном имени.',
   'Header kebab item: hide the column':
     'Команда скрытия колонки в меню заголовка.',
   'Kebab item of a nested header group: hide the group':
@@ -401,16 +397,15 @@ export const plugins: Record<string, string> = {
     'Подсказка команды «Скрыть колонку» о сохранении преобразований.',
   'Business callback: the user showed or hid columns from the menu.':
     'Обработчик показа или скрытия колонок пользователем через меню.',
-  'Cell menu item: cancel a pending save (ADR 0177, OB16).':
-    'Команда отмены незавершённого сохранения в меню ячейки (ADR 0177, OB16).',
+  'Cell menu item: cancel a pending save.':
+    'Команда отмены незавершённого сохранения в меню ячейки.',
   'Accessible name of the context menu (`aria-label` on `role="menu"`)':
     'Доступное имя контекстного меню (`aria-label` на элементе с `role="menu"`).',
-  'Cell menu item: retry a rejected save (ADR 0177, OB16).':
-    'Команда повтора отклонённого сохранения в меню ячейки (ADR 0177, OB16).',
-  'Cell menu item on touch: a hint with the full truncated text (ADR 0231, §6).':
-    'Подсказка с полным текстом обрезанного значения в сенсорном меню ячейки (ADR 0231, §6).',
-  'Options of the contextMenu plugin (ADR 0030).':
-    'Параметры плагина contextMenu (ADR 0030).',
+  'Cell menu item: retry a rejected save.':
+    'Команда повтора отклонённого сохранения в меню ячейки.',
+  'Cell menu item on touch: a hint with the full truncated text.':
+    'Подсказка с полным текстом обрезанного значения в сенсорном меню ячейки.',
+  'Options of the contextMenu plugin.': 'Параметры плагина contextMenu.',
   'Product presentation of the entire cell menu.':
     'Представление всего меню ячейки в приложении.',
   "`false` — the plugin is present but inert (the browser's native menu).":
@@ -432,8 +427,8 @@ export const plugins: Record<string, string> = {
   '"Columns" axis: visible columns': 'Только видимые колонки.',
   'Title of the "Format" axis of the export panel':
     'Заголовок раздела «Формат» на панели экспорта.',
-  '"Rows" axis with infinite scroll and no server export: loaded rows (ADR 0081)':
-    'Загруженные строки при бесконечной прокрутке без серверного экспорта (ADR 0081).',
+  '"Rows" axis with infinite scroll and no server export: loaded rows':
+    'Загруженные строки при бесконечной прокрутке без серверного экспорта.',
   '"Rows" axis: the current page': 'Строки текущей страницы.',
   "Accessible name of the export panel's preset row":
     'Доступное имя строки наборов настроек на панели экспорта.',
@@ -445,8 +440,8 @@ export const plugins: Record<string, string> = {
   '"Rows" axis: as shown — a list from `exportViewSorting` and `exportViewFiltering`':
     'Строки в текущем представлении с учётом `exportViewSorting` и `exportViewFiltering`.',
   'Action: export data (`exportData`)': 'Экспорт данных (`exportData`).',
-  'Server row model export refused: more rows than the `maxLoadedRows` limit (ADR 0190)':
-    'Отказ в экспорте из серверной модели строк при превышении лимита `maxLoadedRows` (ADR 0190).',
+  'Server row model export refused: more rows than the `maxLoadedRows` limit':
+    'Отказ в экспорте из серверной модели строк при превышении лимита `maxLoadedRows`.',
   'What is allowed per axis (rows, columns, formats); the rest is unavailable.':
     'Доступные варианты строк, колонок и форматов. Остальные варианты недоступны.',
   'File name without extension (`export` by default).':
@@ -457,15 +452,15 @@ export const plugins: Record<string, string> = {
     'Переопределяет значение ячейки при экспорте.',
   'Limit of rows the export loads from the server row model (10,000 by default).':
     'Предел числа строк, загружаемых из серверной модели при экспорте (по умолчанию 10 000).',
-  'Server export (`dataMode.export`, ADR 0169): the consumer performs it; a promise keeps the export pending.':
-    'Серверный экспорт (`dataMode.export`, ADR 0169) выполняет приложение. До завершения промиса экспорт остаётся в состоянии ожидания.',
+  'Server export (`dataMode.export`): the consumer performs it; a promise keeps the export pending.':
+    'Серверный экспорт (`dataMode.export`) выполняет приложение. До завершения промиса экспорт остаётся в состоянии ожидания.',
   'The file was downloaded by the client.': 'Клиент скачал файл.',
   'Quick setting presets: `table.exportData(id)` and the panel buttons.':
     'Наборы настроек для быстрого выбора через `table.exportData(id)` и кнопки панели.',
   '"Apply" after entry `after`: a list separator, not a step (§14).':
     '«Применить» после записи `after` разделяет список и не считается шагом (§14).',
-  'A change the history can record (ADR 0222, §16): the kind, cells, rows and a move; an application entry has its label.':
-    'Изменение для истории (ADR 0222, §16) с видом операции, ячейками, строками и перемещением. У записи приложения есть своя подпись.',
+  'A change the history can record: the kind, cells, rows and a move; an application entry has its label.':
+    'Изменение для истории с видом операции, ячейками, строками и перемещением. У записи приложения есть своя подпись.',
   'A history entry for the application and the popup.':
     'Запись истории для приложения и всплывающей панели.',
   "The entry's action — the first line of the popup item.":
@@ -478,8 +473,8 @@ export const plugins: Record<string, string> = {
     'Однострочная подпись с действием и целью.',
   "The entry's changes are not applied yet — cells and rows have drafts (§14).":
     'Изменения записи ещё не применены, у ячеек и строк есть черновики (§14).',
-  'Cells changed since then and were skipped (ADR 0222, §6).':
-    'Ячейки пропущены, поскольку с момента записи их изменили (ADR 0222, §6).',
+  'Cells changed since then and were skipped.':
+    'Ячейки пропущены, поскольку с момента записи их изменили.',
   "The entry's cell is hidden by a filter or is on another page (§9).":
     'Ячейка записи скрыта фильтром или находится на другой странице (§9).',
   'Cells are no longer in the data — skipped (§7).':
@@ -517,8 +512,7 @@ export const plugins: Record<string, string> = {
     'Кнопка и пункт «Повторить» с подписью записи.',
   'Go to a history entry — a catalog action.':
     'Переход к записи истории из каталога действий.',
-  'Undo the last edit (ADR 0222, §11).':
-    'Отмена последней правки (ADR 0222, §11).',
+  'Undo the last edit.': 'Отмена последней правки.',
   'The "Undo" button and item with the entry\'s label.':
     'Кнопка и пункт «Отменить» с подписью записи.',
   'Whether a change is recorded (§16): together with `sources` — recorded if both agree.':
@@ -531,10 +525,10 @@ export const plugins: Record<string, string> = {
     'Кнопка «История» на автоматической панели инструментов. Значение `false` отключает только автоматическое размещение.',
   'Entry limit; the oldest one goes away. 30 by default.':
     'Предел числа записей. Самая старая удаляется. По умолчанию 30.',
-  'Cells across all entries; the oldest go away. 50,000 by default (ADR 0223).':
-    'Предел числа ячеек во всех записях. Старые записи удаляются первыми. По умолчанию 50 000 (ADR 0223).',
-  "Change kinds recorded in the history (ADR 0222, §16): `'edit'`, `'paste'`, `'row'`, `'app'`…; unset means all. What isn't recorded can't be undone.":
-    "Виды изменений в истории (ADR 0222, §16), например `'edit'`, `'paste'`, `'row'`, `'app'`. По умолчанию записываются все. Изменение без записи отменить нельзя.",
+  'Cells across all entries; the oldest go away. 50,000 by default.':
+    'Предел числа ячеек во всех записях. Старые записи удаляются первыми. По умолчанию 50 000.',
+  "Change kinds recorded in the history: `'edit'`, `'paste'`, `'row'`, `'app'`…; unset means all. What isn't recorded can't be undone.":
+    "Виды изменений в истории, например `'edit'`, `'paste'`, `'row'`, `'app'`. По умолчанию записываются все. Изменение без записи отменить нельзя.",
   '"Undo" and "Redo" buttons in the automatic toolbar. `false` skips automatic placement only.':
     'Кнопки «Отменить» и «Повторить» на автоматической панели инструментов. Значение `false` отключает только автоматическое размещение.',
   'Applies with saved changes, from oldest to newest (§14).':
@@ -542,14 +536,14 @@ export const plugins: Record<string, string> = {
   'From oldest to newest.': 'От старых к новым.',
   'Number of done entries: `entries[position - 1]` is undone next.':
     'Число выполненных записей. Следующей отменяется `entries[position - 1]`.',
-  "An edit session (ADR 0040, §2): the cell, the draft and the value at the start. It lives in the plugin's slice and survives the editor unmounting.":
-    'Сеанс редактирования (ADR 0040, §2) хранит ячейку, черновик и исходное значение в срезе плагина и переживает размонтирование редактора.',
-  "Draft in the column type (ADR 0175, §1); `undefined` — the typed text doesn't parse into the type.":
-    'Черновик в типе колонки (ADR 0175, §1). Значение `undefined` означает, что введённый текст не удалось преобразовать.',
+  "An edit session: the cell, the draft and the value at the start. It lives in the plugin's slice and survives the editor unmounting.":
+    'Сеанс редактирования хранит ячейку, черновик и исходное значение в срезе плагина и переживает размонтирование редактора.',
+  "Draft in the column type; `undefined` — the typed text doesn't parse into the type.":
+    'Черновик в типе колонки. Значение `undefined` означает, что введённый текст не удалось преобразовать.',
   'Error text of the last save: `validate` or type parsing.':
     'Текст ошибки последнего сохранения при проверке `validate` или преобразовании типа.',
-  "The edit was opened from an error: the server's refusal text (ADR 0041).":
-    'Редактор открыт из сообщения об ошибке. Здесь хранится причина отказа сервера (ADR 0041).',
+  "The edit was opened from an error: the server's refusal text.":
+    'Редактор открыт из сообщения об ошибке. Здесь хранится причина отказа сервера.',
   "Draft as text: what's typed in the field; at the start — the value in the table's language.":
     'Текст черновика в поле. При открытии содержит значение на языке таблицы.',
   'What the developer allows per axis; a value outside the list is unavailable.':
@@ -559,24 +553,24 @@ export const plugins: Record<string, string> = {
     'Тип данных колонки. В электронной таблице даты записываются как даты.',
   'Pinning side in the grid.': 'Сторона закрепления в таблице.',
   'Column width in the grid, px.': 'Ширина колонки в таблице в пикселях.',
-  "A column's data type as the sheet reads it (ADR 0172, DT17).":
-    'Тип данных колонки для электронной таблицы (ADR 0172, DT17).',
+  "A column's data type as the sheet reads it.":
+    'Тип данных колонки для электронной таблицы.',
   'Numeric display options. XLSX preserves percentage scale and displays currency codes and short units on numeric values.':
     'Параметры отображения чисел. XLSX сохраняет масштаб процентов и показывает рядом с числами коды валют и краткие обозначения единиц измерения.',
   'Custom-format cell value → date.':
     'Преобразование значения ячейки из пользовательского формата в дату.',
-  'Context of an async export: `signal` is aborted on cancel (ADR 0153, §1).':
-    'Контекст асинхронного экспорта. При отмене срабатывает `signal` (ADR 0153, §1).',
+  'Context of an async export: `signal` is aborted on cancel.':
+    'Контекст асинхронного экспорта. При отмене срабатывает `signal`.',
   'Export data: columns and rows of values in column order.':
     'Данные экспорта с колонками и строками значений в порядке колонок.',
   'Table locale used for measurement labels in XLSX. Defaults to en-US.':
     'Локаль таблицы для обозначений единиц измерения в XLSX. По умолчанию en-US.',
-  "The table's time zone (`useCreateTable({ timeZone })`, ADR 0169); without it — the browser's.":
-    'Часовой пояс таблицы (`useCreateTable({ timeZone })`, ADR 0169). По умолчанию используется часовой пояс браузера.',
+  "The table's time zone (`useCreateTable({ timeZone })`); without it — the browser's.":
+    'Часовой пояс таблицы (`useCreateTable({ timeZone })`). По умолчанию используется часовой пояс браузера.',
   'File extension without the dot.': 'Расширение файла без точки.',
   'Format label.': 'Название формата.',
-  'A promise — the export waits for it, the button shows pending (ADR 0073, §2).':
-    'Экспорт ждёт завершения промиса, кнопка показывает состояние ожидания (ADR 0073, §2).',
+  'A promise — the export waits for it, the button shows pending.':
+    'Экспорт ждёт завершения промиса, кнопка показывает состояние ожидания.',
   'Server export: the consumer performs it; a promise keeps the button busy.':
     'Серверный экспорт выполняет приложение. До завершения промиса кнопка занята.',
   'A localized export option and its availability in this table.':
@@ -588,14 +582,14 @@ export const plugins: Record<string, string> = {
     'Запрос экспорта. В `onExport` передаётся серверу, в `onExported` содержит результат скачивания.',
   'Only in `onExported`: file name without extension.':
     'Только в `onExported`. Имя файла без расширения.',
-  'Server row model only, in server `onExport` (ADR 0138, §10): the result set to export and the selection slice — selected `id`s or "all except". The "all except" slice also arrives without the server row model — with server pagination and infinite scroll (ADR 0179, §3).':
-    'Для серверной модели строк в серверный `onExport` передаются выборка для экспорта и срез выделения (ADR 0138, §10) со списком выбранных `id` или в режиме «все, кроме». При серверной пагинации и бесконечной прокрутке срез «все, кроме» передаётся и без серверной модели строк (ADR 0179, §3).',
+  'Server row model only, in server `onExport`: the result set to export and the selection slice — selected `id`s or "all except". The "all except" slice also arrives without the server row model — with server pagination and infinite scroll.':
+    'Для серверной модели строк в серверный `onExport` передаются выборка для экспорта и срез выделения со списком выбранных `id` или в режиме «все, кроме». При серверной пагинации и бесконечной прокрутке срез «все, кроме» передаётся и без серверной модели строк.',
   'Column → the name of its `aggregationFn`; explicit string names only.':
     'Сопоставление колонок с именами `aggregationFn`. Учитываются только явно заданные строки.',
-  "Columns with `aggregationScope: 'all'` (ADR 0229).":
-    "Колонки с `aggregationScope: 'all'` (ADR 0229).",
-  'Grouping columns by level (ADR 0144); empty without grouping.':
-    'Колонки группировки по уровням (ADR 0144). Без группировки список пуст.',
+  "Columns with `aggregationScope: 'all'`.":
+    "Колонки с `aggregationScope: 'all'`.",
+  'Grouping columns by level; empty without grouping.':
+    'Колонки группировки по уровням. Без группировки список пуст.',
   'Only in `onExported`.': 'Только в `onExported`.',
   "Only for `rows: 'selected'` in server `onExport`: ids of all selected rows.":
     "Идентификаторы всех выделенных строк только при `rows: 'selected'` в серверном `onExport`.",
@@ -603,31 +597,30 @@ export const plugins: Record<string, string> = {
     'Настройки экспорта с одним значением каждого параметра.',
   'Announcement of a new log entry: the number of entries.':
     'Объявление о новой записи журнала с числом записей.',
-  'Dismiss all log entries when none of them has an edit (ADR 0227, §6).':
-    'Очистка журнала, когда ни в одной записи нет правок (ADR 0227, §6).',
+  'Dismiss all log entries when none of them has an edit.':
+    'Очистка журнала, когда ни в одной записи нет правок.',
   'Log entry: dismiss it.': 'Удаление записи из журнала.',
   'Log group: dismiss its entries without edits.':
     'Удаление записей группы без правок.',
-  'Discard the edits of all entries and dismiss the rest (ADR 0227, §6).':
-    'Сброс правок всех записей и удаление остальных записей (ADR 0227, §6).',
+  'Discard the edits of all entries and dismiss the rest.':
+    'Сброс правок всех записей и удаление остальных записей.',
   'Question buttons: discard and keep the edits.':
     'Кнопки подтверждения сброса и сохранения правок.',
   'The question before discarding all edits: their number.':
     'Вопрос перед сбросом всех правок с их количеством.',
-  'Log group: discard its edits (ADR 0227, §4).':
-    'Сброс правок группы журнала (ADR 0227, §4).',
+  'Log group: discard its edits.': 'Сброс правок группы журнала.',
   "Number of the group's targets: cells, rows, other objects.":
     'Число объектов в группе, включая ячейки, строки и другие объекты.',
-  'Failure log: the popover title (ADR 0177, §7).':
-    'Заголовок всплывающей панели журнала ошибок (ADR 0177, §7).',
+  'Failure log: the popover title.':
+    'Заголовок всплывающей панели журнала ошибок.',
   'Failure log button with the number of entries.':
     'Кнопка журнала ошибок с числом записей.',
   'Empty failure log.': 'Пустой журнал ошибок.',
   'Explanation of an empty failure log.': 'Пояснение к пустому журналу ошибок.',
   'Log entry: scroll to the target.': 'Прокрутка к объекту записи журнала.',
-  "Hint of an entry's dot (ADR 0224).": 'Подсказка маркера записи (ADR 0224).',
-  "Scrolling to the entry's target failed (ADR 0227, §7).":
-    'Не удалось прокрутить к объекту записи (ADR 0227, §7).',
+  "Hint of an entry's dot.": 'Подсказка маркера записи.',
+  "Scrolling to the entry's target failed.":
+    'Не удалось прокрутить к объекту записи.',
   'A factory argument with a toolbar button.':
     'Аргумент фабрики с кнопкой панели инструментов.',
   'Product trigger and failure journal surface.':
@@ -636,8 +629,7 @@ export const plugins: Record<string, string> = {
     'Позиция на автоматической панели инструментов. Значение `false` отключает только автоматическое размещение.',
   'State and commands a product widget can consume independently of its presentation.':
     'Состояние и команды виджета приложения, доступные независимо от его представления.',
-  'A fill cell for `getFillValue` (ADR 0219, WR26).':
-    'Ячейка заполнения для `getFillValue` (ADR 0219, WR26).',
+  'A fill cell for `getFillValue`.': 'Ячейка заполнения для `getFillValue`.',
   'Number of the fill cell on the line: 0 is the closest to the source.':
     'Номер ячейки вдоль линии заполнения. Ноль соответствует ближайшей к источнику ячейке.',
   "The cell's row.": 'Строка ячейки.',
@@ -649,8 +641,8 @@ export const plugins: Record<string, string> = {
     'Исходные значения вдоль оси заполнения.',
   '"Showing N of M" in the status bar':
     'Текст «Показано N из M» в строке состояния.',
-  'Short counter forms in a narrow status bar (ADR 0083, TX6); never truncated':
-    'Краткие формы счётчика для узкой строки состояния (ADR 0083, TX6). Всегда видны целиком.',
+  'Short counter forms in a narrow status bar; never truncated':
+    'Краткие формы счётчика для узкой строки состояния. Всегда видны целиком.',
   'Stub of an empty filtering result':
     'Заглушка пустого результата фильтрации.',
   'Clear all filters (summary, empty-result stub)':
@@ -678,8 +670,8 @@ export const plugins: Record<string, string> = {
     'Объявление о поступлении очередного блока строк.',
   'Loaded row counter in the status bar (`infiniteScroll({ loadedCount })`): total unknown and known':
     'Счётчик загруженных строк в строке состояния (`infiniteScroll({ loadedCount })`) для известного и неизвестного общего количества.',
-  'Load-more error row (ADR 0081): text and the retry button':
-    'Текст и кнопка повтора в строке ошибки дозагрузки (ADR 0081).',
+  'Load-more error row: text and the retry button':
+    'Текст и кнопка повтора в строке ошибки дозагрузки.',
   'Root rows in `data` at the time of the request — the offset of the next block.':
     'Число корневых строк в `data` на момент запроса задаёт смещение следующего блока.',
   'Aborted when the load is stale: sorting, filters or search changed.':
@@ -704,8 +696,8 @@ export const plugins: Record<string, string> = {
   'Full error message or reason the action is blocked.':
     'Полный текст ошибки или причина блокировки действия.',
   'Button that clears the quick search': 'Кнопка очистки быстрого поиска.',
-  'The user changed the page or its size (a button, the size select). A size change returns to the first page: `(0, newSize)`. In server mode a promise is the page request: the grid waits, a rejection returns the previous page (ADR 0116).':
-    'Пользователь сменил страницу кнопкой или выбрал её размер. При смене размера открывается первая страница `(0, newSize)`. В серверном режиме таблица ждёт промис запроса страницы и при отказе возвращает предыдущую страницу (ADR 0116).',
+  'The user changed the page or its size (a button, the size select). A size change returns to the first page: `(0, newSize)`. In server mode a promise is the page request: the grid waits, a rejection returns the previous page.':
+    'Пользователь сменил страницу кнопкой или выбрал её размер. При смене размера открывается первая страница `(0, newSize)`. В серверном режиме таблица ждёт промис запроса страницы и при отказе возвращает предыдущую страницу.',
   'Action: change the page': 'Смена страницы.',
   'Action: change the page size': 'Смена размера страницы.',
   'Pagination buttons: tooltips and accessible names':
@@ -719,28 +711,28 @@ export const plugins: Record<string, string> = {
     'Доступное имя поля номера страницы и подпись справа, например «из 40».',
   'Row range of the current page: "1–25 of 1000"':
     'Диапазон строк текущей страницы, например «1–25 из 1000».',
-  'Row range of the page when the total is unknown: "1–25 of many" (ADR 0158)':
-    'Диапазон строк страницы при неизвестном итоге, например «1–25 из многих» (ADR 0158).',
+  'Row range of the page when the total is unknown: "1–25 of many"':
+    'Диапазон строк страницы при неизвестном итоге, например «1–25 из многих».',
   'Accessible name of the pagination control (`aria-label` on `role="navigation"`)':
     'Доступное имя пагинации (`aria-label` на элементе с `role="navigation"`).',
   'Visible label of the page size select':
     'Видимая подпись списка размеров страницы.',
-  'Initial page size in top-level rows (25 by default). A state seed: the `pagination` slice owns the current size (ADR 0039).':
-    'Начальное число строк верхнего уровня на странице (по умолчанию 25). Текущий размер хранится в срезе `pagination` (ADR 0039).',
+  'Initial page size in top-level rows (25 by default). A state seed: the `pagination` slice owns the current size.':
+    'Начальное число строк верхнего уровня на странице (по умолчанию 25). Текущий размер хранится в срезе `pagination`.',
   'Initial value of the slice the grid owns; takes precedence over `initialPageSize`.':
     'Начальное значение среза под управлением таблицы. Имеет приоритет перед `initialPageSize`.',
   'Page and its size set by the application; without it the grid keeps the slice.':
     'Страница и её размер от приложения. Если не заданы, срез хранит таблица.',
   'Page change business callback (a factory argument); read live.':
     'Обработчик смены страницы из аргументов фабрики. Используется актуальная версия.',
-  "Going to a page (ADR 0192): `'buttons'` — a row of numbers instead of the \"first\" and \"last\" buttons, `'input'` — a number field, `false` — only four buttons. `'buttons'` by default; in a narrow bar and with an unknown total — four buttons.":
-    "Переход к странице (ADR 0192). Режим `'buttons'` показывает ряд номеров вместо кнопок первой и последней страниц, `'input'` выводит числовое поле, `false` оставляет четыре кнопки. По умолчанию `'buttons'`. На узкой панели и при неизвестном итоге остаются четыре кнопки.",
+  "Going to a page: `'buttons'` — a row of numbers instead of the \"first\" and \"last\" buttons, `'input'` — a number field, `false` — only four buttons. `'buttons'` by default; in a narrow bar and with an unknown total — four buttons.":
+    "Переход к странице. Режим `'buttons'` показывает ряд номеров вместо кнопок первой и последней страниц, `'input'` выводит числовое поле, `false` оставляет четыре кнопки. По умолчанию `'buttons'`. На узкой панели и при неизвестном итоге остаются четыре кнопки.",
   'Page size options (10/25/50/100 by default); `false` — no select.':
     'Размеры страницы (по умолчанию 10/25/50/100). Значение `false` скрывает список.',
-  'With pages from the server, a rejection of the `onPageChange` promise returns the previous page and its size (true by default); `false` — the new page stays (ADR 0116).':
-    'При серверной пагинации отказ промиса `onPageChange` по умолчанию возвращает предыдущую страницу и её размер. При `false` остаётся новая страница (ADR 0116).',
-  "A write operation batch waiting for an answer (ADR 0219, §10): one entry per batch with a map of cells by cell key, so a pending change doesn't rewrite the slice entry per cell.":
-    'Пакет операций записи в ожидании ответа (ADR 0219, §10). Одна запись на пакет хранит ячейки по ключам, чтобы смена статуса ожидания не требовала перезаписи среза для каждой ячейки.',
+  'With pages from the server, a rejection of the `onPageChange` promise returns the previous page and its size (true by default); `false` — the new page stays.':
+    'При серверной пагинации отказ промиса `onPageChange` по умолчанию возвращает предыдущую страницу и её размер. При `false` остаётся новая страница.',
+  "A write operation batch waiting for an answer: one entry per batch with a map of cells by cell key, so a pending change doesn't rewrite the slice entry per cell.":
+    'Пакет операций записи в ожидании ответа. Одна запись на пакет хранит ячейки по ключам, чтобы смена статуса ожидания не требовала перезаписи среза для каждой ячейки.',
   'Query and visibility of restored pinned rows.':
     'Запрос и видимость восстановленных закреплённых строк.',
   'Ordered row IDs at the top and bottom edges.':
@@ -772,8 +764,8 @@ export const plugins: Record<string, string> = {
     'Активные записи в порядке добавления. Доступны при открытой панели.',
   'Quick search field in the toolbar (`quickSearch`): placeholder and accessible name':
     'Заполнитель и доступное имя поля быстрого поиска на панели инструментов (`quickSearch`).',
-  'Search hint: labels of the columns it searches (ADR 0053)':
-    'Подсказка поиска с названиями колонок, по которым ведётся поиск (ADR 0053).',
+  'Search hint: labels of the columns it searches':
+    'Подсказка поиска с названиями колонок, по которым ведётся поиск.',
   'Search hint when there is nothing to search':
     'Подсказка поиска при отсутствии доступных для поиска данных.',
   '`false` disables the plugin: search is not applied.':
@@ -784,8 +776,8 @@ export const plugins: Record<string, string> = {
     'Задержка применения введённого запроса в миллисекундах (по умолчанию 200).',
   '"Showing N of M" in the automatic status bar while a search is active (off by default).':
     'Счётчик «Показано N из M» в автоматической строке состояния при активном поиске (по умолчанию выключен).',
-  "Business callback: the user changed the search string (after the debounce); `columnIds` are the columns the grid searches. In server mode it is also called when the column set changes while the search isn't empty (ADR 0053); a promise is the data request: the grid waits, a rejection marks the search field (ADR 0116).":
-    'Обработчик изменения поискового запроса после задержки ввода. В `columnIds` перечислены колонки для поиска. В серверном режиме обработчик также вызывается при изменении состава колонок с непустым запросом (ADR 0053). Таблица ждёт промис запроса данных и при отказе отмечает поле поиска (ADR 0116).',
+  "Business callback: the user changed the search string (after the debounce); `columnIds` are the columns the grid searches. In server mode it is also called when the column set changes while the search isn't empty; a promise is the data request: the grid waits, a rejection marks the search field.":
+    'Обработчик изменения поискового запроса после задержки ввода. В `columnIds` перечислены колонки для поиска. В серверном режиме обработчик также вызывается при изменении состава колонок с непустым запросом. Таблица ждёт промис запроса данных и при отказе отмечает поле поиска.',
   'Show a skeleton instead of the rows on screen right away.':
     'Сразу показывает скелетон вместо видимых строк.',
   'Replace the trigger and popup of the collapsed row menu together.':
@@ -798,25 +790,25 @@ export const plugins: Record<string, string> = {
     'Скрытые подписи заголовков служебных колонок (поле `label` записи `ServiceColumn`).',
   'Width with collapsed actions (the rowActionMenu kebab, 56 by default).':
     'Ширина при свёрнутых действиях с кнопкой меню rowActionMenu (по умолчанию 56).',
-  "`'auto'` (default) — the column is shown only when plugins added row actions; `'always'` — always (ADR 0050).":
-    "В режиме `'auto'` (по умолчанию) колонка видна только при наличии действий строки от плагинов, в режиме `'always'` видна всегда (ADR 0050).",
+  "`'auto'` (default) — the column is shown only when plugins added row actions; `'always'` — always.":
+    "В режиме `'auto'` (по умолчанию) колонка видна только при наличии действий строки от плагинов, в режиме `'always'` видна всегда.",
   'Width of the actions column, px (120 by default).':
     'Ширина колонки действий в пикселях (по умолчанию 120).',
-  "Server grouping (ADR 0159, §5): the group's grouping column values after the move — column → value.":
-    'При серверной группировке (ADR 0159, §5) сопоставляет колонки группировки с их значениями для группы после перемещения.',
+  "Server grouping: the group's grouping column values after the move — column → value.":
+    'При серверной группировке сопоставляет колонки группировки с их значениями для группы после перемещения.',
   'Position among siblings after the move.':
     'Позиция среди строк одного родителя после перемещения.',
   'Parent after the move; `undefined` — the root.':
     'Родитель после перемещения. Значение `undefined` соответствует корневому уровню.',
   "The group's grouping column values before the move.":
     'Значения колонок группировки у группы до перемещения.',
-  'Position among siblings before the move (ADR 0222, §13).':
-    'Позиция среди строк одного родителя до перемещения (ADR 0222, §13).',
+  'Position among siblings before the move.':
+    'Позиция среди строк одного родителя до перемещения.',
   'Parent before the move.': 'Родитель до перемещения.',
-  'The move was made by the edit history: undo or redo (ADR 0222, §13).':
-    'Перемещение выполнено через отмену или повтор в истории правок (ADR 0222, §13).',
-  'A row was reordered (ADR 0112): `dragIndex`/`hoverIndex` are positions among the shown rows before the move, `parentId`/`index` are the parent and the position among siblings after it. A promise shows pending on the handle; a rejected lazy move returns the row.':
-    'Строка перемещена (ADR 0112). Пара `dragIndex` и `hoverIndex` задаёт позиции среди показанных строк до перемещения, `parentId` и `index` задают родителя и позицию среди его строк после перемещения. Пока выполняется промис, ручка показывает ожидание. При отказе в дереве с отложенной загрузкой строка возвращается на место.',
+  'The move was made by the edit history: undo or redo.':
+    'Перемещение выполнено через отмену или повтор в истории правок.',
+  'A row was reordered: `dragIndex`/`hoverIndex` are positions among the shown rows before the move, `parentId`/`index` are the parent and the position among siblings after it. A promise shows pending on the handle; a rejected lazy move returns the row.':
+    'Строка перемещена. Пара `dragIndex` и `hoverIndex` задаёт позиции среди показанных строк до перемещения, `parentId` и `index` задают родителя и позицию среди его строк после перемещения. Пока выполняется промис, ручка показывает ожидание. При отказе в дереве с отложенной загрузкой строка возвращается на место.',
   'Action: waiting for the target branch before the move':
     'Ожидание целевой ветви перед перемещением.',
   'Action: cancel a row move': 'Отмена перемещения строки.',
@@ -828,70 +820,69 @@ export const plugins: Record<string, string> = {
   'Action: nest a row with a key': 'Вложение строки с клавиатуры.',
   'Announcement that a row move was refused':
     'Объявление об отказе в перемещении строки.',
-  'Refusal text of a row move when the server sent none (ADR 0112)':
-    'Текст отказа в перемещении строки, когда сервер не указал причину (ADR 0112).',
-  'Handle menu section with grouping (ADR 0186, §5).':
-    'Раздел меню ручки при группировке (ADR 0186, §5).',
-  'Handle menu with server grouping: an adjacent group (ADR 0189, §5).':
-    'Соседняя группа в меню ручки при серверной группировке (ADR 0189, §5).',
-  'Row handle menu in the server row model: to the ends of the list (ADR 0159, §6)':
-    'Переходы к началу и концу списка в меню ручки строки при серверной модели строк (ADR 0159, §6).',
+  'Refusal text of a row move when the server sent none':
+    'Текст отказа в перемещении строки, когда сервер не указал причину.',
+  'Handle menu section with grouping.': 'Раздел меню ручки при группировке.',
+  'Handle menu with server grouping: an adjacent group.':
+    'Соседняя группа в меню ручки при серверной группировке.',
+  'Row handle menu in the server row model: to the ends of the list':
+    'Переходы к началу и концу списка в меню ручки строки при серверной модели строк.',
   'Row handle menu items; `indentRow` / `outdentRow` — nest into the group above / move out of the group':
     'Команды меню ручки строки. Команда `indentRow` вкладывает строку в группу выше, `outdentRow` выводит её из группы.',
   'Whether a row can be dragged; any row by default. To disable the plugin — `enabled`.':
     'Можно ли перетаскивать строку. По умолчанию можно любую. Для отключения плагина используйте `enabled`.',
-  'Pause over a collapsed group after which it expands, ms; 500 by default, `0` — never expand (ADR 0109).':
-    'Задержка над свёрнутой группой до раскрытия в миллисекундах. По умолчанию 500, значение `0` отключает раскрытие (ADR 0109).',
-  'The drag was cancelled: Escape, a drop outside, disallowed on the fly, the row went away (ADR 0040).':
-    'Перетаскивание отменено клавишей Escape, отпусканием за пределами области, новым запретом или удалением строки (ADR 0040).',
-  "A row was moved: its place after the move; a promise shows pending on the handle. In a lazy tree a move isn't allowed without it (ADR 0112).":
-    'Позиция строки после перемещения. Пока промис выполняется, ручка показывает ожидание. В дереве с отложенной загрузкой без обработчика перемещение запрещено (ADR 0112).',
-  'The new data order after the move — as a function of the previous one (ADR 0120, §4): the application applies it to its `data`.':
-    'Новый порядок данных после перемещения как функция от предыдущего порядка (ADR 0120, §4). Приложение применяет её к своим данным `data`.',
-  'Revert the move when the `onRowDragEnd` promise rejects; `true` by default. `false` — the client keeps the new order, a mismatch with the server is allowed (ADR 0114).':
-    'Отменить перемещение при отказе промиса `onRowDragEnd`. По умолчанию `true`. При `false` клиент сохраняет новый порядок, даже если он расходится с серверным (ADR 0114).',
-  "The row has children that aren't in `subRows` (ADR 0054).":
-    'У строки есть дочерние строки, которых нет в `subRows` (ADR 0054).',
-  "Loads a lazy row's children — on every expand (ADR 0054). An array is shown right away, a promise — after waiting.":
-    'Загружает дочерние строки при каждом раскрытии строки с отложенной загрузкой (ADR 0054). Массив отображается сразу, результат промиса после ожидания.',
-  '`signal` is aborted when the expand is cancelled (ADR 0153, §1).':
-    'При отмене раскрытия срабатывает `signal` (ADR 0153, §1).',
-  'A row was expanded or collapsed. A promise on expand means pending (lazy loading of descendants): a rejection collapses the row back (ADR 0041).':
-    'Строка раскрыта или свёрнута. При раскрытии промис означает ожидание загрузки потомков. При отказе строка снова сворачивается (ADR 0041).',
+  'Pause over a collapsed group after which it expands, ms; 500 by default, `0` — never expand.':
+    'Задержка над свёрнутой группой до раскрытия в миллисекундах. По умолчанию 500, значение `0` отключает раскрытие.',
+  'The drag was cancelled: Escape, a drop outside, disallowed on the fly, the row went away.':
+    'Перетаскивание отменено клавишей Escape, отпусканием за пределами области, новым запретом или удалением строки.',
+  "A row was moved: its place after the move; a promise shows pending on the handle. In a lazy tree a move isn't allowed without it.":
+    'Позиция строки после перемещения. Пока промис выполняется, ручка показывает ожидание. В дереве с отложенной загрузкой без обработчика перемещение запрещено.',
+  'The new data order after the move — as a function of the previous one: the application applies it to its `data`.':
+    'Новый порядок данных после перемещения как функция от предыдущего порядка. Приложение применяет её к своим данным `data`.',
+  'Revert the move when the `onRowDragEnd` promise rejects; `true` by default. `false` — the client keeps the new order, a mismatch with the server is allowed.':
+    'Отменить перемещение при отказе промиса `onRowDragEnd`. По умолчанию `true`. При `false` клиент сохраняет новый порядок, даже если он расходится с серверным.',
+  "The row has children that aren't in `subRows`.":
+    'У строки есть дочерние строки, которых нет в `subRows`.',
+  "Loads a lazy row's children — on every expand. An array is shown right away, a promise — after waiting.":
+    'Загружает дочерние строки при каждом раскрытии строки с отложенной загрузкой. Массив отображается сразу, результат промиса после ожидания.',
+  '`signal` is aborted when the expand is cancelled.':
+    'При отмене раскрытия срабатывает `signal`.',
+  'A row was expanded or collapsed. A promise on expand means pending (lazy loading of descendants): a rejection collapses the row back.':
+    'Строка раскрыта или свёрнута. При раскрытии промис означает ожидание загрузки потомков. При отказе строка снова сворачивается.',
   'Action: expand or collapse a row': 'Раскрытие или сворачивание строки.',
-  "Announcement of a row's children arriving asynchronously (`0` — an empty answer, ADR 0056)":
-    'Объявление об асинхронном поступлении дочерних строк (`0` означает пустой ответ, ADR 0056).',
+  "Announcement of a row's children arriving asynchronously (`0` — an empty answer)":
+    'Объявление об асинхронном поступлении дочерних строк (`0` означает пустой ответ).',
   'Announcement that expanding a row failed':
     'Объявление об ошибке раскрытия строки.',
   'Name and tooltip of the same button when everything is expanded':
     'Имя и подсказка той же кнопки, когда всё раскрыто.',
   'Name and tooltip of the expand button on an expanded row':
     'Имя и подсказка кнопки раскрытия у раскрытой строки.',
-  'Name and tooltip of the button in the expand column header when some rows are collapsed (ADR 0160)':
-    'Имя и подсказка кнопки в заголовке колонки раскрытия, когда часть строк свёрнута (ADR 0160).',
-  'Name and tooltip of the expand button on a collapsed row (ADR 0015, RE13)':
-    'Имя и подсказка кнопки раскрытия у свёрнутой строки (ADR 0015, RE13).',
-  "Failure text of loading a row's children when the server sent none (ADR 0054)":
-    'Текст ошибки загрузки дочерних строк, когда сервер не указал причину (ADR 0054).',
+  'Name and tooltip of the button in the expand column header when some rows are collapsed':
+    'Имя и подсказка кнопки в заголовке колонки раскрытия, когда часть строк свёрнута.',
+  'Name and tooltip of the expand button on a collapsed row':
+    'Имя и подсказка кнопки раскрытия у свёрнутой строки.',
+  "Failure text of loading a row's children when the server sent none":
+    'Текст ошибки загрузки дочерних строк, когда сервер не указал причину.',
   'Expanded rows (`true` — all) set by the application; without it the grid keeps the slice.':
     'Раскрытые строки от приложения (`true` означает все строки). Если не заданы, срез хранит таблица.',
-  "`'auto'` (default) — the column is shown only when the data has expandable rows; `'always'` — always (server mode, ADR 0050).":
-    "При `'auto'` (по умолчанию) колонка видна только при наличии раскрываемых строк, при `'always'` видна всегда (серверный режим, ADR 0050).",
-  'The "Expand all / Collapse all" button in the expand column header (ADR 0160, §2); `false` — expanding only per row. Shown by default.':
-    'Кнопка «Раскрыть всё / Свернуть всё» в заголовке колонки раскрытия (ADR 0160, §2). По умолчанию видна. При `false` строки раскрываются только по отдельности.',
-  "The row has children that aren't in `subRows` — `loadChildren` loads them (ADR 0054).":
-    'У строки есть дочерние строки вне `subRows`. Их загружает `loadChildren` (ADR 0054).',
-  "Loads a lazy row's children on every expand: an array — right away, a promise — after waiting. The grid keeps the last answer; caching is up to the application (ADR 0054).":
-    'Загружает дочерние строки при каждом раскрытии. Массив отображается сразу, результат промиса после ожидания. Таблица хранит последний ответ, за кэширование отвечает приложение (ADR 0054).',
+  "`'auto'` (default) — the column is shown only when the data has expandable rows; `'always'` — always (server mode).":
+    "При `'auto'` (по умолчанию) колонка видна только при наличии раскрываемых строк, при `'always'` видна всегда (серверный режим).",
+  'The "Expand all / Collapse all" button in the expand column header; `false` — expanding only per row. Shown by default.':
+    'Кнопка «Раскрыть всё / Свернуть всё» в заголовке колонки раскрытия. По умолчанию видна. При `false` строки раскрываются только по отдельности.',
+  "The row has children that aren't in `subRows` — `loadChildren` loads them.":
+    'У строки есть дочерние строки вне `subRows`. Их загружает `loadChildren`.',
+  "Loads a lazy row's children on every expand: an array — right away, a promise — after waiting. The grid keeps the last answer; caching is up to the application.":
+    'Загружает дочерние строки при каждом раскрытии. Массив отображается сразу, результат промиса после ожидания. Таблица хранит последний ответ, за кэширование отвечает приложение.',
   'How many tree levels are expandable from the root (a NUMBER of levels, not an index): a row is expandable while `row.depth < maxDepth`. 1 by default — only roots have a toggle.':
     'Число раскрываемых уровней дерева от корня. Строку можно раскрыть при `row.depth < maxDepth`. По умолчанию 1, кнопка есть только у корневых строк.',
   'Row expand business callback (a factory argument); read live.':
     'Обработчик раскрытия строки из аргументов фабрики. Используется актуальная версия.',
-  'A tree branch row stays under the header while its children are visible; nested ones stack (ADR 0160, §3). Off by default.':
-    'Строка ветви дерева остаётся под заголовком, пока видны дочерние строки. Вложенные ветви располагаются друг под другом (ADR 0160, §3). По умолчанию выключено.',
+  'A tree branch row stays under the header while its children are visible; nested ones stack. Off by default.':
+    'Строка ветви дерева остаётся под заголовком, пока видны дочерние строки. Вложенные ветви располагаются друг под другом. По умолчанию выключено.',
   'Tooltip of the group button': 'Подсказка кнопки группировки.',
-  'Grouping summary button in the toolbar and its popover title (ADR 0204, §5)':
-    'Кнопка сводки группировки на панели инструментов и заголовок всплывающей панели (ADR 0204, §5).',
+  'Grouping summary button in the toolbar and its popover title':
+    'Кнопка сводки группировки на панели инструментов и заголовок всплывающей панели.',
   "Remove a column's grouping level in the summary":
     'Удаление уровня группировки колонки в сводке.',
   'Clear all grouping in the summary': 'Сброс всей группировки в сводке.',
@@ -902,12 +893,12 @@ export const plugins: Record<string, string> = {
   'Tooltip of the ungroup button': 'Подсказка кнопки снятия группировки.',
   'Grouping columns in order, set by the application; without it the grid keeps the slice.':
     'Упорядоченный список колонок группировки от приложения. Если не задан, срез хранит таблица.',
-  '`false` — no data row count in the group row (ADR 0184, §8).':
-    'При `false` в строке группы нет счётчика строк данных (ADR 0184, §8).',
-  'A group row stays under the header while its rows are visible; nested ones stack (ADR 0160, §3). Off by default.':
-    'Строка группы остаётся под заголовком, пока видны её строки. Вложенные группы располагаются друг под другом (ADR 0160, §3). По умолчанию выключено.',
-  'A new row in the batch (ADR 0178, §7): a temporary id, values and a place.':
-    'Новая строка пакета с временным идентификатором, значениями и позицией (ADR 0178, §7).',
+  '`false` — no data row count in the group row.':
+    'При `false` в строке группы нет счётчика строк данных.',
+  'A group row stays under the header while its rows are visible; nested ones stack. Off by default.':
+    'Строка группы остаётся под заголовком, пока видны её строки. Вложенные группы располагаются друг под другом. По умолчанию выключено.',
+  'A new row in the batch: a temporary id, values and a place.':
+    'Новая строка пакета с временным идентификатором, значениями и позицией.',
   'The row above the new one; none — the new row is first.':
     'Строка над новой. Если отсутствует, новая строка будет первой.',
   'Place in the visible list.': 'Позиция в видимом списке.',
@@ -935,12 +926,12 @@ export const plugins: Record<string, string> = {
   'Edges offered by the row menu.': 'Края для закрепления в меню строки.',
   "A row's place: its parent and position among its siblings.":
     'Положение строки задают родитель и позиция среди его дочерних строк.',
-  'Selection without listing rows: the whole result set is selected (`all`) except `except`, or not selected except `except`; `groups` nodes are groups whose state differs from their parent (ADR 0148); `branches` nodes are tree branches (ADR 0162). Group and branch nodes never appear together.':
-    'Выделение без перечисления строк. Выбрана вся выдача (`all`) за исключением `except` либо выбраны только исключения `except`. Узлы `groups` обозначают группы, выделение которых отличается от родительского (ADR 0148), узлы `branches` обозначают ветви дерева (ADR 0162). Эти два вида узлов не встречаются вместе.',
+  'Selection without listing rows: the whole result set is selected (`all`) except `except`, or not selected except `except`; `groups` nodes are groups whose state differs from their parent; `branches` nodes are tree branches. Group and branch nodes never appear together.':
+    'Выделение без перечисления строк. Выбрана вся выдача (`all`) за исключением `except` либо выбраны только исключения `except`. Узлы `groups` обозначают группы, выделение которых отличается от родительского, узлы `branches` обозначают ветви дерева. Эти два вида узлов не встречаются вместе.',
   'Rows whose state is the opposite of `all`.':
     'Строки с состоянием выделения, противоположным `all`.',
-  "A tree branch node in the selection tree (ADR 0162, §2): nodes nest like the row tree — a branch node sits inside its parent's node.":
-    'Узел ветви в дереве выделения (ADR 0162, §2). Вложенность повторяет дерево строк, узел ветви находится внутри родительского узла.',
+  "A tree branch node in the selection tree: nodes nest like the row tree — a branch node sits inside its parent's node.":
+    'Узел ветви в дереве выделения. Вложенность повторяет дерево строк, узел ветви находится внутри родительского узла.',
   'The whole branch is selected, except `except` and the `branches` nodes inside it.':
     'Выбрана вся ветвь за исключением `except` и вложенных узлов `branches`.',
   'Nested rows of the branch whose state is the opposite of `all`.':
@@ -957,36 +948,36 @@ export const plugins: Record<string, string> = {
   'Action: select all rows of the page': 'Выделение всех строк страницы.',
   'Accessible name of the select-all checkbox':
     'Доступное имя флажка выделения всех строк.',
-  'Addition to the selected counter: selected rows hidden by a filter (ADR 0045)':
-    'Дополнение к счётчику выделения о выделенных строках, скрытых фильтром (ADR 0045).',
+  'Addition to the selected counter: selected rows hidden by a filter':
+    'Дополнение к счётчику выделения о выделенных строках, скрытых фильтром.',
   'Selected row counter in the status bar (`rowSelection({ selectedCount })`)':
     'Счётчик выделенных строк в строке состояния (`rowSelection({ selectedCount })`).',
-  'Accessible name of a group row checkbox: select the whole group (ADR 0148)':
-    'Доступное имя флажка строки группы для выделения всей группы (ADR 0148).',
+  'Accessible name of a group row checkbox: select the whole group':
+    'Доступное имя флажка строки группы для выделения всей группы.',
   'Accessible name of the row selection checkbox':
     'Доступное имя флажка выделения строки.',
   'Announcement of the number of selected rows':
     'Объявление числа выделенных строк.',
-  '"All selected except k" when the server doesn\'t know the data rows in the result set (ADR 0144, §5)':
-    '«Выбраны все, кроме k», когда серверу неизвестно число строк данных в выдаче (ADR 0144, §5).',
-  'Tree branches selected without their row counts (ADR 0162, §4): "2 branches"':
-    'Выделенные ветви дерева без подсчёта их строк (ADR 0162, §4), например «2 ветви».',
-  'Groups are selected without their row counts (ADR 0148, §3): "12 rows and 2 groups"; `groups` is the `selectedGroupsCount` label, with zero rows — only that':
-    'Выделенные группы без подсчёта их строк (ADR 0148, §3), например «12 строк и 2 группы». Параметр `groups` содержит подпись `selectedGroupsCount`. При нуле строк остаётся только она.',
-  'Selected rows by `id`, or "all except" `{ all, except, groups?, branches? }` of the server row model (ADR 0138, §9; ADR 0148; ADR 0162), set by the application; without it the grid keeps the slice.':
-    'Приложение задаёт выделенные строки по `id` или в формате «все, кроме» `{ all, except, groups?, branches? }` серверной модели строк (ADR 0138, §9, ADR 0148, ADR 0162). Иначе срез хранит таблица.',
-  "Checkboxes on nested rows (ADR 0162): `true` — cascading to the subtree, `'self'` — each row is selected on its own; without it — checkboxes only on top-level rows.":
-    "Флажки вложенных строк (ADR 0162). При `true` выделение распространяется на поддерево, при `'self'` каждая строка выбирается отдельно. По умолчанию флажки есть только на верхнем уровне.",
+  '"All selected except k" when the server doesn\'t know the data rows in the result set':
+    '«Выбраны все, кроме k», когда серверу неизвестно число строк данных в выдаче.',
+  'Tree branches selected without their row counts: "2 branches"':
+    'Выделенные ветви дерева без подсчёта их строк, например «2 ветви».',
+  'Groups are selected without their row counts: "12 rows and 2 groups"; `groups` is the `selectedGroupsCount` label, with zero rows — only that':
+    'Выделенные группы без подсчёта их строк, например «12 строк и 2 группы». Параметр `groups` содержит подпись `selectedGroupsCount`. При нуле строк остаётся только она.',
+  'Selected rows by `id`, or "all except" `{ all, except, groups?, branches? }` of the server row model, set by the application; without it the grid keeps the slice.':
+    'Приложение задаёт выделенные строки по `id` или в формате «все, кроме» `{ all, except, groups?, branches? }` серверной модели строк. Иначе срез хранит таблица.',
+  "Checkboxes on nested rows: `true` — cascading to the subtree, `'self'` — each row is selected on its own; without it — checkboxes only on top-level rows.":
+    "Флажки вложенных строк. При `true` выделение распространяется на поддерево, при `'self'` каждая строка выбирается отдельно. По умолчанию флажки есть только на верхнем уровне.",
   'Overrides only the select-all control in this plugin.':
     'Заменяет только элемент выделения всех строк в этом плагине.',
   "The plugin's business callbacks, set directly in the factory arguments. Read live through `table.getHooks()`. A partial set is completed with no-op defaults (`resolveHooks`).":
     'Обработчики плагина из аргументов фабрики. Актуальные версии доступны через `table.getHooks()`. Для пропущенных обработчиков `resolveHooks` подставляет пустые функции.',
-  "What the header checkbox selects (ADR 0179); `'filtered'` by default.":
-    "Область выделения флажком заголовка (ADR 0179). По умолчанию `'filtered'`.",
-  'Selected row counter in the automatic status bar (ADR 0038); off by default.':
-    'Счётчик выделенных строк в автоматической строке состояния (ADR 0038). По умолчанию выключен.',
-  'Where the grid searches — for the server, to search the same columns (ADR 0053).':
-    'Список колонок для поиска, чтобы сервер искал по тем же колонкам, что и таблица (ADR 0053).',
+  "What the header checkbox selects; `'filtered'` by default.":
+    "Область выделения флажком заголовка. По умолчанию `'filtered'`.",
+  'Selected row counter in the automatic status bar; off by default.':
+    'Счётчик выделенных строк в автоматической строке состояния. По умолчанию выключен.',
+  'Where the grid searches — for the server, to search the same columns.':
+    'Список колонок для поиска, чтобы сервер искал по тем же колонкам, что и таблица.',
   'Context of a server action callback.':
     'Контекст обработчика серверного действия.',
   'Aborted by the next server action and when the grid unmounts.':
@@ -995,44 +986,42 @@ export const plugins: Record<string, string> = {
     'Состояние серверной операции, запущенной элементом управления.',
   'Failure associated with this control until the next success or dismissal.':
     'Ошибка этого элемента управления до следующего успеха или закрытия сообщения.',
-  'Rows in a group — from the group row of the response (ADR 0144, §2); read live.':
-    'Актуальное число строк в группе из строки группы в ответе (ADR 0144, §2).',
-  'Data rows in a group at all levels — for its label (ADR 0184); read live.':
-    'Актуальное число строк данных всех уровней для подписи группы (ADR 0184).',
+  'Rows in a group — from the group row of the response; read live.':
+    'Актуальное число строк в группе из строки группы в ответе.',
+  'Data rows in a group at all levels — for its label; read live.':
+    'Актуальное число строк данных всех уровней для подписи группы.',
   'Loads rows; read live.':
     'Загружает строки. Используется актуальный обработчик.',
   'Action: load a block of rows': 'Загрузка блока строк.',
   'Action: a row transaction': 'Транзакция над строками.',
-  'Announcement of a server row model transaction: rows added (ADR 0157)':
-    'Объявление о добавлении строк в транзакции серверной модели строк (ADR 0157).',
-  'Announcement of a server row model transaction: rows removed (ADR 0157)':
-    'Объявление об удалении строк в транзакции серверной модели строк (ADR 0157).',
+  'Announcement of a server row model transaction: rows added':
+    'Объявление о добавлении строк в транзакции серверной модели строк.',
+  'Announcement of a server row model transaction: rows removed':
+    'Объявление об удалении строк в транзакции серверной модели строк.',
   "Rows per block; fixed for the table's lifetime.":
     'Число строк в блоке. Не меняется за время жизни таблицы.',
-  'Rows in a group — from the group row of the response (ADR 0144); read live.':
-    'Актуальное число строк в группе из строки группы в ответе (ADR 0144).',
-  'Data rows in a group for its label (ADR 0184); read live.':
-    'Актуальное число строк данных для подписи группы (ADR 0184).',
+  'Data rows in a group for its label; read live.':
+    'Актуальное число строк данных для подписи группы.',
   'Loads rows `[start, end)`; read live.':
     'Загружает строки `[start, end)`. Используется актуальный обработчик.',
   'How many blocks to keep in the cache; long-unused ones beyond it are evicted.':
     'Число блоков в кэше. При превышении лимита вытесняются блоки, к которым дольше всего не обращались.',
-  'Request for rows `[start, end)` under the current sorting, filters and search (ADR 0138, §1).':
-    'Запрос строк `[start, end)` с текущими сортировкой, фильтрами и поиском (ADR 0138, §1).',
+  'Request for rows `[start, end)` under the current sorting, filters and search.':
+    'Запрос строк `[start, end)` с текущими сортировкой, фильтрами и поиском.',
   'Column → the name of its `aggregationFn` (`sum`, `count`, `mean`…); string names only.':
     'Сопоставление колонок с именами `aggregationFn` (`sum`, `count`, `mean` и другие). Только строковые имена.',
-  "Columns with `aggregationScope: 'all'`: the total and group aggregates span all tree nodes (ADR 0229).":
-    "Для колонок с `aggregationScope: 'all'` общий итог и агрегаты групп охватывают все узлы дерева (ADR 0229).",
+  "Columns with `aggregationScope: 'all'`: the total and group aggregates span all tree nodes.":
+    "Для колонок с `aggregationScope: 'all'` общий итог и агрегаты групп охватывают все узлы дерева.",
   'Group values from the root to the requested level; empty at the root.':
     'Значения групп от корня до запрошенного уровня. У корня список пуст.',
-  'The row whose children are requested (lazy children, ADR 0138, §14); none for roots.':
-    'Строка, для которой запрошены дочерние строки (отложенная загрузка, ADR 0138, §14). Для корневых строк отсутствует.',
+  'The row whose children are requested (lazy children); none for roots.':
+    'Строка, для которой запрошены дочерние строки (отложенная загрузка). Для корневых строк отсутствует.',
   'Data rows in the whole result set with grouping: then the root holds groups.':
     'Число строк данных во всей выдаче при группировке, когда корень содержит группы.',
   'The total, if the server knows it.':
     'Общее количество, если оно известно серверу.',
-  'Column totals over the whole result set (ADR 0144, §4); read from the root response.':
-    'Итоги колонок по всей выдаче (ADR 0144, §4) из ответа корневого уровня.',
+  'Column totals over the whole result set; read from the root response.':
+    'Итоги колонок по всей выдаче из ответа корневого уровня.',
   'A plugin-owned status. Return undefined while it has nothing to report.':
     'Статус плагина. Верните undefined, пока сообщать нечего.',
   'An active status and its optional, currently reachable source.':
@@ -1049,12 +1038,12 @@ export const plugins: Record<string, string> = {
     'Сначала показывать активные индикаторы с этими идентификаторами, затем остальные в стандартном порядке.',
   'Ordered indicator IDs eligible for the preview. Defaults to the popover order.':
     'Упорядоченный список идентификаторов индикаторов для краткого представления. По умолчанию порядок совпадает со всплывающей панелью.',
-  'A submitted cell (ADR 0041, §2): the save waits for the `onCellEdit` promise or was rejected. Separate from the active edit — other cells can be edited right away.':
-    'Отправленная ячейка (ADR 0041, §2) ожидает завершения промиса `onCellEdit` или получила отказ. Хранится отдельно от активной правки, поэтому другие ячейки можно редактировать сразу.',
+  'A submitted cell: the save waits for the `onCellEdit` promise or was rejected. Separate from the active edit — other cells can be edited right away.':
+    'Отправленная ячейка ожидает завершения промиса `onCellEdit` или получила отказ. Хранится отдельно от активной правки, поэтому другие ячейки можно редактировать сразу.',
   'Submission number: a late result of an earlier submission is ignored.':
     'Номер отправки. Запоздалый результат предыдущей отправки игнорируется.',
-  'The apply or write operation in which the refusal arrived (ADR 0227, §3).':
-    'Операция применения или записи, при которой получен отказ (ADR 0227, §3).',
+  'The apply or write operation in which the refusal arrived.':
+    'Операция применения или записи, при которой получен отказ.',
   'The submitted value in the column type.':
     'Отправленное значение в типе колонки.',
   "The server's refusal text (for `error`).":
@@ -1074,16 +1063,16 @@ export const plugins: Record<string, string> = {
     'Предел числа строк заголовка с `autoHeaderHeight`. Дальше выводится `…` с подсказкой. По умолчанию 3.',
   'Line limit of an `autoHeight` cell, then `…` with a tooltip; 10 by default.':
     'Предел числа строк ячейки с `autoHeight`. Дальше выводится `…` с подсказкой. По умолчанию 10.',
-  "Button position in the toolbar: overrides its slot's group, order and side (ADR 0205).":
-    'Позиция кнопки на панели инструментов переопределяет группу, порядок и сторону её слота (ADR 0205).',
+  "Button position in the toolbar: overrides its slot's group, order and side.":
+    'Позиция кнопки на панели инструментов переопределяет группу, порядок и сторону её слота.',
   'Toolbar side.': 'Сторона панели инструментов.',
   "Button group: built-in or the application's own.":
     'Встроенная группа кнопок или собственная группа приложения.',
   'Order within the group.': 'Порядок внутри группы.',
   'Buttons at the bottom of the panel.': 'Кнопки внизу панели.',
   'Buttons of a panel entry.': 'Кнопки пункта панели.',
-  'Unsaved-changes panel (ADR 0178, §8): the toolbar button and the popover title.':
-    'Кнопка панели инструментов и заголовок всплывающей панели несохранённых изменений (ADR 0178, §8).',
+  'Unsaved-changes panel: the toolbar button and the popover title.':
+    'Кнопка панели инструментов и заголовок всплывающей панели несохранённых изменений.',
   'Panel button with the number of drafts.':
     'Кнопка панели с числом черновиков.',
   'Empty panel.': 'Пустая панель.',
@@ -1101,8 +1090,8 @@ export const plugins: Record<string, string> = {
   'The column or a custom level name.':
     'Колонка или собственное название уровня.',
   'Accessible name of the remove button.': 'Доступное имя кнопки удаления.',
-  'A section panel: a lazy component with its own markup (ADR 0215, §3).':
-    'Панель раздела с собственной разметкой, загружаемая по требованию (ADR 0215, §3).',
+  'A section panel: a lazy component with its own markup.':
+    'Панель раздела с собственной разметкой, загружаемая по требованию.',
   'The section is active: counted in the number on the button.':
     'Активный раздел учитывается в счётчике на кнопке.',
   "Full value for the row's accessible name.":
@@ -1125,9 +1114,9 @@ export const plugins: Record<string, string> = {
     'Наличие строки раздела. По умолчанию видна всегда.',
   'A cell of a saved write: values before and after, in the column type.':
     'Ячейка сохранённой операции записи со значениями до и после в типе колонки.',
-  'A row move (ADR 0222, §13).': 'Перемещение строки (ADR 0222, §13).',
-  'A row added or removed before saving (ADR 0222, §13): its values and place in the list.':
-    'Значения и позиция в списке строки, добавленной или удалённой до сохранения (ADR 0222, §13).',
+  'A row move.': 'Перемещение строки.',
+  'A row added or removed before saving: its values and place in the list.':
+    'Значения и позиция в списке строки, добавленной или удалённой до сохранения.',
   'The row above it; none means it is the first row.':
     'Строка выше. Если отсутствует, текущая строка первая.',
   "Row height from the content of the column's cell; `maxLines` is a custom line limit.":
@@ -1138,12 +1127,12 @@ export const plugins: Record<string, string> = {
     'Источник отмены для журнала действий.',
   "Renders a cell editor (bring your own, with your design system). When the column, its type and the plugin don't set one — the built-in editor for the column's base type.":
     'Отображает редактор ячейки из дизайн-системы приложения. Если колонка, её тип и плагин не задали редактор, используется встроенный редактор базового типа колонки.',
-  '`cellErrors` hooks (ADR 0150): read live through `table.getHooks()`.':
-    'Обработчики `cellErrors` (ADR 0150). Актуальные версии доступны через `table.getHooks()`.',
+  '`cellErrors` hooks: read live through `table.getHooks()`.':
+    'Обработчики `cellErrors`. Актуальные версии доступны через `table.getHooks()`.',
   'Column → function name; `null` — "No summary"; no key — the column\'s own function.':
     'Сопоставление колонок с именами функций. Значение `null` означает «Без итогов», отсутствие ключа оставляет функцию колонки.',
-  'Column filter type (ADR 0045, §2; ADR 0047, §1; ADR 0048): a set of conditions and UI.':
-    'Тип фильтра колонки (ADR 0045, §2, ADR 0047, §1, ADR 0048) задаёт набор условий и интерфейс.',
+  'Column filter type: a set of conditions and UI.':
+    'Тип фильтра колонки задаёт набор условий и интерфейс.',
   'Value of a column filter in the `columnFilters` slice.':
     'Значение фильтра колонки в срезе `columnFilters`.',
   'Column type name: built-in or from the `dataTypes` registry.':
@@ -1152,53 +1141,52 @@ export const plugins: Record<string, string> = {
     'Результат разбора даты пользовательского формата в ячейке. Допустимы `Date`, миллисекунды или строка ISO.',
   "Date filter: `'YYYY-MM-DD'` or `'YYYY-MM-DDTHH:mm'` (wall-clock time in the `timeZone` zone); a `null` bound of \"between\" is an open interval.":
     "Фильтр даты принимает `'YYYY-MM-DD'` или `'YYYY-MM-DDTHH:mm'` по местному времени в часовом поясе `timeZone`. Граница `null` в условии «между» снимает ограничение с этой стороны.",
-  'A date preset: computed from "today" at the moment it\'s applied (ADR 0047, §3).':
-    'Готовый период вычисляется относительно текущей даты в момент применения (ADR 0047, §3).',
-  'Why an edit ended without saving (ADR 0040, §1).':
-    'Причина завершения редактирования без сохранения (ADR 0040, §1).',
+  'A date preset: computed from "today" at the moment it\'s applied.':
+    'Готовый период вычисляется относительно текущей даты в момент применения.',
+  'Why an edit ended without saving.':
+    'Причина завершения редактирования без сохранения.',
   'The active edit session or null.': 'Активный сеанс редактирования или null.',
   'Conditions without a value.': 'Условия без значения.',
   'Values of the "Columns" axis.': 'Варианты параметра «Колонки».',
   'Product trigger and settings surface in the export toolbar slot.':
     'Кнопка и панель настроек приложения в слоте экспорта на панели инструментов.',
-  'Values of the "Rows" axis (ADR 0044, §2).':
-    'Варианты параметра «Строки» (ADR 0044, §2).',
+  'Values of the "Rows" axis.': 'Варианты параметра «Строки».',
   'The user changed column filters (after the debounce).':
     'Пользователь изменил фильтры колонок. Обработчик вызывается после задержки ввода.',
   'Reload pinned rows for the current query.':
     'Повторно загружает закреплённые строки для текущего запроса.',
-  'Bound of a numeric condition; for a `numberString` column — a decimal string (ADR 0174).':
-    'Граница числового условия. Для колонки `numberString` задаётся десятичной строкой (ADR 0174).',
+  'Bound of a numeric condition; for a `numberString` column — a decimal string.':
+    'Граница числового условия. Для колонки `numberString` задаётся десятичной строкой.',
   'Option filter: selected values; "contains all" — only for `multiselect`.':
     'Фильтр по выбранным значениям. Условие «содержит все» доступно только для `multiselect`.',
-  'Custom clipboard parsing on paste (ADR 0219, WR3): rows and cells of text, `null` cancels, a promise is a pending state with cancel; `signal` is aborted when the wait is cancelled or a new paste replaces it. `confirm()` asks the user "Paste?" in place of the pending alert: `true` pastes, `false` refuses or cancels.':
-    'Разбор текста при вставке (ADR 0219, WR3). Верните строки и ячейки, `null` для отмены или промис для ожидания с возможностью отмены. При отмене или новой вставке прерывается `signal`. Вызов `confirm()` запрашивает подтверждение на месте уведомления об ожидании. Ответ `true` разрешает вставку, `false` отклоняет или отменяет её.',
+  'Custom clipboard parsing on paste: rows and cells of text, `null` cancels, a promise is a pending state with cancel; `signal` is aborted when the wait is cancelled or a new paste replaces it. `confirm()` asks the user "Paste?" in place of the pending alert: `true` pastes, `false` refuses or cancels.':
+    'Разбор текста при вставке. Верните строки и ячейки, `null` для отмены или промис для ожидания с возможностью отмены. При отмене или новой вставке прерывается `signal`. Вызов `confirm()` запрашивает подтверждение на месте уведомления об ожидании. Ответ `true` разрешает вставку, `false` отклоняет или отменяет её.',
   'The row selection slice: selected `id`s or "all except".':
     'Состояние выбора строк. Выбранные `id` или режим «все, кроме».',
   'The user changed the search string (after the debounce); `scope` is where the grid searches.':
     'Вызывается после изменения поисковой строки с учётом задержки. Параметр `scope` определяет область поиска.',
-  'Scope of "Select all" in the header (ADR 0179): rows after filters on all pages, the current page, or all data rows, and rows hidden by a filter.':
-    'Область команды «Выбрать всё» в заголовке (ADR 0179). Строки после фильтрации на всех страницах, текущая страница или все строки данных, включая скрытые фильтром.',
+  'Scope of "Select all" in the header: rows after filters on all pages, the current page, or all data rows, and rows hidden by a filter.':
+    'Область команды «Выбрать всё» в заголовке. Строки после фильтрации на всех страницах, текущая страница или все строки данных, включая скрытые фильтром.',
   'Type of the request associated with a pending or failed action. Copy, page selection and paste report failures without reverting a table slice.':
     'Вид запроса для выполняемого или завершившегося ошибкой действия. Ошибки копирования, выбора страницы и вставки передаются без отката состояния таблицы.',
   'Callback result: a promise is the data request for the new state.':
     'Результат обработчика. Промис соответствует запросу данных для нового состояния.',
-  'A row transaction — the same shape as on the client (ADR 0194, §4).':
-    'Транзакция строк в том же формате, что и на клиенте (ADR 0194, §4).',
+  'A row transaction — the same shape as on the client.':
+    'Транзакция строк в том же формате, что и на клиенте.',
   "Transaction result: applied, the window was requested again, or the branch isn't in the layout.":
     'Результат транзакции. Изменения применены, окно повторно запрошено или ветка отсутствует в текущей структуре.',
   "A plugin option with a condition: `'always'` shows the column regardless of it.":
     "Параметр плагина с условием. Значение `'always'` показывает колонку независимо от условия.",
-  'Why a session ended without a result (ADR 0040, §1).':
-    'Причина завершения сессии без результата (ADR 0040, §1).',
+  'Why a session ended without a result.':
+    'Причина завершения сессии без результата.',
   'Build the XLSX in a Worker when the browser and the data allow it. False by default.':
     'Создаёт XLSX в Web Worker, если это позволяют браузер и данные. По умолчанию отключено.',
   'Provide the built-in menu renderer for custom actions without changing their layout.':
     'Подключает стандартное меню пользовательских действий с сохранением их расположения.',
   'Scroll to the first column.': 'Прокручивает к первой колонке.',
   'Scroll to the first row.': 'Прокручивает к первой строке.',
-  "Cell state and the root's `aria-multiselectable` — as a body contribution (ADR 0170, §5).":
-    'Добавляет состояние ячеек и атрибут `aria-multiselectable` корневого элемента при отображении строк (ADR 0170, §5).',
+  "Cell state and the root's `aria-multiselectable` — as a body contribution.":
+    'Добавляет состояние ячеек и атрибут `aria-multiselectable` корневого элемента при отображении строк.',
   'Feature that derives faceted row models, unique values, and min/max values for filters. These APIs are deliberately not memoized at this layer: the stock `createFaceted*` factories memoize internally (like every other stock row model), and an extra memo layer here would freeze custom factories whose data changes independently of the faceted row model. Custom factories own their memoization.':
     'Формирует фасетные модели строк, уникальные значения и границы для фильтров. Стандартные фабрики `createFaceted*` кешируют результаты самостоятельно. Дополнительный кеш мог бы скрыть изменения данных пользовательской фабрики, независимые от фасетной модели строк. Пользовательские фабрики управляют кешем самостоятельно.',
   'Feature that adds per-column filtering state, options, and column/table filter APIs.':
@@ -1252,10 +1240,10 @@ export const plugins: Record<string, string> = {
     'Добавляет состояние группировки колонок и методы работы со сгруппированными строками.',
   'Selected row count.': 'Число выбранных строк.',
   'Table summary trigger.': 'Кнопка сводки таблицы.',
-  'Cell attributes, the measurement probe and the root hook — as a body contribution (ADR 0170, §3).':
-    'Добавляет атрибуты ячеек, измерительный элемент и хук корневого элемента при отображении строк (ADR 0170, §3).',
-  "Branches of the window's rows, a layer in the indent cell and a theme attribute — as a body contribution (ADR 0170, §5).":
-    'Добавляет ветви строк видимого окна, слой в ячейке отступа и атрибут темы при отображении строк (ADR 0170, §5).',
+  'Cell attributes, the measurement probe and the root hook — as a body contribution.':
+    'Добавляет атрибуты ячеек, измерительный элемент и хук корневого элемента при отображении строк.',
+  "Branches of the window's rows, a layer in the indent cell and a theme attribute — as a body contribution.":
+    'Добавляет ветви строк видимого окна, слой в ячейке отступа и атрибут темы при отображении строк.',
   'Undo the last change tracked by editHistory().':
     'Отменяет последнее изменение из истории editHistory().',
   'Draft actions from unsavedChanges().':
@@ -1276,8 +1264,8 @@ export const plugins: Record<string, string> = {
     'Проверяет наличие хотя бы одной ячейки в областях. Для пустого массива или пустых областей возвращает отрицательный ответ.',
   'Select rows with an optional presentation for the header control.':
     'Выбор строк с возможностью заменить элемент управления в заголовке.',
-  "A client group row isn't in the slice (ADR 0185, §1): its leaves tell whether it's selected. The fill, `aria-selected` and the checkbox read the regular row methods.":
-    'Строка клиентской группы не входит в состояние выбора (ADR 0185, §1). Выбор определяется по листьям. Заливка, `aria-selected` и флажок используют стандартные методы строки.',
+  "A client group row isn't in the slice: its leaves tell whether it's selected. The fill, `aria-selected` and the checkbox read the regular row methods.":
+    'Строка клиентской группы не входит в состояние выбора. Выбор определяется по листьям. Заливка, `aria-selected` и флажок используют стандартные методы строки.',
   'Feature that adds row selection state and APIs for row and page selection.':
     'Добавляет состояние выбора строк и методы выбора строк и страниц.',
   'Add the draft panel to the toolbar.':
@@ -1294,10 +1282,10 @@ export const plugins: Record<string, string> = {
     'Настройки встроенного отображения пользовательских меню действий.',
   'Disable the renderer supplied by this plugin.':
     'Отключает отображение меню этим плагином.',
-  'An application entry (ADR 0222, §12).': 'Запись приложения (ADR 0222, §12).',
+  'An application entry.': 'Запись приложения.',
   'Target of the flash and the selection.': 'Объект подсветки и выделения.',
-  'Outcome of the last draft apply (ADR 0227, §1): the alert follows it. A new apply replaces the entry.':
-    'Результат последнего применения черновиков определяет уведомление (ADR 0227, §1). Следующее применение заменяет запись.',
+  'Outcome of the last draft apply: the alert follows it. A new apply replaces the entry.':
+    'Результат последнего применения черновиков определяет уведомление. Следующее применение заменяет запись.',
   'The whole request failed: the reason; `refused` — all edits of the apply.':
     'Причина сбоя всего запроса. В `refused` входят все изменения из запроса.',
   'Apply id — the same `batch` as on its failures.':
@@ -1306,10 +1294,10 @@ export const plugins: Record<string, string> = {
   'Applies the unsaved changes again in one `onCommitEdits` call: after a whole-request failure — the same set, otherwise the refused ones. Nothing to retry — no field.':
     'Повторяет сохранение одним вызовом `onCommitEdits`. После сбоя всего запроса повторяет весь набор, иначе только отклонённые изменения. Если повторять нечего, поле отсутствует.',
   'Cell and row edits saved.': 'Сохранённые изменения ячеек и строк.',
-  '"To first column" button in the status bar (ADR 0105)':
-    'Кнопка «К первой колонке» в строке состояния (ADR 0105).',
-  '"Back to top" button in the status bar (ADR 0082): tooltip and accessible name':
-    'Подсказка и доступное имя кнопки «Наверх» в строке состояния (ADR 0082).',
+  '"To first column" button in the status bar':
+    'Кнопка «К первой колонке» в строке состояния.',
+  '"Back to top" button in the status bar: tooltip and accessible name':
+    'Подсказка и доступное имя кнопки «Наверх» в строке состояния.',
   'Which buttons to show; both by default.':
     'Какие кнопки показывать. По умолчанию видны обе.',
   '`false` disables the plugin.': 'При `false` плагин отключён.',
@@ -1323,10 +1311,10 @@ export const plugins: Record<string, string> = {
     'Число строк на листе с учётом заголовка. В Excel допустимо до 1 048 576 строк.',
   "Time zone for wall-clock date times; by default the export data's zone, otherwise the browser's.":
     'Часовой пояс для локальных даты и времени. По умолчанию берётся из данных экспорта, при отсутствии — из браузера.',
-  'Date filter (ADR 0047): conditions, presets, time field, month paging':
-    'Условия, предустановки, поле времени и навигация по месяцам в фильтре дат (ADR 0047).',
-  'Time field (ADR 0183, PK20): hour, minute and AM/PM segments, the list button':
-    'Сегменты часов, минут и AM/PM и кнопка списка в поле времени (ADR 0183, PK20).',
+  'Date filter: conditions, presets, time field, month paging':
+    'Условия, предустановки, поле времени и навигация по месяцам в фильтре дат.',
+  'Time field: hour, minute and AM/PM segments, the list button':
+    'Сегменты часов, минут и AM/PM и кнопка списка в поле времени.',
   'A product surface mounted while the cell context menu is open.':
     'Панель приложения, которая монтируется при открытии контекстного меню ячейки.',
   "Viewport coordinates of the pointer or the active cell's center.":
@@ -1335,12 +1323,12 @@ export const plugins: Record<string, string> = {
     'Запрашивает возврат фокуса в исходную ячейку при закрытии по Escape.',
   'A save batch: cell edits, new and removed rows.':
     'Пакет изменений для сохранения. Включает правки ячеек, новые и удалённые строки.',
-  'Id of the cell write operation — a paste, clear, bulk edit (ADR 0219, §6).':
-    'Идентификатор операции записи в ячейки при вставке, очистке или массовом редактировании (ADR 0219, §6).',
-  'Where the operation came from; none — "Apply" of drafts (ADR 0178).':
-    'Источник операции. Отсутствие значения означает применение черновиков (ADR 0178).',
-  'An edit of one cell in a save batch (ADR 0178, §5).':
-    'Изменение одной ячейки в пакете сохранения (ADR 0178, §5).',
+  'Id of the cell write operation — a paste, clear, bulk edit.':
+    'Идентификатор операции записи в ячейки при вставке, очистке или массовом редактировании.',
+  'Where the operation came from; none — "Apply" of drafts.':
+    'Источник операции. Отсутствие значения означает применение черновиков.',
+  'An edit of one cell in a save batch.':
+    'Изменение одной ячейки в пакете сохранения.',
   'The value currently in the data.': 'Текущее значение в данных.',
   'The typed text.': 'Введённый текст.',
   'Value in the column type.': 'Значение в типе колонки.',
@@ -1351,8 +1339,8 @@ export const plugins: Record<string, string> = {
   'The current value — for `conflict`.': 'Текущее значение при `conflict`.',
   "Draft in the column type — never lost silently; `undefined` — the text doesn't parse.":
     'Черновик в типе колонки. При ошибке разбора возвращается `undefined`, исходный текст сохраняется.',
-  "The server's refusal text — the draft was rejected (ADR 0041).":
-    'Сообщение сервера об отклонении черновика (ADR 0041).',
+  "The server's refusal text — the draft was rejected.":
+    'Сообщение сервера об отклонении черновика.',
   'Cell value at the start of the edit.':
     'Значение ячейки в начале редактирования.',
   'Draft as text.': 'Текст черновика.',
@@ -1362,14 +1350,14 @@ export const plugins: Record<string, string> = {
     'Текущее значение. Передаётся только при внешнем изменении во время редактирования.',
   "The typed text; for an editor without a field — the value's text in the table's language.":
     'Введённый текст. Для редактора без поля — текстовое представление значения на языке таблицы.',
-  'New value in the column type: a number, `Date`, record, array (ADR 0175, ED1).':
-    'Новое значение в типе колонки — число, `Date`, запись или массив (ADR 0175, ED1).',
+  'New value in the column type: a number, `Date`, record, array.':
+    'Новое значение в типе колонки — число, `Date`, запись или массив.',
   '`canEditCell` — whether to show the edit button for a cell context.':
     'Предикат `canEditCell` определяет видимость кнопки редактирования для конкретной ячейки.',
-  "Default cell editor; the column's and its type's `editor` take precedence (ADR 0175, ED3).":
-    'Стандартный редактор ячейки. Приоритет имеют настройки `editor` колонки и её типа (ADR 0175, ED3).',
-  'Commits a new cell value. A promise is a save with a pending state: the cell waits for its outcome without blocking edits of other cells (ADR 0041). A saved row in the answer — right away or as a promise — goes into the server row model cache (ADR 0139). `signal` is aborted when the user cancels the pending save (ADR 0177, §8).':
-    'Подтверждает новое значение. При возврате промиса ячейка ждёт сохранения, остальные ячейки можно редактировать (ADR 0041). Сохранённая строка из ответа или результата промиса попадает в кеш серверной модели строк (ADR 0139). При отмене сохранения прерывается `signal` (ADR 0177, §8).',
+  "Default cell editor; the column's and its type's `editor` take precedence.":
+    'Стандартный редактор ячейки. Приоритет имеют настройки `editor` колонки и её типа.',
+  'Commits a new cell value. A promise is a save with a pending state: the cell waits for its outcome without blocking edits of other cells. A saved row in the answer — right away or as a promise — goes into the server row model cache. `signal` is aborted when the user cancels the pending save.':
+    'Подтверждает новое значение. При возврате промиса ячейка ждёт сохранения, остальные ячейки можно редактировать. Сохранённая строка из ответа или результата промиса попадает в кеш серверной модели строк. При отмене сохранения прерывается `signal`.',
   "Saves a batch of drafts in one call. A promise shows pending on the batch's cells; the answer may refuse some cells (`refused`) — they get a failure on the object, the draft stays.":
     'Сохраняет пакет черновиков одним вызовом. При возврате промиса ячейки переходят в состояние ожидания. Для отклонённых ячеек (`refused`) регистрируется ошибка объекта, черновик сохраняется.',
 }

@@ -6,13 +6,13 @@ export interface RowGroupingLabels {
   group: string
   /** Tooltip of the ungroup button */
   ungroup: string
-  /** Transform kind in the list of the "Columns" menu (ADR 0204) */
+  /** Transform kind in the list of the "Columns" menu */
   transformName: string
   /** Grouping by a hidden column — in the accessible name of its item */
   transformDescription: string
   /** Grouping level of a hidden column (`position` of `total`) */
   transformLevel: (position: number, total: number) => string
-  /** Grouping summary button in the toolbar and its popover title (ADR 0204, §5) */
+  /** Grouping summary button in the toolbar and its popover title */
   grouping: string
   /** Remove a column's grouping level in the summary */
   removeGrouping: (column: string) => string

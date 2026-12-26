@@ -3,7 +3,7 @@ import { defineLabels } from '../../../../grid/engine/src/localization'
 
 export interface ColumnDraggingLabels {
   shortcutMove: string
-  /** Refusal text of a column move when the server sent none (ADR 0114) */
+  /** Refusal text of a column move when the server sent none */
   moveColumnFailed: string
   /** Announcement that a column move was refused */
   announceColumnMoveFailed: (error: string) => string

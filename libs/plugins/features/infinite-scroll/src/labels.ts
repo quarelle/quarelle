@@ -7,10 +7,10 @@ export interface InfiniteScrollLabels {
   rowsInTableOf: (count: number, total: number) => string
   loadedRows: (count: number) => string
   loadedRowsOf: (count: number, total: number) => string
-  /** Short counter forms in a narrow status bar (ADR 0083, TX6); never truncated */
+  /** Short counter forms in a narrow status bar; never truncated */
   loadedRowsShort: (count: number) => string
   loadedRowsOfShort: (count: number, total: number) => string
-  /** Load-more error row (ADR 0081): text and the retry button */
+  /** Load-more error row: text and the retry button */
   loadMoreFailed: string
   /** Announcement that a load-more block arrived */
   announceMoreLoaded: (count: number) => string

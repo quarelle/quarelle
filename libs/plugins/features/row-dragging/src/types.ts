@@ -40,12 +40,12 @@ export interface RowDragEnd {
   previousParentId?: string
   /** Position among siblings after the move. */
   index: number
-  /** Position among siblings before the move (ADR 0222, §13). */
+  /** Position among siblings before the move. */
   previousIndex: number
-  /** The move was made by the edit history: undo or redo (ADR 0222, §13). */
+  /** The move was made by the edit history: undo or redo. */
   source?: 'undo' | 'redo'
   /**
-   * Server grouping (ADR 0159, §5): the group's grouping column values after the move — column →
+   * Server grouping: the group's grouping column values after the move — column →
    * value.
    */
   groupValues?: Record<string, unknown>
@@ -55,12 +55,12 @@ export interface RowDragEnd {
 
 export interface RowDraggingHooks {
   /**
-   * A row was reordered (ADR 0112): `dragIndex`/`hoverIndex` are positions among the shown rows
+   * A row was reordered: `dragIndex`/`hoverIndex` are positions among the shown rows
    * before the move, `parentId`/`index` are the parent and the position among siblings after it.
    * A promise shows pending on the handle; a rejected lazy move returns the row.
    */
   onRowDragEnd: (props: RowDragEnd) => void | PromiseLike<unknown>
-  /** The drag ended without reordering (ADR 0040, §1). */
+  /** The drag ended without reordering. */
   onRowDragCancel?: (end: {
     rowId: string
     reason: SessionCancelReason
@@ -82,24 +82,23 @@ export interface RowDraggingOptions {
   /** Whether a row can be dragged; any row by default. To disable the plugin — `enabled`. */
   canDragRow?: (row: Row<any, any>) => boolean
   /**
-   * Pause over a collapsed group after which it expands, ms; 500 by default, `0` — never expand
-   * (ADR 0109).
+   * Pause over a collapsed group after which it expands, ms; 500 by default, `0` — never expand.
    */
   expandDelay?: number
   /**
    * A row was moved: its place after the move; a promise shows pending on the handle. In a lazy
-   * tree a move isn't allowed without it (ADR 0112).
+   * tree a move isn't allowed without it.
    */
   onRowDragEnd?: RowDraggingHooks['onRowDragEnd']
   /**
    * Revert the move when the `onRowDragEnd` promise rejects; `true` by default. `false` — the
-   * client keeps the new order, a mismatch with the server is allowed (ADR 0114).
+   * client keeps the new order, a mismatch with the server is allowed.
    */
   revertOnReject?: boolean
-  /** The drag was cancelled: Escape, a drop outside, disallowed on the fly, the row went away (ADR 0040). */
+  /** The drag was cancelled: Escape, a drop outside, disallowed on the fly, the row went away. */
   onRowDragCancel?: RowDraggingHooks['onRowDragCancel']
   /**
-   * The new data order after the move — as a function of the previous one (ADR 0120, §4): the
+   * The new data order after the move — as a function of the previous one: the
    * application applies it to its `data`.
    */
   onRowOrderChange?: (updater: Updater<any[]>) => void

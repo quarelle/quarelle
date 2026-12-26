@@ -40,7 +40,7 @@ export interface ColumnSortingOptions extends Omit<
   removal?: boolean
   /**
    * In server mode, a rejection of the `onToggleColumnSort` promise reverts the sort (true by
-   * default); `false` — the new sort stays (ADR 0116).
+   * default); `false` — the new sort stays.
    */
   revertOnReject?: boolean
   /** Multi-sort: `true`/`undefined` — Shift+click; `false` — off; an object — fine-tuned. */

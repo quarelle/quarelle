@@ -42,13 +42,13 @@ export interface GridIcons {
   group: IconComponent
   /** A grouped column (the same as `group` by default) */
   grouped: IconComponent
-  /** Column summary — the function of the total and group values (ADR 0230) */
+  /** Column summary — the function of the total and group values */
   summary: IconComponent
   /** Expand rows */
   expand: IconComponent
   /** An expanded row: by default the same chevron, rotated; a custom icon isn't rotated */
   expanded: IconComponent
-  /** Expand all rows — the button in the expand column header (ADR 0160): a double chevron */
+  /** Expand all rows — the button in the expand column header: a double chevron */
   expandAll: IconComponent
   /** Collapse all rows: by default the same chevron, rotated; a custom icon isn't rotated */
   collapseAll: IconComponent
@@ -62,7 +62,7 @@ export interface GridIcons {
   edit: IconComponent
   /** Columns menu button in the toolbar */
   columns: IconComponent
-  /** "View settings" button in the toolbar (ADR 0215) */
+  /** "View settings" button in the toolbar */
   viewSettings: IconComponent
   /** Opens the list of active status bar indicators. */
   statusSummary: IconComponent
@@ -76,75 +76,75 @@ export interface GridIcons {
   search: IconComponent
   /** Clear a field and remove a filter in the summary */
   clear: IconComponent
-  /** Search field hint: which columns are searched (ADR 0053) */
+  /** Search field hint: which columns are searched */
   info: IconComponent
   /** The "Hide column" item in the header kebab */
   hideColumn: IconComponent
-  /** A hidden column in the "Columns" menu: remove its sort, filter and grouping (ADR 0204) */
+  /** A hidden column in the "Columns" menu: remove its sort, filter and grouping */
   clearColumnTransforms: IconComponent
   /** Pagination buttons: first / previous / next / last page */
   firstPage: IconComponent
   previousPage: IconComponent
   nextPage: IconComponent
   lastPage: IconComponent
-  /** Month paging in the date filter calendar (ADR 0047) */
+  /** Month paging in the date filter calendar */
   previousMonth: IconComponent
   nextMonth: IconComponent
-  /** Button with the hour and minute list next to the time field (ADR 0183, PK20) */
+  /** Button with the hour and minute list next to the time field */
   chooseTime: IconComponent
-  /** A menu item whose action was rejected (ADR 0078) */
+  /** A menu item whose action was rejected */
   actionFailed: IconComponent
-  /** The "Paste" answer to the question before pasting (ADR 0219, WR3); "Don't paste" uses `clear` */
+  /** The "Paste" answer to the question before pasting; "Don't paste" uses `clear` */
   pasteConfirm: IconComponent
   /** Error indicator for a failed popup entry action. */
   loadMoreFailed: IconComponent
   /** Retry action in error states. */
   retry: IconComponent
-  /** Illustration of empty-table stubs (ADR 0123) */
+  /** Illustration of empty-table stubs */
   emptyState: IconComponent
   /** Initial load failure. Falls back to a custom emptyState if supplied. */
   loadErrorState?: IconComponent
-  /** Load error banner (ADR 0096) */
+  /** Load error banner */
   loadFailed: IconComponent
-  /** An `Alert` in the success tone without its own icon (ADR 0227) */
+  /** An `Alert` in the success tone without its own icon */
   alertSuccess: IconComponent
-  /** An `Alert` in the neutral tone without its own icon (ADR 0227) */
+  /** An `Alert` in the neutral tone without its own icon */
   alertNeutral: IconComponent
   /** Warning symbol for Alert. */
   alertWarning?: IconComponent
-  /** "Back to top" button in the status bar (ADR 0082) */
+  /** "Back to top" button in the status bar */
   backToTop: IconComponent
-  /** Failure log button in the toolbar (ADR 0177) */
+  /** Failure log button in the toolbar */
   failureLog: IconComponent
-  /** Illustration of an empty failure log (ADR 0177) */
+  /** Illustration of an empty failure log */
   failureLogEmpty: IconComponent
-  /** Unsaved-changes panel button in the toolbar (ADR 0178) */
+  /** Unsaved-changes panel button in the toolbar */
   unsavedChanges: IconComponent
-  /** "Apply" of a draft in the panel (ADR 0178) */
+  /** "Apply" of a draft in the panel */
   draftApply: IconComponent
-  /** "Discard" of a draft in the panel (ADR 0178) */
+  /** "Discard" of a draft in the panel */
   draftDiscard: IconComponent
-  /** Illustration of an empty unsaved-changes panel (ADR 0178) */
+  /** Illustration of an empty unsaved-changes panel */
   unsavedChangesEmpty: IconComponent
-  /** "Undo" in the toolbar and menu (ADR 0222) */
+  /** "Undo" in the toolbar and menu */
   undo: IconComponent
-  /** "Redo" in the toolbar and menu (ADR 0222) */
+  /** "Redo" in the toolbar and menu */
   redo: IconComponent
-  /** Edit history button in the toolbar (ADR 0222) */
+  /** Edit history button in the toolbar */
   editHistory: IconComponent
-  /** Illustration of an empty edit history (ADR 0222) */
+  /** Illustration of an empty edit history */
   editHistoryEmpty: IconComponent
-  /** "To first column" button in the status bar (ADR 0105) */
+  /** "To first column" button in the status bar */
   backToStart: IconComponent
-  /** A menu item disabled with a reason (ADR 0078) */
+  /** A menu item disabled with a reason */
   actionBlocked: IconComponent
-  /** A section menu item and the section's "back" row (ADR 0079) */
+  /** A section menu item and the section's "back" row */
   submenu: IconComponent
   menuBack: IconComponent
-  /** Autofit width to content (ADR 0217): one column and all columns */
+  /** Autofit width to content: one column and all columns */
   autosizeColumn: IconComponent
   autosizeAllColumns: IconComponent
-  /** Export panel axis options (ADR 0074): rows and columns */
+  /** Export panel axis options: rows and columns */
   exportRowsAll: IconComponent
   exportRowsView: IconComponent
   exportRowsPage: IconComponent

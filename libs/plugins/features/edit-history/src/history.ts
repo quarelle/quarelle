@@ -65,7 +65,7 @@ import {
 
 export const ID = 'editHistory'
 
-/** An application entry (ADR 0222, §12). */
+/** An application entry. */
 export interface AppHistoryEntry {
   label: string
   /** Target of the flash and the selection. */
@@ -77,7 +77,7 @@ export interface AppHistoryEntry {
 export type EditHistorySource = CellsWritten['source'] | 'app'
 
 /**
- * A change the history can record (ADR 0222, §16): the kind, cells, rows and a move; an
+ * A change the history can record: the kind, cells, rows and a move; an
  * application entry has its label.
  */
 export interface EditHistoryChange {

@@ -2,7 +2,7 @@
 import { defineLabels } from '../../../../grid/engine/src/localization'
 
 export interface FailureLogLabels {
-  /** Failure log: the popover title (ADR 0177, §7). */
+  /** Failure log: the popover title. */
   failureLog: string
   /** Empty failure log. */
   failureLogEmpty: string
@@ -10,16 +10,16 @@ export interface FailureLogLabels {
   failureLogEmptyDescription: string
   /** Failure log button with the number of entries. */
   failureLogButton: (count: number) => string
-  /** Dismiss all log entries when none of them has an edit (ADR 0227, §6). */
+  /** Dismiss all log entries when none of them has an edit. */
   failureClearAll: string
-  /** Discard the edits of all entries and dismiss the rest (ADR 0227, §6). */
+  /** Discard the edits of all entries and dismiss the rest. */
   failureDiscardAll: string
   /** The question before discarding all edits: their number. */
   failureDiscardAllQuestion: (count: number) => string
   /** Question buttons: discard and keep the edits. */
   failureDiscardAllConfirm: string
   failureDiscardAllDecline: string
-  /** Log group: discard its edits (ADR 0227, §4). */
+  /** Log group: discard its edits. */
   failureDiscardGroup: string
   /** Log group: dismiss its entries without edits. */
   failureCloseGroup: string
@@ -31,11 +31,11 @@ export interface FailureLogLabels {
   failureShow: string
   /** Log entry: dismiss it. */
   failureClose: string
-  /** Scrolling to the entry's target failed (ADR 0227, §7). */
+  /** Scrolling to the entry's target failed. */
   targetNotFound: string
   /** Announcement of a new log entry: the number of entries. */
   announceFailureLogged: (count: number) => string
-  /** Hint of an entry's dot (ADR 0224). */
+  /** Hint of an entry's dot. */
   markHint: string
 }
 

@@ -32,7 +32,7 @@ export interface RunCellActionOptions {
    * `aria-busy`.
    */
   indicator?: 'cell' | 'control'
-  /** Catalog action — the name of the failure entry and the outcome announcement (ADR 0182, §5). */
+  /** Catalog action — the name of the failure entry and the outcome announcement. */
   action?: ActionRef
   /** Action name from the application — already translated; without `action` and `label` — "Saving". */
   label?: string

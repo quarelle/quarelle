@@ -1,6 +1,6 @@
 export const ui: Record<string, string> = {
-  'Active state of a button (ADR 0129): icon color and a badge — a dot or a number. Only a button that is passed `active` has the badge node.':
-    'Активное состояние кнопки (ADR 0129) задаёт цвет иконки и метку в виде точки или числа. Метка создаётся только при передаче `active`.',
+  'Active state of a button: icon color and a badge — a dot or a number. Only a button that is passed `active` has the badge node.':
+    'Активное состояние кнопки задаёт цвет иконки и метку в виде точки или числа. Метка создаётся только при передаче `active`.',
   'Inclusive local dates. A missing endpoint is represented by null.':
     'Локальные даты включительно. Отсутствующую границу обозначает null.',
   'First day, YYYY-MM-DD.': 'Первый день в формате YYYY-MM-DD.',
@@ -23,8 +23,8 @@ export const ui: Record<string, string> = {
   'Allows focus and copying but prevents editing.':
     'Разрешает фокус и копирование, запрещает редактирование.',
   'Content before the input.': 'Содержимое перед полем ввода.',
-  "Shared props of the kit's derived buttons (ADR 0128): busy state, the disabled tooltip and the tone — as in the base.":
-    'Общие свойства производных кнопок (ADR 0128). Состояние ожидания, подсказка недоступной кнопки и тон работают как у базовой кнопки.',
+  "Shared props of the kit's derived buttons: busy state, the disabled tooltip and the tone — as in the base.":
+    'Общие свойства производных кнопок. Состояние ожидания, подсказка недоступной кнопки и тон работают как у базовой кнопки.',
   'Shows progress and blocks repeated activation while preserving focus.':
     'Показывает ход операции и блокирует повторную активацию с сохранением фокуса.',
   'Use value or defaultValue for input text and start or end for adjacent content.':
@@ -94,8 +94,8 @@ export const ui: Record<string, string> = {
     'Сегмент часов и соответствующая колонка выбора.',
   'Minute segment and picker column.':
     'Сегмент минут и соответствующая колонка выбора.',
-  'Action tone (ADR 0206): `danger` — the action irreversibly loses user data.':
-    'Тон действия (ADR 0206). Значение `danger` означает необратимую потерю пользовательских данных.',
+  'Action tone: `danger` — the action irreversibly loses user data.':
+    'Тон действия. Значение `danger` означает необратимую потерю пользовательских данных.',
   'Options for a tooltip attached to a single trigger.':
     'Параметры подсказки для одного элемента.',
   'Settings for a UI subtree. Omitted values inherit from the closest provider.':
@@ -205,8 +205,8 @@ export const ui: Record<string, string> = {
     'Пустой результат со стандартной иллюстрацией текущей темы.',
   'Validate on submission using inline field messages and focus the first invalid control.':
     'Проверяет поля при отправке, показывает ошибки рядом с ними и переводит фокус на первое поле с ошибкой.',
-  "The kit's icon button (ADR 0098) built on Base UI Button: default side `--qrl-comp-button-size`, icon `--qrl-comp-button-icon-size` (suffixes `-compact` and `-xs` for smaller buttons), shape `circle` or `square`, palette shared with `Button`; `label` is the accessible name and the tooltip. Derived buttons are built from it.":
-    'Кнопка с иконкой на основе Base UI Button (ADR 0098). Размеры кнопки и иконки задают `--qrl-comp-button-size` и `--qrl-comp-button-icon-size`. Для уменьшенных размеров используются суффиксы `-compact` и `-xs`. Форма — `circle` или `square`, палитра общая с `Button`. Свойство `label` задаёт доступное имя и подсказку. Служит основой для производных кнопок.',
+  "The kit's icon button built on Base UI Button: default side `--qrl-comp-button-size`, icon `--qrl-comp-button-icon-size` (suffixes `-compact` and `-xs` for smaller buttons), shape `circle` or `square`, palette shared with `Button`; `label` is the accessible name and the tooltip. Derived buttons are built from it.":
+    'Кнопка с иконкой на основе Base UI Button. Размеры кнопки и иконки задают `--qrl-comp-button-size` и `--qrl-comp-button-icon-size`. Для уменьшенных размеров используются суффиксы `-compact` и `-xs`. Форма — `circle` или `square`, палитра общая с `Button`. Свойство `label` задаёт доступное имя и подсказку. Служит основой для производных кнопок.',
   'Placeholder for the first page of options.':
     'Заглушка первой страницы вариантов.',
   'A failed initial load. The caller owns the request and its result.':
@@ -275,8 +275,8 @@ export const ui: Record<string, string> = {
     'Запись с необязательными основным и дополнительными действиями.',
   'A single panel destination. Its owner controls the active level.':
     'Переход в один раздел панели. Активным уровнем управляет владелец.',
-  'Segments (ADR 0074): choosing one of a few short options — a track with a raised frame around the selected one that moves to the new choice. Base UI `radiogroup` semantics: arrows move the selection, Tab lands on the selected one.':
-    'Выбор одного из нескольких коротких вариантов (ADR 0074). Рамка на дорожке перемещается к выбранному пункту. Используется семантика `radiogroup` из Base UI. Стрелки меняют выбор, Tab переводит фокус на выбранный пункт.',
+  'Segments: choosing one of a few short options — a track with a raised frame around the selected one that moves to the new choice. Base UI `radiogroup` semantics: arrows move the selection, Tab lands on the selected one.':
+    'Выбор одного из нескольких коротких вариантов. Рамка на дорожке перемещается к выбранному пункту. Используется семантика `radiogroup` из Base UI. Стрелки меняют выбор, Tab переводит фокус на выбранный пункт.',
   'Choose one or more options. Changes apply immediately.':
     'Выбор одного или нескольких вариантов. Изменения применяются сразу.',
   'Indicates work in progress without estimating its duration.':

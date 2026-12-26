@@ -29,13 +29,13 @@ export {
 /**
  * The application's label dictionary: a value is a template string with `{name}` or a function,
  * as in `GridLabels`; labels with `count` also have word-form keys `<key>_<form>`; owner labels
- * use `<owner>.<key>` keys (ADR 0182, §8).
+ * use `<owner>.<key>` keys.
  */
 export type LabelDictionary = CoreLabelDictionary & PluginDictionary
 
 /**
  * A dictionary without keys missing from `LabelDictionary`: TypeScript flags an excess property
- * only on a literal; this flags it on a JSON module too (ADR 0182, AN21). A type with arbitrary
+ * only on a literal; this flags it on a JSON module too. A type with arbitrary
  * keys (`Record<string, string>`) passes: the table checks it in development.
  */
 export type ExactLabelDictionary<D> = D & {

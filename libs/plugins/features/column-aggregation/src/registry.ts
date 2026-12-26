@@ -38,7 +38,7 @@ export interface ColumnAggregationOptions {
   /** Whether a column's summary can be changed; `false` — no item (SU6). */
   canSummarizeColumn?: (column: AggregationColumn) => boolean
   /**
-   * A server refusal reverts the choice (true by default); `false` — the new choice stays (ADR 0116).
+   * A server refusal reverts the choice (true by default); `false` — the new choice stays.
    */
   revertOnReject?: boolean
 }

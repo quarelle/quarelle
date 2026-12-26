@@ -38,14 +38,14 @@ export interface ResizeSplitterProps {
   isResizing: boolean
   onResize: (event: unknown) => void
   onResizeEnd: (event: unknown) => void
-  /** The resize drag ended without a result (ADR 0040, §1). */
+  /** The resize drag ended without a result. */
   onResizeCancel: (reason: SessionCancelReason) => void
   /** Escape during the drag — cancel it. */
   onEscape: () => void
   onResetSize: (event: unknown) => void
   /** Changes the width by `delta` px from the keyboard or the menu. */
   onResizeBy: (delta: number) => void
-  /** Fits the width to content: one column or all (ADR 0217). */
+  /** Fits the width to content: one column or all. */
   onAutosize?: (source: 'pointer' | 'keyboard') => void
   onAutosizeAll?: (source: 'pointer' | 'keyboard') => void
   size: number
@@ -53,9 +53,9 @@ export interface ResizeSplitterProps {
   /** `undefined` — no upper bound. */
   maxSize?: number
   disabled?: boolean
-  /** The table — to announce a menu load failure (ADR 0061). */
+  /** The table — to announce a menu load failure. */
   table?: unknown
-  /** The grip's column — the target of key actions in the debug-action channel (ADR 0125). */
+  /** The grip's column — the target of key actions in the debug-action channel. */
   columnId?: string
 }
 

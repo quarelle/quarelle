@@ -19,7 +19,7 @@ export interface PaginationLabels {
   pageOfTotal: (pages: number) => string
   /** Row range of the current page: "1–25 of 1000" */
   pageRange: (from: number, to: number, total: number) => string
-  /** Row range of the page when the total is unknown: "1–25 of many" (ADR 0158) */
+  /** Row range of the page when the total is unknown: "1–25 of many" */
   pageRangeOfMany: (from: number, to: number) => string
   /** Page change announcement */
   pageAnnouncement: (page: number, pages: number) => string

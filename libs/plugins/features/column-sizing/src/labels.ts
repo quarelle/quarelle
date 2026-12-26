@@ -9,7 +9,7 @@ export interface ColumnSizingLabels {
   widenColumn: string
   narrowColumn: string
   resetColumnWidth: string
-  /** Autofit width to content (ADR 0217): handle menu and kebab items */
+  /** Autofit width to content: handle menu and kebab items */
   autosizeColumn: string
   autosizeAllColumns: string
   /** Action: cancel a resize drag */

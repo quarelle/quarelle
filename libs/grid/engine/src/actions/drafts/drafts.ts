@@ -53,11 +53,11 @@ export const draftValueDetails = (
     { label: labels.draftNow, value: now },
   ] as const
 
-/** Behavior of a draft kind (ADR 0178, §1, DR3). */
+/** Behavior of a draft kind. */
 export interface DraftKind {
   kind: string
   /**
-   * Catalog action of the kind's owner (ADR 0182, §5): the unsaved-changes panel names the entry
+   * Catalog action of the kind's owner: the unsaved-changes panel names the entry
    * with it — what kind of draft it is.
    */
   action: string
@@ -72,14 +72,14 @@ export interface DraftKind {
     draft: Draft,
     table: unknown,
   ) => string | undefined
-  /** Applies the draft; a promise means pending, its rejection is a failure on the object (ADR 0177). */
+  /** Applies the draft; a promise means pending, its rejection is a failure on the object. */
   apply: (table: unknown, draft: Draft) => unknown
   /** Applies the kind's drafts in one action (a batch); without the field — one by one. */
   applyAll?: (table: unknown, drafts: readonly Draft[]) => unknown
   /** Panel section title for drafts of a kind with a column target (DR44); without it — the kind's label. */
   sectionLabel?: (labels: GridLabels) => string
   /**
-   * Unfinished input of the kind outside the registry (an open cell edit, ADR 0178, §5): a slice
+   * Unfinished input of the kind outside the registry (an open cell edit): a slice
    * and a flag. The panel counts it, "Apply all" passes it to `applyAll`.
    */
   openKey?: string
@@ -90,10 +90,10 @@ export interface DraftKind {
   active?: (table: unknown) => boolean
   /**
    * What the draft changes: the data or the view of the selection. "Apply all" applies data
-   * first, then the view (ADR 0178, §5); without the field — data.
+   * first, then the view; without the field — data.
    */
   stage?: 'data' | 'view'
-  /** A row draft changes how the row looks in the body: new or removed (ADR 0178, §7). */
+  /** A row draft changes how the row looks in the body: new or removed. */
   rowMark?: RowDraftMark
 }
 

@@ -39,15 +39,15 @@ export interface DataTypeFields<TData = any> {
   formatValue?: (value: unknown, row: TData) => string
   /** Alignment in the cell and header; start by default (DT9). */
   align?: DataTypeAlign
-  /** Custom parsing of editor text (ADR 0139). */
+  /** Custom parsing of editor text. */
   parseValue?: (text: string, row: TData) => unknown
   /** Custom-format cell value → date: display, sorting, filter and export (DT10, DT13). */
   parseDate?: (value: unknown) => DateCellValue
-  /** Date → custom-format cell value: how the date editor writes it (ADR 0175, ED15). */
+  /** Date → custom-format cell value: how the date editor writes it. */
   formatDate?: (date: Date) => unknown
-  /** Key of an `object` record: equality, filter and grouping; the `id` field by default (TY1). */
+  /** Key of an `object` record: equality, filter and grouping; the `id` field by default. */
   getKey?: (value: any) => unknown
-  /** Label of an `object` record; `label` by default, then `name`, then the key (TY1). */
+  /** Label of an `object` record; `label` by default, then `name`, then the key. */
   getLabel?: (value: any) => string
 }
 

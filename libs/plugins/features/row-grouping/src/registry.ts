@@ -23,11 +23,11 @@ export interface RowGroupingOptions extends Omit<
   /** `false` disables the plugin. */
   enabled?: boolean
   /**
-   * A group row stays under the header while its rows are visible; nested ones stack
-   * (ADR 0160, §3). Off by default.
+   * A group row stays under the header while its rows are visible; nested ones stack.
+   * Off by default.
    */
   stickyRows?: boolean
-  /** `false` — no data row count in the group row (ADR 0184, §8). */
+  /** `false` — no data row count in the group row. */
   groupRowCount?: boolean
 }
 

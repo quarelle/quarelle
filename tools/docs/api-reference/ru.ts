@@ -31,17 +31,17 @@ export const descriptions = {
     ...core,
     'Extra CSS class on the grid wrapper (the one with `.data-grid-theme`).':
       'Дополнительный CSS-класс контейнера таблицы с классом `.data-grid-theme`.',
-    "Theme (ADR 0090): 'auto' follows `.dark` on an ancestor, 'light' and 'dark' are fixed.":
-      "Тема (ADR 0090). В режиме 'auto' определяется классом `.dark` у предка. Режимы 'light' и 'dark' задают тему явно.",
+    "Theme: 'auto' follows `.dark` on an ancestor, 'light' and 'dark' are fixed.":
+      "Тема. В режиме 'auto' определяется классом `.dark` у предка. Режимы 'light' и 'dark' задают тему явно.",
     'Component adapters scoped to this grid and its portals.':
       'Адаптеры компонентов для этой таблицы и её порталов.',
-    "Increased contrast (ADR 0088): 'auto' follows the system setting prefers-contrast: more, 'more' — always, 'standard' — never.":
-      "Повышенная контрастность (ADR 0088). В режиме 'auto' учитывается системная настройка prefers-contrast: more, в режиме 'more' контрастность всегда повышена, в режиме 'standard' всегда обычная.",
+    "Increased contrast: 'auto' follows the system setting prefers-contrast: more, 'more' — always, 'standard' — never.":
+      "Повышенная контрастность. В режиме 'auto' учитывается системная настройка prefers-contrast: more, в режиме 'more' контрастность всегда повышена, в режиме 'standard' всегда обычная.",
     'number — height in px; string — in percent (50%, 100%); auto — a flexbox container with flex: 1.':
       'Число задаёт высоту в пикселях, строка — в процентах (50%, 100%). При auto используется flex-контейнер с flex: 1.',
     "Overrides the table's icons.": 'Заменяет иконки таблицы.',
-    'Table labels: a template string with `{name}` or a function; word forms use `<key>_<form>` keys (ADR 0132).':
-      'Подписи таблицы задаются шаблоном с `{name}` или функцией. Для форм слова используются ключи `<key>_<form>` (ADR 0132).',
+    'Table labels: a template string with `{name}` or a function; word forms use `<key>_<form>` keys.':
+      'Подписи таблицы задаются шаблоном с `{name}` или функцией. Для форм слова используются ключи `<key>_<form>`.',
     'number — max height in px; string — in percent.':
       'Максимальная высота. Число задаёт пиксели, строка — проценты.',
     'Open product shortcut help instead of the built-in sheet. Restore focus when it closes.':
@@ -50,8 +50,8 @@ export const descriptions = {
       'Элемент или ссылка на него для размещения всплывающих элементов внутри темы приложения за пределами области прокрутки.',
     'Replace the automatic status bar layout. Receives the current table. Hidden when enableStatusBar is false.':
       'Заменяет стандартную строку состояния. Получает текущую таблицу. При enableStatusBar равном false строка скрыта.',
-    'Custom empty-table stubs by reason (ADR 0123): `noData`, `noColumns`, `columnsHidden`, `filtered`, `loadError` and plugin reasons — a node or a function of `{ action, error }`. The grid decides which stub to show.':
-      'Заглушки пустой таблицы для `noData`, `noColumns`, `columnsHidden`, `filtered`, `loadError` и причин, заданных плагинами (ADR 0123). Передайте узел или функцию от `{ action, error }`. Таблица сама выбирает заглушку.',
+    'Custom empty-table stubs by reason: `noData`, `noColumns`, `columnsHidden`, `filtered`, `loadError` and plugin reasons — a node or a function of `{ action, error }`. The grid decides which stub to show.':
+      'Заглушки пустой таблицы для `noData`, `noColumns`, `columnsHidden`, `filtered`, `loadError` и причин, заданных плагинами. Передайте узел или функцию от `{ action, error }`. Таблица сама выбирает заглушку.',
     'Wrapper styles. Only theme token overrides also apply to built-in portals.':
       'Стили контейнера. Встроенные порталы наследуют только переопределённые токены темы.',
     'The table instance returned by useCreateTable.':
@@ -77,8 +77,8 @@ export const descriptions = {
       'Начальное значение части состояния, которой управляет таблица.',
     'New slice value after each change from inside the grid.':
       'Новое значение этой части состояния после каждого изменения внутри таблицы.',
-    'Business callback: the user changed column filters (after the debounce). With filters on the server (`dataMode`, ADR 0169) — a promise of the data request: the grid waits, a rejection marks the filter (ADR 0116).':
-      'Вызывается после изменения фильтров пользователем с учётом задержки. При серверной фильтрации (`dataMode`, ADR 0169) верните промис запроса. Таблица дождётся ответа и отметит фильтр при ошибке (ADR 0116).',
+    'Business callback: the user changed column filters (after the debounce). With filters on the server (`dataMode`) — a promise of the data request: the grid waits, a rejection marks the filter.':
+      'Вызывается после изменения фильтров пользователем с учётом задержки. При серверной фильтрации (`dataMode`) верните промис запроса. Таблица дождётся ответа и отметит фильтр при ошибке.',
   },
   ui: {
     ...ui,

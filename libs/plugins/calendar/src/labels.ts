@@ -2,7 +2,7 @@
 import { defineLabels } from '../../../grid/engine/src/localization'
 
 export interface CalendarLabels {
-  /** Date filter (ADR 0047): conditions, presets, time field, month paging */
+  /** Date filter: conditions, presets, time field, month paging */
   month: string
   year: string
   monthNavigation: string
@@ -10,7 +10,7 @@ export interface CalendarLabels {
   selectedDay: string
   previousMonth: string
   nextMonth: string
-  /** Time field (ADR 0183, PK20): hour, minute and AM/PM segments, the list button */
+  /** Time field: hour, minute and AM/PM segments, the list button */
   timeHours: string
   timeMinutes: string
   timeDayPeriod: string

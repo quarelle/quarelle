@@ -7,7 +7,7 @@ export interface FilteringLabels {
   summaryFilters: string
   summaryBoth: string
   tableSearchQuery: (query: string) => string
-  /** Short counter forms in a narrow status bar (ADR 0083, TX6); never truncated */
+  /** Short counter forms in a narrow status bar; never truncated */
   filteredRowsShort: (shown: number, total: number) => string
   /** Stub of an empty filtering result */
   noRowsMatchFilters: string

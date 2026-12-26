@@ -47,7 +47,7 @@ export interface SegmentsProps<V extends string = string> {
   'data-testid'?: string
 }
 /**
- * Segments (ADR 0074): choosing one of a few short options — a track with a raised frame around
+ * Segments: choosing one of a few short options — a track with a raised frame around
  * the selected one that moves to the new choice. Base UI `radiogroup` semantics: arrows move the
  * selection, Tab lands on the selected one.
  */

@@ -1,5 +1,5 @@
 /**
- * Column value options (ADR 0048, §1): the column's lookup defines the source.
+ * Column value options: the column's lookup defines the source.
  * A value's label is looked up in order: `options` → `getOptionLabel` → the cache of options
  * loaded by a lookup filter → the value itself as a string. Shared by cell rendering, quick
  * search, export and the filter, so plugins don't import each other.
@@ -18,13 +18,12 @@ export interface ColumnOption<
   /** Server mode: the row count shown next to an option in the filter. */
   count?: number
   /**
-   * Record of an option of an `object` column: `value` is its key, the editor saves the record
-   * (ADR 0175, ED8).
+   * Record of an option of an `object` column: `value` is its key, the editor saves the record.
    */
   record?: T
 }
 
-/** Internal loader with the lookup context bound and records normalized (ADR 0463). */
+/** Internal loader with the lookup context bound and records normalized. */
 export type NormalizedOptionsLoader = (
   search: string,
   context: { signal: AbortSignal },

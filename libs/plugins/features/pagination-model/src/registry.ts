@@ -21,7 +21,7 @@ export interface PaginationModelOptions {
   enabled?: boolean
   /**
    * Initial page size in top-level rows (25 by default). A state seed: the `pagination` slice owns
-   * the current size (ADR 0039).
+   * the current size.
    */
   initialPageSize?: number
   /** Page and its size set by the application; without it the grid keeps the slice. */

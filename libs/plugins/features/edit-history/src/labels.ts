@@ -4,7 +4,7 @@ import { defineLabels } from '../../../../grid/engine/src/localization'
 export interface EditHistoryLabels {
   shortcutUndo: string
   shortcutRedo: string
-  /** Undo the last edit (ADR 0222, §11). */
+  /** Undo the last edit. */
   undo: string
   /** Redo an undone edit. */
   redo: string
@@ -41,7 +41,7 @@ export interface EditHistoryLabels {
   announceUndone: (name: string) => string
   /** Redo announcement. */
   announceRedone: (name: string) => string
-  /** Cells changed since then and were skipped (ADR 0222, §6). */
+  /** Cells changed since then and were skipped. */
   announceConflicts: (count: number) => string
   /** Cells are no longer in the data — skipped (§7). */
   announceMissing: (count: number) => string

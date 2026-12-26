@@ -43,7 +43,7 @@ export type HighlightTarget =
   | { column: string }
   | RangeTarget
 
-/** Target of a flash and a highlight (ADR 0134, ADR 0152). */
+/** Target of a flash and a highlight. */
 export type FlashTarget = HighlightTarget
 
 export type HighlightTone = 'danger' | 'warning' | 'success' | (string & {})
@@ -59,7 +59,7 @@ export interface HighlightOptions {
   key?: string
   /** Text for screen readers: announced and kept as the target's `aria-description`. */
   label?: string
-  /** Scroll to the target: a row, cell or column (ADR 0104). */
+  /** Scroll to the target: a row, cell or column. */
   reveal?: boolean
 }
 

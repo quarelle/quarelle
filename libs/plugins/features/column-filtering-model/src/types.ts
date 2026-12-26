@@ -4,7 +4,7 @@ import type {
   OptionValue,
 } from '../../../../grid/engine/src/columns/columnOptions'
 
-/** Column filter type (ADR 0045, §2; ADR 0047, §1; ADR 0048): a set of conditions and UI. */
+/** Column filter type: a set of conditions and UI. */
 export type ColumnFilterType =
   | 'text'
   | 'number'
@@ -17,12 +17,12 @@ export type ColumnFilterType =
 
 export type { DateCellValue }
 
-/** A column filter derived from its data type (ADR 0172, DT12): the kind and refinements. */
+/** A column filter derived from its data type: the kind and refinements. */
 export type ColumnFilterDef =
   | ColumnFilterType
   | {
       type: ColumnFilterType
-      /** Boolean: the "Empty" option — a boolean filter always has it (ADR 0172). */
+      /** Boolean: the "Empty" option — a boolean filter always has it. */
       nullable?: boolean
       /** Date: a custom cell value → `Date`, milliseconds or ISO. */
       parse?: (value: unknown) => DateCellValue
@@ -55,7 +55,7 @@ export type TextFilter =
   | EmptinessFilter
 
 /** Граница `null` у «между» — открытый интервал с этой стороны. */
-/** Bound of a numeric condition; for a `numberString` column — a decimal string (ADR 0174). */
+/** Bound of a numeric condition; for a `numberString` column — a decimal string. */
 export type NumberBound = number | string
 
 export type NumberFilter =
@@ -73,7 +73,7 @@ export type BooleanFilter =
 export type DateFilterOperator =
   'on' | 'before' | 'after' | 'between' | 'preset' | 'empty' | 'notEmpty'
 
-/** A date preset: computed from "today" at the moment it's applied (ADR 0047, §3). */
+/** A date preset: computed from "today" at the moment it's applied. */
 export type DateFilterPreset =
   'today' | 'yesterday' | 'last7Days' | 'last30Days' | 'thisMonth' | 'thisYear'
 

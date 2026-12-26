@@ -152,7 +152,7 @@ type SlotDeclOf<TName extends string, TContext, THooks, TState> =
 /**
  * A slot in `definePlugin`: the component gets its slot's context and the plugin's channels,
  * typed from `hooks`/`state` of the same call. A component expecting another channel type
- * isn't assignable — a compile error in the `definePlugin` call (DP7).
+ * isn't assignable — a compile error in the `definePlugin` call.
  */
 export type PluginSlotDecl<THooks = Record<never, never>, TState = never> =
   | SlotDeclOf<

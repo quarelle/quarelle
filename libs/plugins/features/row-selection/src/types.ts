@@ -2,7 +2,7 @@
 import type { Row } from '../../../../grid/types/src'
 
 /**
- * Scope of "Select all" in the header (ADR 0179): rows after filters on all pages, the current
+ * Scope of "Select all" in the header: rows after filters on all pages, the current
  * page, or all data rows, and rows hidden by a filter.
  */
 export type SelectAllScope = 'filtered' | 'currentPage' | 'all'

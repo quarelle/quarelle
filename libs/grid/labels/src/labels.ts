@@ -9,12 +9,12 @@ export interface GridLabels {
   table: string
   /** Accessible name of the top toolbar (`aria-label` on `role="toolbar"`) */
   toolbar: string
-  /** Value of a boolean column cell for screen readers (ADR 0172, DT6) */
+  /** Value of a boolean column cell for screen readers */
   booleanTrue: string
   booleanFalse: string
   /** Accessible name of the header actions kebab button (`aria-label`/tooltip) */
   headerMenu: string
-  /** The "Settings" button (ADR 0215). */
+  /** The "Settings" button. */
   viewSettings: string
   /** The "Settings" button with active sections. */
   viewSettingsActive: (count: number) => string
@@ -22,7 +22,7 @@ export interface GridLabels {
   viewSettingsNone: string
   /** Short value of a section: how many are enabled. */
   viewSettingsActiveCount: (count: number) => string
-  /** Short value of a section: how many drafts (ADR 0178). */
+  /** Short value of a section: how many drafts. */
   viewSettingsDraftCount: (count: number) => string
   /** Short value of a section that is simply enabled. */
   viewSettingsOn: string
@@ -30,9 +30,9 @@ export interface GridLabels {
   viewSettingsSectionName: (section: string, value: string) => string
   /** Hidden-column icon next to a level name: tooltip and accessible name. */
   viewSettingsHiddenColumn: string
-  /** Hint of a level's dot (ADR 0224). */
+  /** Hint of a level's dot. */
   viewSettingsLevelHint: string
-  /** Keyboard shortcut summary and its search (ADR 0232, KX17–KX19). */
+  /** Keyboard shortcut summary and its search. */
   shortcuts: string
   shortcutsSearch: string
   shortcutsEmpty: string
@@ -68,7 +68,7 @@ export interface GridLabels {
   withActiveCount: (name: string, count: number) => string
   /** Announcement: a popover or menu module (`name` is the element's label) failed to load */
   loadFailed: (name: string) => string
-  /** Description of a menu item whose availability is being checked (ADR 0078) */
+  /** Description of a menu item whose availability is being checked */
   availabilityChecking: string
   /** Why an item is disabled when the availability check failed */
   availabilityCheckFailed: string
@@ -84,47 +84,47 @@ export interface GridLabels {
   announceActionDone: (name: string) => string
   /** Announcement: a menu action was rejected (`error` is the failure text) */
   announceActionFailed: (name: string, error: string) => string
-  /** Name and tooltip of a busy button and a pending menu item: cancel the action (ADR 0153) */
+  /** Name and tooltip of a busy button and a pending menu item: cancel the action */
   cancelAction: (name: string) => string
   /** Announcement: the action was cancelled */
   announceActionCancelled: (name: string) => string
   /** Cancel button in the pending alert of a server action */
   cancel: string
-  /** Pending alert of a server action (ADR 0153, §5) */
+  /** Pending alert of a server action */
   pendingSorting: string
   pendingFiltering: string
   pendingSearch: string
   pendingPage: string
   pendingGrouping: string
-  /** Pending alert of a column summary change (ADR 0230, §7) */
+  /** Pending alert of a column summary change */
   pendingAggregation: string
   pendingCopy: string
   pendingSelectPage: string
   pendingPaste: string
   pendingFill: string
-  /** Undo and redo are waiting for server row model rows (ADR 0222, §7) */
+  /** Undo and redo are waiting for server row model rows */
   pendingUndo: string
   pendingRedo: string
-  /** A cell write is waiting for the answer to the limit question (ADR 0223) */
+  /** A cell write is waiting for the answer to the limit question */
   pendingWrite: string
-  /** The write limit question and its buttons (ADR 0223, §2) */
+  /** The write limit question and its buttons */
   writeQuestion: (count: number) => string
   writeConfirm: string
   writeDecline: string
-  /** The question before pasting, in place of the pending alert, and its buttons (ADR 0219, WR3) */
+  /** The question before pasting, in place of the pending alert, and its buttons */
   pasteQuestionValue: (value: string) => string
   pasteQuestionCount: (count: number) => string
   pasteConfirm: string
   pasteDecline: string
   /** Pending alert of an action on the whole table: its name */
   pendingAction: (name: string) => string
-  /** Server action name in the cancellation announcement (ADR 0153, §8) */
+  /** Server action name in the cancellation announcement */
   actionSorting: string
   actionFiltering: string
   actionSearch: string
   actionPage: string
   actionGrouping: string
-  /** Action: column summary (ADR 0230, §7) */
+  /** Action: column summary */
   actionAggregation: string
   actionCopy: string
   actionSelectPage: string
@@ -133,19 +133,19 @@ export interface GridLabels {
   actionUndo: string
   actionRedo: string
   actionWrite: string
-  /** Accessible name of the "back" row of a menu section (ADR 0079) */
+  /** Accessible name of the "back" row of a menu section */
   menuBack: (section: string) => string
   /** Announcement: a menu section opened */
   announceMenuSection: (section: string) => string
   /** A menu section row whose items failed to load */
   sectionLoadFailed: string
-  /** Accessible name of a cell error dot without an edit button (ADR 0150) */
+  /** Accessible name of a cell error dot without an edit button */
   cellError: string
-  /** Retry a rejected save in the cell mark popover (ADR 0177). */
+  /** Retry a rejected save in the cell mark popover. */
   failureRetry: string
-  /** Discard a rejected cell change (ADR 0177). */
+  /** Discard a rejected cell change. */
   failureDiscard: string
-  /** Button of an action with an unapplied draft (ADR 0178, §3). */
+  /** Button of an action with an unapplied draft. */
   actionDraft: (action: string) => string
   /** An active action that has an unapplied change. */
   actionActiveDraft: (action: string) => string
@@ -153,7 +153,7 @@ export interface GridLabels {
   draftWas: string
   draftNow: string
   cellNotSaved: string
-  /** A change to a busy object was not accepted: it is still saving (ADR 0177, OB6). */
+  /** A change to a busy object was not accepted: it is still saving. */
   announceStillSaving: (name: string) => string
   /** Accessible name of the loading indicator and the first-load skeleton announcement */
   loading: string
@@ -163,18 +163,18 @@ export interface GridLabels {
   announceSortCleared: string
   /** Announcement that loading finished (`rows` is the row count) */
   announceLoaded: (rows: number) => string
-  /** Stub title and the empty-result announcement (ADR 0123) */
+  /** Stub title and the empty-result announcement */
   noData: string
-  /** Stub: there are no visible columns (ADR 0123) */
+  /** Stub: there are no visible columns */
   noColumnsTitle: string
-  /** Row count of a group next to its value (server grouping, ADR 0144) */
+  /** Row count of a group next to its value (server grouping) */
   groupRowCount: (count: number) => string
-  /** Load-more error row (ADR 0081): text and the retry button */
+  /** Load-more error row: text and the retry button */
   loadMoreRetry: string
-  /** Error row of a failed server row model block (ADR 0138) */
+  /** Error row of a failed server row model block */
   rowsLoadFailed: string
   /**
-   * Data load error (ADR 0096): title of the refresh alert and the first-load stub, retry and
+   * Data load error: title of the refresh alert and the first-load stub, retry and
    * close buttons, announcements (`reason` is the reason, if any)
    */
   loadErrorTitle: string
@@ -185,13 +185,13 @@ export interface GridLabels {
   announceLoadErrorReason: (reason: string) => string
   announceLoadFailed: string
   announceLoadFailedReason: (reason: string) => string
-  /** Failure reason of a server action by its kind, when the server sent none (ADR 0116) */
+  /** Failure reason of a server action by its kind, when the server sent none */
   serverActionFailedSorting: string
   serverActionFailedFiltering: string
   serverActionFailedSearch: string
   serverActionFailedPagination: string
   serverActionFailedGrouping: string
-  /** The server refused a column summary change (ADR 0230, §7) */
+  /** The server refused a column summary change */
   serverActionFailedAggregation: string
   serverActionFailedCopy: string
   serverActionFailedPaste: string
@@ -202,7 +202,7 @@ export interface GridLabels {
   serverActionFailedSelectPage: string
   /** Announcement of the row count after a filter or search */
   announceFilteredRows: (count: number) => string
-  /** Client row transaction announcement: rows added and removed (ADR 0199, §6) */
+  /** Client row transaction announcement: rows added and removed */
   announceRowsAdded: (count: number) => string
   announceRowsRemoved: (count: number) => string
   /** Action: the active cell moved */
@@ -308,7 +308,7 @@ export type CoreLabelDictionary = {
 type DefaultLabels = Record<keyof GridLabels, string> & CoreLabelDictionary
 
 /**
- * English labels — the sample dictionary for the application (ADR 0132, §7). A key without a
+ * English labels — the sample dictionary for the application. A key without a
  * suffix is the "other" plural form and the fallback for languages with other forms.
  */
 export const DEFAULT_LABELS = {

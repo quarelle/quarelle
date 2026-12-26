@@ -23,14 +23,14 @@ interface KeyboardActionBase<TCtx> {
   /**
    * `KeyboardEvent.key` values (`' '` is space) or combinations in `keyComboOf` form —
    * `'Alt+Shift+ArrowUp'`; combinations fire only with `Alt`. The letter or digit of a
-   * combination matches the key code, on any layout; letter case doesn't matter (ADR 0220).
+   * combination matches the key code, on any layout; letter case doesn't matter.
    */
   keys: string[]
-  /** Shortcut and label for the key summary (ADR 0232, KX18). */
+  /** Shortcut and label for the key summary. */
   shortcut?: KeyboardShortcutDefinition
   /**
    * The action expands or collapses a row: focus on a treegrid row calls it too
-   * (`→`/`←`, ADR 0032, W16), without knowing the owner plugin.
+   * (`→`/`←`), without knowing the owner plugin.
    */
   expands?: boolean
   /** Which action wins when several apply to the same key. `0` by default. */

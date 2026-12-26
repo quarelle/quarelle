@@ -4,7 +4,7 @@ import { defineLabels } from '../../../../grid/engine/src/localization'
 export interface QuickSearchLabels {
   /** Quick search field in the toolbar (`quickSearch`): placeholder and accessible name */
   search: string
-  /** Search hint: labels of the columns it searches (ADR 0053) */
+  /** Search hint: labels of the columns it searches */
   searchColumnsHint: (columns: string[]) => string
   /** Search hint when there is nothing to search */
   searchNoColumns: string
