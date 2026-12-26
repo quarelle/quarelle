@@ -1,14 +1,10 @@
-import type { RowSelectionAll, RowSelectionValue } from '@quarelle/plugins'
+import { isRowSelectionAll, type RowSelectionValue } from '@quarelle/plugins'
 
 /** What the server receives in place of a list of all selected rows. */
 export interface SelectionRequest {
   mode: 'only' | 'all-except'
   ids: string[]
 }
-
-const isRowSelectionAll = (
-  value: RowSelectionValue,
-): value is RowSelectionAll => Array.isArray((value as RowSelectionAll).except)
 
 /** For a table without row groups and nested rows. */
 export function toSelectionRequest(value: RowSelectionValue): SelectionRequest {

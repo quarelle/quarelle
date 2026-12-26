@@ -11,11 +11,12 @@ export {
   rowSelectionModel,
   type RowSelectionModelOptions,
 } from '../../../libs/plugins/features/row-selection-model/src'
-export type {
-  RowSelectionAll,
-  RowSelectionBranch,
-  RowSelectionGroup,
-  RowSelectionValue,
+export {
+  isAllSelection as isRowSelectionAll,
+  type RowSelectionAll,
+  type RowSelectionBranch,
+  type RowSelectionGroup,
+  type RowSelectionValue,
 } from '../../../libs/grid/engine/src/rows/rowSelectionAll'
 export {
   ROW_EXPANDING_COLUMN_ID,

@@ -1,6 +1,6 @@
 ---
 title: Selection and paste
-revision: 2
+revision: 3
 ---
 
 import { Code } from '@astrojs/starlight/components'
@@ -38,7 +38,7 @@ When the server has the rows, the table can't list the IDs it has never received
 - `{ 'order-1': true, 'order-7': true }` means only these two rows.
 - `{ all: true, except: ['order-3'] }` means every row that matches the current filter, except `order-3`.
 
-`except` can contain rows from any page. This function turns both forms into one request:
+`except` can contain rows from any page. `isRowSelectionAll` tells the two forms apart, and this function turns both into one request:
 
 <Code code={request} lang="ts" title="selection-request.ts" />
 

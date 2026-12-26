@@ -5,6 +5,7 @@
       "rowSelection",
       "rowSelectionModel",
       "ROW_SELECTION_COLUMN_ID",
+      "isRowSelectionAll",
       "SelectedRowsCount"
     ],
     "reviewed": false,

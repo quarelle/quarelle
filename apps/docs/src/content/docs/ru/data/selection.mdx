@@ -1,6 +1,6 @@
 ---
 title: Выделение и вставка
-revision: 2
+revision: 3
 ---
 
 import { Code } from '@astrojs/starlight/components'
@@ -38,7 +38,7 @@ import StoryLink from '../../../../components/StoryLink.astro'
 - `{ 'order-1': true, 'order-7': true }` — только эти две строки.
 - `{ all: true, except: ['order-3'] }` — все строки, подходящие под текущий фильтр, кроме `order-3`.
 
-В `except` могут быть строки с любых страниц. Эта функция превращает обе формы в один запрос:
+В `except` могут быть строки с любых страниц. `isRowSelectionAll` различает две формы, а эта функция превращает обе в один запрос:
 
 <Code code={request} lang="ts" title="selection-request.ts" />
 

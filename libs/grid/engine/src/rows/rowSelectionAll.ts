@@ -51,6 +51,7 @@ export interface RowSelectionAll {
 /** The row selection slice: selected `id`s or "all except". */
 export type RowSelectionValue = RowSelectionState | RowSelectionAll
 
+/** Whether the row selection is stored as "all except" instead of a list of rows. */
 export const isAllSelection = (value: unknown): value is RowSelectionAll =>
   typeof value === 'object' &&
   value !== null &&

@@ -20,6 +20,7 @@ import { useCreateTable } from '../../libs/grid/engine/src/assembly/useCreateTab
 import {
   dataExport,
   type ExportRequest,
+  isRowSelectionAll,
   rowExpanding,
   rowGrouping,
   rowSelection,
@@ -239,5 +240,15 @@ describe('выбор группы целиком в SSRM (ADR 0148)', () => {
         .getPluginDiagnostics()
         .find((entry: { id: string }) => entry.id === 'rowSelection'),
     ).toMatchObject({ status: 'active' })
+  })
+})
+
+describe('isRowSelectionAll', () => {
+  it('tells "all except" from a list of rows, even when a row has the id "all" or "except"', () => {
+    expect(isRowSelectionAll({ all: true, except: ['1'] })).toBe(true)
+    expect(isRowSelectionAll({ all: false, except: [] })).toBe(true)
+    expect(isRowSelectionAll({})).toBe(false)
+    expect(isRowSelectionAll({ '1': true })).toBe(false)
+    expect(isRowSelectionAll({ all: true, except: true })).toBe(false)
   })
 })

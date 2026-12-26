@@ -1161,6 +1161,8 @@ export const plugins: Record<string, string> = {
     'Фильтр по выбранным значениям. Условие «содержит все» доступно только для `multiselect`.',
   'Custom clipboard parsing on paste: rows and cells of text, `null` cancels, a promise is a pending state with cancel; `signal` is aborted when the wait is cancelled or a new paste replaces it. `confirm()` asks the user "Paste?" in place of the pending alert: `true` pastes, `false` refuses or cancels.':
     'Разбор текста при вставке. Верните строки и ячейки, `null` для отмены или промис для ожидания с возможностью отмены. При отмене или новой вставке прерывается `signal`. Вызов `confirm()` запрашивает подтверждение на месте уведомления об ожидании. Ответ `true` разрешает вставку, `false` отклоняет или отменяет её.',
+  'Whether the row selection is stored as "all except" instead of a list of rows.':
+    'Хранится ли выбор строк как «все, кроме», а не списком строк.',
   'The row selection slice: selected `id`s or "all except".':
     'Состояние выбора строк. Выбранные `id` или режим «все, кроме».',
   'The user changed the search string (after the debounce); `scope` is where the grid searches.':
