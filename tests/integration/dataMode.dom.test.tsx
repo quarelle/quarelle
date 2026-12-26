@@ -9,7 +9,7 @@
 import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { flushSync } from 'react-dom'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import {
   DATA_OPERATIONS,
@@ -158,7 +158,7 @@ describe('режим данных (ADR 0169)', () => {
     expect(table.options.manualSorting).toBe(true)
     expect(table.options.manualFiltering).toBe(false)
     const lifetime = warnings().filter(text =>
-      text.includes('dataMode — договор на время жизни'),
+      text.includes('dataMode is fixed for the lifetime'),
     )
     expect(lifetime).toHaveLength(1)
   })
@@ -453,5 +453,56 @@ describe('режим данных (ADR 0169)', () => {
         .filter(([, reason]) => reason.includes('шаг 6'))
         .map(([key]) => key),
     ).toEqual([])
+  })
+})
+
+describe('a promise from a callback that reports a new state', () => {
+  const warnings = captureInertWarnings()
+  const about = (callback: string) =>
+    warnings().filter(text => text.includes(`${callback} returned a promise`))
+  const later = () => Promise.resolve()
+
+  it('names the waiting callback once when the server does the work', () => {
+    mount(
+      [
+        columnSorting({ onSortingChange: later }),
+        columnFiltering({ onColumnFiltersChange: later }),
+        quickSearch({ onGlobalFilterChange: later }),
+        pagination({ onPaginationChange: later }),
+      ],
+      'server',
+      { rowCount: 100 },
+    )
+    act(() => table.setSorting([{ id: 'name', desc: true }]))
+    act(() => table.setSorting([{ id: 'city', desc: true }]))
+    act(() => table.setColumnFilters([{ id: 'city', value: 'Oslo' }]))
+    act(() => table.setGlobalFilter('a'))
+    act(() => table.setPageIndex(1))
+
+    for (const [callback, waiting] of [
+      ['onSortingChange', 'onToggleColumnSort'],
+      ['onColumnFiltersChange', 'onFilterChange'],
+      ['onGlobalFilterChange', 'onSearchChange'],
+      ['onPaginationChange', 'onPageChange'],
+    ]) {
+      expect(about(callback!), callback).toHaveLength(1)
+      expect(about(callback!)[0]).toContain(waiting)
+    }
+  })
+
+  it('warns for a sort order that the application controls too', () => {
+    mount([columnSorting({ sorting: [], onSortingChange: later })], 'server')
+    act(() => table.setSorting([{ id: 'name', desc: true }]))
+    expect(about('onSortingChange')).toHaveLength(1)
+  })
+
+  it('stays quiet on the client and without a promise', () => {
+    mount([columnSorting({ onSortingChange: later })])
+    act(() => table.setSorting([{ id: 'name', desc: true }]))
+    const onSortingChange = vi.fn()
+    mount([columnSorting({ onSortingChange })], 'server')
+    act(() => table.setSorting([{ id: 'city', desc: true }]))
+    expect(onSortingChange).toHaveBeenCalledTimes(1)
+    expect(about('onSortingChange')).toEqual([])
   })
 })

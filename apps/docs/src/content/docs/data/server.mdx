@@ -1,6 +1,6 @@
 ---
 title: Large tables and server data
-revision: 4
+revision: 5
 ---
 
 import { Code } from '@astrojs/starlight/components'
@@ -52,7 +52,7 @@ Each control has a callback that can return a promise:
 - **Refusal.** Reject the promise with an `Error`. Sorting and the page return to the last loaded state, and a message shows the reason and a retry button. Search text stays in its field.
 
 :::caution
-Return the promise from the callbacks listed above. `onSortingChange` and the other callbacks that report a new state ignore it, so there is no progress and no error message.
+Return the promise from the callbacks listed above. `onSortingChange` and the other callbacks that report a new state ignore it, so there is no progress and no error message. During development, the console reminds you once.
 :::
 
 When someone sorts, filters or searches on the server, the table goes to the first page before it calls your callback. `onPageChange` isn't called, so there is one request. If the request fails or is cancelled, the previous page returns.

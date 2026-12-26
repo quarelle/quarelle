@@ -8,6 +8,7 @@
  *    columnPinning (пиннинг служебных колонок) и columnSizing (авто-слайс), остальное
  *    прокидывается из state/handlers потребителя.
  */
+import { warnIgnoredPromises } from './ignoredPromises'
 import { createPluginViews, updatePluginViews } from '../extensions/pluginViews'
 import { useContext, useMemo, useState } from 'react'
 import { LocaleContext } from '../../../../runtime/react/src/localeContext'
@@ -363,6 +364,7 @@ export const useCreateTable = <
   // Срезы из аргументов плагинов (ADR 0120, §4): с внешним значением их ведёт ядро,
   // как суженные; без него — TanStack, а ядро лишь сообщает новое значение колбэку.
   const slices = pluginSlicesOf(entries)
+  const listeners = warnIgnoredPromises(slices.listeners, sliceStore.table)
   const sliceKeys = slices.controlled.join('|')
   const narrow = useMemo(
     () => withSliceNarrows(folded.narrow, slices.controlled),
@@ -388,7 +390,7 @@ export const useCreateTable = <
           controlled: !isOwned && sliceState[key] !== undefined,
           owned: isOwned,
           external: restHandlers[handlerOf(key)] as SliceInput['external'],
-          listener: slices.listeners[key],
+          listener: listeners[key],
           initial:
             key in sliceInitial ? { value: sliceInitial[key] } : undefined,
         },
@@ -398,7 +400,7 @@ export const useCreateTable = <
   const effective = useEffectiveSlices(sliceStore, sliceInputs)
   // Срез плагина, которым владеет TanStack: ядро сообщает новое значение колбэку.
   const ownedSliceHandlers = Object.fromEntries(
-    Object.entries(slices.listeners)
+    Object.entries(listeners)
       .filter(([key]) => !(key in narrow))
       .map(([key, listener]) => [
         handlerOf(key),
