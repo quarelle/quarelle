@@ -4,7 +4,7 @@
  */
 import type { StepRun } from '../demos/DemoStory'
 import { pressWaves } from '../demos/guideDemo'
-import { centerOf, openMenuBy, pollUntil, sleep } from './catalogPlay'
+import { centerOf, openMenuBy, pollUntil, repeat } from './catalogPlay'
 
 const GRIP = '.resize__handler--column'
 
@@ -105,17 +105,26 @@ export const chooseGripItem = async (
   id: string,
   item: string,
 ) => {
-  openMenuBy(() => gripOf(root, id), step.signal)
+  const opening = new AbortController()
+  openMenuBy(
+    () => gripOf(root, id),
+    AbortSignal.any([step.signal, opening.signal]),
+  )
   const target = () =>
     openMenu()?.querySelector<HTMLElement>(
       `[role="menuitem"][data-item-id="${item}"]`,
     ) ?? null
-  await pollUntil(() => !!target(), step.signal)
+  try {
+    await pollUntil(() => !!target(), step.signal)
+  } finally {
+    // Иначе открывающий таймер примет закрытие после выбора за неудачу и откроет меню снова.
+    opening.abort()
+  }
   // Пункт только что открытого меню нажатие принимает не сразу: нажатие повторяется, пока меню
   // не закроется; в живом Storybook гайд показывает одно нажатие и повтор не шлёт (SN46).
-  while (openMenu()) {
-    target()?.click()
-    await sleep(150)
-    step.signal.throwIfAborted()
-  }
+  await repeat(
+    () => !openMenu(),
+    () => target()?.click(),
+    step.signal,
+  )
 }
