@@ -3,7 +3,7 @@ import axe from 'axe-core'
 import { includeConditionalArg } from 'storybook/internal/csf'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
-import { afterEach, describe, expect, test, vi } from 'vitest'
+import { afterEach, describe, expect, onTestFinished, test, vi } from 'vitest'
 
 import {
   definePlugin,
@@ -459,16 +459,31 @@ describe('Закрытие меню', () => {
     probe.lastCheck('archive').answer.resolve(false)
     await expect.poll(() => isPending(item('Archive'))).toBe(false)
 
+    // Запись идёт до нажатия: медленный движок закрывает меню раньше ответа клавиатуры.
     const frames: { pending: boolean; failed: boolean }[] = []
-    await userEvent.keyboard('{Escape}')
-    while (items().length > 0) {
+    const record = () => {
+      if (!document.querySelector('[role="menu"][data-closed]')) return
       frames.push({
         pending: !!isPending(item('Archive')),
         failed: failedIcon(item('Remove')) !== null,
       })
-      await new Promise(resolve => requestAnimationFrame(resolve))
     }
-    expect(frames.length).toBeGreaterThan(1)
+    const closing = new MutationObserver(record)
+    closing.observe(document.body, {
+      attributes: true,
+      childList: true,
+      subtree: true,
+    })
+    onTestFinished(() => closing.disconnect())
+    await userEvent.keyboard('{Escape}')
+    await expect
+      .poll(() => {
+        record()
+        return items().length
+      })
+      .toBe(0)
+    closing.disconnect()
+    expect(frames.length).toBeGreaterThan(0)
     expect(frames.every(frame => !frame.pending && frame.failed)).toBe(true)
 
     await openRowMenu()

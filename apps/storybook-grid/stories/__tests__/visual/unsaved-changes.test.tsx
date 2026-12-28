@@ -106,7 +106,12 @@ const openPanel = async () => {
   if (popover()) return
   await humanClick(button()!)
   await expect.poll(popover).not.toBeNull()
+  // До конца въезда нажатие попадает на соседнюю кнопку.
+  await settled(popover()!)
 }
+
+/** Уход поповера на медленном движке длится дольше обычного ожидания. */
+const panelClosed = () => expect.poll(popover, { timeout: 5000 }).toBeNull()
 
 const mount = async () => {
   requests.length = 0
@@ -118,7 +123,11 @@ const mount = async () => {
 
 describe('Пульт черновиков (ADR 0178)', () => {
   test('DR11: плагин unsavedChanges() — кнопка тулбара со счётчиком; поповер — список с переходом к цели нажатием на запись, «Применить», «Сбросить» у записи и «Применить всё», «Сбросить всё» внизу; переход и применение закрывают поповер', async () => {
+    // Вспышка растянута: обычная короче закрытия пульта на медленном движке.
     const screen = await mount()
+    document
+      .querySelector<HTMLElement>('[data-qrl-grid]')!
+      .style.setProperty('--qrl-comp-flash-duration', '5s')
     try {
       // Без черновиков: без счётчика, пустой пульт — компактная заглушка.
       expect(count()).toBe('0')
@@ -131,7 +140,7 @@ describe('Пульт черновиков (ADR 0178)', () => {
           ?.textContent,
       ).toContain(unsavedChangesLabels(tableLabels).unsavedChangesEmpty)
       await userEvent.keyboard('{Escape}')
-      await expect.poll(popover).toBeNull()
+      await panelClosed()
 
       api.setDraft(draftOn('name', 'Name 1'))
       api.setDraft(draftOn('city', 'Rome'))
@@ -158,7 +167,7 @@ describe('Пульт черновиков (ADR 0178)', () => {
 
       // Переход к цели закрывает пульт и вспыхивает колонку.
       await humanClick(actionOf(name, 'show'))
-      await expect.poll(popover).toBeNull()
+      await panelClosed()
       await expect.poll(() => columnFlashed('name')).toBe(true)
 
       // «Сбросить» снимает черновик, пульт остаётся открытым.
@@ -170,7 +179,7 @@ describe('Пульт черновиков (ADR 0178)', () => {
 
       // «Применить» закрывает пульт; условие уходит серверу и действует.
       await humanClick(actionOf(entryOf('Name 1'), 'apply'))
-      await expect.poll(popover).toBeNull()
+      await panelClosed()
       await expect.poll(() => filterActive('name')).toBe(true)
       expect(requests).toHaveLength(1)
       await expect.poll(count).toBe('0')
@@ -183,18 +192,19 @@ describe('Пульт черновиков (ADR 0178)', () => {
       await expect.poll(() => api.getDrafts().length).toBe(0)
       expect(popover()).not.toBeNull()
       await userEvent.keyboard('{Escape}')
-      await expect.poll(popover).toBeNull()
+      await panelClosed()
 
       api.setDraft(draftOn('city', 'Paris'))
       await openPanel()
       await humanClick(footer('apply-all'))
-      await expect.poll(popover).toBeNull()
+      await panelClosed()
       await expect.poll(() => filterActive('city')).toBe(true)
       expect(api.getDrafts()).toHaveLength(0)
     } finally {
       await screen.unmount()
     }
-  })
+    // Холодный WebKit первый раз открывает и закрывает пульт до восьми секунд.
+  }, 30_000)
 })
 
 // Пульт с тысячей черновиков (ADR 0178, DR56): список виртуализирован.

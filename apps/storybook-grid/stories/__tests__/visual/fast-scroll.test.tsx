@@ -26,41 +26,54 @@ const pointer = commands as unknown as {
 const SKELETON = '[data-skeleton]'
 const nextFrame = () => new Promise(requestAnimationFrame)
 const hasSkeleton = (row: Element) => row.querySelector(SKELETON) !== null
-/** Кадров рывка: дальше полосы окна, что смонтирована до входа (ADR 0202). */
-const FAST_STEPS = 8
+
+/** Первое окно рисуется частями: снимок строк верен, когда число строк устоялось. */
+const windowReady = async () => {
+  await expect.poll(() => bodyRows().length).toBeGreaterThan(5)
+  let last = -1
+  let same = 0
+  while (same < 15) {
+    await nextFrame()
+    const count = bodyRows().length
+    const pending = document.querySelector('[data-portions-pending]')
+    same = count === last && !pending ? same + 1 : 0
+    last = count
+  }
+}
 
 const mount = async () => {
   renderGrid({ columnCount: 10, dataCount: 1000 })
-  await expect.poll(() => bodyRows().length).toBeGreaterThan(5)
+  await windowReady()
   return getScroller()
 }
 
-/** Рывок выше порога входа: строки, смонтированные в сессии быстрой прокрутки. */
+/**
+ * Рывок до первых скелетов: строки до входа в режим и смонтированные в сессии. Первый шаг
+ * включает режим при любой длине кадра: у нового жеста она считается за 16 мс.
+ */
 const fastScroll = async () => {
   const scroller = getScroller()
-  const before = new Set(bodyRows())
-  // 100 px за кадр — выше порога входа по Y.
-  for (let i = 0; i < FAST_STEPS; i++) {
-    scroller.scrollTop += 100
-    // eslint-disable-next-line no-await-in-loop
+  let before = new Set<Element>()
+  const entry = new MutationObserver(() => {
+    if (before.size === 0) before = new Set(bodyRows())
+  })
+  entry.observe(scroller, { attributeFilter: ['data-fast-scrolling'] })
+  for (let i = 0; i < 60 && !bodyRows().some(hasSkeleton); i++) {
+    scroller.scrollTop += 200
     await nextFrame()
   }
-  return bodyRows().filter(row => !before.has(row))
+  entry.disconnect()
+  const rows = bodyRows()
+  return {
+    kept: rows.filter(row => before.has(row)),
+    mounted: rows.filter(row => !before.has(row)),
+  }
 }
 
 describe('Быстрая прокрутка', () => {
   test('FS6: скелеты — только у ячеек, смонтированных в сессии быстрой прокрутки; видимые до входа сохраняют содержимое', async () => {
-    const scroller = await mount()
-    const before = new Set(bodyRows())
-    // 100 px за кадр — выше порога входа по Y.
-    for (let i = 0; i < FAST_STEPS; i++) {
-      scroller.scrollTop += 100
-      // eslint-disable-next-line no-await-in-loop
-      await nextFrame()
-    }
-    const rows = bodyRows()
-    const kept = rows.filter(row => before.has(row))
-    const mounted = rows.filter(row => !before.has(row))
+    await mount()
+    const { kept, mounted } = await fastScroll()
     expect(kept.length).toBeGreaterThan(0)
     expect(kept.filter(hasSkeleton)).toEqual([])
     expect(mounted.some(hasSkeleton)).toBe(true)
@@ -150,14 +163,15 @@ describe('Быстрая прокрутка', () => {
       enableRowDragging: true,
       enableFooter: true,
     })
-    await expect.poll(() => bodyRows().length).toBeGreaterThan(5)
+    await windowReady()
     const countryHead = () =>
       document.querySelector<HTMLElement>(
         '.data-grid__head-cell[data-column-id="country"]',
       )!
     countryHead().querySelector<HTMLElement>(PIN_BUTTON)!.click()
     await expect.poll(() => countryHead().dataset.cellPinned).toBe('left')
-    const mounted = await fastScroll()
+    await windowReady()
+    const { mounted } = await fastScroll()
 
     expect(mounted.length).toBeGreaterThan(0)
     const control = Number.parseFloat(
@@ -203,8 +217,8 @@ describe('Быстрая прокрутка', () => {
 
   test('FS11: скелет ячейки — полоска длиной по колонке и высотой токена ячейки скелета, без волны', async () => {
     renderGrid({ columnCount: 10, dataCount: 1000 })
-    await expect.poll(() => bodyRows().length).toBeGreaterThan(5)
-    const mounted = await fastScroll()
+    await windowReady()
+    const { mounted } = await fastScroll()
     const height = Number.parseFloat(
       getComputedStyle(getScroller()).getPropertyValue(
         '--qrl-comp-skeleton-cell-height',

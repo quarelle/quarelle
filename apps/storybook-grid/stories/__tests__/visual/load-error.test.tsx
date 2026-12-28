@@ -727,20 +727,33 @@ describe('Подписи, режимы, доступность, перерисо
     await waitRows()
     await view.update({ loading: 'refresh' })
     await expect.poll(glows).not.toBeNull()
+    // Время переходов ведёт тест: длина кадра движка на значения не влияет.
+    const pausedAt = (time: number) => {
+      for (const growth of glows()!.getAnimations()) {
+        growth.pause()
+        growth.currentTime = time
+      }
+      return blueGrowth()
+    }
+    await expect
+      .poll(() => glows()!.getAnimations().length, { interval: 1 })
+      .toBeGreaterThan(0)
     // Свет вырос заметно, но не до конца: ответ пришёл посреди роста.
-    await expect.poll(blueGrowth, { timeout: 2000 }).toBeGreaterThan(60)
-    const before = blueGrowth()
+    const before = pausedAt(500)
+    expect(before).toBeGreaterThan(60)
     expect(before).toBeLessThan(500)
 
+    const trail: number[] = []
+    const leaving = new MutationObserver(() => {
+      if (trail.length > 0 || glows()?.dataset.leaving !== 'true') return
+      for (let time = 0; time <= 900; time += 16) trail.push(pausedAt(time))
+    })
+    leaving.observe(glows()!, { attributeFilter: ['data-leaving'] })
     await view.update({ loading: false })
-    await frame()
-    expect(glows()!.getAttribute('data-leaving')).toBe('true')
-    const trail = [blueGrowth()]
-    while (glows() && trail.length < 120) {
-      await frame()
-      if (glows()) trail.push(blueGrowth())
-    }
+    await expect.poll(glows, { timeout: 5000 }).toBeNull()
+    leaving.disconnect()
     expect(trail[0]).toBeGreaterThanOrEqual(before * 0.9)
+    expect(trail.at(-1)).toBeLessThan(before / 3)
     // Убывает без скачка: за кадр — не больше трети начального света.
     for (let i = 1; i < trail.length; i++) {
       expect(trail[i - 1] - trail[i]).toBeLessThan(before / 3)
