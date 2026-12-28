@@ -45,7 +45,7 @@ describe('Совместимость окружений (ADR 0091)', () => {
       .toBe(true)
   })
 
-  test('EV3: браузерные тесты идут в StrictMode — эффект запускается дважды', async () => {
+  test('EV3: браузерные тесты идут в StrictMode — эффект запускается дважды', async context => {
     let runs = 0
     const Probe = () => {
       useEffect(() => {
@@ -54,7 +54,9 @@ describe('Совместимость окружений (ADR 0091)', () => {
       return null
     }
     await render(<Probe />)
-    expect(runs).toBe(2)
+    // Старый корень React 18 эффекты StrictMode не повторяет.
+    const legacy = context.task.file.projectName?.includes('legacy')
+    await expect.poll(() => runs).toBe(legacy ? 1 : 2)
   })
 
   describe('EV5: гидратация', () => {

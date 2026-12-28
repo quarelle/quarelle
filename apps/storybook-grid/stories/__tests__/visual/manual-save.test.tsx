@@ -348,6 +348,8 @@ describe('Сохранение по кнопке (ADR 0178)', () => {
   test('DR20: отметка черновика — в описании ячейки для скринридера; «Сбросить» доступен с клавиатуры; axe и forced-colors уголка', async () => {
     const screen = await mount('grid')
     try {
+      // Правка живёт, пока фокус в гриде.
+      await humanClick(cell('1')!)
       await draftAge('1', '77')
       const mark = corner('1')!
       // Описание отметки — «было, стало».
@@ -369,6 +371,7 @@ describe('Сохранение по кнопке (ADR 0178)', () => {
       await userEvent.keyboard('{Enter}')
       await expect.poll(() => corner('1')).toBeNull()
 
+      await humanClick(cell('1')!)
       await draftAge('1', '77')
       await inBothThemes(async () => {
         const result = await axe.run(cell('1')!, AXE_OPTIONS)

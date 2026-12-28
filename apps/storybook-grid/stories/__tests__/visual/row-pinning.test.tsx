@@ -1,4 +1,4 @@
-import { commands, userEvent } from 'vitest/browser'
+import { commands, server, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { afterEach, describe, expect, onTestFinished, test, vi } from 'vitest'
 
@@ -209,7 +209,8 @@ describe('закреплённые области (ADR 0241)', () => {
     }
   })
 
-  test.each([
+  // Playwright скрывает полосу прокрутки Firefox встроенным стилем.
+  test.skipIf(server.browser === 'firefox').each([
     ['fits the window', 200],
     ['is wider than the window', 600],
   ])(

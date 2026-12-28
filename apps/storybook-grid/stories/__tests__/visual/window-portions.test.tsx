@@ -226,9 +226,10 @@ describe('Готовность грида после монтирования (A
     flushSync(() =>
       root!.render(<ScrollOnMount onResult={result => (shown ??= result)} />),
     )
-    // Эффект приложения прошёл, пока на месте грида — рамка.
-    expect(shown).toBeDefined()
+    // Эффект приложения проходит, пока на месте грида — рамка. Старый корень React 18
+    // запускает его после `flushSync`.
     expect(host.querySelector('[data-qrl-grid-pending]')).not.toBeNull()
+    await expect.poll(() => shown, { interval: 1 }).toBeDefined()
     expect(await shown).toBe(true)
     await expect
       .poll(() => host!.querySelector('[data-row-id="r500"]'))
@@ -242,6 +243,7 @@ describe('Готовность грида после монтирования (A
         <ScrollOnMount grid={false} onResult={result => (alone ??= result)} />,
       ),
     )
+    await expect.poll(() => alone, { interval: 1 }).toBeDefined()
     expect(await alone).toBe(false)
   })
 

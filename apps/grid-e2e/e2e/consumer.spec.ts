@@ -137,7 +137,9 @@ test('E06 rejected save can be retried and persists after reload', async ({
     await expect(owner(page, '0')).toHaveText('Old')
   }
   await checkOwners()
-  if (!(await log.isVisible())) await journal.click()
+  // Повтор закрывает журнал.
+  await expect(log).toBeHidden()
+  await journal.click()
   await expect(log).toBeVisible()
   await expect(log).not.toContainText('Save refused')
   await expect(log.locator('[data-action=retry]')).toHaveCount(0)

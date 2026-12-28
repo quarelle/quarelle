@@ -320,11 +320,13 @@ describe('Row Selection — sub-rows', () => {
 
     // Baseline: with sub-row selection ON parents and children have a checkbox…
     const on = await renderSubRowSelection({ rowSelectionSubRows: true })
-    expect(withCheckbox(on)).toEqual(tree.flat().map(() => true))
+    await expect
+      .poll(() => withCheckbox(on))
+      .toEqual(tree.flat().map(() => true))
 
     // …OFF: only parents keep it.
     const off = await renderSubRowSelection({ rowSelectionSubRows: false })
-    expect(withCheckbox(off)).toEqual(tree.flat())
+    await expect.poll(() => withCheckbox(off)).toEqual(tree.flat())
   })
 
   test('RS17: selecting a parent cascades selection to its children', async () => {

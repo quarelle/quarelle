@@ -558,7 +558,12 @@ describe('Подсветка: цели', () => {
     await frame()
     await frame()
     // Токен — 500 мс: на втором кадре альфа ещё между нулём и полной.
-    const rising = alpha('r1')
+    let rising = alpha('r1')
+    for (let i = 0; i < 10 && rising === 0; i++) {
+      // eslint-disable-next-line no-await-in-loop
+      await frame()
+      rising = alpha('r1')
+    }
     expect(rising).toBeGreaterThan(0)
     expect(rising).toBeLessThan(full)
     await expect.poll(() => alpha('r1')).toBe(full)

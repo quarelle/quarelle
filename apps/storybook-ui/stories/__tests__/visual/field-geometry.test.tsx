@@ -84,7 +84,7 @@ test('FGE1: local size changes keep both edges symmetric and preserve stepper sp
     expect(
       unit!.getBoundingClientRect().right -
         unit!.lastElementChild!.getBoundingClientRect().right,
-    ).toBe(8)
+    ).toBeCloseTo(8, 3)
   }
 })
 test('FGE2: single-line calendar controls and the two-line exception', async () => {

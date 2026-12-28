@@ -644,6 +644,7 @@ describe('Встроенные опасные действия (ADR 0206)', () =
     const pult = unsavedChangesLabels(tableLabels)
 
     // Пульт: «Discard» записи и «Discard all» красные, «Apply» и «Apply all» — нет.
+    await expect.poll(() => testId('unsaved-changes-button')).not.toBeNull()
     await humanClick(testId('unsaved-changes-button')!)
     await expect.poll(() => testId('unsaved-changes')).not.toBeNull()
     await settle()

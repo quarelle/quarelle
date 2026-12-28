@@ -108,7 +108,7 @@ describe('Context Menu', () => {
     await expect
       .poll(() => cellAt(container, 4, 2).getAttribute('data-cell-selected'))
       .toBe('true')
-    expect(menuEl()).not.toBeNull()
+    await expect.poll(() => menuEl()).not.toBeNull()
   })
 
   test('CM9: right-clicking inside a multi-selection preserves it (no reset)', async () => {

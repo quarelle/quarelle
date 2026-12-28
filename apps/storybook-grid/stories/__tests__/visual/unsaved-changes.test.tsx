@@ -1,5 +1,5 @@
 import axe from 'axe-core'
-import { commands, userEvent } from 'vitest/browser'
+import { commands, server, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { describe, expect, test } from 'vitest'
 
@@ -406,7 +406,13 @@ const px = (element: Element, name: 'fontSize' | 'borderTopWidth') =>
   parseFloat(getComputedStyle(element)[name])
 
 describe('Записи пульта (ADR 0178, §8)', () => {
-  test('DR42: записи — облачка без разделителей; заголовки мельче записей; облачка и кнопки внизу — на поле поповера от его краёв, полоса прокрутки — через поле от облачков; точка слева, «Применить» и «Сбросить» справа; запись журнала отказов — облачко с точкой отказа', async () => {
+  test('DR42: записи — облачка без разделителей; заголовки мельче записей; облачка и кнопки внизу — на поле поповера от его краёв, полоса прокрутки — через поле от облачков; точка слева, «Применить» и «Сбросить» справа; запись журнала отказов — облачко с точкой отказа', async ({
+    skip,
+  }) => {
+    skip(
+      server.browser === 'firefox',
+      'Playwright скрывает полосу прокрутки Firefox',
+    )
     const FIELD = 4
     let screen = await mountPeople([
       ...Array.from({ length: 12 }, (_, i) =>
@@ -653,14 +659,17 @@ describe('Записи пульта (ADR 0178, §8)', () => {
       await expect.poll(popover).toBeNull()
       await expect.poll(target).toBeTruthy()
 
-      await back()
-      await (
-        commands as unknown as {
-          realTap: (at: { x: number; y: number }) => Promise<void>
-        }
-      ).realTap(at())
-      await expect.poll(popover).toBeNull()
-      await expect.poll(target).toBeTruthy()
+      // Движки идут без касаний, в WebKit это касание проверяет `touch.test.tsx`.
+      if (server.browser === 'chromium') {
+        await back()
+        await (
+          commands as unknown as {
+            realTap: (at: { x: number; y: number }) => Promise<void>
+          }
+        ).realTap(at())
+        await expect.poll(popover).toBeNull()
+        await expect.poll(target).toBeTruthy()
+      }
 
       await back()
       actionOf(entryOf('Lima'), 'show').focus()

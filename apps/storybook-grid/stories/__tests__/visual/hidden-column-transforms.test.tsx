@@ -344,10 +344,10 @@ describe('Преобразования скрытых колонок (ADR 0204)'
         await expect
           .poll(() => document.body.textContent)
           .toContain('Clear rejected')
-        expect(rows.mock.lastCall?.[0]).toMatchObject({
-          sorting: [],
-          columnFilters: [],
-        })
+        // Последним бывает запрос отката: снятие ищем среди всех.
+        expect(rows.mock.calls.map(([query]) => query)).toContainEqual(
+          expect.objectContaining({ sorting: [], columnFilters: [] }),
+        )
         await expect
           .poll(() => erasersOf(TRANSFORMED)[0]?.dataset.transforms)
           .toBe('filter sort')

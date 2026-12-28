@@ -26,6 +26,7 @@ import {
   DataGrid,
   type RowAction,
   definePlugin,
+  type Draft,
 } from '@quarelle/core'
 import { setInputModality } from '../../../../../libs/grid/engine/src/input/inputModality'
 import {
@@ -2695,4 +2696,62 @@ describe('Касание адаптированных контролов (ADR 02
       await screen.unmount()
     }
   })
+})
+
+// Касание из DR46: в Firefox и WebKit основной набор идёт без касаний.
+const DRAFT_ROWS = Array.from({ length: 60 }, (_, i) => ({
+  id: String(i),
+  city: 'Paris',
+}))
+const cityDraft: Draft = {
+  kind: 'cellValue',
+  target: { cell: ['50', 'city'] },
+  value: { value: 'Lima', text: 'Lima' },
+}
+const DraftGrid = () => {
+  const table = useCreateTable({
+    columns: [
+      { id: 'city', accessorKey: 'city', header: 'City', size: 240 },
+    ] as never,
+    data: DRAFT_ROWS,
+    getRowId: (row: (typeof DRAFT_ROWS)[number]) => row.id,
+    initialDrafts: [cityDraft],
+    plugins: [
+      cellEditing({ saveMode: 'manual', onCommitEdits: () => {} } as never),
+      unsavedChanges(),
+    ] as never,
+  } as never)
+  return (
+    <div style={{ width: 340, height: 480 }}>
+      <DataGrid table={table as never} height={440} />
+    </div>
+  )
+}
+
+test('касание свободного места записи пульта показывает её цель и закрывает пульт', async () => {
+  const screen = await render(<DraftGrid />)
+  try {
+    await waitForGrid()
+    const panel = () =>
+      document.querySelector<HTMLElement>('[data-testid="unsaved-changes"]')
+    const entry = () =>
+      panel()?.querySelector<HTMLElement>('[data-popup-entry]')
+    await tapOn(() =>
+      document.querySelector('[data-testid="unsaved-changes-button"]'),
+    )
+    await expect.poll(entry).toBeTruthy()
+    await settledCenter(() => entry()!)
+    expect(rowById('50')).toBeNull()
+    const box = entry()!.getBoundingClientRect()
+    const spot = { x: box.right - 40, y: box.bottom - 4 }
+    expect(document.elementFromPoint(spot.x, spot.y)).toBe(
+      entry()!.querySelector('button[data-action="show"]'),
+    )
+    await touch.realTap(spot)
+    await expect.poll(() => rowById('50')?.textContent).toContain('Lima')
+    // Пульт закрывается после прокрутки к цели: в WebKit она идёт дольше.
+    await expect.poll(panel, { timeout: 5000 }).toBeNull()
+  } finally {
+    await screen.unmount()
+  }
 })

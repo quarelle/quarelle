@@ -216,7 +216,8 @@ describe('Column Resizing — requirements', () => {
     // Press and move without releasing — the width follows the pointer ('onChange').
     const grip = await revealGrip(cell)
     const { x0, y } = await beginResize(grip)
-    for (const dx of [160, 60]) {
+    // Дальше — краевая зона: там колонка растёт сама.
+    for (const dx of [100, 60]) {
       fireMouse('mousemove', document, x0 + dx, y)
       await expect
         .poll(() => Math.round(widthOf(firstDataCell(container)) - before))
