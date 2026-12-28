@@ -18,12 +18,18 @@ import {
 // Замер покрытия сокращает только основной набор: состав сверяем для обычного прогона.
 vi.hoisted(() => vi.stubEnv('QUARELLE_COVERAGE', ''))
 
+interface LaunchOptions {
+  ignoreDefaultArgs?: string[]
+}
+
 interface ProjectTest {
   name?: string
   include?: string[]
   exclude?: string[]
   environment?: string
   setupFiles?: string[]
+  sequence?: { groupOrder?: number }
+  browser?: { provider?: { options?: { launchOptions?: LaunchOptions } } }
 }
 
 const projectsOf = (config: unknown) =>
@@ -58,6 +64,22 @@ describe('Прогон на React 18', () => {
       }
     }
     expect(unit).toMatchObject({ include: [SSR_SUITE], environment: 'node' })
+
+    // Полоса прокрутки занимает место, как в основном наборе.
+    const launchOf = (project: ProjectTest) =>
+      project.browser!.provider!.options!.launchOptions!
+    expect(launchOf(browser).ignoreDefaultArgs).toEqual(['--hide-scrollbars'])
+    for (const mode of ['react18', 'react18-legacy']) {
+      expect(launchOf(byName(react18Config, mode)).ignoreDefaultArgs).toEqual(
+        launchOf(browser).ignoreDefaultArgs,
+      )
+    }
+
+    // Проекты с одним groupOrder идут одновременно и путают общие трассы CDP.
+    const orders = projectsOf(react18Config).map(
+      project => project.sequence?.groupOrder ?? 0,
+    )
+    expect(new Set(orders).size).toBe(orders.length)
 
     for (const exclusion of REACT18_EXCLUSIONS) {
       expect(existsSync(exclusion.file), exclusion.file).toBe(true)

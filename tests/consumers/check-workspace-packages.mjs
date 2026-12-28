@@ -867,6 +867,27 @@ const name: string | undefined = table.getRowSource().at(0)?.original.name
     const adapter = 'examples/storybook/shared/demos/material-combobox.tsx'
     copyFileSync(adapter, join(app, 'material-combobox.tsx'))
     examples.push('material-combobox.tsx')
+  } else {
+    // Snippets show these libraries. The packages must work without them, so they are
+    // removed right after the type check.
+    const { dependencies, devDependencies } = JSON.parse(
+      readFileSync('package.json', 'utf8'),
+    )
+    const versions = { ...dependencies, ...devDependencies }
+    run('npm', [
+      'install',
+      '--no-save',
+      '--ignore-scripts',
+      '--no-audit',
+      '--no-fund',
+      '--prefer-offline',
+      ...[
+        '@mui/material',
+        '@emotion/react',
+        '@emotion/styled',
+        'lucide-react',
+      ].map(name => name + '@' + versions[name]),
+    ])
   }
   run(process.execPath, [
     resolve('node_modules/typescript/bin/tsc'),
@@ -885,6 +906,8 @@ const name: string | undefined = table.getRowSource().at(0)?.original.name
     'react',
     ...examples,
   ])
+  if (!local)
+    run('npm', ['prune', '--ignore-scripts', '--no-audit', '--no-fund'])
   console.log(
     'Checked',
     examples.length,

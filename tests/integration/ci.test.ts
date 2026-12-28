@@ -579,6 +579,12 @@ describe('CI', () => {
           expect(job).toContain(
             'pnpm add -Dw @tanstack/react-table@^9 @tanstack/table-core@^9',
           )
+          // EN22 сверяет закреплённый диапазон: установка не должна его менять.
+          const restored = job.indexOf(
+            'git checkout -- package.json pnpm-lock.yaml',
+          )
+          expect(restored).toBeGreaterThan(job.indexOf('pnpm add '))
+          expect(restored).toBeLessThan(job.indexOf('pnpm run test:parity'))
         }
       }
     }

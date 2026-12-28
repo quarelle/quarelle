@@ -28,6 +28,8 @@ const react18 = (name: string) =>
 
 const excluded = REACT18_EXCLUSIONS.map(exclusion => exclusion.file)
 
+// Проекты идут по очереди (`groupOrder`): страницы разных проектов получают одинаковые
+// ключи сессий CDP, и одновременные трассы мешают друг другу.
 const modes = ['react18', 'react18-legacy'] as const
 const shared = (name: (typeof modes)[number]) => ({
   setupFiles: [
@@ -61,6 +63,7 @@ export default defineConfig({
         test: {
           ...shared(name),
           name,
+          sequence: { groupOrder: modes.indexOf(name) },
           include: [
             'tools/react18/renderer.test.tsx',
             '{tests,libs}/**/*.{test,spec}.{ts,tsx}',
@@ -80,7 +83,12 @@ export default defineConfig({
             enabled: true,
             headless: true,
             provider: playwright({
-              launchOptions: { channel: 'chromium', args: [EXPOSE_GC] },
+              launchOptions: {
+                channel: 'chromium',
+                // Полоса прокрутки занимает место, как в `browserBase`.
+                ignoreDefaultArgs: ['--hide-scrollbars'],
+                args: [EXPOSE_GC],
+              },
             }),
             instances: [{ browser: 'chromium' as const }],
             commands: testCommands,
@@ -93,6 +101,7 @@ export default defineConfig({
           // Серверный рендер (EV4, EV6) в node: зависимости проходят через Vite, иначе
           // node подгрузил бы им React 19 из корня мимо алиасов.
           name: 'react18-unit',
+          sequence: { groupOrder: modes.length },
           include: [SSR_SUITE],
           environment: 'node',
           setupFiles: ['./vitest.react18.setup.ts'],
@@ -106,6 +115,7 @@ export default defineConfig({
         test: {
           ...shared(name),
           name: name + '-touch',
+          sequence: { groupOrder: modes.length + 1 + modes.indexOf(name) },
           include: [TOUCH_SUITE],
           exclude: [...configDefaults.exclude, ...excluded],
           browser: {

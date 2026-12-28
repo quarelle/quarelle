@@ -29,6 +29,8 @@ jobs:
       - uses: ./.github/actions/setup
       - run: pnpm add -Dw @tanstack/react-table@^9 @tanstack/table-core@^9
       - run: pnpm list @tanstack/react-table @tanstack/table-core
+      # pnpm add rewrites the manifest, and EN22 checks the pinned range in it.
+      - run: git checkout -- package.json pnpm-lock.yaml
       - run: pnpm run test:parity
         env:
           QUARELLE_TIMING_OUTPUT: node_modules/.cache/ci-timings/parity.json
