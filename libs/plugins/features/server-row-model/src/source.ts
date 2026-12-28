@@ -45,6 +45,7 @@ import {
   serverAggregationsOf,
 } from '../../../aggregation/src/serverAggregations'
 import { isThenable } from '../../../../runtime/async/src/thenable'
+import { inOneCommit } from '../../../../runtime/react/src/oneCommit'
 import { BlockTree, type ExpandedRows } from './tree'
 import { removeRowDrafts } from '../../../../grid/engine/src/actions/drafts/drafts'
 import { positionOf } from '../../../../grid/engine/src/rows/rowPosition'
@@ -755,7 +756,7 @@ const createServerSource = (table: unknown): ServerSource => {
       if (frame !== undefined) cancelAnimationFrame(frame)
       clearTimeout(timer)
       clearTimeout(afterFrame)
-      flushTransactions()
+      inOneCommit(flushTransactions)
     }
     const timer = setTimeout(run, HIDDEN_TAB_FALLBACK_MS)
     if (typeof requestAnimationFrame === 'function') {

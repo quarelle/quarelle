@@ -695,6 +695,7 @@ export const sourceProjects = {
       'plugin-aggregation',
       'runtime-async',
       'runtime-diagnostics',
+      'runtime-react',
     ],
     external: ['@tanstack/react-table'],
     entries: ['index', 'labels'],
