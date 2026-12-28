@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { expect, test, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
@@ -81,4 +82,27 @@ test('DTH3: a date field shows hints without committing or preventing selection'
   expect(change).toHaveBeenCalledWith('2026-03-11')
   expect(commit).not.toHaveBeenCalled()
   await expect.poll(hint).toBeUndefined()
+})
+test('picking a day with hints returns focus to the date field', async () => {
+  const Meeting = () => {
+    const [value, setValue] = useState<string | null>('2026-03-12')
+    return (
+      <DateField
+        label="Meeting"
+        value={value}
+        onValueChange={setValue}
+        {...dates}
+      />
+    )
+  }
+  await render(<Meeting />)
+  await userEvent.click(
+    document.querySelector<HTMLButtonElement>('[role=group] button')!,
+  )
+  await expect.poll(() => day(11)).not.toBeNull()
+  await userEvent.click(day(11))
+  await expect.poll(() => document.querySelector('[role=dialog]')).toBeNull()
+  expect(
+    document.querySelector('[role=group]')!.contains(document.activeElement),
+  ).toBe(true)
 })

@@ -11,7 +11,6 @@ import { ThemePortal } from '../../theme/src/portalContainer'
 import {
   createContext,
   useContext,
-  useEffect,
   type RefObject,
   useMemo,
   type ChangeEvent,
@@ -24,7 +23,6 @@ import { Select } from '@base-ui/react/select'
 import {
   type DateRange,
   DayPicker,
-  DayButton,
   type DayButtonProps,
   type DropdownProps,
   useDayPicker,
@@ -283,7 +281,7 @@ function CalendarDayButton(props: DayButtonProps) {
   return (
     <Tooltip interactive={false} title={hint}>
       <span className={styles.dayAnchor}>
-        <DayButton {...props} aria-description={hint} />
+        <GridDayButton {...props} aria-description={hint} />
       </span>
     </Tooltip>
   )
@@ -408,7 +406,8 @@ function GridDayButton({ day: _day, modifiers, ...props }: DayButtonProps) {
     button,
     props.tabIndex === 0 ? target : undefined,
   )
-  useEffect(() => {
+  // A deferred effect of the legacy React 18 root would take focus back from the field.
+  useIsomorphicLayoutEffect(() => {
     if (modifiers.focused) button.current?.focus()
   }, [modifiers.focused])
   return <button {...props} ref={ref} />
@@ -455,7 +454,7 @@ function useCalendarView(props: CalendarSelection, options?: CalendarProps) {
       Chevron: CalendarChevron,
       Dropdown: CalendarDropdown,
       MonthsDropdown: MonthDropdown,
-      ...(props.initialFocusRef ? { DayButton: GridDayButton } : {}),
+      DayButton: GridDayButton,
       ...(options?.getDateTooltip ? { DayButton: CalendarDayButton } : {}),
     },
     labels: {
