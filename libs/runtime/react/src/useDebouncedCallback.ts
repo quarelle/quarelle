@@ -5,6 +5,7 @@
  */
 import { useEffect, useRef, useState } from 'react'
 
+import { inOneCommit } from './oneCommit'
 import { useLatest } from './useLatest'
 
 export const useDebouncedCallback = <TArgs extends unknown[]>(
@@ -30,7 +31,7 @@ export const useDebouncedCallback = <TArgs extends unknown[]>(
         if (pendingRef.current) clearTimeout(pendingRef.current.timer)
         pendingRef.current = {
           args,
-          timer: setTimeout(flush, latest.current.delayMs),
+          timer: setTimeout(() => inOneCommit(flush), latest.current.delayMs),
         }
       },
       flush,

@@ -216,8 +216,6 @@ export class InfiniteLoader {
     if (this.awaiting === null || !this.input) return
     const added = this.input.loaded - this.awaiting
     this.awaiting = null
-    this.phase = 'idle'
-    this.input.setValue(IDLE)
     this.report(added > 0 ? 'loadMoreResolved' : 'loadMoreEmpty', { added })
     if (added > 0) {
       this.stalledAt = null
@@ -227,6 +225,9 @@ export class InfiniteLoader {
     } else {
       this.stalledAt = this.measure(this.sentinel)?.scrollTop ?? 0
     }
+    // Последним: старый корень React 18 отрисует сразу, и следующая загрузка начнётся здесь же.
+    this.phase = 'idle'
+    this.input.setValue(IDLE)
   }
 
   /** Был ли пользователь у края при последнем отказе; ответ — один раз на отказ. */

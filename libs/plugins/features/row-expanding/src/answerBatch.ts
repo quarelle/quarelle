@@ -10,6 +10,7 @@ import { flashOutcome } from '../../../../grid/engine/src/flashes/flashFeature'
 import { readLoadedChildren, setLoadedAnswer } from './lazyChildrenFeature'
 import type { RowExpandPending } from './types'
 import { rowExpandingLabels } from './labels'
+import { inOneCommit } from '../../../../runtime/react/src/oneCommit'
 import { rowsOf } from '../../../../grid/engine/src/rows/rowEngine/rows'
 
 export interface BatchTable {
@@ -120,7 +121,7 @@ export const enqueueAnswer = (
     clearTimeout(timer)
     clearTimeout(afterFrame)
     queues.delete(table.store)
-    apply(table, answers)
+    inOneCommit(() => apply(table, answers))
   }
   const timer = setTimeout(run, HIDDEN_TAB_FALLBACK_MS)
   // Применение — задачей сразу после кадра: пересборка не задерживает кадр и не

@@ -1207,6 +1207,9 @@ describe('канал действий (ADR 0125)', () => {
     await expect
       .poll(() => lastOf('infiniteScroll', 'loadMoreEmpty'))
       .toMatchObject({ cause: third.id })
+    // Без прокрутки пустой ответ новой порции не просит.
+    await new Promise(resolve => setTimeout(resolve, 200))
+    expect(calls).toHaveLength(3)
   })
 
   test('AL25: ядро — повтор загрузки, закрытие плашки ошибки и сброс фильтров; scrollToRow, подсветка и exportData из приложения — с source api, отказ scrollToRow — с cause', async () => {
