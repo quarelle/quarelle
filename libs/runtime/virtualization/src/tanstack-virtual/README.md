@@ -33,6 +33,11 @@ Quarelle ([Why TanStack, and where we left it](../../../../../docs/handbook/why-
 - **Предел прокрутки от адаптера** (`virtual-core/index.ts`, опция
   `getElementMaxScrollOffset`, ADR 0142): в растянутой области виртуализатор сравнивает
   виртуальную позицию с виртуальным пределом. Без значения действует предел DOM.
+- **Снятие наблюдения с удалённых строк** (`virtual-core/index.ts`, `measureElement` и
+  `dropDisconnected`): перенос из virtual-core 3.19.15. React очищает ref до удаления строки из DOM,
+  поэтому отсоединённые строки проверяются ещё раз в микрозадаче. Иначе браузер сообщает
+  «ResizeObserver loop», если строку удалили во время доставки размеров. При обновлении до 3.19.15
+  и новее правку убрать.
 - **Импорт ядра** (`react-virtual/index.tsx`): `../virtual-core` вместо `@tanstack/virtual-core`.
 - **Синхронность по уведомлению** (`react-virtual/index.tsx`, опция `useFlushSync`,
   [Rendering and virtualization](../../../../../docs/handbook/rendering-and-virtualization.md)): булево или функция от

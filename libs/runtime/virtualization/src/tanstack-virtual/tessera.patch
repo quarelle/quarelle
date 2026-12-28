@@ -100,7 +100,7 @@ index e4082c0..0a51ede 100644
      return instance._didMount()
    }, [])
 diff --git a/virtual-core/index.ts b/virtual-core/index.ts
-index 83386f3..b7cd293 100644
+index 83386f3..637cc24 100644
 --- a/virtual-core/index.ts
 +++ b/virtual-core/index.ts
 @@ -66,6 +66,13 @@ export interface VirtualItem {
@@ -178,7 +178,16 @@ index 83386f3..b7cd293 100644
    private laneAssignments = new Map<number, number>() // index → lane cache
    // Earliest index dirtied since last getMeasurements() rebuild, or null.
    private pendingMin: number | null = null
-@@ -844,6 +881,7 @@ export class Virtualizer<
+@@ -638,6 +675,8 @@ export class Virtualizer<
+   // Set while a ResizeObserver callback measures its entries; `resizeItem`
+   // records the pending notify here instead of firing it per entry.
+   private _resizeBatch: { sync: boolean; notify?: boolean } | null = null
++  // Set while a microtask waits to run `dropDisconnected` again.
++  private _dropQueued = false
+   private now = () => this.targetWindow?.performance?.now?.() ?? Date.now()
+   private observer = (() => {
+     let _ro: ResizeObserver | null = null
+@@ -844,6 +883,7 @@ export class Virtualizer<
      // memoised cache. Without this, a stable `getItemKey` reference +
      // unchanged `count` would let getMeasurements() return the old layout.
      if (edgeKeysChanged) {
@@ -186,7 +195,7 @@ index 83386f3..b7cd293 100644
        this.pendingMin = 0
        this.itemSizeCacheVersion++
      }
-@@ -1597,10 +1635,61 @@ export class Virtualizer<
+@@ -1597,10 +1637,61 @@ export class Virtualizer<
    private isIndexInRange = (index: number): boolean =>
      index >= 0 && index < this.options.count
  
@@ -250,7 +259,7 @@ index 83386f3..b7cd293 100644
          count,
          paddingStart,
          scrollMargin,
-@@ -1609,10 +1698,10 @@ export class Virtualizer<
+@@ -1609,10 +1700,10 @@ export class Virtualizer<
          lanes,
          laneAssignmentMode,
          gap,
@@ -264,7 +273,7 @@ index 83386f3..b7cd293 100644
        if (!enabled) {
          this.measurementsCache = []
          this._singleLaneMeasurements = null
-@@ -1651,8 +1740,64 @@ export class Virtualizer<
+@@ -1651,8 +1742,64 @@ export class Virtualizer<
          })
        }
  
@@ -330,7 +339,7 @@ index 83386f3..b7cd293 100644
        this.pendingMin = null
  
        // ✅ End settling period when cache is fully built
-@@ -1660,11 +1805,107 @@ export class Virtualizer<
+@@ -1660,11 +1807,107 @@ export class Virtualizer<
          this.lanesSettling = false
        }
  
@@ -438,7 +447,7 @@ index 83386f3..b7cd293 100644
        if (lanes === 1) {
          // Reuse flat backing if large enough; else grow (preserving data
          // before `min` to mirror the slice-and-rebuild contract).
-@@ -1679,7 +1920,9 @@ export class Virtualizer<
+@@ -1679,7 +1922,9 @@ export class Virtualizer<
          const items: Array<Key | VirtualItem> =
            min === 0
              ? new Array(count)
@@ -449,7 +458,7 @@ index 83386f3..b7cd293 100644
  
          let runningStart: number
          if (min === 0) {
-@@ -1703,7 +1946,16 @@ export class Virtualizer<
+@@ -1703,7 +1948,16 @@ export class Virtualizer<
            runningStart += size + gap
          }
  
@@ -467,7 +476,46 @@ index 83386f3..b7cd293 100644
          const view = createLazyMeasurementsView(items, flat)
          this.measurementsCache = view
          return view
-@@ -1973,6 +2225,24 @@ export class Virtualizer<
+@@ -1932,14 +2186,32 @@ export class Virtualizer<
+     return true
+   }
+ 
++  // Tessera: backport of virtual-core 3.19.15, drop it on upgrade.
++  private dropDisconnected = () => {
++    this.elementsCache.forEach((cached, key) => {
++      if (!cached.isConnected) {
++        this.observer.unobserve(cached)
++        this.elementsCache.delete(key)
++      }
++    })
++  }
++
+   measureElement = (node: TItemElement | null) => {
+     if (!node) {
+-      this.elementsCache.forEach((cached, key) => {
+-        if (!cached.isConnected) {
+-          this.observer.unobserve(cached)
+-          this.elementsCache.delete(key)
+-        }
+-      })
++      this.dropDisconnected()
++      // A framework clears the ref before it detaches the element, so the row
++      // that is unmounting is still connected here. A render in a microtask of
++      // a ResizeObserver delivery (Vue does this) detaches it before the
++      // browser gathers the next observations, and a detached row that is
++      // still observed at that point makes the browser report a loop error.
++      // Check again once the render is done.
++      if (!this._dropQueued) {
++        this._dropQueued = true
++        queueMicrotask(() => {
++          this._dropQueued = false
++          this.dropDisconnected()
++        })
++      }
+       return
+     }
+ 
+@@ -1973,6 +2245,24 @@ export class Virtualizer<
      }
    }
  
@@ -492,7 +540,7 @@ index 83386f3..b7cd293 100644
    resizeItem = (index: number, size: number) => {
      if (!this.isIndexInRange(index)) return
  
-@@ -2030,10 +2300,13 @@ export class Virtualizer<
+@@ -2030,10 +2320,13 @@ export class Virtualizer<
            // scrolling up" cascade.
            itemStart + itemSize <= scrollOffset &&
            this.scrollDirection !== 'backward'
@@ -508,7 +556,7 @@ index 83386f3..b7cd293 100644
                // The callback expects a VirtualItem; build one lazily only
                // when the consumer actually supplied a custom predicate.
                this.measurementsCache[index] ?? {
-@@ -2052,6 +2325,11 @@ export class Virtualizer<
+@@ -2052,6 +2345,11 @@ export class Virtualizer<
        if (this.pendingMin === null || index < this.pendingMin) {
          this.pendingMin = index
        }
@@ -520,7 +568,7 @@ index 83386f3..b7cd293 100644
        this.itemSizeCache.set(key, size)
        this.itemSizeCacheVersion++
  
-@@ -2191,6 +2469,8 @@ export class Virtualizer<
+@@ -2191,6 +2489,8 @@ export class Virtualizer<
    private _elementMaxScrollOffset = (): number | null => {
      const el = this.scrollElement
      if (el === null) return null
@@ -529,7 +577,7 @@ index 83386f3..b7cd293 100644
      if ('scrollHeight' in el) {
        return this.options.horizontal
          ? el.scrollWidth - el.clientWidth
-@@ -2674,6 +2954,7 @@ export class Virtualizer<
+@@ -2674,6 +2974,7 @@ export class Virtualizer<
      // Without this, a prior resizeItem() that left pendingMin > 0 would
      // cause the rebuild to preserve stale items before that index.
      this.pendingMin = null

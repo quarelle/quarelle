@@ -1,6 +1,8 @@
 import '../../../../../libs/ui/theme/src/theme.css'
 import { composeStories } from '@storybook/react-vite'
-import { expect, test } from 'vitest'
+import { useState } from 'react'
+import { flushSync } from 'react-dom'
+import { expect, onTestFinished, test } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import {
@@ -179,4 +181,57 @@ test('LBX3: exact count allows replacement and blocks incomplete submission', as
   expect(list.getAttribute('aria-invalid')).toBeNull()
   await userEvent.click(screen.getByRole('button').element())
   expect(list.closest('form')?.querySelector('output')).toBeTruthy()
+})
+
+test('a measured row removed during ResizeObserver delivery does not raise a loop error', async () => {
+  const loops: string[] = []
+  const onError = (event: ErrorEvent) => {
+    if (event.message.includes('ResizeObserver')) loops.push(event.message)
+  }
+  window.addEventListener('error', onError)
+  onTestFinished(() => window.removeEventListener('error', onError))
+  const frames = () =>
+    new Promise(resolve =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve)),
+    )
+
+  let search: (query: string) => void = () => {}
+  const Results = () => {
+    const [query, setQuery] = useState('')
+    search = setQuery
+    return (
+      <div data-testid="resized" style={{ width: 300, height: 300 }}>
+        <ListBox
+          virtualized
+          label="City"
+          options={cities.filter(({ label }) => label.includes(query))}
+          getOptionContent={({ option }) => ({ end: option.value })}
+          value={null}
+          onValueChange={() => {}}
+        />
+      </div>
+    )
+  }
+  const view = await render(<Results />)
+  const rows = () => view.getByRole('option').elements().length
+  await expect.poll(rows).toBe(4)
+  // Let the initial notifications finish. Only the test changes sizes after this.
+  await frames()
+
+  const resized = view.getByTestId('resized').element() as HTMLElement
+  let removed = 0
+  const observer = new ResizeObserver(() => {
+    if (resized.offsetWidth !== 200) return
+    // Rows leave between two delivery passes of the same frame.
+    flushSync(() => search('Cat'))
+    removed = 4 - rows()
+  })
+  onTestFinished(() => observer.disconnect())
+  observer.observe(resized)
+  await frames()
+
+  resized.style.width = '200px'
+  await expect.poll(() => removed).toBe(3)
+  await frames()
+  expect(loops).toEqual([])
 })
