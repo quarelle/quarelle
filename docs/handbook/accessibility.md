@@ -63,4 +63,4 @@ The [accessibility guide](../../apps/docs/src/content/docs/accessibility/overvie
 
 ---
 
-_Replaces 0020, 0032, 0033, 0087, 0088, 0089 and 0206._
+_Replaces 0020, 0032, 0033, 0087 and 0206. [Contrast records 0088 and 0089 remain active](how-we-decide.md#until-the-move-is-finished)._

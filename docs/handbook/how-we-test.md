@@ -40,7 +40,7 @@ Line coverage would not have helped. Those tests ran the right lines.
 | Row order                 | Sorting and a page change                                 |
 | The table's role          | Each of `table`, `grid` and `treegrid` where it can occur |
 
-**A story is both an example and a test.** Many stories are small apps with a pretend server, so they can break while the library is fine. Each guided story therefore plays its own scenario and checks the result. An operation that waits for a server shows success and failure. If one of them can't happen, we write down why.
+**A guided story carries its own check.** Many stories are small apps with a pretend server, so they can break while the library is fine. Each guided story therefore plays its own scenario and checks the result. An operation that waits for a server shows success and failure. If one of them can't happen, we write down why.
 
 **Checks ask the question we might forget.** A new plugin option fails a check until someone states whether it works the same with client-side and server-side rows. A new asynchronous callback fails until its success and failure have a story or a reason. These checks force a decision. They don't prove that the decision is correct.
 
@@ -59,22 +59,31 @@ Line coverage would not have helped. Those tests ran the right lines.
 
 **Separate tests for stories.** They repeated the steps the story already described. The story now carries its own check.
 
+## Evidence
+
+A red test reaches the intended assertion and fails for the predicted reason. A broken import, an unrelated timeout or a setup failure tells us nothing about the behaviour. Build the minimum scaffold if necessary. When strengthening a passing test, show the defect the old check missed. Isolate temporary mutations, restore them and verify the restored state.
+
+Cover each distinct risk at the narrowest effective level. Add a second level only for another risk, such as actual focus movement in a browser. Cover relevant pairs and specific higher-order interactions where failures are costly or known. State unsupported combinations. A story demonstrates usage. Only an executed assertion, for instance in a play function, provides automated evidence.
+
+Separate the method (automated, manual or mixed) from the result. Record the environment, version, date, steps and observation for manual checks. Emulation cannot attest to real assistive technology use. Missing, skipped and retried checks stay visible. A retry cannot erase the first failure.
+
 ## Rules
 
-| Rule                                                                                 | Checked by                                                                                  |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| A new test has been seen to fail for the reason it describes                         | Review                                                                                      |
-| Every part of a promise is checked, including "or" and "without"                     | Review                                                                                      |
-| A user's path has at least one test with real browser input                          | Review                                                                                      |
-| Features are tested in the modes listed above                                        | Review                                                                                      |
-| A new visual state passes accessibility checks in both themes                        | Test of the feature. Contrast checks are [paused](../roadmap.md#возврат-проверок-контраста) |
-| Tests don't search by generated class names                                          | [Selector check](../../tests/integration/testSelectors.test.ts)                             |
-| An asynchronous callback shows success and failure, or a reason                      | [Outcome check](../../tools/storybook/unit/scenarioCompleteness.test.ts)                    |
-| A plugin option states how it works with both row models                             | [Row model check](../../tests/integration/modelParity.test.ts)                              |
-| Guided stories play and check their steps                                            | [Guide check](../../tools/storybook/unit/guidePlay.test.ts)                                 |
-| Built CSS works in the minimum browser versions                                      | [`check:browsers`](../../tools/build/check-browsers.mjs)                                    |
-| All browser suites run in Firefox and WebKit, except listed exclusions               | [Engine check](../../tools/storybook/unit/engines.test.ts)                                  |
-| A guarantee in the architecture documents has a test or is listed as a known problem | Review                                                                                      |
+| Rule                                                                                                               | Checked by                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| Removal of a unique check, weaker assertions, exclusions, skips and lower thresholds require a maintainer decision | Review                                                                                      |
+| A new test has been seen to fail for the reason it describes                                                       | Review                                                                                      |
+| Every part of a promise is checked, including "or" and "without"                                                   | Review                                                                                      |
+| A user's path has at least one test with real browser input                                                        | Review                                                                                      |
+| Features are tested in the modes listed above                                                                      | Review                                                                                      |
+| A new visual state passes accessibility checks in both themes                                                      | Test of the feature. Contrast checks are [paused](../roadmap.md#возврат-проверок-контраста) |
+| Tests don't search by generated class names                                                                        | [Selector check](../../tests/integration/testSelectors.test.ts)                             |
+| An asynchronous callback shows success and failure, or a reason                                                    | [Outcome check](../../tools/storybook/unit/scenarioCompleteness.test.ts)                    |
+| A plugin option states how it works with both row models                                                           | [Row model check](../../tests/integration/modelParity.test.ts)                              |
+| Guided stories play and check their steps                                                                          | [Guide check](../../tools/storybook/unit/guidePlay.test.ts)                                 |
+| Built CSS works in the minimum browser versions                                                                    | [`check:browsers`](../../tools/build/check-browsers.mjs)                                    |
+| All browser suites run in Firefox and WebKit, except listed exclusions                                             | [Engine check](../../tools/storybook/unit/engines.test.ts)                                  |
+| A guarantee in the architecture documents has a test or is listed as a known problem                               | Review                                                                                      |
 
 ## Behaviour
 

@@ -6,6 +6,10 @@ Some internal documents are still in Russian: the architecture notes, the UI Kit
 
 ## Before you write code
 
+Use the [development standard](docs/handbook/how-we-decide.md) for each part of the task. Direct covers edits that preserve the contract. Fix needs an established expectation. Change covers new or uncertain behaviour. Design covers [higher-risk decisions](docs/handbook/how-we-decide.md#choose-a-mode), including new public components and plugins.
+
+For Change and Design, use the issue to resolve open choices with the maintainer (Grill). Agree on the proposal and confirm who should implement it before starting. Include all new effects and consumer API examples. Check [independent review requirements](docs/handbook/how-we-decide.md#independent-review) and when to keep a [temporary specification](docs/handbook/how-we-decide.md#temporary-work).
+
 | You want to                      | Start with                                                                                 |
 | -------------------------------- | ------------------------------------------------------------------------------------------ |
 | Fix a typo or a wrong sentence   | A pull request                                                                             |
@@ -28,7 +32,7 @@ We agree on examples because they are quick to review and turn directly into tes
 
 If the behaviour already exists, show what happens now, what will happen and who it affects. Think about empty data, long text, keyboard, touch, server-side data, cancelling, failures, both interface languages and other plugins.
 
-[How we decide and change things](docs/handbook/how-we-decide.md) explains the whole process.
+[How we develop Quarelle](docs/handbook/how-we-decide.md) explains the whole process.
 
 ## Set up the project
 
@@ -66,13 +70,13 @@ Code comments may mention old decision records, such as `ADR 0044`. The [index](
 
 ## Make the change
 
-1. Write the test first and see it fail for the right reason.
+1. For behaviour, write the test first and see it fail for the right reason.
 2. Change the code until the test passes.
-3. If you add a test for behaviour that already works, break the code for a moment and check that the test notices.
+3. If you add a test for behaviour that already works, safely disable the protection, check that the test notices and restore it.
 4. If people will use the library differently, update the [guide](apps/docs/src/content/docs) in English and [Russian](apps/docs/src/content/docs/ru). Raise `revision` to the same number on both pages. If you can't write one of the languages, say so in the pull request.
 5. If the reason or a rule changed, edit the handbook chapter.
 
-Don't weaken, skip or remove a test to make a change pass. If your change conflicts with a test or a rule, stop and show both sides in the issue.
+Don't weaken, skip or remove a test to make a change pass. If your change conflicts with a test or a rule, pause the disputed part and show both sides in the issue.
 
 [How we test](docs/handbook/how-we-test.md) helps you choose the kind of test.
 
@@ -105,7 +109,7 @@ If you changed how something looks or reacts, also try it in Storybook with the 
 - Keep it to one purpose. Send unrelated fixes separately.
 - Write commit messages in the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) style, such as `fix(plugins): keep the filter when the page changes`.
 - Link the issue where the behaviour was agreed.
-- Say what changed and why, which checks you ran and which you didn't.
+- Use the [completion criteria](docs/handbook/how-we-decide.md#verification). Link each change to evidence and identify missing checks.
 - For a visible change, add pictures from before and after.
 - Don't add a dependency without agreeing on it in an issue first.
 

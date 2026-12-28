@@ -47,6 +47,10 @@ It also mixed two questions:
 
 **Isolating rows with CSS will help.** Extra isolation made no difference we could tell from noise, so we didn't keep it.
 
+## When to measure
+
+Assess cost during [Grill](how-we-decide.md#grill). Measure changes to rendering, subscriptions, row processing, virtualisation, bulk actions, repeated controls and new plugins on representative data. Include resource lifetimes for retained state and bundle impact for new dependencies or delivery changes. Compare equivalent workloads and environments before and after. Keep significant negative results with their conditions. If there is no relevant cost, a short reason in review suffices.
+
 ## Rules
 
 | Rule                                                                           | Checked by                                                                                 |
@@ -54,6 +58,7 @@ It also mixed two questions:
 | Key actions stay within their work limits                                      | [Work counters](../../apps/storybook-grid/stories/__tests__/visual/work-counters.test.tsx) |
 | An absolute time never fails the build                                         | [Report check](../../tools/storybook/unit/perfReport.test.ts)                              |
 | Versions are compared in turns, with a stated confidence                       | [Comparison check](../../tests/integration/perfCompare.test.ts)                            |
+| Sensitive changes include comparable evidence for the affected workload        | Review                                                                                     |
 | A state that changes many cells or rows is measured against a table without it | Review                                                                                     |
 | An optimisation is measured before and after, and removed if it brings no gain | Review                                                                                     |
 | Long sessions and repeated mounting don't leak                                 | [Memory tests](../../apps/storybook-grid/stories/__tests__/memory)                         |
