@@ -2,6 +2,7 @@ import { trackPhysicalScroll } from '../../../runtime/dom/src/physicalScroll'
 // Тултип у обрезанного текста ячейки (ADR 0075): один на грид. Обработчики висят на
 // контейнере прокрутки, обрезка проверяется у текста под указателем в момент наведения.
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 
 import { INPUT_MODALITY_ATTR } from '../../engine/src/input/inputModality'
 import {
@@ -271,7 +272,10 @@ export const OverflowTooltip = ({ getScrollElement }: OverflowTooltipProps) => {
     const onScroll = () => {
       if (!moved()) return
       stopPress()
-      hide()
+      // Снять открытую панель до перемера позиции у сдвинувшегося якоря
+      // в ResizeObserver. Обычная прокрутка не требует синхронного коммита.
+      if (dialog) flushSync(hide)
+      else hide()
     }
     const onFocusOut = (event: FocusEvent) => {
       if (dialog || isTrigger(event.relatedTarget)) return
