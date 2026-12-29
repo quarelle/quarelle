@@ -969,6 +969,36 @@ describe('История правок в серверной модели (ADR 02
     await humanClick(byTestId('edit-history-button')!)
     await expect.poll(() => byTestId('edit-history')).not.toBeNull()
   }
+
+  test('Escape возвращает фокус кнопке истории, если во время закрытия не выбрана ячейка', async () => {
+    await mount({ manual: true })
+    await writeDraft('2', 92)
+    await openHistory()
+    await userEvent.keyboard('{Escape}')
+    await expect.poll(() => byTestId('edit-history')).toBeNull()
+    expect(byTestId('edit-history-button')).toHaveFocus()
+
+    await openHistory()
+    const panel = byTestId('edit-history')!
+    await expect.poll(() => getComputedStyle(panel).opacity).toBe('1')
+    // Удерживаем закрытие до клика, чтобы проверить, куда попадёт Ctrl+Z.
+    panel.style.setProperty(
+      '--qrl-comp-tooltip-transition',
+      'opacity 4s linear',
+    )
+    await userEvent.keyboard('{Escape}')
+    await expect.poll(() => panel.hasAttribute('data-ending-style')).toBe(true)
+    const closing = panel.getAnimations()
+    expect(closing.length).toBeGreaterThan(0)
+    closing.forEach(animation => animation.pause())
+    await focusCell('2')
+    closing.forEach(animation => animation.finish())
+    await expect.poll(() => byTestId('edit-history')).toBeNull()
+    expect(cell('2')).toHaveFocus()
+    await userEvent.keyboard('{Control>}z{/Control}')
+    await expect.poll(() => api.getHistory().position).toBe(0)
+  })
+
   const historyEntries = () => [
     ...document.querySelectorAll<HTMLElement>('[data-history-entry]'),
   ]
@@ -1037,7 +1067,7 @@ describe('История правок в серверной модели (ADR 02
     }
   })
 
-  test('UD39: «Применить» с сохранёнными изменениями кладёт разделитель «Применено, N изменений» со временем; Ctrl+Z и откат к шагу его не касаются; уходит с вытесненными записями; без сохранённых изменений разделителя нет', async () => {
+  test('UD39: разделитель применённых правок со временем переживает отмену и уходит с вытесненными записями', async () => {
     const screen = await mount({ manual: true, history: { limit: 3 } })
     await writeDraft('1', 91)
     await writeDraft('2', 92)

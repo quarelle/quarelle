@@ -22,6 +22,7 @@ import {
   PopupPanel,
 } from '../../../../ui/popup/src/panel/PopupPanel'
 import { PopupSurface } from '../../../../ui/popup/src/surface/PopupSurface'
+import { useFinalFocus } from '../../../../ui/popup/src/surface/finalFocus'
 import { useScrollFade } from '../../../../ui/popup/src/scroll/useScrollFade'
 import scrollStyles from '../../../../ui/popup/src/scroll/scrollFade.module.css'
 import hidden from '../../../../ui/styles/src/visuallyHidden.module.css'
@@ -305,6 +306,7 @@ export const HistoryPopover = ({
 }: HistoryPopoverProps) => {
   const labels = useLocalization()
   const triggerRef = useRef<HTMLButtonElement>(null)
+  const { popupRef, finalFocus } = useFinalFocus(triggerRef)
   return (
     <Popover.Root open={open} onOpenChange={onOpenChange}>
       <ToolbarButton
@@ -320,7 +322,8 @@ export const HistoryPopover = ({
           popup={
             <Popover.Popup
               aria-label={editHistoryLabels(labels).history}
-              finalFocus={triggerRef}
+              ref={popupRef}
+              finalFocus={finalFocus}
               data-testid="edit-history"
             />
           }
