@@ -223,6 +223,7 @@
           "command": "node tools/docs/check-storybooks.mjs"
         },
         "cache": false,
+        "parallelism": false,
         "dependsOn": [
           {
             "projects": [

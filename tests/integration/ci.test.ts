@@ -353,6 +353,9 @@ describe('CI', () => {
     expect(targets['ci-apps'].command).toBe(
       'pnpm --dir apps/docs run test:search',
     )
+    // Docgen следит за всем проектом. Новые каталоги Astro удерживают
+    // процесс проверки Storybook после завершения всех сравнений.
+    expect(targets['check-storybooks'].parallelism).toBe(false)
     expect(jobOf(ci, 'docs')).toContain('browsers: chromium')
     expect(targets['ci-static'].dependsOn).toContain('check-i18n')
     expect(targets['ci-static'].dependsOn).not.toContain('ci-inputs')
