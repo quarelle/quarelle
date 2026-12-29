@@ -264,6 +264,8 @@ const openRowMenu = async (id = 'r1') => {
   await expect.poll(kebab).not.toBeNull()
   await humanClick(kebab()!)
   await expect.poll(() => items().length).toBeGreaterThan(0)
+  // В WebKit пункты уже в DOM, когда переход от scale(0.97) ещё не начался.
+  await expect.poll(() => getComputedStyle(menu()!).opacity).toBe('1')
   await settle()
 }
 const closeMenu = async () => {

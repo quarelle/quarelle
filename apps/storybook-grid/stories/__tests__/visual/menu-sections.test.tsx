@@ -938,12 +938,22 @@ describe('Меню, которое не закрывается', () => {
       item(name)!
         .querySelector('[data-popup-item-label]')!
         .getBoundingClientRect().left
-    const before = labelLeft('VIP')
-    expect(before).toBeCloseTo(labelLeft('Later'), 0)
+    expect(labelLeft('VIP')).toBeCloseTo(labelLeft('Later'), 0)
     expect(check()).toBe(false)
-    await humanClick(item('VIP')!)
+    // WebKit может ещё переместить всё меню до наведения на пункт.
+    // Сравниваем положение подписи непосредственно до и после выбора.
+    const vip = item('VIP')!
+    let before: number | undefined
+    vip.addEventListener(
+      'pointerdown',
+      () => {
+        before = labelLeft('VIP')
+      },
+      { once: true, capture: true },
+    )
+    await humanClick(vip)
     await expect.poll(check).toBe(true)
-    expect(labelLeft('VIP')).toBeCloseTo(before, 0)
+    expect(labelLeft('VIP')).toBeCloseTo(before!, 0)
     await humanClick(item('VIP')!)
     await expect.poll(check).toBe(false)
     await humanClick(item('VIP')!)

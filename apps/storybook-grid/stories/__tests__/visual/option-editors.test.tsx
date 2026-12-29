@@ -344,13 +344,16 @@ const MillionBossGrid = ({
 }
 
 describe('редакторы вариантов (ADR 0175)', () => {
-  test('ED8: lookup и object — поповер с полем поиска сужает варианты набором, выбор стрелками и Enter; варианты из options, справочник из loadOptions с ожиданием, отказом и повтором; object сохраняет запись варианта; подпись по getLabel', async () => {
+  test('ED8: поиск и выбор с клавиатуры, повтор загрузки справочника и сохранение записи object', async () => {
     const { onCellEdit, onEditCancel, server } = await renderGrid()
+    const openStatus = async (row: string) => {
+      await openEdit('status', row)
+      await expect.poll(field).not.toBeNull()
+      await expect.poll(() => document.activeElement === field()).toBe(true)
+    }
 
     // Набор сужает варианты, Enter выбирает подсвеченный.
-    await openEdit('status')
-    await expect.poll(field).not.toBeNull()
-    await expect.poll(() => document.activeElement === field()).toBe(true)
+    await openStatus('r1')
     await expect.poll(() => itemOf('active')).not.toBeNull()
     await userEvent.type(field()!, 'arch')
     await expect.poll(() => itemOf('active')).toBeNull()
@@ -363,7 +366,7 @@ describe('редакторы вариантов (ADR 0175)', () => {
     )
 
     // Стрелки ходят по вариантам, Enter выбирает.
-    await openEdit('status', 'r2')
+    await openStatus('r2')
     await expect.poll(() => itemOf('draft')).not.toBeNull()
     await userEvent.keyboard('{ArrowDown}')
     await expect
@@ -382,8 +385,7 @@ describe('редакторы вариантов (ADR 0175)', () => {
 
     // Escape — без сохранения.
     onCellEdit.mockClear()
-    await openEdit('status')
-    await expect.poll(field).not.toBeNull()
+    await openStatus('r1')
     await userEvent.keyboard('{Escape}')
     await expect.poll(field).toBeNull()
     expect(onCellEdit).not.toHaveBeenCalled()

@@ -156,7 +156,8 @@ describe('Action menu — header', () => {
       .poll(() => pinnedCell()?.getAttribute('data-cell-pinned'))
       .toBe('left')
 
-    // Переоткрываем меню того же столбца — та же подпись отмечена галочкой.
+    // Галочка уже есть в закрывающемся меню. Проверяем её после нового открытия.
+    await expect.poll(() => menuItems().length).toBe(0)
     await userEvent.click(pinnedCell()!.querySelector<HTMLElement>(KEBAB)!)
     await expect
       .poll(() =>

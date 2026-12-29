@@ -140,12 +140,26 @@ describe('панель сценария (ADR 0117)', () => {
         document.querySelector<HTMLInputElement>(
           '.data-grid__body-row[data-row-id="item-id-0"] .data-grid__body-cell[data-column-id="age"] input',
         )
+      // Во время раскрытия панели кнопка «Далее» ещё меняет положение.
+      const clickNext = async () => {
+        await settled()
+        await expect
+          .poll(() => byId('guide').getAnimations({ subtree: true }))
+          .toHaveLength(0)
+        await humanClick(button('guide-next'))
+      }
       // Шаг 1 — в покое (SN71): правку открывает шаг 2.
-      byId('guide-toggle').click()
-      await sleep(600)
-      await expect.poll(() => button('guide-next').disabled).toBe(false)
-      button('guide-next').click()
-      await expect.poll(() => input()?.value).toBe('55')
+      await settled()
+      await humanClick(byId('guide-toggle'))
+      await expect
+        .poll(() => byId('guide-toggle').getAttribute('aria-expanded'))
+        .toBe('true')
+      await clickNext()
+      await expect
+        .poll(() => byId('guide').textContent, { timeout: 5000 })
+        .toContain('2 of 5')
+      await settled()
+      expect(input()?.value).toBe('55')
       input()!.focus()
       await humanClick(byId('guide-toggle'))
       await expect
@@ -157,10 +171,7 @@ describe('панель сценария (ADR 0117)', () => {
         .poll(() => byId('guide-toggle').getAttribute('aria-expanded'))
         .toBe('true')
       expect(document.activeElement).toBe(input())
-      // Панель раскрывается переходом высоты: кнопка «Далее» — на своём месте после него.
-      await sleep(600)
-      await expect.poll(() => button('guide-next').disabled).toBe(false)
-      await humanClick(button('guide-next'))
+      await clickNext()
       await expect
         .poll(() => byId('guide').textContent, { timeout: 5000 })
         .toContain('3 of 5')
