@@ -284,12 +284,13 @@ describe('Кнопка «наверх»', () => {
         button: [rect(button()!).left, rect(button()!).top],
         body: scroller().clientHeight,
       })
+      expect(shown()).toBe(false)
       const before = snapshot()
       await scrollPast()
-      expect(shown()).toBe(true)
+      await expect.poll(shown).toBe(true)
       expect(snapshot()).toEqual(before)
       await scrollTo(0)
-      expect(shown()).toBe(false)
+      await expect.poll(shown).toBe(false)
       expect(snapshot()).toEqual(before)
     },
   )

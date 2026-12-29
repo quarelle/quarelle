@@ -329,15 +329,16 @@ describe('Покой и рост полосы (ADR 0202, §1а)', () => {
           .closest('[data-qrl-grid]')
           ?.querySelector('[aria-rowcount]')
           ?.getAttribute('aria-rowcount')
-      // Wait for the first measured viewport and its forward reserve. Otherwise
-      // the transaction can race the switch from the initial estimated height.
+      // Дождаться всей полосы. При порционном рендере часть строк запаса
+      // ещё не смонтирована, хотя видимая область уже заполнена.
       await expect.poll(uncoveredY).toBe(0)
       const rowHeight = parseFloat(
         getComputedStyle(grid()).getPropertyValue('--qrl-comp-row-height'),
       )
+      const reserve = 5
       await expect
         .poll(() => size().rows)
-        .toBeGreaterThanOrEqual(Math.ceil(grid().clientHeight / rowHeight) + 5)
+        .toBe(Math.ceil(grid().clientHeight / rowHeight) + 2 * reserve)
       // Окно в кадре коммита смены списка — до кадра, в котором полоса дорастает.
       const before = rowCount()
       let atChange: { rows: number; cells: number } | undefined
@@ -355,10 +356,10 @@ describe('Покой и рост полосы (ADR 0202, §1а)', () => {
       // At the origin the symmetric reserve exists only ahead. Growth
       // doubles it (ADR 0202). Compare to the transaction frame, since
       // React may defer the initial viewport measurement past two frames.
-      expect(atChange!.rows).toBeGreaterThan(5)
+      expect(atChange!.rows).toBeGreaterThan(reserve)
       expect(atChange!.cells).toBeGreaterThan(4)
       await expect.poll(size).toEqual({
-        rows: atChange!.rows + 5,
+        rows: atChange!.rows + reserve,
         cells: atChange!.cells + 4,
       })
       expect(grid().scrollTop).toBe(0)

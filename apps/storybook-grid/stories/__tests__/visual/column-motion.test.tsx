@@ -294,10 +294,20 @@ describe('Движение колонок (ADR 0115)', () => {
       const r = handle.getBoundingClientRect()
       const from = { x: r.left + r.width / 2, y: r.top + r.height / 2 }
       const target = headOf('c2')!.getBoundingClientRect()
+      const swapped = [leftOf(headOf('c2')), leftOf(headOf('c1'))]
       await pointer.realDragHold(from, {
         x: target.left + target.width * 0.6,
         y: from.y,
       })
+      // До броска шапка должна доехать до цели, иначе измерим конец первого движения.
+      try {
+        await expect
+          .poll(() => [leftOf(headOf('c1')), leftOf(headOf('c2'))])
+          .toEqual(swapped)
+      } catch (error) {
+        await pointer.realMouseUp()
+        throw error
+      }
       const read = () => [...columnLefts('c1'), ...columnLefts('c2')]
       const held = read()
       const frames = await sampleFrames(read, () => pointer.realMouseUp())

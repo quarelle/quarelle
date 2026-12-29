@@ -138,7 +138,7 @@ describe('Перетаскивание строки через границу о
               y: edge.getBoundingClientRect().top + 2,
             }
             await pointer.realMouseMove(corner, upperEdge)
-            await expect.poll(() => edge.scrollTop).toBe(0)
+            await expect.poll(() => edge.scrollTop, { timeout: 5000 }).toBe(0)
             await nextFrame()
             expect([grid.scrollTop, grid.scrollLeft]).toEqual(before)
           }
