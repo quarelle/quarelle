@@ -133,7 +133,9 @@ test('FHM3: an interrupted message starts at the displayed height and reduced mo
   expect(
     (heights()[0]!.effect as KeyframeEffect).getKeyframes()[0]!.height,
   ).toBe(visible + 'px')
+  const preference = matchMedia('(prefers-reduced-motion: reduce)')
   await reduce(true)
+  await expect.poll(() => preference.matches).toBe(true)
   await view.rerender(example('Invalid'))
   expect(heights()).toHaveLength(0)
 })

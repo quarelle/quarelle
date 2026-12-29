@@ -83,7 +83,14 @@ test('UIREV1: Escape from the panel cancels the entire session', async () => {
   const trigger = view.container.querySelector('button')!
   await open(trigger)
   await userEvent.keyboard('{End}B')
-  composeKeys(area()!, 'Escape')
+  // Base UI defers the end of IME composition in WebKit. The panel Escape is a separate keypress.
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+  try {
+    composeKeys(area()!, 'Escape')
+    vi.runOnlyPendingTimers()
+  } finally {
+    vi.useRealTimers()
+  }
   expect(area()?.value).toBe('AB')
   expect(document.activeElement).toBe(area())
   expect(commit).not.toHaveBeenCalled()
