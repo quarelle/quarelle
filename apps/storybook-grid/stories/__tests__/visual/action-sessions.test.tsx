@@ -348,6 +348,11 @@ describe('Сессии действий', () => {
     )
     await startEdit()
 
+    // Firefox может вернуть каретку в поле зрения на отрисовке после ввода.
+    // Прокручиваем только после первого кадра с готовым черновиком.
+    expect(draftInput()?.value).toBe('999')
+    await nextFrame()
+    await nextFrame()
     const scroller = getScroller()
     scroller.scrollTop = scroller.scrollHeight
     await expect.poll(draftInput).toBeNull()

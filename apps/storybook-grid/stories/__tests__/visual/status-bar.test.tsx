@@ -158,6 +158,7 @@ describe('Status bar', () => {
       ['', 2],
     ] as const) {
       await search.fill(query)
+      await expect.element(search).toHaveValue(query)
       await expect
         .element(summary)
         .toHaveAccessibleName(new RegExp('Selected rows: ' + visible))
@@ -174,6 +175,9 @@ describe('Status bar', () => {
         visible < 2 ? 'Some are hidden' : undefined,
       )
       await userEvent.keyboard('{Escape}')
+      // Closing the dialog restores focus. A fill during that transition can be lost.
+      await expect.element(screen.getByRole('dialog')).not.toBeInTheDocument()
+      await expect.element(summary).toHaveFocus()
     }
   })
   test('WNAV1: the column count opens Columns and recovers focus on Escape', async () => {

@@ -107,11 +107,10 @@ const mountSession = async () => {
   await settled(mounted.container)
   const { container } = mounted
 
-  let round = 0
-  const cycle = async () => {
+  const cycle = async (round: number) => {
     const api = box.table!
     // Подсветка с затуханием и с ожиданием промиса — каждый раз другой строки.
-    const lit = 4 + (round++ % 40)
+    const lit = 4 + (round % 40)
     let release!: () => void
     const until = new Promise<void>(resolve => (release = resolve))
     api.highlight({ row: `item-id-${lit}` }, { duration: 50 })
@@ -275,7 +274,11 @@ describe('Утечки в долгой сессии', () => {
     async () => {
       const { mounted, cycle } = await mountSession()
       try {
-        expectFlat(await measureSlope(cycle, { cycles: 4 }), [
+        // В первых 15 циклах V8 ещё компилирует обработчики сессии.
+        // Затем measureSlope начнёт нумерацию заново, чтобы в замере
+        // подсвечивались прежние строки первой страницы.
+        for (let i = 0; i < 12; i++) await cycle(i)
+        expectFlat(await measureSlope(cycle, { warmup: 3, cycles: 4 }), [
           'nodes',
           'jsEventListeners',
           'heap',
@@ -294,13 +297,13 @@ describe('Утечки в долгой сессии', () => {
       try {
         const N = 3
         for (let i = 0; i < N; i++) {
-          await cycle()
+          await cycle(i)
         }
         // Затухания и метки прихода гаснут по таймеру — дожидаемся их.
         await new Promise(resolve => setTimeout(resolve, 1500))
         const afterN = stateSize(state())
         for (let i = 0; i < N * 2; i++) {
-          await cycle()
+          await cycle(N + i)
         }
         await new Promise(resolve => setTimeout(resolve, 1500))
         const after3N = stateSize(state())

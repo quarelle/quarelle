@@ -47,6 +47,21 @@ describe('Детектор утечек', () => {
       kept.length = 0
       expect(() => expectFlat(detached)).toThrow(/nodes/)
     },
+    'удержанная память JS после прогрева сессии': async () => {
+      const kept: number[][] = []
+      try {
+        const growth = await measureSlope(
+          async index => {
+            // Обычный массив чисел остаётся в JS-куче, в отличие от ArrayBuffer.
+            kept.push(new Array<number>(300_000).fill(index))
+          },
+          { warmup: 15, cycles: 4 },
+        )
+        expect(() => expectFlat(growth, ['heap'])).toThrow(/heap/)
+      } finally {
+        kept.length = 0
+      }
+    },
     // Без утечки тот же замер ровный — детектор не падает на чистом цикле.
     'чистый цикл без утечки': async () => {
       const clean = await measureSlope(async () => {

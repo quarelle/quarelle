@@ -188,13 +188,30 @@ const recordUntilEdge = async (
 ) => {
   const positions: number[] = []
   let skeletons = 0
-  await action()
-  for (let i = 0; i < 150; i++) {
-    await frame()
-    positions.push(read())
-    skeletons += skeletonCount()
-    if (positions.length > 3 && positions.slice(-3).every(value => value === 0))
-      break
+  // The browser can finish scrolling before Playwright acknowledges the click.
+  const observe = async () => {
+    for (let i = 0; i < 150; i++) {
+      await frame()
+      positions.push(read())
+      skeletons += skeletonCount()
+      if (
+        positions.length > 3 &&
+        positions.slice(-3).every(value => value === 0)
+      )
+        break
+    }
+  }
+  let recording: Promise<void> | undefined
+  const start = () => {
+    recording = observe()
+  }
+  document.addEventListener('click', start, { capture: true, once: true })
+  try {
+    await action()
+    expect(recording).toBeDefined()
+  } finally {
+    document.removeEventListener('click', start, true)
+    await recording
   }
   return { positions, skeletons }
 }

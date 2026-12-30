@@ -1259,6 +1259,10 @@ describe('Фильтрация — пустой результат, сервер
       await openFilter('city')
       await userEvent.type(field('value')!, 'zzz')
       await userEvent.keyboard('{Escape}')
+      // Заглушка может появиться ещё при открытом фильтре. Во время
+      // проверки axe стражи фокуса поповера уже должны быть сняты.
+      await expect.poll(panel).toBeNull()
+      await expect.poll(() => document.activeElement).toBe(filterButton('city'))
       await expect.poll(stub).not.toBeNull()
       expect(await axeOf(wrapper())).toEqual([])
       expect(
