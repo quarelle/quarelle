@@ -16,6 +16,13 @@ import {
 } from 'vitest/node'
 import { shardPlan } from './shardPlan.ts'
 
+// Storybook adds this field at runtime to the otherwise generic Vitest metadata.
+function storyId(meta: object) {
+  return 'storyId' in meta && typeof meta.storyId === 'string'
+    ? meta.storyId
+    : undefined
+}
+
 function key(file: Pick<TestSpecification, 'project' | 'moduleId'>) {
   return (
     file.project.name +
@@ -52,6 +59,7 @@ export class TimedSequencer extends BaseSequencer {
 export function timingReporter(output: string): Reporter {
   const start = Date.now()
   const partial = output + '.partial.jsonl'
+  let planned: string[] = []
   const describeFile = (file: TestModule) => {
     const d = file.diagnostic()
     return {
@@ -62,6 +70,7 @@ export function timingReporter(output: string): Reporter {
       testMs: d.duration,
       cases: Array.from(file.children.allTests(), t => ({
         name: t.fullName,
+        storyId: storyId(t.meta()),
         state: t.result().state,
         attempts: (t.diagnostic()?.retryCount ?? 0) + 1,
         failures: t.result().errors?.map(e => ({
@@ -74,7 +83,8 @@ export function timingReporter(output: string): Reporter {
     }
   }
   return {
-    onTestRunStart() {
+    onTestRunStart(specs) {
+      planned = specs.map(key).sort()
       mkdirSync(dirname(output), { recursive: true })
       rmSync(output, { force: true })
       writeFileSync(partial, '')
@@ -99,6 +109,7 @@ export function timingReporter(output: string): Reporter {
             stack: e.stack,
           })),
           errors: errors.length,
+          planned,
           elapsedMs: Date.now() - start,
           files,
         }),

@@ -1,6 +1,6 @@
 /* global document, getComputedStyle */
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vitest'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import { preview } from 'vite'
@@ -12,13 +12,13 @@ test('DC16: Pagefind opens once, follows a result and accepts another search aft
     configFile: false,
     preview: { host: '127.0.0.1', port: 0, open: false },
   })
-  t.after(() => server.close())
+  t.onTestFinished(() => server.close())
   const browser = await chromium.launch({
     channel: 'chromium',
     ignoreDefaultArgs: ['--hide-scrollbars'],
     args: ['--disable-features=OverlayScrollbar,FluentOverlayScrollbar'],
   })
-  t.after(() => browser.close())
+  t.onTestFinished(() => browser.close())
   const page = await browser.newPage()
   const errors = []
   page.on('pageerror', error => errors.push(error.message))

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { missingSources } from './test-discovery.mjs'
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -35,6 +36,7 @@ function list(root) {
 
 try {
   const all = list('.')
+  assert.deepEqual(missingSources(all), [], 'Undiscovered tests or story modes')
   for (const root of [
     'apps/storybook-ui',
     'apps/storybook-grid',
