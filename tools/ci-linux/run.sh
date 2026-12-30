@@ -81,6 +81,11 @@ save_diagnostics() {
       cp "$dest/history.json" "/diagnostics/$target-history.json" &&
       { [[ $profile == manual ]] || node tools/testing/quality-gate.mjs "$dest/report.json"; }; then
       echo "Report: $dest/index.html"
+      # A green task graph can still have a missing or incomplete report.
+      if [[ $result == 0 && ( $target == ci || $target == verify-release || $target == verify-coverage ) ]]; then
+        cp "$QUARELLE_TIMING_DIR/profile.json" "$base/$QUARELLE_RUN_ID.tmp" &&
+          mv "$base/$QUARELLE_RUN_ID.tmp" "$base/latest.json" || result=1
+      fi
     else
       echo "Quality report failed: $dest" >&2
       if [[ $result == 0 ]]; then result=1; fi
@@ -96,7 +101,3 @@ save_diagnostics() {
 }
 trap save_diagnostics EXIT
 pnpm exec nx run-many -p @quarelle/workspace -t "$target" --parallel="$parallel" --output-style=static
-if [[ $target == ci || $target == verify-release || $target == verify-coverage ]]; then
-  cp "$QUARELLE_TIMING_DIR/profile.json" "$base/$QUARELLE_RUN_ID.tmp"
-  mv "$base/$QUARELLE_RUN_ID.tmp" "$base/latest.json"
-fi

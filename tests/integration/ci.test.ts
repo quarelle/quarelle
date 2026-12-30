@@ -91,6 +91,14 @@ describe('CI', () => {
       })
     }
     expect(docker).toContain('inputs+=(coverage)')
+    const accepted = docker.slice(
+      docker.indexOf('node tools/testing/quality-gate.mjs'),
+      docker.indexOf('echo "Quality report failed:'),
+    )
+    expect(accepted).toContain('$result == 0')
+    expect(accepted).toContain(
+      'mv "$base/$QUARELLE_RUN_ID.tmp" "$base/latest.json"',
+    )
     expect(source('vitest.shared.ts')).toContain(
       'process.env.QUARELLE_COVERAGE',
     )

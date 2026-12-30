@@ -81,7 +81,19 @@ const environment = ({
       if (line.startsWith('git rev-list --left-right'))
         return `${repo.behind}\t${repo.ahead}`
       if (line === 'git rev-parse HEAD') return 'f'.repeat(40)
-      if (command === 'gh') return JSON.stringify(repo.ci ? [repo.ci] : [])
+      if (command === 'gh') {
+        const master = repo.ci ? [repo.ci] : []
+        // A more recent green PR for HEAD must never authorise a release.
+        if (
+          line.includes('--event push') &&
+          line.includes('--branch master') &&
+          line.includes('--workflow ci.yml') &&
+          line.includes('--commit ' + 'f'.repeat(40))
+        ) {
+          return JSON.stringify(master)
+        }
+        return JSON.stringify([GREEN.ci, ...master])
+      }
       if (line.startsWith('git describe')) {
         if (!tag) throw new Error('no tags')
         return tag
@@ -114,6 +126,7 @@ describe('Выпуск версии', () => {
       [{ behind: 2 }, /2 коммит\(ов\), которых нет локально/],
       [{ ahead: 1 }, /не запушены/],
       [{ ci: undefined }, /не запускался/],
+      [{ ci: { status: 'completed', conclusion: 'cancelled' } }, /cancelled/],
       [{ ci: { status: 'in_progress', conclusion: '' } }, /ещё идёт/],
       [{ ci: { status: 'completed', conclusion: 'failure' } }, /failure/],
     ]

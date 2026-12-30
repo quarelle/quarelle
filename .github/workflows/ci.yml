@@ -107,7 +107,7 @@ jobs:
       - run: pnpm exec nx run @quarelle/workspace:ci-shard-${{ matrix.shard }}
       - uses: actions/upload-artifact@v4
         with:
-          name: shard-profile-${{ github.run_id }}-${{ matrix.shard }}
+          name: shard-profile-${{ github.run_id }}-${{ matrix.shard }}-${{ github.run_attempt }}
           overwrite: true
           path: |
             node_modules/.cache/contrast-reports/${{ env.QUARELLE_RUN_ID }}/timings-${{ matrix.shard }}-*.json
@@ -134,8 +134,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           pattern: shard-profile-${{ github.run_id }}-*
-          path: node_modules/.cache/contrast-reports/${{ env.QUARELLE_RUN_ID }}
-          merge-multiple: true
+          path: tmp/parts
+      - if: github.run_attempt > 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/testing/quality-attempts.sh
+      - run: node tools/testing/select-parts.mjs shard node_modules/.cache/contrast-reports/${{ env.QUARELLE_RUN_ID }}
       - run: pnpm exec nx run @quarelle/workspace:ci-tests --excludeTaskDependencies
       - uses: actions/upload-artifact@v4
         with:
@@ -280,7 +284,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: coverage-part-${{ matrix.part }}
+          name: coverage-part-${{ matrix.part }}-${{ github.run_attempt }}
           overwrite: true
           path: node_modules/.cache/coverage-parts/blobs/part-${{ matrix.part }}.json
           include-hidden-files: true
@@ -300,8 +304,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           pattern: coverage-part-*
-          path: node_modules/.cache/coverage-parts/blobs
-          merge-multiple: true
+          path: tmp/parts
+      - if: github.run_attempt > 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/testing/quality-attempts.sh
+      - run: node tools/testing/select-parts.mjs coverage node_modules/.cache/coverage-parts/blobs
       - run: pnpm run coverage:browser merge
         env:
           NODE_OPTIONS: --max-old-space-size=4096
@@ -363,13 +371,26 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash tools/testing/quality-history.sh ci.yml push quality-ci-history tmp/board
+      - name: Find last successful master ancestor
+        id: master-base
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          commits=$(gh run list --workflow ci.yml --event push --branch master --status success --limit 100 --json headSha --jq '.[].headSha')
+          for sha in $commits; do
+            if [[ "$sha" != "$GITHUB_SHA" ]] && git merge-base --is-ancestor "$sha" "$GITHUB_SHA"; then
+              echo "sha=$sha" >> "$GITHUB_OUTPUT"
+              break
+            fi
+          done
       - if: always()
         env:
           QUALITY_PROFILE: ${{ inputs.release && 'release' || 'ci' }}
-          QUALITY_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          QUALITY_BASE: ${{ github.event.pull_request.base.sha || steps.master-base.outputs.sha }}
           QUALITY_JOBS: ${{ toJSON(needs) }}
         run: |
-          if [[ -z "$QUALITY_BASE" || "$QUALITY_BASE" =~ ^0+$ ]]; then
+          if [[ "$QUALITY_PROFILE" == release ]]; then
             export QUALITY_BASE="$(git rev-parse HEAD^ 2>/dev/null || true)"
           fi
           node tools/testing/quality-report.mjs tmp/board tmp/raw
