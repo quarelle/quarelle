@@ -13,7 +13,7 @@ import {
   type ServerRowsResponse,
 } from '@quarelle/plugins'
 import { startEditSession } from '../../../../../libs/plugins/features/cell-editing/src/session'
-import { humanClick, settleRowMotion } from '../helpers'
+import { humanClick, settleRowMotion } from '../interactions'
 
 // Транзакции строк серверной модели на гриде (ADR 0157): что держится на месте при смене
 // списка (RT8) и вид смены — движение, вспышка, двухфазный уход (RT9).

@@ -13,7 +13,7 @@ import {
   type ServerRowsRequest,
   type ServerRowsResponse,
 } from '@quarelle/plugins'
-import { settleRowMotion } from '../helpers'
+import { settleRowMotion } from '../interactions'
 
 // Движение строк серверной модели при смене выборки (ADR 0228, EM1–EM8): строки, уцелевшие в
 // окне, едут; ушедшие уезжают призраком к краю или гаснут; вошедшие проявляются. Позиции и

@@ -19,7 +19,7 @@ import {
   type ServerRowsResponse,
 } from '@quarelle/plugins'
 import { rowExpandingLabels } from '../../../../../libs/plugins/features/row-expanding/src/labels'
-import { humanClick, revealCellButtons } from '../helpers'
+import { humanClick, revealCellButtons } from '../interactions'
 import { tableLabels } from '../labels'
 import {
   AXE_OPTIONS,

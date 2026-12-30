@@ -18,7 +18,7 @@ import {
   type ServerRowsRequest,
   type ServerRowsResponse,
 } from '@quarelle/plugins'
-import { humanClick } from '../helpers'
+import { humanClick } from '../interactions'
 import { tableLabels } from '../labels'
 import { AXE_OPTIONS } from '../../../../../examples/storybook/shared/__tests__/visual/a11y-helpers'
 import { paginationLabels } from '../../../../../libs/plugins/features/pagination/src/labels'

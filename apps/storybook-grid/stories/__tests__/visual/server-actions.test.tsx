@@ -16,7 +16,11 @@ import {
   pagination,
   quickSearch,
 } from '@quarelle/plugins'
-import { humanClick, pendingIndicatorOf, revealCellButtons } from '../helpers'
+import {
+  humanClick,
+  pendingIndicatorOf,
+  revealCellButtons,
+} from '../interactions'
 import { tableLabels } from '../labels'
 import {
   AXE_OPTIONS,

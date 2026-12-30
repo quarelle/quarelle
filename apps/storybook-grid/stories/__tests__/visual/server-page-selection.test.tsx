@@ -13,7 +13,7 @@ import {
   type ServerRowsRequest,
   type ServerRowsResponse,
 } from '@quarelle/plugins'
-import { humanClick } from '../helpers'
+import { humanClick } from '../interactions'
 import { tableLabels } from '../labels'
 import { rowSelectionLabels } from '../../../../../libs/plugins/features/row-selection/src/labels'
 import {

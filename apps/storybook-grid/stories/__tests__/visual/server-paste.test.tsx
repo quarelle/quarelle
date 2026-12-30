@@ -15,7 +15,7 @@ import {
   type ServerRowsResponse,
   type CellEditBatch,
 } from '@quarelle/plugins'
-import { humanClick } from '../helpers'
+import { humanClick } from '../interactions'
 import { tableLabels } from '../labels'
 
 // Вставка и протяжка в серверной модели строк через незагруженные строки (ADR 0219, этап 3):
