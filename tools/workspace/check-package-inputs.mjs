@@ -13,7 +13,10 @@ const nx = createRequire(import.meta.url).resolve('nx/package.json')
 const cli = join(dirname(nx), JSON.parse(read(nx)).bin.nx)
 const inputs = new Map()
 function buildInputs(name, task = 'build') {
-  const target = '@quarelle/' + name + ':' + task
+  const target =
+    (Object.hasOwn(sourceProjects, name) ? name : '@quarelle/' + name) +
+    ':' +
+    task
   const result = JSON.parse(
     execFileSync(
       process.execPath,
@@ -55,6 +58,17 @@ function imports(file) {
   dependencies.set(file, result)
   return result
 }
+// The root task reads nested Nx projects. Check resolved inputs, not just glob spelling.
+const tokenInputs = buildInputs('workspace', 'check-theme-tokens')
+for (const file of [
+  theme,
+  ...imports(theme),
+  'libs/grid/rendering/src/gridTheme.css',
+  'libs/ui/theme/src/themeTokens.ts',
+  'libs/grid/rendering/src/theme/themeTokens.ts',
+])
+  assert.ok(tokenInputs.has(file), 'check-theme-tokens missing input ' + file)
+
 const projects = Object.values(sourceProjects).sort(
   (a, b) => b.root.length - a.root.length,
 )
@@ -137,6 +151,20 @@ for (const [file, expected] of [
 
 for (const app of ['storybook-ui', 'storybook-grid']) {
   const files = buildInputs(app)
+  for (const task of ['test', 'test-stories']) {
+    const resolved = buildInputs(app, task)
+    for (const source of [
+      theme,
+      'libs/ui/load-more-error/src/tokens.css',
+      'vitest.shared.ts',
+      'examples/storybook/shared/__tests__/engines.ts',
+      'apps/' + app + '/vitest.config.ts',
+      app === 'storybook-grid'
+        ? 'apps/storybook-grid/stories/__tests__/visual/action-sessions.test.tsx'
+        : 'apps/storybook-ui/stories/__tests__/visual/ui-locale.test.tsx',
+    ])
+      assert.ok(resolved.has(source), app + ':' + task + ' missing ' + source)
+  }
   assert.deepEqual(
     buildInputs(app, 'build-chromatic'),
     files,
@@ -189,4 +217,44 @@ for (const app of ['storybook-ui', 'storybook-grid']) {
     [...files].filter(f => f.startsWith('libs/')).length,
     'source inputs',
   )
+}
+const sharedTests = buildInputs('storybook-tests', 'test')
+for (const file of [
+  'apps/storybook-grid/.storybook/main.ts',
+  'tests/architecture/publicTypes.ts',
+  'tests/integration/storyFiles.ts',
+  'tools/performance/perfTools.ts',
+  'docs/testing/async-outcomes.md',
+  'apps/storybook-ui/stories/UI.Button.stories.tsx',
+  'apps/storybook-grid/stories/__tests__/helpers.tsx',
+  'tools/storybook/unit/react18.test.ts',
+  'tools/react18/renderer.test.tsx',
+  'packages/plugins/src/index.ts',
+  'libs/plugins/features/cell-editing/src/index.ts',
+])
+  assert.ok(sharedTests.has(file), 'storybook-tests missing ' + file)
+
+for (const [name, { root }] of Object.entries(sourceProjects)) {
+  if (!JSON.parse(read(root + '/project.json')).targets?.['test-local'])
+    continue
+  const files = buildInputs(name, 'test-local')
+  const tests = readdirSync(root + '/test', {
+    recursive: true,
+    withFileTypes: true,
+  })
+    .filter(
+      entry =>
+        entry.isFile() &&
+        /\.test\.tsx?$/.test(entry.name) &&
+        !entry.name.includes('.browser.'),
+    )
+    .map(test => join(test.parentPath, test.name).replaceAll('\\', '/'))
+  assert.ok(tests.length, name + ' has no local Node tests')
+  for (const file of [
+    'tools/testing/nodeEnvironment.setup.ts',
+    'vitest.node.config.ts',
+    ...tests,
+    ...tests.flatMap(imports),
+  ])
+    assert.ok(files.has(file), name + ' missing ' + file)
 }

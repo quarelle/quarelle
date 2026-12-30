@@ -17,6 +17,17 @@
     },
     "test": {
       "executor": "nx:run-commands",
+      "inputs": [
+        "gridTests",
+        "uiTests",
+        "{workspaceRoot}/apps/storybook-*/stories/**/*",
+        "{workspaceRoot}/apps/storybook-*/.storybook/**/*",
+        "{workspaceRoot}/tools/performance/**/*",
+        "{workspaceRoot}/tests/{architecture,integration}/**/*",
+        "!{workspaceRoot}/tests/{architecture,integration}/**/*.test.{ts,tsx}",
+        "{workspaceRoot}/docs/testing/async-outcomes.md",
+        "{workspaceRoot}/tools/react18/**/*"
+      ],
       "cache": false,
       "parallelism": false,
       "options": {

@@ -55,13 +55,15 @@
       "{workspaceRoot}/THIRD_PARTY_LICENSES.txt"
     ],
     "storybook": [
-      "environment",
-      "{projectRoot}/**/*",
+      "storybookBase",
       "!{projectRoot}/**/__tests__/**/*",
       "!{projectRoot}/**/*.{test,spec}.{ts,tsx}",
+      "!{workspaceRoot}/examples/**/__tests__/**/*"
+    ],
+    "storybookBase": [
+      "default",
       "{workspaceRoot}/libs/{grid,runtime,ui}/**/src/**/*",
       "{workspaceRoot}/packages/{core,ui}/src/**/*",
-      "!{workspaceRoot}/examples/**/__tests__/**/*",
       "{workspaceRoot}/examples/**/*",
       "{workspaceRoot}/.storybook/**/*",
       "{workspaceRoot}/brand/**/*",
@@ -69,6 +71,21 @@
       "{workspaceRoot}/tsconfig.json",
       "{workspaceRoot}/vite.config.ts",
       "{workspaceRoot}/tools/{build,docs,workspace,testing}/**/*"
+    ],
+    "storybookTests": [
+      "storybookBase",
+      "{workspaceRoot}/vitest*.ts",
+      "{workspaceRoot}/tools/storybook/**/*"
+    ],
+    "gridTests": [
+      "storybookTests",
+      "{workspaceRoot}/libs/plugins/**/src/**/*",
+      "{workspaceRoot}/packages/plugins/src/**/*"
+    ],
+    "uiTests": [
+      "storybookTests",
+      "{workspaceRoot}/libs/plugins/features/column-filtering/src/labels.ts",
+      "{workspaceRoot}/docs/ui-kit/**/*"
     ],
     "packageSources": ["allPackageSources"],
     "allPackageSources": ["sourceFiles"],
@@ -88,6 +105,23 @@
     ]
   },
   "targetDefaults": {
+    "test-local": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vitest run --config vitest.node.config.ts --no-cache --project unit {projectRoot}/test/ --reporter=default --reporter=json --outputFile.json=tmp/test-local/{projectRoot}/results.json"
+      },
+      "cache": false,
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/package.json",
+        "{workspaceRoot}/tsconfig.json",
+        "{workspaceRoot}/vitest.node.config.ts",
+        "{workspaceRoot}/tools/build/publicEntries.ts",
+        "{workspaceRoot}/tools/testing/nodeEnvironment.setup.ts"
+      ],
+      "outputs": ["{workspaceRoot}/tmp/test-local/{projectRoot}/results.json"]
+    },
     "build": {
       "cache": true,
       "dependsOn": ["^build"]

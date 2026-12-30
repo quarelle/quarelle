@@ -190,11 +190,11 @@
           "{projectRoot}/tools/build/generate-theme-tokens.mjs",
           "{projectRoot}/tools/build/themeTokens.ts",
           "{projectRoot}/tools/build/readTheme.ts",
-          "{projectRoot}/libs/ui/theme/src/theme.css",
-          "{projectRoot}/libs/ui/**/tokens.css",
-          "{projectRoot}/libs/grid/rendering/src/gridTheme.css",
-          "{projectRoot}/libs/ui/theme/src/themeTokens.ts",
-          "{projectRoot}/libs/grid/rendering/src/theme/themeTokens.ts"
+          "{workspaceRoot}/libs/ui/theme/src/theme.css",
+          "{workspaceRoot}/libs/ui/**/tokens.css",
+          "{workspaceRoot}/libs/grid/rendering/src/gridTheme.css",
+          "{workspaceRoot}/libs/ui/theme/src/themeTokens.ts",
+          "{workspaceRoot}/libs/grid/rendering/src/theme/themeTokens.ts"
         ],
         "outputs": []
       },
@@ -202,7 +202,8 @@
         "cache": false,
         "inputs": [
           "library",
-          "{projectRoot}/tools/{build,docs,workspace,testing}/**/*",
+          "{projectRoot}/tools/{build,docs,i18n,workspace,testing}/**/*",
+          "{workspaceRoot}/apps/grid-e2e/**/*",
           "{workspaceRoot}/examples/**/*",
           "{workspaceRoot}/packages/*/src/**/*",
           "{workspaceRoot}/packages/*/package.json",

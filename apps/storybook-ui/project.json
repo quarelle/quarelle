@@ -31,6 +31,7 @@
     },
     "test": {
       "executor": "nx:run-commands",
+      "inputs": ["uiTests"],
       "cache": false,
       "parallelism": false,
       "options": {
@@ -56,6 +57,7 @@
     },
     "test-stories": {
       "executor": "nx:run-commands",
+      "inputs": ["uiTests"],
       "cache": false,
       "parallelism": false,
       "options": {
