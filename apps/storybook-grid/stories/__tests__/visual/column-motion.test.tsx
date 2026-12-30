@@ -217,8 +217,9 @@ const moveRightByMenu = async (id: string) => {
   await userEvent.click(item)
 }
 
-// Leave WebKit several painted frames even under CI load.
-const GLIDE_MS = 700
+// При редких кадрах WebKit за 700 мс видны лишь две промежуточные
+// позиции. Замедляем движение только в фикстуре, всё ещё требуем три.
+const GLIDE_MS = 1200
 
 /** Колонка `id` переезжает на одну вправо действием `act`: шапка, тело и футер — плавно. */
 const expectGlideRight = async (
@@ -235,13 +236,10 @@ const expectGlideRight = async (
   const to = columnLefts(id)
   ;(['head', 'body', 'footer'] as const).forEach((kind, i) => {
     expect(to[i] - from[i], `${label}: ${kind} на месте`).toBeCloseTo(WIDTH, 0)
+    const positions = frames.map(frame => frame[i])
     expect(
-      passesBetween(
-        frames.map(frame => frame[i]),
-        from[i],
-        to[i],
-      ),
-      `${label}: ${kind} едет`,
+      passesBetween(positions, from[i], to[i]),
+      `${label}: ${kind} едет, кадры в px — ${positions.map(Math.round).join(', ')}`,
     ).toBe(true)
   })
 }
@@ -324,6 +322,108 @@ describe('Движение колонок (ADR 0115)', () => {
         )
       }
       expect(frames.at(-1)).toEqual(final)
+    } finally {
+      await screen.unmount()
+    }
+  })
+
+  test('отпускание во время сдвига соседа не запускает повторное движение колонок', async () => {
+    const screen = await mount()
+    try {
+      const handle = await reveal('c1')
+      const r = handle.getBoundingClientRect()
+      const target = headOf('c2')!
+      const rect = target.getBoundingClientRect()
+      const destination = leftOf(headOf('c1'))
+      const secondDestination = leftOf(target)
+      // Поймать незаконченный сдвиг без гонки с композитором WebKit.
+      target.style.setProperty(
+        '--qrl-comp-head-cell-shift-transition',
+        'transform 10s linear',
+      )
+      const y = r.top + r.height / 2
+      await pointer.realDragHold(
+        { x: r.left + r.width / 2, y },
+        { x: rect.left + rect.width * 0.6, y },
+      )
+      try {
+        const shift = () =>
+          target
+            .getAnimations()
+            .find(
+              a =>
+                a instanceof CSSTransition &&
+                a.transitionProperty === 'transform',
+            )
+        await expect.poll(shift).toBeDefined()
+        const transition = shift()!
+        transition.pause()
+        transition.currentTime = 9800
+        await expect
+          .poll(() => leftOf(target) - destination)
+          .toBeCloseTo(WIDTH * 0.02, 0)
+      } catch (error) {
+        await pointer.realMouseUp()
+        throw error
+      }
+      const frames = await sampleFrames(
+        () => ({
+          swapped: !!(
+            headOf('c2')!.compareDocumentPosition(headOf('c1')!) &
+            Node.DOCUMENT_POSITION_FOLLOWING
+          ),
+          first: columnLefts('c2'),
+          second: columnLefts('c1'),
+        }),
+        () => pointer.realMouseUp(),
+      )
+      const committed = frames.findIndex(frame => frame.swapped)
+      expect(committed).toBeGreaterThanOrEqual(0)
+      for (const frame of frames.slice(committed)) {
+        expect(frame.swapped).toBe(true)
+        for (const left of frame.first)
+          expect(Math.abs(left - destination)).toBeLessThan(1)
+        for (const left of frame.second)
+          expect(Math.abs(left - secondDestination)).toBeLessThan(1)
+      }
+    } finally {
+      await screen.unmount()
+    }
+  })
+
+  test('независимое перемещение другой колонки во время перетаскивания остаётся плавным', async () => {
+    slowMotion(GLIDE_MS)
+    const screen = await mount()
+    try {
+      const handle = await reveal('c1')
+      const r = handle.getBoundingClientRect()
+      const y = r.top + r.height / 2
+      await pointer.realDragHold(
+        { x: r.left + r.width / 2, y },
+        { x: r.left + 45, y },
+      )
+      try {
+        await expect
+          .poll(() => document.querySelector('[data-column-dragging]'))
+          .toBeTruthy()
+        await expectGlideRight(
+          'c5',
+          () =>
+            table.setColumnOrder([
+              'c0',
+              'c1',
+              'c2',
+              'c3',
+              'c4',
+              'c6',
+              'c5',
+              'c7',
+            ]),
+          'независимая перестановка',
+        )
+      } finally {
+        await pointer.realMouseUp()
+      }
     } finally {
       await screen.unmount()
     }

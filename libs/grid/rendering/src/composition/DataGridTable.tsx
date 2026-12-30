@@ -22,7 +22,10 @@ import { useTableState } from '../../../engine/src/state/reactivity'
 import type { Column, HeaderGroup, Row, Table } from '../../../types/src'
 import { ColumnMotion } from '../columnMotion/ColumnMotion'
 import { MemoizedBody } from '../body/Body'
-import { dropPreviewOf } from '../../../engine/src/dragSession'
+import {
+  columnDragActiveIdOf,
+  dropPreviewOf,
+} from '../../../engine/src/dragSession'
 import { MemoizedFooter } from '../footer/Footer'
 import { MemoizedHead } from '../header/Head'
 import { wrapWith, wrappersOf } from '../pluginWrappers'
@@ -101,6 +104,10 @@ export const DataGridTable = ({
   // Превью броска строки (ADR 0108): меняется на каждую смену места, только пока тащат.
   const dropPreview = useTableState(table as never, (state: object) =>
     dropPreviewOf(state),
+  )
+  const draggingColumn = useTableState(
+    table as never,
+    (state: object) => columnDragActiveIdOf(state) != null,
   )
 
   const rowWindow = getRowWindow(table, getRows(), rowSource)
@@ -203,6 +210,7 @@ export const DataGridTable = ({
       style={{ ...columnSizes, ...style }}
     >
       <ColumnMotion
+        dragging={draggingColumn}
         enabled={options.enableColumnAnimation !== false && !skeleton}
         columns={
           getDisplayColumns<Column<any, any, unknown>>(table as never).columns

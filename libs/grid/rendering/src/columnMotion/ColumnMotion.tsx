@@ -42,6 +42,7 @@ interface MotionColumnDef {
 
 interface ColumnMotionProps {
   enabled: boolean
+  dragging: boolean
   /** Видимые листовые колонки в порядке отображения: закреплённые слева — первыми. */
   columns: readonly MotionColumnDef[]
   /** Срез закрепления: его смена — не перенос, движения нет (CN6). */
@@ -175,7 +176,7 @@ export class ColumnMotion extends Component<ColumnMotionProps> {
     this.ghosts.current?.setAttribute('inert', '')
   }
 
-  getSnapshotBeforeUpdate(prev: ColumnMotionProps): Snapshot | null {
+  getSnapshotBeforeUpdate(prev: ColumnMotionProps): Snapshot | 'drop' | null {
     const root = this.props.rootRef.current
     if (
       !root ||
@@ -187,6 +188,9 @@ export class ColumnMotion extends Component<ColumnMotionProps> {
     ) {
       return null
     }
+    // При броске соседей уже сдвинул drag. FLIP повторил бы остаток
+    // незавершённого CSS-перехода ещё и на ячейках тела и футера.
+    if (prev.dragging && !this.props.dragging) return 'drop'
     const rootRect = root.getBoundingClientRect()
     const measured = new Map<string, Measured>()
     for (const cell of root.querySelectorAll<HTMLElement>(HEAD_CELLS)) {
@@ -266,9 +270,10 @@ export class ColumnMotion extends Component<ColumnMotionProps> {
   componentDidUpdate(
     _prev: ColumnMotionProps,
     _state: unknown,
-    snapshot: Snapshot | null,
+    snapshot: Snapshot | 'drop' | null,
   ) {
-    if (snapshot) this.play(snapshot)
+    if (snapshot === 'drop') this.finish()
+    else if (snapshot) this.play(snapshot)
   }
 
   componentWillUnmount() {

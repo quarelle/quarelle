@@ -24,6 +24,8 @@ The new order often lives on a server. If the server refuses, the table and the 
 
 **Rows and columns travel to new places.** After sorting, opening a group or a refused move, the eye can follow them. Only visible rows move, and a scroll ends the movement at once. If the whole list is replaced, nothing moves. People who prefer less motion see none.
 
+When you drop a column, it and its neighbours settle in their new positions without sliding a second time. If another column moves back while you hold the handle, you can still follow its return.
+
 **After a drop, nothing flies.** The floating copy disappears, and the row flashes in its new place.
 
 ### What we rejected
