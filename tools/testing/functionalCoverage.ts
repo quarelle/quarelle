@@ -98,7 +98,11 @@ function validate(catalog: Catalog) {
 }
 
 function baseline(file: string) {
-  if (file.includes('/stories/__tests__/visual/')) return 'browser'
+  if (
+    file.includes('/stories/__tests__/visual/') ||
+    /\.browser\.test\.tsx?$/.test(file)
+  )
+    return 'browser'
   if (file.startsWith('tests/integration/')) return 'integration'
   return 'unit'
 }

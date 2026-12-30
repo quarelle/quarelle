@@ -202,6 +202,18 @@ it('matches only the right file, baseline project and leaf ID', () => {
   expect(result.scenarios[0]!.status).toBe('not-run')
 })
 
+it('keeps a browser binding after moving a scenario to its owner', () => {
+  const moved = catalog()
+  const path = 'libs/ui/calendar/test/range.browser.test.tsx'
+  moved.core.sorting.scenarios.stable.tests[0].file = path
+  const result = (project: string, layer: string) =>
+    functionalCoverage(moved, [
+      { ...sample, file: project + ':' + path, suite: 'timings-1-' + layer },
+    ]).scenarios[0]!.status
+  expect(result('browser (chromium)', 'browser')).toBe('passed')
+  expect(result('unit', 'unit')).toBe('not-run')
+})
+
 it('matches browser and consumer reports without requiring the full release suite', () => {
   const result = functionalCoverage({ core, plugins, ui }, [
     {

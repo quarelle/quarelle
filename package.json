@@ -437,14 +437,96 @@
         ]
       },
       "pre-engines": {
-        "command": "pnpm run test:engines",
+        "executor": "nx:noop",
+        "cache": false,
+        "dependsOn": [
+          "pre-firefox",
+          "pre-webkit",
+          "pre-mobile"
+        ]
+      },
+      "pre-firefox": {
+        "executor": "nx:run-commands",
+        "cache": false,
+        "options": {
+          "command": "pnpm run test:engines",
+          "env": {
+            "QUARELLE_ENGINE_PART": "firefox"
+          }
+        }
+      },
+      "pre-webkit": {
+        "executor": "nx:run-commands",
+        "cache": false,
+        "options": {
+          "command": "pnpm run test:engines",
+          "env": {
+            "QUARELLE_ENGINE_PART": "webkit"
+          }
+        }
+      },
+      "pre-mobile": {
+        "executor": "nx:run-commands",
+        "cache": false,
+        "options": {
+          "command": "pnpm run test:engines",
+          "env": {
+            "QUARELLE_ENGINE_PART": "mobile"
+          }
+        }
+      },
+      "pre-react18": {
+        "executor": "nx:noop",
+        "cache": false,
+        "dependsOn": [
+          "pre-react18-1",
+          "pre-react18-2",
+          "pre-react18-aux"
+        ]
+      },
+      "pre-react18-install": {
+        "command": "pnpm --dir tools/react18 install --ignore-workspace --frozen-lockfile",
         "cache": false,
         "parallelism": false
       },
-      "pre-react18": {
-        "command": "pnpm run test:react18",
+      "pre-react18-1": {
+        "executor": "nx:run-commands",
         "cache": false,
-        "parallelism": false
+        "dependsOn": [
+          "pre-react18-install"
+        ],
+        "options": {
+          "command": "pnpm exec vitest run --config vitest.react18.config.ts --shard=1/2",
+          "env": {
+            "QUARELLE_REACT18_PART": "1"
+          }
+        }
+      },
+      "pre-react18-2": {
+        "executor": "nx:run-commands",
+        "cache": false,
+        "dependsOn": [
+          "pre-react18-install"
+        ],
+        "options": {
+          "command": "pnpm exec vitest run --config vitest.react18.config.ts --shard=2/2",
+          "env": {
+            "QUARELLE_REACT18_PART": "2"
+          }
+        }
+      },
+      "pre-react18-aux": {
+        "executor": "nx:run-commands",
+        "cache": false,
+        "dependsOn": [
+          "pre-react18-install"
+        ],
+        "options": {
+          "command": "pnpm exec vitest run --config vitest.react18.config.ts",
+          "env": {
+            "QUARELLE_REACT18_PART": "aux"
+          }
+        }
       },
       "pre-packages": {
         "executor": "nx:run-commands",

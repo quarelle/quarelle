@@ -3,8 +3,8 @@ set -eu
 
 parallel=1
 case "${1:-}" in
-  prerelease|engines) export QUARELLE_RUN_ID="$(cat /proc/sys/kernel/random/uuid)" ;;
-  ci|verify-release|verify-coverage)
+  engines) export QUARELLE_RUN_ID="$(cat /proc/sys/kernel/random/uuid)" ;;
+  ci|prerelease|verify-release|verify-coverage)
     parallel=${QUARELLE_PARALLEL:-2}
     [[ "$parallel" =~ ^[1-4]$ ]] || { echo "Expected QUARELLE_PARALLEL=1..4" >&2; exit 2; }
     export QUARELLE_RUN_ID="$(cat /proc/sys/kernel/random/uuid)"

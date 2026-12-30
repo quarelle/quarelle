@@ -57,40 +57,47 @@ jobs:
           fi
 
   checks:
-    name: Full browser matrix
+    name: Compatibility (${{ matrix.suite }})
     needs: changes
     if: github.event_name != 'schedule' || needs.changes.outputs.recent == 'true'
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        suite:
+          - engines-firefox-1
+          - engines-firefox-2
+          - react18-1
+          - react18-2
+          - engines-webkit-1
+          - engines-webkit-2
+          - engines-webkit-3
+          - engines-webkit-4
+          - engines-webkit-5
+          - mobile
+          - react18-aux
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
         with:
-          browsers: all
-      - run: pnpm exec nx run @quarelle/workspace:pre-engines
+          browsers: ${{ startsWith(matrix.suite, 'react18-') && 'chromium' || 'all' }}
+      - name: Run compatibility suite
         env:
+          SUITE: ${{ matrix.suite }}
           QUARELLE_TIMING_DIR: node_modules/.cache/ci-timings
+        run: |
+          if [[ "$SUITE" == react18-* ]]; then
+            pnpm exec nx run "@quarelle/workspace:pre-$SUITE"
+          elif [[ "$SUITE" == mobile ]]; then
+            pnpm exec nx run @quarelle/workspace:pre-mobile
+          else
+            QUARELLE_ENGINE_PART="$SUITE" pnpm run test:engines
+          fi
       - if: always()
         uses: ./.github/actions/diagnostics
         with:
-          suite: engines
-
-  react18:
-    name: React 18
-    needs: changes
-    if: github.event_name != 'schedule' || needs.changes.outputs.recent == 'true'
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/setup
-        with:
-          browsers: chromium
-      - run: pnpm exec nx run @quarelle/workspace:pre-react18
-        env:
-          QUARELLE_TIMING_DIR: node_modules/.cache/ci-timings
-      - if: always()
-        uses: ./.github/actions/diagnostics
-        with:
-          suite: react18
+          suite: ${{ matrix.suite }}
 
   packages:
     name: Consumer installation
@@ -113,7 +120,7 @@ jobs:
 
   quality:
     name: Quality report
-    needs: [changes, parity, checks, react18, packages]
+    needs: [changes, parity, checks, packages]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -121,6 +128,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
@@ -132,11 +140,12 @@ jobs:
         if: always() && github.run_attempt > 1
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p tmp
-          for ((n=2; n<=GITHUB_RUN_ATTEMPT; n++)); do
-            gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$n/jobs?per_page=100" > "tmp/attempt-$n.json"
-          done
+        run: bash tools/testing/quality-attempts.sh
+      - name: Reviewed composition
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/testing/reviewed-composition.mjs prerelease.yml ${{ github.event_name == 'schedule' && needs.changes.outputs.recent != 'true' && 'parity' || inputs.packages-in-barrier && 'pre-barrier' || 'pre' }} tmp/board
       - name: Previous master history
         if: always()
         env:
@@ -153,7 +162,9 @@ jobs:
           name: quality-pre-${{ github.run_attempt }}
           path: |
             tmp/board/report.json
+            tmp/board/composition.json
             tmp/board/index.html
+          retention-days: 90
           if-no-files-found: error
       - if: always() && github.event_name == 'schedule' && github.ref == 'refs/heads/master'
         uses: actions/upload-artifact@v4

@@ -35,6 +35,8 @@ export function manifest(profile) {
           'shard-' + n,
           'Tests (shard ' + n + '/8)',
         )
+    add('docs', 'docs', 'Docs and Storybooks')
+    add('header-search', 'docs', 'Docs and Storybooks', ['DC16'])
     add('browsers', 'browsers', 'Firefox and WebKit')
     add('playwright-local', 'packages', 'Packages and styles', smoke)
     if (!profile.startsWith('docker-') || profile === 'docker-verify-coverage')
@@ -55,12 +57,15 @@ export function manifest(profile) {
     ].includes(profile)
   ) {
     for (const suite of [
-      'engines-firefox',
+      'engines-firefox-1',
+      'engines-firefox-2',
       'mobile',
       ...[1, 2, 3, 4, 5].map(i => 'engines-webkit-' + i),
     ])
-      add(suite, 'engines', 'Full browser matrix')
-    add('react18', 'react18', 'React 18')
+      add(suite, suite, 'Compatibility (' + suite + ')')
+    const parts = ['react18-1', 'react18-2', 'react18-aux']
+    for (const suite of parts)
+      add(suite, suite, 'Compatibility (' + suite + ')')
     if (profile !== 'pre-barrier')
       add('playwright-installed', 'consumers', 'Consumer installation', full)
   }
@@ -81,18 +86,60 @@ export function expectedAttempt(job, attempts, current) {
   return 1
 }
 
-export function inspect(expected, suites, cases, issues) {
+export function inspect(expected, suites, cases, issues, absent = []) {
   return expected.map(({ suite, ids }) => {
     const matches = suites.filter(s => s.suite === suite)
-    const missing = ids.filter(
-      id =>
-        !cases.some(
-          c =>
-            c.suite === suite &&
-            c.id === id &&
-            ['failed', 'timedOut', 'passed'].includes(c.state),
-        ),
+    const missing = []
+    const records = cases.filter(c => c.suite === suite)
+    const actual = records.filter(c =>
+      ['failed', 'timedOut', 'passed'].includes(c.state),
     )
+    const needs = (description, predicate) => {
+      if (!records.some(predicate))
+        absent.push('Missing record: ' + suite + ' ' + description)
+      if (!actual.some(predicate)) missing.push(description)
+    }
+    for (const id of ids) needs(id, c => c.id === id)
+    if (!suite.startsWith('coverage-') && suite !== 'compare' && !actual.length)
+      missing.push('no executed cases')
+    if (suite === 'react18-aux') {
+      for (const id of ['EV4', 'EV6'])
+        needs(
+          'React 18 SSR ' + id,
+          c =>
+            c.file === 'react18-unit:apps/storybook-grid/unit/ssr.test.tsx' &&
+            c.id === id,
+        )
+      needs(
+        'React 18 touch',
+        c =>
+          c.file ===
+          'react18-touch (chromium):apps/storybook-grid/stories/__tests__/visual/touch.test.tsx',
+      )
+    }
+    if (['react18-1', 'react18-2'].includes(suite)) {
+      const probe = 'react18 (chromium):tools/react18/renderer.test.tsx'
+      needs(
+        'React 18 browser',
+        c => c.file.startsWith('react18 (chromium):') && c.file !== probe,
+      )
+    }
+    if (suite === 'mobile')
+      for (const device of ['iphone', 'pixel'])
+        for (const name of ['mobile', 'touch'])
+          needs(
+            device + ' ' + name,
+            c =>
+              c.file ===
+              device +
+                ':apps/storybook-grid/stories/__tests__/visual/' +
+                name +
+                '.test.tsx',
+          )
+    for (const engine of ['firefox', 'webkit']) {
+      if (suite === 'browsers' || suite.startsWith('engines-' + engine + '-'))
+        needs(engine, c => c.file.startsWith('engines (' + engine + '):'))
+    }
     const status = !matches.length
       ? 'missing'
       : matches.length > 1

@@ -9,7 +9,12 @@ import {
 } from './examples/storybook/shared/__tests__/engines.ts'
 import { EXPOSE_GC } from './.storybook/collectGarbage.ts'
 import { testCommands } from './vitest.commands.ts'
-import { browserBase, browserProject, storyProjects } from './vitest.shared.ts'
+import {
+  browserBase,
+  browserProject,
+  localBrowserTests,
+  storyProjects,
+} from './vitest.shared.ts'
 
 // Aggregate entry for existing CI shards, including memory and touch suites.
 export default defineConfig({
@@ -29,7 +34,7 @@ export default defineConfig({
       : {}),
     projects: [
       browserProject([
-        '{tests,libs}/**/*.{test,spec}.{ts,tsx}',
+        ...localBrowserTests,
         '{apps/storybook-*,tools/storybook}/stories/**/*.{test,spec}.{ts,tsx}',
       ]),
       {

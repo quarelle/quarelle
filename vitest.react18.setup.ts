@@ -16,3 +16,8 @@ resolver._resolveFilename = (request, ...rest) =>
     /^react(-dom)?(\/|$)/.test(request) ? root + request : request,
     ...rest,
   )
+
+const react = await import('react')
+const dom = await import('react-dom')
+if (!react.version.startsWith('18.') || react.version !== dom.version)
+  throw Error('Expected matching React 18 and React DOM in the SSR fixture')

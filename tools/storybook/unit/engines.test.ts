@@ -40,6 +40,32 @@ const byName = (config: unknown, name: string) =>
   projectsOf(config).find(project => project.name === name)!
 
 describe('Прогон в движках', () => {
+  it('routes browser tests at their owner and in integration to Chromium and both engines only', () => {
+    const matches = (project: ProjectTest, file: string) =>
+      project.include?.some(pattern => matchesGlob(file, pattern)) &&
+      !project.exclude?.some(pattern => matchesGlob(file, pattern))
+    for (const path of [
+      'libs/ui/button/test/focus',
+      'tests/integration/nested/focus',
+    ]) {
+      const file = path + '.browser.test.tsx'
+      expect(
+        projectsOf(mainConfig)
+          .filter(p => matches(p, file))
+          .map(p => p.name),
+        file,
+      ).toEqual(['browser'])
+      const engines = byName(enginesConfig, 'engines')
+      expect(matches(engines, file), file).toBe(true)
+      for (const suffix of ['.dom.test.tsx', '.test.ts']) {
+        expect(matches(engines, path + suffix)).toBe(false)
+        expect(matches(byName(mainConfig, 'browser'), path + suffix)).toBe(
+          false,
+        )
+      }
+    }
+  })
+
   it('CB3: test:engines — все визуальные наборы в Firefox и WebKit, кроме исключений с причиной; команды те же, что у Chromium', () => {
     const chromium = byName(mainConfig, 'browser')
     const engines = byName(enginesConfig, 'engines')

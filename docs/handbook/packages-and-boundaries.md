@@ -70,7 +70,7 @@ Keep code next to the feature that uses it. Move it to a shared place when a sec
 | The UI Kit doesn't import the table                                 | [Shared layer test](../../tests/architecture/sharedLayer.test.ts)                                                               |
 | Internal packages contain only listed modules                       | [Ownership test](../../tests/architecture/packageOwnership.test.ts)                                                             |
 | Packages load in Node and render on the server                      | [Package check](../../tests/consumers/check-workspace-packages.mjs)                                                             |
-| The table works with React 18 as well as 19                         | [React 18 run](../../vitest.react18.config.ts), before a release                                                                |
+| React 18 and 19 with `createRoot` or `hydrateRoot`                  | [React 18 run](../../vitest.react18.config.ts), before a release                                                                |
 | The table survives React Strict Mode and hydration of server output | [Environment tests](../../apps/storybook-grid/stories/__tests__/visual/environment.test.tsx)                                    |
 | Styles arrive without a manual import                               | [Style check](../../tests/consumers/check-styles.mjs)                                                                           |
 | A new option or column field is recorded in the public contract     | [Contract test](../../tests/integration/contractSnapshot.test.ts)                                                               |

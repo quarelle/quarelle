@@ -16,12 +16,14 @@ import {
   REACT18_ROOT,
   SSR_SUITE,
 } from './examples/storybook/shared/__tests__/react18.ts'
-import { browserBase as base } from './vitest.shared.ts'
+import { browserBase as base, localBrowserTests } from './vitest.shared.ts'
 import { testCommands } from './vitest.commands.ts'
 
-// Прогон на React 18 (ADR 0091, EV1): браузерные наборы `npm test` с React и React DOM
-// 18 из `tools/react18` (`npm ci --prefix tools/react18`). Не барьер — обязателен перед
-// публикацией в npm. Запуск: npm run test:react18
+// React 18 из изолированной фикстуры. В Actions браузерные части идут
+// на разных машинах, SSR и touch составляют отдельную часть.
+const part = process.env.QUARELLE_REACT18_PART
+if (part && !['1', '2', 'aux'].includes(part))
+  throw Error('Invalid React 18 part')
 
 const react18 = (name: string) =>
   fileURLToPath(new URL(`./${REACT18_ROOT}/${name}`, import.meta.url))
@@ -30,14 +32,11 @@ const excluded = REACT18_EXCLUSIONS.map(exclusion => exclusion.file)
 
 // Проекты идут по очереди (`groupOrder`): страницы разных проектов получают одинаковые
 // ключи сессий CDP, и одновременные трассы мешают друг другу.
-const modes = ['react18', 'react18-legacy'] as const
-const shared = (name: (typeof modes)[number]) => ({
-  setupFiles: [
-    './vitest.setup.ts',
-    ...(name === 'react18-legacy' ? ['./tools/react18/legacy.ts'] : []),
-  ],
+const shared = {
+  setupFiles: ['./vitest.setup.ts', './tools/react18/browserRoot.ts'],
+  sequence: { setupFiles: 'list' as const },
   fileParallelism: false,
-})
+}
 
 export default defineConfig({
   ...base,
@@ -54,26 +53,24 @@ export default defineConfig({
     ],
   },
   // Свой кэш пребандла: иначе зависимости, собранные с React 19, попали бы сюда.
-  cacheDir: 'node_modules/.vite-react18',
+  cacheDir: 'node_modules/.vite-react18' + (part ? '-' + part : ''),
   test: {
-    ...suiteTimings('react18'),
+    ...suiteTimings(part ? 'react18-' + part : 'react18'),
     projects: [
-      ...modes.map(name => ({
+      {
         extends: true as const,
         test: {
-          ...shared(name),
-          name,
-          sequence: { groupOrder: modes.indexOf(name) },
+          ...shared,
+          name: 'react18',
+          sequence: { ...shared.sequence, groupOrder: 0 },
           include: [
             'tools/react18/renderer.test.tsx',
-            '{tests,libs}/**/*.{test,spec}.{ts,tsx}',
+            ...localBrowserTests,
             '{apps/storybook-*,tools/storybook}/stories/**/*.{test,spec}.{ts,tsx}',
           ],
           exclude: [
             ...configDefaults.exclude,
             ...pausedContrastSuites,
-            'tests/**',
-            'libs/**/test/**',
             'apps/storybook-grid/stories/__tests__/performance/**',
             MOBILE_SUITE,
             TOUCH_SUITE,
@@ -94,14 +91,14 @@ export default defineConfig({
             commands: testCommands,
           },
         },
-      })),
+      },
       {
-        extends: true,
+        extends: true as const,
         test: {
           // Серверный рендер (EV4, EV6) в node: зависимости проходят через Vite, иначе
           // node подгрузил бы им React 19 из корня мимо алиасов.
           name: 'react18-unit',
-          sequence: { groupOrder: modes.length },
+          sequence: { groupOrder: 1 },
           include: [SSR_SUITE],
           environment: 'node',
           setupFiles: ['./vitest.react18.setup.ts'],
@@ -110,12 +107,12 @@ export default defineConfig({
           },
         },
       },
-      ...modes.map(name => ({
+      {
         extends: true as const,
         test: {
-          ...shared(name),
-          name: name + '-touch',
-          sequence: { groupOrder: modes.length + 1 + modes.indexOf(name) },
+          ...shared,
+          name: 'react18-touch',
+          sequence: { ...shared.sequence, groupOrder: 2 },
           include: [TOUCH_SUITE],
           exclude: [...configDefaults.exclude, ...excluded],
           browser: {
@@ -132,7 +129,11 @@ export default defineConfig({
             commands: testCommands,
           },
         },
-      })),
-    ],
+      },
+    ].filter(
+      ({ test }) =>
+        !part ||
+        (part === 'aux' ? test.name !== 'react18' : test.name === 'react18'),
+    ),
   },
 })

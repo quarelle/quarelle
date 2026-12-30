@@ -185,7 +185,12 @@ jobs:
           browsers: chromium
       - run: pnpm exec nx run @quarelle/workspace:ci-apps --parallel=1
         env:
+          QUARELLE_TIMING_DIR: node_modules/.cache/ci-timings
           NX_CLOUD_ACCESS_TOKEN: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && secrets.NX_CLOUD_WRITE_TOKEN || secrets.NX_CLOUD_READ_TOKEN }}
+      - if: always()
+        uses: ./.github/actions/diagnostics
+        with:
+          suite: docs
       - if: inputs.release && vars.DOCS_PAGES_ENABLED == 'true'
         uses: actions/upload-artifact@v4
         with:
@@ -361,11 +366,12 @@ jobs:
         if: always() && github.run_attempt > 1
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p tmp
-          for ((n=2; n<=GITHUB_RUN_ATTEMPT; n++)); do
-            gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$n/jobs?per_page=100" > "tmp/attempt-$n.json"
-          done
+        run: bash tools/testing/quality-attempts.sh
+      - name: Reviewed composition
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/testing/reviewed-composition.mjs ci.yml ${{ inputs.release && 'release' || 'ci' }} tmp/board
       - name: Previous master history
         if: always()
         env:
@@ -400,7 +406,9 @@ jobs:
           name: quality-ci-${{ github.run_attempt }}
           path: |
             tmp/board/report.json
+            tmp/board/composition.json
             tmp/board/index.html
+          retention-days: 90
           if-no-files-found: error
       - if: always() && github.event_name == 'push' && github.ref == 'refs/heads/master'
         uses: actions/upload-artifact@v4

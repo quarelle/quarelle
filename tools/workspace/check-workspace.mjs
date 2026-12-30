@@ -131,6 +131,10 @@ requires(
   [1, 2, 3, 4, 5, 6, 7, 8].map(n => 'ci-shard-' + n),
 )
 requires('prerelease', ['pre-engines', 'pre-react18', 'pre-packages'])
+requires('pre-engines', ['pre-firefox', 'pre-webkit', 'pre-mobile'])
+requires('pre-react18', ['pre-react18-1', 'pre-react18-2', 'pre-react18-aux'])
+for (const part of ['1', '2', 'aux'])
+  requires('pre-react18-' + part, ['pre-react18-install'])
 requires('ci-build', [
   '@quarelle/core:build',
   '@quarelle/plugins:build',

@@ -9,7 +9,7 @@ import {
   MOBILE_SUITE,
   TOUCH_SUITE,
 } from './examples/storybook/shared/__tests__/engines.ts'
-import { browserBase as base } from './vitest.shared.ts'
+import { browserBase as base, localBrowserTests } from './vitest.shared.ts'
 import { testCommands } from './vitest.commands.ts'
 
 // Прогон в движках (ADR 0084): все визуальные наборы в Firefox и WebKit, кроме
@@ -28,7 +28,11 @@ export default defineConfig({
   ...base,
   // Полный прогон долго держит страницы открытыми. Другой набор не должен
   // обновлять URL предсборки зависимостей под уже открытой страницей.
-  cacheDir: 'node_modules/.vite-engines',
+  cacheDir:
+    'node_modules/.vite-engines' +
+    (process.env.QUARELLE_ENGINE_PART
+      ? '-' + process.env.QUARELLE_ENGINE_PART
+      : ''),
   test: {
     ...suiteTimings(process.env.QUARELLE_ENGINE_NAME ?? 'engines'),
     projects: [
@@ -38,6 +42,7 @@ export default defineConfig({
           ...shared,
           name: 'engines',
           include: [
+            ...localBrowserTests,
             '{apps/storybook-*,tools/storybook}/stories/__tests__/visual/**/*.{test,spec}.{ts,tsx}',
           ],
           exclude: [

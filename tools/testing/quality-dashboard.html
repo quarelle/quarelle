@@ -142,6 +142,7 @@
       summary.at
     for (const [title, value] of Object.entries({
       'Test records': summary.count,
+      Composition: report.composition.status,
       Profile: summary.profile,
       Complete: summary.complete ? 'Yes' : 'No',
       Failed: summary.failed,
@@ -306,18 +307,17 @@
         ),
       ],
       Retries: [tests, cases.filter(t => t.attempts > 1)],
+      Composition: [
+        ['change', 'suite', 'file', 'name', 'state', 'possible'],
+        report.composition.changes ?? [],
+      ],
+      'Prior failures': [['attempt', ...tests], report.priorFailures],
       'React 18 createRoot': [
         tests,
         cases.filter(
           t =>
-            t.suite === 'react18' &&
+            t.suite.startsWith('react18') &&
             /^react18(-touch)? \(chromium\):/.test(t.file),
-        ),
-      ],
-      'React 18 legacy': [
-        tests,
-        cases.filter(
-          t => t.suite === 'react18' && t.file.startsWith('react18-legacy'),
         ),
       ],
       Jobs: [['name', 'result'], jobs],

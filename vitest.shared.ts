@@ -75,6 +75,11 @@ export const browserBase = defineConfig({
   },
 })
 
+export const localBrowserTests = [
+  'libs/**/test/**/*.browser.test.{ts,tsx}',
+  'tests/integration/**/*.browser.test.{ts,tsx}',
+]
+
 export function browserProject(
   include: string[],
 ): TestProjectInlineConfiguration {
@@ -86,14 +91,12 @@ export function browserProject(
       // keyboard tests out of their startup/compilation work, as in Linux CI.
       sequence: { groupOrder: 2 },
       include,
-      // Исключаем модульные тесты — у них проект `unit` — и перф-тесты: те меряются
+      // Исключаем перф-тесты: они измеряются
       // на PROD-сборке отдельным vitest.perf.config.ts (dev-сборка завышает работу
       // кадра ~2×; бюджеты RAIL сверяются с прод-релизом).
       exclude: [
         ...configDefaults.exclude,
         ...pausedContrastSuites,
-        'tests/**',
-        'libs/**/test/**',
         'apps/storybook-grid/stories/__tests__/performance/**',
         // Замер покрытия замедляет снимки памяти до таймаута: утечки ловят обычный прогон и прод.
         ...(process.env.QUARELLE_COVERAGE

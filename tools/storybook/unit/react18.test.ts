@@ -48,32 +48,33 @@ describe('Прогон на React 18', () => {
     const unit = byName(react18Config, 'react18-unit')
     const renderer = 'tools/react18/renderer.test.tsx'
     expect(existsSync(renderer), renderer).toBe(true)
-    for (const mode of ['react18', 'react18-legacy']) {
-      const react18 = byName(react18Config, mode)
-      const touch = byName(react18Config, mode + '-touch')
-      expect(react18.include).toEqual([renderer, ...browser.include!])
-      expect(react18.exclude).toEqual([
-        ...browser.exclude!,
-        ...REACT18_EXCLUSIONS.map(exclusion => exclusion.file),
+    const react18 = byName(react18Config, 'react18')
+    const touch = byName(react18Config, 'react18-touch')
+    expect(projectsOf(react18Config).map(p => p.name)).toEqual([
+      'react18',
+      'react18-unit',
+      'react18-touch',
+    ])
+    expect(react18.include).toEqual([renderer, ...browser.include!])
+    expect(react18.exclude).toEqual([
+      ...browser.exclude!,
+      ...REACT18_EXCLUSIONS.map(exclusion => exclusion.file),
+    ])
+    expect(touch.include).toEqual(byName(mainConfig, 'touch').include)
+    for (const project of [react18, touch])
+      expect(project.setupFiles).toEqual([
+        './vitest.setup.ts',
+        './tools/react18/browserRoot.ts',
       ])
-      expect(touch.include).toEqual(byName(mainConfig, 'touch').include)
-      for (const project of [react18, touch]) {
-        expect(project.setupFiles?.includes('./tools/react18/legacy.ts')).toBe(
-          mode === 'react18-legacy',
-        )
-      }
-    }
     expect(unit).toMatchObject({ include: [SSR_SUITE], environment: 'node' })
 
     // Полоса прокрутки занимает место, как в основном наборе.
     const launchOf = (project: ProjectTest) =>
       project.browser!.provider!.options!.launchOptions!
     expect(launchOf(browser).ignoreDefaultArgs).toEqual(['--hide-scrollbars'])
-    for (const mode of ['react18', 'react18-legacy']) {
-      expect(launchOf(byName(react18Config, mode)).ignoreDefaultArgs).toEqual(
-        launchOf(browser).ignoreDefaultArgs,
-      )
-    }
+    expect(launchOf(react18).ignoreDefaultArgs).toEqual(
+      launchOf(browser).ignoreDefaultArgs,
+    )
 
     // Проекты с одним groupOrder идут одновременно и путают общие трассы CDP.
     const orders = projectsOf(react18Config).map(

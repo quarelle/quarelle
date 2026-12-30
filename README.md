@@ -15,7 +15,7 @@ Free of charge. Dare to be different and start focusing on what truly matters â€
 
 Quarelle is a table library for React built on TanStack Table. It provides ready-to-use table components with a built-in user interface and uses an extensible data model.
 
-- **Compatibility.** Quarelle works with React 18 and 19 and uses modern, compatible technologies.
+- **Compatibility.** Quarelle supports React 18 and 19 with `createRoot` or `hydrateRoot`. For React 18, [migrate from `ReactDOM.render`](docs/architecture/reactivity.md#react-compatibility).
 - **Column and row virtualization.** With TanStack Virtual, the table renders only a portion of the data as you scroll.
 - **Client-side or server-side data.** Work with local data right away or load data from the server in chunks.
 - **Customizable behavior and appearance.** Choose which actions are available for columns, rows, and cells. Adjust sorting, order, visibility, and more.

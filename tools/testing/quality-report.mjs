@@ -12,19 +12,34 @@ import { readRequirements } from './requirementSources.ts'
 import { functionalCoverage } from './functionalCoverage.ts'
 import { codeMetrics, groups, readE2E } from './code-metrics.mjs'
 import { expectedAttempt, inspect, manifest } from './quality-manifest.mjs'
+import { checkStories, missingModules } from './test-discovery.mjs'
+import { TOUCH_SUITE } from '../../examples/storybook/shared/__tests__/engines.ts'
+import {
+  caseIdentity,
+  compareComposition,
+  executed,
+  inventory as collectInventory,
+  scope,
+} from './testComposition.ts'
 
 const env = process.env
 const [out = 'tmp/quality', ...inputs] = process.argv.slice(2)
 mkdirSync(out, { recursive: true })
 const run = env.GITHUB_RUN_ID || env.QUARELLE_RUN_ID || String(Date.now())
 const attempt = env.GITHUB_RUN_ATTEMPT || '1'
-const sha = env.GITHUB_SHA || 'local'
+const sha = env.GITHUB_SHA || env.QUARELLE_SOURCE_SHA || 'local'
 const cases = [],
   suites = [],
   issues = []
 const profile = env.QUALITY_PROFILE || 'manual'
 const expected = manifest(profile)
 const performance = []
+const priorFailures = []
+const failedCases = new Set()
+const modules = new Map()
+const emptyModules = []
+const plans = new Map()
+const projectPlans = new Map()
 const profiles = new Map()
 const coverageFiles = new Map()
 const jobAttempts = new Map()
@@ -89,13 +104,7 @@ function record(suite, file, name, state, ms, attempts = 1, error = '') {
   const detail = String(error).slice(0, 4000)
   const frame = detail.match(/(?:libs|apps|tools|tests)\/[^()\s]+:\d+:\d+/)?.[0]
   const key = createHash('sha256')
-    .update(
-      JSON.stringify([
-        suite.replace(/^(timings|engines-webkit)-\d+/, '$1'),
-        file,
-        name,
-      ]),
-    )
+    .update(JSON.stringify([scope(suite), file, name]))
     .digest('hex')
     .slice(0, 16)
   cases.push({
@@ -154,6 +163,50 @@ function playwright(suite, groups) {
     playwright(suite, group.suites || [])
   }
 }
+// Errors in an earlier attempt are evidence, never issues of the current run.
+function previousResults(file, suite, attempt, partial) {
+  if (partial && existsSync(file.slice(0, -'.partial.jsonl'.length))) return
+  const remember = (name, detail = '', path = file, isCase = true) => {
+    if (isCase) failedCases.add(caseIdentity({ suite, file: path, name }))
+    priorFailures.push({
+      suite,
+      attempt,
+      name,
+      detail,
+      file: path,
+      state: 'failed',
+    })
+  }
+  const module = data => {
+    const failed = data.cases.filter(test => failures.has(test.state))
+    if (data.state === 'failed' && !failed.length)
+      remember('Module failed', '', data.key, false)
+    for (const test of failed)
+      remember(test.name, test.failures?.[0]?.message, data.key)
+  }
+  const browser = groups => {
+    for (const group of groups) {
+      for (const spec of group.specs)
+        for (const test of spec.tests)
+          if (failures.has(test.results.at(-1)?.status))
+            remember(spec.title, test.results.at(-1).error?.message, spec.file)
+      browser(group.suites || [])
+    }
+  }
+  try {
+    if (partial) {
+      for (const line of readFileSync(file, 'utf8').split('\n'))
+        if (line) module(JSON.parse(line))
+    } else {
+      const data = read(file)
+      if (data.suites) browser(data.suites)
+      else data.files?.forEach(module)
+    }
+  } catch {
+    remember('Unreadable earlier result', '', file, false)
+  }
+}
+
 function ingest(arg) {
   const retry = arg.startsWith('--rerun=')
   const input = retry ? arg.slice('--rerun='.length) : arg
@@ -174,19 +227,20 @@ function ingest(arg) {
   }
   for (const path of readdirSync(input, { recursive: true }).sort()) {
     const artifact = /^(results-.+?)-(\d+)[/\\]/.exec(path)
-    if (artifact && latest.get(artifact[1]) !== Number(artifact[2])) continue
+
     const sourceAttempt = artifact ? Number(artifact[2]) : Number(attempt)
     const file = join(input, path)
     const name = basename(path)
     if (name === 'coverage-final.json' && basename(dirname(file)) === 'ast')
       continue
     if (
-      !/^(?:timings-[\w-]+|engines-[\w-]+|coverage-final|parity|mobile|react18|browsers[\w-]*|results|compare)\.json(?:\.partial\.jsonl)?$/.test(
+      !/^(?:timings-[\w-]+|engines-[\w-]+|coverage-final|parity|mobile|docs|header-search|react18(?:-1|-2|-aux)?|browsers[\w-]*|results|compare)\.json(?:\.partial\.jsonl)?$/.test(
         name,
       )
     )
       continue
     const checkpoint = cases.length
+    const prior = artifact && latest.get(artifact[1]) !== sourceAttempt
     try {
       const partial = name.endsWith('.jsonl')
       if (partial && valid.has(file.slice(0, -'.partial.jsonl'.length)))
@@ -207,14 +261,17 @@ function ingest(arg) {
           issues.push('Unexpected source: ' + path)
           continue
         }
-        if (
-          sourceAttempt !==
-          expectedAttempt(rule.job, jobAttempts, Number(attempt))
-        ) {
+        const required = expectedAttempt(rule.job, jobAttempts, Number(attempt))
+        if (sourceAttempt !== required && !prior) {
           issues.push('Stale result: ' + path)
+        }
+        if (sourceAttempt !== required || prior) {
+          if (!coverage && sourceAttempt < required)
+            previousResults(file, suite, sourceAttempt, partial)
           continue
         }
       }
+      if (prior) continue
       if (coverage) {
         const group = suite.slice('coverage-'.length)
         if (!suite.startsWith('coverage-') || !groups.includes(group))
@@ -286,6 +343,53 @@ function ingest(arg) {
             )
           }
         } else {
+          if (profile !== 'manual' && !retry) {
+            const actual = data.files.map(f => f.key).sort()
+            // Vitest announces all specifications before the sequencer shards them.
+            const project = suite === 'react18-aux' ? suite : scope(suite)
+            const plan = projectPlans.get(project) ?? {
+              expected: data.planned,
+              actual: [],
+            }
+            if (
+              !actual.length ||
+              !Array.isArray(data.planned) ||
+              JSON.stringify(plan.expected) !== JSON.stringify(data.planned)
+            )
+              issues.push('Inconsistent module plan: ' + suite)
+            plan.actual.push(...actual)
+            projectPlans.set(project, plan)
+            for (const module of data.files) {
+              const key = scope(suite) + '/' + module.key
+              if (modules.has(key)) issues.push('Duplicate module: ' + key)
+              modules.set(key, module.cases)
+              if (!module.cases.length) emptyModules.push(key)
+            }
+            if (/^timings-\d+-/.test(suite)) {
+              const plan = safe(
+                'Shard plan ' + suite,
+                () => read(file + '.plan.json'),
+                null,
+              )
+              if (plan) {
+                const [, part, stage] = suite.split('-')
+                const group = plans.get(stage) ?? {
+                  digest: plan.digest,
+                  size: plan.size,
+                  count: 0,
+                }
+                if (
+                  plan.part !== Number(part) ||
+                  plan.digest !== group.digest ||
+                  plan.size !== group.size ||
+                  JSON.stringify(plan.selected) !== JSON.stringify(actual)
+                )
+                  issues.push('Shard coverage mismatch: ' + suite)
+                group.count += actual.length
+                plans.set(stage, group)
+              }
+            }
+          }
           vitest(suite, data.files)
           const caseFailure = cases.slice(start).some(t => t.state === 'failed')
           if (
@@ -316,9 +420,8 @@ function ingest(arg) {
     }
   }
   if (retry) {
-    const identity = t => JSON.stringify([t.suite, t.file, t.name])
-    const reruns = Map.groupBy(cases.splice(before), identity)
-    const originals = Map.groupBy(cases, identity)
+    const reruns = Map.groupBy(cases.splice(before), caseIdentity)
+    const originals = Map.groupBy(cases, caseIdentity)
     if (!reruns.size) issues.push('Empty rerun: ' + input)
     for (const [key, matches] of reruns) {
       const prior = originals.get(key)
@@ -329,10 +432,14 @@ function ingest(arg) {
       }
       const [current] = prior
       const [next] = matches
-      if (next.state !== 'passed' && !failures.has(next.state)) continue
+      if (next.state !== 'passed' && !failures.has(next.state)) {
+        issues.push('Incomplete rerun: ' + key)
+        continue
+      }
       if (current.state === 'passed' && next.state === 'passed') continue
       const previous = { ...current }
       Object.assign(current, next, {
+        suite: previous.suite,
         previous,
         attempts: previous.attempts + next.attempts,
         detail: [next.detail, previous.detail].filter(Boolean).join('\n'),
@@ -350,6 +457,11 @@ const jobs = safe(
     ),
   [],
 )
+for (const [project, plan] of projectPlans)
+  if (JSON.stringify(plan.actual.sort()) !== JSON.stringify(plan.expected))
+    issues.push('Module plan mismatch: ' + project)
+for (const [stage, group] of plans)
+  if (group.count !== group.size) issues.push('Missing modules: ' + stage)
 for (const job of jobs)
   if (!['success', 'skipped'].includes(job.result))
     issues.push(job.name + ' ' + job.result)
@@ -384,51 +496,83 @@ const requirements = safe(
   },
   [],
 )
-const inventory = inspect(expected, suites, cases, issues)
-const react18 = inventory.find(row => row.suite === 'react18')
-if (react18?.status === 'present') {
-  const modes = new Map()
-  for (const test of cases) {
-    if (test.suite !== 'react18') continue
-    const match = /^react18(-legacy)?(-touch)? \(chromium\):(.+)$/.exec(
-      test.file,
-    )
-    if (!match) continue
-    const identity = JSON.stringify([match[2], match[3], test.name])
-    const pair = modes.get(identity) ?? {}
-    const renderer = match[1] ? 'legacy' : 'modern'
-    if (pair[renderer]) issues.push('Duplicate React 18 case: ' + identity)
-    pair[renderer] = test.state
-    modes.set(identity, pair)
-  }
-  const probe = 'tools/react18/renderer.test.tsx'
-  for (const renderer of ['react18', 'react18-legacy']) {
-    if (
-      !cases.some(
-        t =>
-          t.suite === 'react18' &&
-          t.file === renderer + ' (chromium):' + probe &&
-          t.state === 'passed',
-      )
-    )
-      react18.missing.push(renderer + ' renderer probe')
-  }
-  for (const [key, pair] of modes) {
-    if (
-      !pair.modern ||
-      !pair.legacy ||
-      ['passed', 'failed'].includes(pair.modern) !==
-        ['passed', 'failed'].includes(pair.legacy)
-    )
-      react18.missing.push(key)
-  }
-  if (react18.missing.length) {
-    react18.status = 'incomplete'
-    issues.push(
-      'React 18 renderer matrix incomplete: ' + react18.missing.length,
-    )
+const mandatoryIssues = []
+const inventory = inspect(expected, suites, cases, mandatoryIssues, issues)
+const compatibility = expected.some(row => row.suite.startsWith('react18'))
+const docs = expected.some(row => row.suite === 'docs')
+let excludedStories = []
+if (docs) {
+  try {
+    excludedStories = await checkStories(modules, issues, mandatoryIssues)
+  } catch (error) {
+    issues.push('Story discovery: ' + error.message)
   }
 }
+for (const key of emptyModules)
+  if (!excludedStories.includes(key)) issues.push('Empty module: ' + key)
+function requireExecution(file, message, predicate = executed) {
+  const matches = cases.filter(c => c.file === file)
+  if (!matches.some(predicate))
+    (matches.length ? mandatoryIssues : issues).push(message)
+}
+if (docs)
+  requireExecution(
+    'touch (chromium):' + TOUCH_SUITE,
+    'Missing Chromium touch execution',
+  )
+if (compatibility || docs) {
+  const blocked = []
+  const missing = safe(
+    'Discovery',
+    () => missingModules(cases, { compatibility, docs, blocked }),
+    [],
+  )
+  if (missing.length) issues.push('Undiscovered modules: ' + missing.join(', '))
+  if (blocked.length)
+    mandatoryIssues.push('Unexecuted browser modules: ' + blocked.join(', '))
+}
+if (compatibility)
+  requireExecution(
+    'react18 (chromium):tools/react18/renderer.test.tsx',
+    'Missing React 18 renderer probe',
+    c => c.state === 'passed',
+  )
+const caseKeys = new Set()
+for (const c of cases) {
+  const key = caseIdentity(c)
+  if (caseKeys.has(key)) issues.push('Ambiguous test: ' + key)
+  caseKeys.add(key)
+  if (failedCases.delete(key) && !executed(c))
+    mandatoryIssues.push('Unexecuted rerun: ' + key)
+}
+for (const key of failedCases) issues.push('Missing rerun: ' + key)
+const listsComplete =
+  cases.length > 0 &&
+  suites.every(s => s.count > 0 && !s.partial) &&
+  !cases.some(c => incomplete.has(c.state)) &&
+  expected.every(
+    row =>
+      row.suite.startsWith('coverage-') ||
+      suites.filter(s => s.suite === row.suite).length === 1,
+  ) &&
+  issues.every(
+    issue =>
+      jobs.some(job => issue === job.name + ' ' + job.result) ||
+      issue.startsWith('coverage-'),
+  )
+issues.push(...mandatoryIssues)
+const composition = collectInventory(profile, sha, listsComplete, cases)
+const reviewedFile = join(out, 'reviewed.json')
+let difference
+try {
+  difference = compareComposition(
+    composition,
+    existsSync(reviewedFile) ? read(reviewedFile) : undefined,
+  )
+} catch {
+  difference = { status: 'unavailable' }
+}
+writeFileSync(join(out, 'composition.json'), JSON.stringify(composition))
 const e2e = {}
 for (const [mode, input] of profiles) {
   const item = inventory.find(row => row.suite === 'playwright-' + mode)
@@ -484,6 +628,17 @@ if (existsSync(historyFile)) {
 const failed = cases.filter(c => failures.has(c.state))
 const interrupted = cases.filter(c => incomplete.has(c.state))
 if (interrupted.length) issues.push('Incomplete records: ' + interrupted.length)
+const previousFailed = Map.groupBy(priorFailures, caseIdentity)
+for (const c of cases) {
+  const prior = previousFailed.get(caseIdentity(c))
+  if (prior) {
+    c.attempts += prior.length
+    c.detail = [c.detail, ...prior.map(p => p.detail)]
+      .filter(Boolean)
+      .join('\n')
+      .slice(0, 4000)
+  }
+}
 const recovered = cases.filter(c => c.attempts > 1 && c.state === 'passed')
 const previous = history.findLast(
   h =>
@@ -496,9 +651,9 @@ const previous = history.findLast(
 // IDs are stable across renames only when unique within the project.
 const identities = Map.groupBy(cases, c => {
   if (c.suite === 'performance') return JSON.stringify([c.suite, c.name])
-  const scope = c.suite.replace(/^(timings|engines-webkit)-\d+/, '$1')
+  const environment = scope(c.suite)
   const project = c.file.includes(':') ? c.file.split(':')[0] : ''
-  return JSON.stringify([scope, project, c.id ?? c.name])
+  return JSON.stringify([environment, project, c.id ?? c.name])
 })
 for (const [identity, rows] of identities) {
   const c = rows[0]
@@ -527,6 +682,13 @@ try {
     ]),
   )
   functional = functionalCoverage(catalog, cases)
+  if (profile === 'ci' || profile === 'docker-ci') {
+    const gaps = functional.scenarios.filter(s =>
+      s.tests.some(t => t.level !== 'e2e' && !t.executed),
+    )
+    if (gaps.length)
+      issues.push('Unverified CI bindings: ' + gaps.map(s => s.id).join(', '))
+  }
   if (
     ['release', 'docker-verify-coverage', 'docker-verify-release'].includes(
       profile,
@@ -588,7 +750,14 @@ history.push(summary)
 const report = {
   schema: 2,
   summary,
+  priorFailures,
+  composition: {
+    complete: composition.complete,
+    fingerprint: composition.fingerprint,
+    ...difference,
+  },
   inventory,
+  excludedStories,
   e2e,
   code,
   history: history.map(h => ({
@@ -681,6 +850,14 @@ if (env.GITHUB_STEP_SUMMARY)
     '## ' +
       message +
       '\n\n' +
+      'Test composition: ' +
+      difference.status +
+      ' · ' +
+      (difference.changes?.length ?? 0) +
+      ' changes.\n\n' +
+      (composition.fingerprint
+        ? 'Composition SHA-256 `' + composition.fingerprint + '`\n\n'
+        : '') +
       codeTable +
       '\n\nDownload the quality artifact and open index.html for details.\n',
   )

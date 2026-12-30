@@ -16,10 +16,15 @@ export function unitProject(
       name,
       include,
       // Самопроверка perf:compare — настоящие прогоны, `npm run perf:selftest`.
-      exclude: ['**/node_modules/**', 'tests/**/*.selftest.test.ts'],
+      exclude: [
+        '**/node_modules/**',
+        'tests/**/*.selftest.test.ts',
+        '**/*.browser.test.{ts,tsx}',
+      ],
       // node по умолчанию; DOM-тесты реактивности задают happy-dom докблоком
       // `// @vitest-environment happy-dom` пофайлово.
       environment: 'node',
+      setupFiles: ['./tools/testing/nodeEnvironment.setup.ts'],
     },
   })
 }

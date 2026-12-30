@@ -181,6 +181,7 @@ describe('CI', () => {
         return JSON.parse(readFileSync(join(out, 'report.json'), 'utf8'))
       }
       const report = generate()
+      expect(report.composition.complete).toBe(false)
       expect(report.functional.scenarios).toContainEqual(
         expect.objectContaining({
           id: 'core.delivery.hydrate',
@@ -203,7 +204,9 @@ describe('CI', () => {
         '"detail":"</script>',
       )
       save('react18.json', { reason: 'passed', files: [] })
-      expect(generate().summary.count).toBe(1)
+      const empty = generate()
+      expect(empty.summary.count).toBe(1)
+      expect(empty.composition.complete).toBe(false)
       const retry = join(root, 'retry')
       mkdirSync(retry)
       const suite = (state: string) => ({
@@ -240,7 +243,7 @@ describe('CI', () => {
     }
   })
 
-  it('requires both React 18 renderer probes and matching case inventories', () => {
+  it('requires React 18 createRoot, browser cases, SSR and touch independently', () => {
     const raw = mkdtempSync(join(tmpdir(), 'renderers-'))
     const out = join(raw, 'out')
     const file = (mode: string, path: string) => ({
@@ -248,12 +251,35 @@ describe('CI', () => {
       cases: [{ name: 'mount', state: 'passed' }],
     })
     const probe = 'tools/react18/renderer.test.tsx'
-    const files = [file('react18', probe), file('react18', 'grid.test.tsx')]
+    const files = [
+      file('react18', probe),
+      file('react18', 'grid.test.tsx'),
+      file(
+        'react18-touch',
+        'apps/storybook-grid/stories/__tests__/visual/touch.test.tsx',
+      ),
+      {
+        key: 'react18-unit:apps/storybook-grid/unit/ssr.test.tsx',
+        cases: ['EV4: render', 'EV6: import'].map(name => ({
+          name,
+          state: 'passed',
+        })),
+      },
+    ]
     function inspect() {
-      writeFileSync(
-        join(raw, 'react18.json'),
-        JSON.stringify({ reason: 'passed', files }),
-      )
+      for (const [part, entries] of [
+        ['1', files.slice(0, 2)],
+        ['2', [file('react18', 'other.test.tsx')]],
+        ['aux', files.slice(2)],
+      ] as const)
+        writeFileSync(
+          join(raw, 'react18-' + part + '.json'),
+          JSON.stringify({
+            reason: 'passed',
+            planned: entries.map(f => f.key).sort(),
+            files: entries,
+          }),
+        )
       const result = spawnSync(
         process.execPath,
         ['tools/testing/quality-report.mjs', out, raw],
@@ -270,16 +296,27 @@ describe('CI', () => {
       )
       expect(result.status, result.stderr).toBe(0)
       const report = JSON.parse(readFileSync(join(out, 'report.json'), 'utf8'))
-      return report.inventory.find(
-        (row: { suite: string }) => row.suite === 'react18',
-      )
+      const present = report.inventory
+        .filter((row: { suite: string }) => row.suite.startsWith('react18'))
+        .every((row: { status: string }) => row.status === 'present')
+      return {
+        status:
+          present && !report.issues.includes('Missing React 18 renderer probe')
+            ? 'present'
+            : 'incomplete',
+      }
     }
     try {
-      expect(inspect().missing).toContain('react18-legacy renderer probe')
-      files.push(file('react18-legacy', probe))
-      expect(inspect().status).toBe('incomplete')
-      files.push(file('react18-legacy', 'grid.test.tsx'))
       expect(inspect().status).toBe('present')
+      for (const entry of files) {
+        entry.cases[0]!.state = 'skipped'
+        expect(inspect().status, entry.key).toBe('incomplete')
+        entry.cases[0]!.state = 'passed'
+      }
+      files.at(-1)!.cases.pop()
+      expect(inspect().status).toBe('incomplete')
+      files.pop()
+      expect(inspect().status).toBe('incomplete')
     } finally {
       rmSync(raw, { recursive: true, force: true })
     }
@@ -307,7 +344,8 @@ describe('CI', () => {
       const full = run()
       expect(full.status).toBe(1)
       expect(full.stdout.trim().split(/\r?\n/)).toEqual([
-        'engines-firefox engines (firefox)',
+        'engines-firefox-1 --shard=1/2',
+        'engines-firefox-2 --shard=2/2',
         ...[1, 2, 3, 4, 5].map(
           n => 'engines-webkit-' + n + ' --shard=' + n + '/5',
         ),
@@ -632,17 +670,46 @@ describe('CI', () => {
     expect(checks).toContain(
       "if: github.event_name != 'schedule' || needs.changes.outputs.recent == 'true'",
     )
-    for (const [job, task] of Object.entries({
-      checks: 'engines',
-      react18: 'react18',
-      packages: 'packages',
-    })) {
-      const block = jobOf(prerelease, job)
-      expect(block).toContain("needs.changes.outputs.recent == 'true'")
-      expect(block).toContain('nx run @quarelle/workspace:pre-' + task)
+    expect(jobOf(prerelease, 'packages')).toContain(
+      "needs.changes.outputs.recent == 'true'",
+    )
+    expect(jobOf(prerelease, 'packages')).toContain(
+      'nx run @quarelle/workspace:pre-packages',
+    )
+    expect(checks).toContain('nx run "@quarelle/workspace:pre-$SUITE"')
+    expect(checks).toContain('max-parallel: 4')
+    expect(checks).toContain('fail-fast: false')
+    expect(checks).toContain(
+      'QUARELLE_ENGINE_PART="$SUITE" pnpm run test:engines',
+    )
+    const suites = Array.from(
+      checks.matchAll(/^ {10}- ((?:engines-|react18-|mobile)[\w-]*)$/gm),
+      m => m[1],
+    )
+    expect(suites.sort()).toEqual([
+      'engines-firefox-1',
+      'engines-firefox-2',
+      ...[1, 2, 3, 4, 5].map(n => 'engines-webkit-' + n),
+      'mobile',
+      'react18-1',
+      'react18-2',
+      'react18-aux',
+    ])
+    for (const engine of ['firefox', 'webkit', 'mobile']) {
+      expect(targets['pre-' + engine].options).toEqual({
+        command: 'pnpm run test:engines',
+        env: { QUARELLE_ENGINE_PART: engine },
+      })
     }
-    expect(targets['pre-engines'].command).toBe('pnpm run test:engines')
-    expect(targets['pre-react18'].command).toBe('pnpm run test:react18')
+    for (const part of ['1', '2', 'aux']) {
+      const task = targets['pre-react18-' + part]
+      expect(task.dependsOn).toEqual(['pre-react18-install'])
+      expect(task.options.env.QUARELLE_REACT18_PART).toBe(part)
+      expect(task.options.command).toBe(
+        'pnpm exec vitest run --config vitest.react18.config.ts' +
+          (part === 'aux' ? '' : ' --shard=' + part + '/2'),
+      )
+    }
     expect(targets['pre-packages'].options.commands).toEqual([
       'node tools/testing/check-min-node.mjs',
       'pnpm run check:package',
@@ -736,7 +803,7 @@ describe('CI', () => {
     expect(jobOf(ci, 'test')).toContain('nx run @quarelle/workspace:ci-shard-')
     const config = readFileSync(join(ROOT, 'vitest.config.ts'), 'utf8')
     const includes = config.match(/browserProject\(\[(.*?)\]\)/s)?.[1]
-    expect(includes).toContain("'{tests,libs}/**/*.{test,spec}.{ts,tsx}'")
+    expect(includes).toContain('...localBrowserTests')
     expect(includes).toContain(
       "'{apps/storybook-*,tools/storybook}/stories/**/*.{test,spec}.{ts,tsx}'",
     )
@@ -1016,7 +1083,13 @@ it('preserves partial evidence and rejects stale artifacts from rerun jobs', () 
       statements: { covered: 1, total: 1 },
       branches: { covered: 2, total: 2 },
     })
-    expect(report.inventory).toHaveLength(53)
+    expect(report.inventory).toHaveLength(55)
+    expect(report.inventory).toContainEqual(
+      expect.objectContaining({ suite: 'docs', status: 'missing' }),
+    )
+    expect(report.inventory).toContainEqual(
+      expect.objectContaining({ suite: 'header-search', status: 'missing' }),
+    )
     expect(existsSync(join(out, 'index.html'))).toBe(true)
     expect(
       spawnSync(process.execPath, [
